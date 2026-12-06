@@ -1,5 +1,5 @@
 ---
-# served at /blog/robots.txt — points crawlers at the sitemap
+# served at /robots.txt — points crawlers at the sitemap
 ---
 User-agent: *
 Allow: /

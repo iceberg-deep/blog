@@ -1,20 +1,20 @@
 # blog
 
-Personal site of **Iceberg-Deep** — Hack The Box write-ups and a learning-in-public blog.
+Site for **Iceberg-Deep** — security field notes, tools, and Hack The Box write-ups.
 
-🔗 **Live:** https://iceberg-deep.github.io/blog/
+🔗 **Live:** https://iceberg-deep.io/
 
 Built with [Jekyll](https://jekyllrb.com/) and served by GitHub Pages. Dark, terminal-flavored theme; no build tooling beyond Jekyll itself.
 
 ## Contents
 
 - **Write-ups** — HTB box walkthroughs (`bankrobber.md`, `json.md`, `forest.md`), written to teach the thought process rather than read like a client report.
-- **Blog** — short "today I learned" notes in `_posts/`, listed at the [blog index](https://iceberg-deep.github.io/blog/blog/).
+- **Blog** — short "today I learned" notes in `_posts/`, listed at the [blog index](https://iceberg-deep.io/blog/).
 
 ## Structure
 
 ```
-_config.yml        Jekyll config (baseurl: /blog)
+_config.yml        Jekyll config (baseurl: empty for the custom-domain root)
 index.html         home page (hero, bio, write-up cards)
 blog.html          blog post index
 *.md               HTB write-ups (use layout: writeup)
@@ -48,5 +48,5 @@ img/               avatars, logos, screenshots
 ## Local preview
 
 ```bash
-bundle exec jekyll serve   # http://localhost:4000/blog/
+bundle exec jekyll serve   # http://localhost:4000/
 ```

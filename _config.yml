@@ -1,10 +1,10 @@
-title: Iceberg-Deep — Breaking ● Building ● working
-description: Breaking ● Building ● working — by Iceberg-Deep
+title: Iceberg-Deep — Research ● Tools ● Field Notes
+description: Security research, tools, and field notes by Iceberg-Deep
 author: Iceberg-Deep
 default_image: /assets/og/default.png
 goatcounter: "iceberg-deep"   # privacy-friendly analytics at iceberg-deep.goatcounter.com
-baseurl: "/blog"
-url: "https://iceberg-deep.github.io"
+baseurl: ""
+url: "https://iceberg-deep.io"
 future: true   # publish posts even if their date is ahead of build time
 
 # SEO / search-engine discoverability

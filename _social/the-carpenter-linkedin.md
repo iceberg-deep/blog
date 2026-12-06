@@ -15,6 +15,6 @@
 // hands full, grip loose.
 // go build. build well. just don't worship the build.
 
-https://iceberg-deep.github.io/blog/2026/06/28/the-carpenter.html
+https://iceberg-deep.io/2026/06/28/the-carpenter.html
 
 #WorkEthic #Craftsmanship #FaithAtWork #Diligence #Integrity #Vocation #Excellence #Stewardship

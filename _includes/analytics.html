@@ -18,7 +18,7 @@
   var SKIP = 'skipgc';
 
   // Bookmarkable toggle: open any page with #gc-toggle in the URL to flip
-  // exclusion on this device. Bookmark e.g. https://iceberg-deep.github.io/blog/#gc-toggle
+  // exclusion on this device. Bookmark e.g. https://iceberg-deep.io/#gc-toggle
   if (location.hash === '#gc-toggle') {
     if (localStorage.getItem(SKIP) === 't') {
       localStorage.removeItem(SKIP);
