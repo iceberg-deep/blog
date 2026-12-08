@@ -2,12 +2,12 @@
 layout: default
 title: Projects
 permalink: /projects/
-description: "What Iceberg-Deep is building on GitHub — security tooling, web apps, and experiments, pulled live from the source."
+description: "Iceberg-Deep's selected security and privacy projects on GitHub."
 ---
 
 <div class="sec-head" style="margin-top:34px;margin-bottom:18px"><h2><span class="hash">#</span> Projects</h2><div class="line"></div></div>
 
-<p class="proj-intro">What I'm building, pulled live from GitHub. Newest work first.</p>
+<p class="proj-intro">Selected security and privacy projects, pulled live from GitHub.</p>
 
 <div class="grid" id="projgrid" aria-live="polite">
   <div class="proj-status" id="projstatus">loading projects from github…</div>
@@ -29,18 +29,20 @@ description: "What Iceberg-Deep is building on GitHub — security tooling, web 
 <script>
 (function(){
   var USER = 'iceberg-deep';
-  // Hand-picked, in display order. Edit this list to curate the page.
-  // Forks are excluded from your GitHub anyway; add any owner repo by name.
-  // Security research and testing projects only.
+  // Original security and privacy projects, in display order.
   var FEATURED = [
+    'vanish',
     'blog',
-    'vector-preview',
     'lateral-p455',
     'inscope',
     'bb-sentinel',
     'iceberg-rig',
     'silkwire-c2'
   ];
+  var DESCRIPTIONS = {
+    vanish: 'Local CLI to audit and reduce your own digital footprint, manage opt-outs, and generate removal requests.',
+    'lateral-p455': 'End-to-end encrypted text and file transfer between your own devices.'
+  };
 
   // GitHub linguist colors for the languages likely to show up (fallback = grey).
   var LANG = {HTML:'#e34c26',CSS:'#563d7c',JavaScript:'#f1e05a',TypeScript:'#3178c6',
@@ -66,7 +68,7 @@ description: "What Iceberg-Deep is building on GitHub — security tooling, web 
       + '<div class="top"><h3>'+esc(r.name)
         + (r.archived?' <span class="badge arch">archived</span>':'')+'</h3>'
         + (r.stargazers_count?'<span class="stars">★ '+r.stargazers_count+'</span>':'')+'</div>'
-      + '<p>'+esc(r.description || 'No description yet.')+'</p>'
+      + '<p>'+esc(r.description || DESCRIPTIONS[r.name.toLowerCase()] || 'No description yet.')+'</p>'
       + '<div class="repo-meta">'
         + (r.language?'<span class="lang"><i class="ldot" style="background:'+color+'"></i>'+esc(r.language)+'</span>':'')
         + '<span class="upd">updated '+ago(r.pushed_at)+'</span>'
