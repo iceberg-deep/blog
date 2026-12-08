@@ -55,7 +55,7 @@ header.nav .wrap{display:flex;align-items:center;justify-content:space-between;h
 .nav-toggle[aria-expanded="true"] .bars span:nth-child(3){top:6px;transform:rotate(-45deg)}
 
 main{display:block}
-.hero{display:grid;grid-template-columns:minmax(280px,560px) 1fr;gap:40px;align-items:center;padding:54px 0 36px}
+.hero{display:grid;grid-template-columns:minmax(280px,560px) minmax(0,1fr);gap:40px;align-items:center;padding:54px 0 36px}
 .avatar-ring{width:100%;aspect-ratio:1;border-radius:18px;padding:4px;
   background:conic-gradient(from 210deg,var(--accent),#7CF77C,var(--accent-dim),var(--accent));
   box-shadow:0 0 34px rgba(194,247,97,.25)}
@@ -185,10 +185,12 @@ footer .accent{color:var(--accent-dim)}
   .nav-links a{padding:11px 14px;border-radius:7px;color:var(--text)}
   .nav-links a:hover{background:rgba(194,247,97,.09);color:var(--accent)}
 }
-@media(max-width:680px){
+@media(max-width:760px){
   .hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:34px 0 24px}
   .avatar-ring{max-width:min(100%,560px)}
   .hero h1{font-size:32px}
+}
+@media(max-width:680px){
   .bio .body{flex-direction:column}.bio figure{flex-basis:auto;max-width:100%}
 }
 </style>
