@@ -216,7 +216,7 @@ footer .accent{color:var(--accent-dim)}
 {{ content }}
 </div></main>
 
-<footer><span class="accent">Iceberg-Deep</span> © 2026 · <a href="https://github.com/iceberg-deep/blog">source</a>{% if site.goatcounter and site.goatcounter != "" %} · <a href="#" id="gc-exclude" class="gc-exclude" title="Toggle analytics counting for this device only">exclude this device</a>{% endif %}</footer>
+<footer><span class="accent">Iceberg-Deep</span> © 2026 · <a href="https://github.com/iceberg-deep/blog">source</a> · <a href="{{ '/privacy/' | relative_url }}">privacy</a>{% if site.goatcounter and site.goatcounter != "" %} · <a href="#" id="gc-exclude" class="gc-exclude" title="Toggle analytics counting for this device only">exclude this device</a>{% endif %}</footer>
 <script>
 (function(){
   var btn=document.getElementById('navToggle'),menu=document.getElementById('navMenu');
