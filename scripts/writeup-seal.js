@@ -3,7 +3,8 @@
 // The two directions are exact inverses.
 //
 //   WRITEUP_PASS='...' node scripts/writeup-seal.js unseal _posts/2026-07-16-....md
-//   WRITEUP_PASS='...' node scripts/writeup-seal.js seal   _posts/2026-07-16-....md
+//   WRITEUP_BACKUP_DIR=/path/to/private/blog-archive WRITEUP_PASS='...' \
+//     node scripts/writeup-seal.js seal _posts/2026-07-16-....md
 //   node scripts/writeup-seal.js selfcheck        # round-trip proof, no files touched
 //
 // Flags: --redate=YYYY-MM-DD  (unseal only) re-date to retire+7; renames the file and
@@ -22,6 +23,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 
 const ITER = 250000;
 const GATE_RE = /<script type="application\/json" id="lock-data">[\s\S]*?<\/script>\s*\{%\s*include\s+locked-writeup\.html\s*%\}/;
@@ -96,6 +98,53 @@ function reviewLines(content) {  // teaser/footer prose a human should re-word a
   return hits;
 }
 
+function run(program, args, cwd) {
+  const result = spawnSync(program, args, { cwd, encoding: 'utf8' });
+  if (result.error || result.status !== 0) {
+    throw new Error(`${program} ${args[0]} failed: ${(result.stderr || result.error?.message || '').trim()}`);
+  }
+  return result.stdout.trim();
+}
+
+// Fail closed: save and push the plaintext to the verified private source repo
+// before replacing this copy with ciphertext. The passphrase is never committed.
+function backupBeforeSeal(file, content, publicRepo) {
+  if (!BODY_RE.test(content)) throw new Error('no plaintext body markers found');
+  const configured = process.env.WRITEUP_BACKUP_DIR;
+  if (!configured) throw new Error('set WRITEUP_BACKUP_DIR to the private blog-archive checkout before sealing');
+  const backupDir = fs.realpathSync(configured);
+  const relative = path.relative(publicRepo, backupDir);
+  if (!relative.startsWith('..') && !path.isAbsolute(relative)) {
+    throw new Error('backup directory must be outside the public blog repository');
+  }
+  const remote = run('git', ['remote', 'get-url', 'origin'], backupDir);
+  if (!/^https:\/\/github\.com\/iceberg-deep\/blog-archive(?:\.git)?$/i.test(remote)) {
+    throw new Error('backup checkout must point to iceberg-deep/blog-archive');
+  }
+  if (run('gh', ['api', 'repos/iceberg-deep/blog-archive', '--jq', '.private'], backupDir) !== 'true') {
+    throw new Error('backup remote is not private');
+  }
+  if (run('git', ['branch', '--show-current'], backupDir) !== 'master') {
+    throw new Error('backup checkout must be on master');
+  }
+  if (run('git', ['status', '--porcelain', '--untracked-files=all'], backupDir)) {
+    throw new Error('backup checkout has uncommitted changes');
+  }
+  const targetRelative = `source-writeups/${path.basename(file)}`;
+  const target = path.join(backupDir, targetRelative);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, content);
+  run('git', ['add', '--', targetRelative], backupDir);
+  const changed = spawnSync('git', ['diff', '--cached', '--quiet', '--', targetRelative], { cwd: backupDir });
+  if (changed.status === 1) {
+    run('git', ['commit', '-m', `Back up ${path.basename(file)} before sealing`, '--', targetRelative], backupDir);
+  } else if (changed.status !== 0) {
+    throw new Error('could not verify staged backup');
+  }
+  run('git', ['push', 'origin', 'master'], backupDir);
+  console.log(`private source backup verified: ${targetRelative}`);
+}
+
 function main() {
   const [cmd, file] = process.argv.slice(2);
   if (cmd === 'selfcheck') return selfcheck();
@@ -113,6 +162,7 @@ function main() {
   const before = postUrl(file);
 
   if (cmd === 'seal') {
+    backupBeforeSeal(file, content, repo);
     fs.writeFileSync(file, toSealed(content, pass));
     console.log(`sealed  ${file}  |  yml: ${setSealedFlag(ymlPath, before.url, true)}`);
   } else {

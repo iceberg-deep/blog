@@ -3,7 +3,7 @@ layout: post
 title: "The Key That Shipped in the Browser"
 subtitle: "HTB MakeSense, where a theme ships its own encryption key to every browser, a review bot lends you its admin hands, and root learns to read a shell off a picture you painted for it"
 date: 2026-07-14 12:00:00 +0000
-description: "HTB MakeSense walkthrough. A medium Linux box where a client-side AES key, an unlocked headless-Chrome debug port, and a root OCR service chain to root. Sealed while the box is live."
+description: "HTB MakeSense walkthrough. A medium Linux box where a client-side AES key, an unlocked headless-Chrome debug port, and a root OCR service chain to root."
 image: /assets/og/makesense.png
 tags: [hackthebox, writeup]
 ---
@@ -24,12 +24,182 @@ MakeSense hands you its own key on the way in. The site encrypts your messages w
                                               . . .
 ```
 
-The full chain, from a forged encrypted blob to a root shell drawn as a picture, is written up below in the usual detail. Because MakeSense is **still active on Hack The Box**, that write-up is sealed. It unseals the moment the box retires. If you already hold the passphrase, the gate is right here.
+MakeSense has retired. The full chain, from a forged encrypted blob to a root shell drawn as a picture, follows below.
 
-<script type="application/json" id="lock-data">{"v":1,"iter":250000,"salt":"nqh0Q6Bnc/7WS7/9NlgL2A==","iv":"Ldc42wpdkdQ/oZH9","ct":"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"}</script>
+<!-- seal:body -->
 
-{% include locked-writeup.html %}
+## 0x01 · two ports and a wordpress skin
+
+MakeSense answers on two ports and keeps its most interesting room out of sight.
+
+```
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh      OpenSSH 9.6p1 Ubuntu
+443/tcp open  https    Apache 2.4.58 (Ubuntu)
+```
+
+Port 80 is filtered, so 443 is the whole front. It is a WordPress site dressed in a custom theme called webagency, an "Agency LLC" brochure. The REST API is open and a little too helpful. Ask it for the user list and it hands back an admin account whose profile link points at `http://localhost:8000`, a service you have no way to reach from outside.
+
+That is the receptionist telling you the boss has a private line in the back. You cannot dial it yet, but now you know the real business happens on the inside, behind a door you have not found. Pin the theme, because a custom theme is custom code, and custom code is where the mistakes live.
+
+## 0x02 · the key that shipped in the browser
+
+The theme has a voice-call gimmick. You record a message, your own browser transcribes it with Whisper, and the theme encrypts the transcript before it gets stored. Real crypto, AES-GCM. The problem is not the lock. It is where the key is kept. The key is written into the JavaScript that the server hands to every visitor who loads the page.
+
+Picture a diary with an excellent lock and the key taped to the cover. The lock works exactly as designed. It protects nothing, because everyone who picks up the diary also picks up the key. A secret shared with every browser is not a secret, it is an announcement.
+
+```
+// shipped to the browser inside the theme JS
+const ENCRYPTION_KEY = '[ the hardcoded AES key ]';   // "must match server-side"
+```
+
+So you do not attack the crypto. You use it. You hold the key, which means you can forge a perfectly valid ciphertext that says whatever you want. Seal a message with the box's own key and the box decrypts it and believes it, because as far as it can tell the message came from its own front end.
+
+And what you seal is a script tag. The admin dashboard renders the stored transcript back into the page without escaping it, wrapping it in `nl2br` and echoing it raw. User text printed as raw HTML is the oldest wound on the web. Whatever you write into that field is not displayed, it is executed. Stored XSS, delivered through a lock you were handed the key to.
+
+```
+plaintext you seal with the key:
+{ "transcription": "[ a <script> that talks to wp-admin ]", "summary": "..." }
+
+-> POST submit_contact_form   =>  post_id
+-> POST save_voice_results    { nonce, post_id, encrypted_payload = your forged blob }
+```
+
+But a script does nothing with no one to run it, and that is the second half of the trick. A review bot logs into the dashboard every minute and opens each new submission in a real browser. Your script runs inside that session. You have borrowed the administrator's hands without ever learning the password.
+
+One detail shapes everything after. The box drops outbound traffic, so your script cannot phone home to tell you it worked. You are blind. So you make the script do its work same-origin and prove itself by its result. It reads the create-user nonce off the new-user page and posts a fresh administrator into existence.
+
+```
+// runs as the review bot, entirely inside the site:
+scrape _wpnonce_create-user from /wp-admin/user-new.php
+POST /wp-admin/user-new.php  ->  create administrator [ a login + password you pick ], role=administrator
+```
+
+You never see a callback. You simply try to log in as the user the script was told to create. If the login takes, the bot fired. The login is the oracle. It is knocking on a soundproof door. You cannot hear anyone answer, but you can watch to see whether the thing you asked for got done. In a house with the phone line cut, you stop waiting for it to call and start checking whether your instruction was carried out.
+
+## 0x03 · a plugin is just code you hand over
+
+Being a WordPress admin is not a shell, but it is one short step from one. Theme file editing is locked down on this box. Plugin upload is not.
+
+A plugin is nothing more than PHP that WordPress agrees to set down inside its own web root. You do not even have to switch it on. Upload a zip with a small PHP file in it, and that file is now sitting at a URL you can hit, running as the web server. WordPress unpacks the code you handed it and places it in a room it serves to the public, no questions asked.
+
+```
+zip a one-file plugin holding [ a tiny PHP command-runner ]
+POST update.php?action=upload-plugin        (no activation needed)
+GET  /wp-content/plugins/sh/sh.php?c=id      =>  uid=33(www-data)
+```
+
+The payload stays on your own machine. The shape is all you need to keep. A field that accepts a file, and a server that will run whatever the file contains.
+
+## 0x04 · the password that was also the config
+
+www-data can read the site's own configuration, and configuration is where secrets go to be forgotten. `wp-config.php` still names the database user and its password in plain text.
+
+```
+wp-config.php  =>  DB_USER     = 'walter'
+                   DB_PASSWORD = '[ the database password ]'
+```
+
+That password was only ever meant to open the database. But people reuse passwords the way they reuse a single key for the front door, the shed, and the car, because carrying five keys is a nuisance. The database password is also walter's login on the machine itself.
+
+```
+ssh walter@<target>          # password lifted straight out of wp-config
+cat ~/user.txt
+████████████████████████████████
+```
+
+## 0x05 · the browser that left its door unlocked
+
+That review bot from earlier is still running, and up close it is a headless Chrome someone started carelessly. Chrome, when asked, opens a remote-control channel called DevTools, the same protocol a debugger speaks. On this box that channel is open with no password at all, listening on localhost. It only wanders between ports because a cron job restarts the browser every minute and it lands on a fresh high port each time.
+
+An open DevTools socket is a remote control for the browser, and through the browser, for the account it runs as. That account is a user named admin. So find the live port and pick up the remote.
+
+```
+ss -tln  ->  a 5-digit 127.0.0.1 port
+GET /json/version   (the response carrying "Browser" is Chrome)
+open its webSocketDebuggerUrl   # suppress the Origin header, Chrome refuses it otherwise
+```
+
+Two moves win the account. First you make the browser read files for you. You open your own tab so the bot flipping through pages does not knock you loose, point it at a `file:///` path, and ask for the text of the page. A browser aimed at a folder prints the folder. Aimed at a file, it prints the file. You are reading admin's disk through admin's own eyes.
+
+Then you make the browser write. Chrome saves downloads as the user it runs as, and it saves them wherever you tell it. So you serve a file through the www-data shell, label it so Chrome treats it as a download named `authorized_keys`, aim Chrome's download folder at admin's `.ssh` directory, and send the browser to fetch it.
+
+```
+serve [ your SSH public key ] with header:
+  Content-Disposition: attachment; filename=authorized_keys
+Browser.setDownloadBehavior   downloadPath = /home/admin/.ssh
+Page.navigate to the file     ->  Chrome writes /home/admin/.ssh/authorized_keys as admin
+```
+
+It is like handing a valet a sealed note and pointing at the drawer to file it in. The valet holds keys to rooms you do not, and he does exactly what the note says without reading it. You bend where his hand goes, and he files your key inside admin's own lock.
+
+```
+ssh admin@<target>
+```
+
+## 0x06 · the words root learned to read
+
+One process runs as root that has no business doing so. A tiny PHP web server on `127.0.0.1:8001`, kept alive by a root loop, serving an OCR tool out of a folder under root's home. It asks for a password before it lets you in, and the password is walter's again, the same string from the config file, wearing its third hat.
+
+The tool does something quaint. You hand it a picture, it runs Tesseract to read the words in the image, and it saves the words it read into a file. Two facts turn that into a root shell. The folder it saves into sits inside the same folder the web server serves. And the filename you choose keeps its extension.
+
+```
+$filename = basename($_POST['filename']);
+$filename = preg_replace('/[^a-zA-Z0-9._-]/', '_', $filename);   // dots survive
+file_put_contents($saveDir . '/' . $filename, $outputText);       // saved under the web root
+```
+
+So you have a file the server will run, whose name you pick, whose contents are whatever Tesseract read off your picture, written by root, dropped into a room the server executes on request. You do not upload code. You draw it. You render valid PHP as a crisp picture of text, clean enough that the machine reading it makes no mistakes, and let root transcribe your picture into a live PHP file.
+
+It is a strange kind of smuggling. The guard searches every package for code and waves through pictures. So you paint your instructions as a picture of themselves. He looks, sees only an image, and reads it aloud into the one microphone wired straight to root.
+
+OCR is fussy, so you tune the image the way you tune anything that has to survive the physical world. It reads underscores as spaces, so you avoid them. It sprinkles harmless spaces near punctuation, which PHP forgives. You upscale and sharpen until a second reader agrees every character is legible, before you ever submit.
+
+```
+1. stage [ the real root payload ] somewhere world-readable, e.g. under /tmp
+2. render a tiny PHP loader as a clean PNG and POST it as the canvas image
+   (hold the session cookie, the OCR job is bound to it)
+3. POST { ocr_id, filename = p.php, save_output }  ->  written to the OCR web root, as root
+4. GET /saved/p.php  (with the same password)      ->  it runs as root
+```
+
+The loader's only job is to pull in the real payload from where you left it, so the picture has to carry a few careful characters instead of a whole exploit. Root reads them, writes them, and then runs them for you.
+
+```
+uid=0(root)
+cat /root/root.txt
+████████████████████████████████
+```
+
+## 0x07 · the honest caveat
+
+MakeSense is five small acts of trusting the wrong side of a line, and not one of them is a memory bug.
+
+The first two are the same mistake in different coats. A key shipped to the browser is not a secret, it is a public notice, and encryption keyed on a public notice guards nothing. And user text echoed into a page as raw HTML has been the same wound since the first guestbook. The theme committed both at once, which is how a forged blob became someone else's admin session.
+
+The egress filter is the part worth sitting with, because it is a real defense that still lost. Cutting outbound traffic genuinely kills the lazy reverse shell and the easy callback, and against a lazy attacker it wins. But it does not blind you. It only makes you patient. Every step here reported back through a door the box holds open on purpose. A login that either works or does not. A page the browser will read aloud. Silence on the wire is not silence. It only means the answer comes out somewhere else.
+
+And the last three are the quiet organizational failures that own more real networks than any exploit. One password doing three jobs, from database to SSH to an OCR realm, so cracking it once cracked everything. A debug channel left unlocked on a browser that runs as a real user. A convenience service left running as root, writing files into a folder it also serves to the world. None of them needs a CVE. Each one needed someone to decide it was fine for now.
+
+## 0x08 · outro
+
+```
+the key shipped in the browser, so you forged the lock yourself.
+the page ran the words you sealed into it, and a bot signed them as admin.
+a plugin is just code you hand over, so the server ran yours.
+one password wore three hats, and every door answered to it.
+a browser left its debug door open, so you filed a key through it.
+root learned to read a picture, and read your shell out loud.
+
+they cut the wire, so every answer came back through a door left open on purpose.
+
+never ship the key. never print the input. never run as root for convenience. wear black.
+
+                                                            EOF
+```
+
+<!-- seal:end -->
 
 ---
 
-*HTB: MakeSense, a medium Linux box that is really a lecture on client-side secrets, the illusion of silence, and every door that answers to one reused key. Still active. The full chain unseals here the day it retires, no live payloads either way.*
+*HTB: MakeSense, a medium Linux box about client-side secrets, the illusion of silence, and every door that answers to one reused key.*

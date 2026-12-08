@@ -3,7 +3,7 @@ layout: post
 title: "The Answer Came Back as an Error"
 subtitle: "HTB Reactor, where a single quiet React page hides a deserializer that builds a function out of your words, the box answers only when it fails so you make failure carry the loot, and a debugger left running as root turns one command into a crown"
 date: 2026-07-16 12:00:00 +0000
-description: "HTB Reactor walkthrough. A Next.js single-page app whose only door is the React Flight protocol: CVE-2025-55182 deserialization RCE, error-based exfil, and a root Node inspector. Sealed while the box is live."
+description: "HTB Reactor walkthrough. A Next.js single-page app whose only door is the React Flight protocol: CVE-2025-55182 deserialization RCE, error-based exfil, and a root Node inspector."
 image: /assets/og/reactor.png
 tags: [hackthebox, writeup]
 ---
@@ -28,12 +28,160 @@ Reactor shows you one static page and dares you to find a second one. There is n
                                               . . .
 ```
 
-The full chain, from the one quiet page to root, is written up below in the usual detail. Because Reactor is **still active on Hack The Box**, that write-up is sealed. It unseals the moment the box retires. If you already hold the passphrase, the gate is right here.
+Reactor has retired. The full chain, from the one quiet page to root, follows below.
 
-<script type="application/json" id="lock-data">{"v":1,"iter":250000,"salt":"f9KRJSXydqNYM4aIuso2UQ==","iv":"BrwlseLealEau+xz","ct":"wsBxKcrRn+zMlEnhj0NpWJMo9NaN1PlO2OUenbY9YTjBQaVnqyT7SqyUDySxipawij8L+2BiK2NmIbyixJuoEnj86tEza88haxRhy9wC5xM+rROS8LZytdhZXaTN02DN9nJE+T0XBKhyL3yMNK3o/6vjlg+M0vZ4tcxFuGjIHDpZ5jD8HCYuGHctj+FId5Cf4VHdqTzH5IqWcdVbXj5xgLF82QHQcpsO17uCrW0CVvxGEd9ZjmJZGeaW3J0DzF8V3jfRbvLTblwddNi0h4KCEoQwWRbDDYRDJ0RgTJyxzJgGUl9URkqrQKEeGHnailq7jdNtsQEHU6DD5ocTBKLifvhiL7XEnWXLLyHLdTzCLUlJj8rEipMmEQfwRmd7tms9Go/WydU+Gulb/jQDqEwGYxRvTWGHQvUM12W+1KmJw+KB+ZASfAK5I5qBFPbql/1K24LMfMLVo5KWBStV4Pc5BJo4mAYOHQQYaCAEcC5cFzZBk7HaQW2ay+OIpmjSVNg1qaz6w3lKMbs5sbbD8eX2VWp06D6Xx82hfWh6qVhWcz6flO4myiLNMSKVLD939R4YLvAzqwU1VwakEKwjRwe0uYpn3e1nFC5hoLeT/knxhdPFa7Z8OkxtffrCE8FudiqY0grZRlyeznzbjH+ryp9Ek/dwzYgulMmDtWUP8IPs8pQXXVwVdI49cLZfqsWNi6l2BmpPMlJ+phFIdWdkjZGINuArguEsSopp8891KqR1hA0Sgs3IN5qQMLau4857OInzJwiT9nb7KfYiZ777sOXuNlBTZy/4gAO1lQNvQ4QZD9YdE7dfWzRehyyq5X+Qn7J7boCoPcHQ0GnTwnpuA0zQAb70cyt9hXymNelq1YQi88Sdy6O/DZboLk5bJwkQUJFr3W2WdmJwzB5JeQxxEYBp3JsPtufi8qRaOvAlM/lz4DAYFmx9xKwbLZwuO2EvetXNNPDCDqDfTolvzfWktDS4u0ux/dvmcB/BP2EGJCgjdOJRJwzLu0VxWgqpKJHWm13evVyQGHT1PAuvt+wWyrtKnEHIz6IUatqe1gjqBtfSFq2gT+FjG/eX+tEwJHvAoaru1r5g3rs2FJRv/1FmT+dvYlWnRBwKtEoBTut1Ca2dYbggn3e+V5sX9kWgn1ShhovAFVSlXy6glusyVMrjvCmCxtIsnuIjjc4fBFyx6Um0JborqeGjH1FxlUxCGK0kr/w2RUD+DYRpyAgf/l9sjaosYsTfMNhBwHEhQek05Ykmv9rB+dU9234kK0Nr1rajW+hELtEBm0HnmPZYL4P21plnA0SEFTOlTOeojep1J6XdQH3iWb5PyuKQqYfvh13LeZ4mZOkiRlfk+5PVQajL91IP4wSWnPLTXIkEdPMOhkn3sGmzvTnNYxHojqYQbFHi5Lo1fAKc0vkOba4kbFtNo3TR7eVRTgJVkRJ73oZLP28RXEd4FFitsuI7q9na235LDpQvXQNP2MswwTp0FyzinVF1RSQLQLTeL+iPUlZXENvg4qAohcorjuIEiAS8rfyScFI0jIMMq6eRSGxJjy5AJKeXAeveUS0QWroHXBf93SuOlQsJR1aXMjcOQK2jekytr4SAWknw+Jy4EmcXOKzP6AnEUnlAVkXD2w+PhGHtVQLp52E6G6X92e1RDxuBH+fEsAANGR8xVihrCJwCzLl/+e+NEvm2wq5QbjYC4VHp/G3A6R2hn97Z6XKrvLtBqKSvd3alr8LgpzF2xz0LRvoWuFaAdJHKgTVSBkPU1Y/y2hzQ35u2/0q/JBwb1hZuCWOtLZS6rVKP8RCvWhWdgJw4t6lygu/F5GmlA1AY9O/6NGhFPLdHrHbqR5M4fD4ENtPBomcrdVf0sYTzK6fwqM+RkFvI0VJJLAJ3dLFQ6lUk5Tg4lA78XaNwkBFhiYi69WFkGY/kLuNMUwIWHkpLGFINoN9NtFUYSksGz7Ni6+Wr+SgSlzQ3coeD9TgyJZGTyOMcu+swSxSmW/kn6kHQ1I9fK1RFoJx18z7ee17CneH3iZuH45kNR7vRLBcUobzEuH7bbwzoWbcaQOTgghREZjjsy22KarSATzPJwmO5+8yjbhRuGjZ25SJiL3KWI3c0ccizEPT6bD5yZkYHFgRNVS6FLWAUbaWYFz77LRgjFZ1DdynRFgp3M4ftkY5sw3w/Ul8TlCNCAxo1dnVjaRKgaGU8uaR8dbHf9nBTHQ1SgkUKLdEudfAk9XbuZzlVrxONOO+z+UC//fEjZbpinW/WvrsV4pU9k1aPSPPZKCkH5stq2eShF/SCt1/Z4XE2aUAxLxudTmj3RZasaRkcmYEmIYCvPp3ZUHuQusA5adMDCZAJtGPx+ylpJD31vVzw+q2kcfC4CHOhD5Tzd9Ww2tCuU18YSFmY2z2LcsclcN3n1wrtGTl8BADjKX9blc7yUguwgrZIPWyyP53/wb8ITsk7HcIgmmVE2b5u88oK51c8qrH88uO5SotH2W6siRbr2B5qTaHNQ5EAt8JFj1ALhwFCen/RHX4C/wVVckh7tQcgVuxoAGknWijmtBbmvZcSAy6HxN/dvZmvcDJ8jHkuHyjhCZhVJaP4h98DEOTGSejX5MJND4yM9llCO3LTKnnxNBXAiXeNPtT+fOizFC9Mq1vL/+iNTWIK7lNdwWBLhMuxGeigSYoZ+vZZi2D61akCVluunLJw5n14Mgw0eyv5CrHJjR8gCzu+sJBPF/J+40pckJar57XRid0aPJ/4vm3oNeX0gv3ktey/gyvrCHAAwF6uysp4vDH5EQgvfgXPdvdbAZ/exyJzv+zMYWqn3BbbhHPsPhmw/Ifisj9oAbk5Jp7JpXd/61ZVkYJRZV8QRC70dSWm5iw9AAFlv4an0bRfQYHtmuMvx6O7J7vyyLmbAAOovOMwe/DGou8vTyqzjh7ElMAPOkagIj530lE5I2wX0ZGy4pRTsjpG9QnkqpkNsJNRUe5UXahKkZ5R+ydWmT7Jqc2OMk6NUoMpkOCvxas8EIFSO9JoC1TuluzTQ0ul7kA7jVWac+AdSE9s2/9WP+l87GUTTD3R7q14b6iMOEByShNaXwbo2jes3/C6FGru5Nci+bVuQTe99s6PbkHQtcDeWPCrq+yeHLWRpC/yJC0j25SfIdURkVnDMKB1WhKdI7amUo6af21dlFfrENR1HHnfFlaMhY+MmuhVz7orQQhv5uBaFskObVaZ35j3AIF4IjWqO4YXBgL/AtSeaZ60h9lpZLj0/gli1rXujXYqeoiddeoWtbJ5Z2xYGcbxLmgVAVkWZKUOU+HYC1gk7UNR9iulCixDqMsYoQ33VadqOdJuQRQERJfQzpIHd6kKEXi9Xy428A1hix5isqn5+/+dcNcUARtDjGLQW+aSW2jh7+/x8cLL7eabcCXhgh9Wqg70hP73zyaQ32nWwRyxQ9drTDUSw2OWCPrDbhxmIu3e8776JZmbfUy4NSmjmxKvRcxaaYvXIy9av+tkr2KIwNgKKc7ivF4n3F4IgenvuBp9o0aDcXIISOdVBx8n+BTJknrNsEMr0T820YHpnxP7KfrlQnTYHgRv1Rmmhmn+0gadz/CwZuleTbEW7PJqEmedtgzw7XI5uVqHKrd68fWOXZiQrDH2lxbR1L5GHz5V4gxHUAoanCnIV1yL/pVABYCv3zZrWnmvIbnkNNVsZESZ4tCEKoHgdoH3wzk8MT1yOEWrOsXsOljlddW7gkwnW4jSBihZe7s4Ogyt+uS67df6g4Qv9HvuoQ02ane22JNM5qr7az49Z9X6Lewl07W7ChNXZIwAEOJu1NjbR0DBzyJyYpk+Ulgz/jLnxZ8MHz3BSRCgFXh91q9eI58EeIAOEvzCQ6AlpBEifAR5d9t3VyoLi3pkXg+zk65W1mNNsI8Ymz+94QJXSGv8JLDHyIBaG+X9Zt18Z4RhC+X8PMk6Bhb4iCJ+tVOA4hJ6P2N+k2mZWpCd8lupdrsHayPmRsbl9hocj4COfTmP991+SHVTGPst69i1GyQzmVJDy6CBQvBuU5TR0y+sEp/Ao5y/bbehmj8A8pjZIPzgjTGiBLft385eSYZoez/K9m8vfz/dg+kY9sA37M3QPQL6uUDYblri2xhIhEA8mYLV5pGQnl/ruOdgyR8DCvfgLqKbQBk+s8QJTsPCdTvFFERtyA71NTuQHiuyxCmRd/YFHvDzqGIaPDsnskih/wT8ml2lu8sSt3RkwU43HeXWnvhZsUP1XhZqquofkQHmY0mvKREqGjn1X3XKdSXFDfz0u+KU3OdsukxESxNEjJOLd5djqQ7RTVE4UFYDBG/yATYpUfmAJB4Ob/5GvzIX+Ug5Jr7Myu9RTCWC01+l7pgp8FghJHSSA9uz6z1ok++NF18hsJzP4C7j1vJzq2MDwl/FyRPXsw9hvZdAIi7KRYWv8/7P8hySP0640Zxb2flyobggjNTLM9k+NUDwhzWBOvznD94KtbnyE3jExYOHcxCnxvo0Z3E3IrBkLNdEqdmxQwyqRat1uKOxwAdr9kd7HiTCwxYn9VKCrp5IqCjiFs6skia9tv6ew7Q9/XvbghmomiQ9jOMtAKrYidMYR30ITQAJRZdqcOzow3Y0RZAOzHTDOEf5vjKIz70tVaeOa5Qh6wMVaMqYNojsAMZlKVfSmF6vnvPy/3RIQd00KrsjPfnk543SmV24f0lW63i3Sqod2vwfj7fdxR1cjsD/vpD9YNzA6FUyIKF+x56ApiplTGFD3M8d5bLS4TeVRZV1U1rgPC7IF0QKMHxS5wJDWkUforp/kfBs755A5iCcVzXmIAqaQWxTDh3pap6KwHRHM2c0T28LG1Fe+BRzCAv4b1cBsGtzvHmMnH7+3X7gqFJRI9RCymgC6wZYkmt5QVspNe0dG1orbbig3MTIy+c8or2Q9kp/rr4d0Ufq7DSl/XKHL8S/gFKNF8PXueLsu4bGeXSI2ctaZOlqUA+le1VbDI3WdroS51wnZ1T4aYVJgaE/V+7rKIdgoA8sKKnhkIW+Ga1tKBEa9/SyVPCvSa6k2u8mjDBL3g7Wq7oOHc59Aoafmnrb/6miKCRcVdIjUnRKQXciLHr6/dLIJRzoiLmtWTb/nCvT+SXHbnjUPkXvueJ5rNNAUjOFfuhiem6Rn5yZTp9yWm914IRQgdOKaH97Ird5Jhu3yuW/8ru4ZT6cYfTXawpEdhynWX3lIPDr9tVwDNp3fxHg9YneGXMupBSzfUG69BgffTyZ6S97lCNrr6GroCUjwAyhIQNhnfQi4etzUlWbdWXFlpJ7oZ4rjuwA6S7Vkujmm21v1YJwCiG2nAmRDQS8gGYrLHUgw+xex/T4M4zAvzMhzh2k7N6oxNnwEb4pCotYs6E6Fq72EnBEylegXJWa/3WuMY5FwXg6SPehLqZWQqPgWjGMQbNkHUHcGYDkKWJ9M6ZSSZ3qZl7dzb4eN3EDhanzNMCjay9q8vCV1BvdwqRBlmZRyxZAYC5s/d4KDq4+oo+fI/LWgPZ3WjXHd/v4ZJQZZFiT8YiwB0yX6cEiSgrouRLetWPmOSTMfpAbBEeD1kFQ9QNCkaLtNqRP6r2cfUvtywsGjIHg1BEdtkBTEdoK0jU2T+Y5JZC7Ml2MDL/GcageA9GMO6RMP2jbaxAda6+7NOcO0/qkSr3izOqTdXLB279G2bJdhWHVbtAYENCOcRMepyxk8JqAhIuCGhUYbi5gP1t6LaoQ1yMQf2hLBvOSjFFmA34km531+hlqxmNL33nDcgJgLMuvFMH2IZfiQmoly0u6anN77pdeZ2KpHyltzceE70CJiMt0+v9lICvxqWEx3pjMXbYTrx1TEYVUXS566KdfJf2bnjZS1Tx/dS2mUNk7YoafYvzlKQRSP8j08+Vuv/PEmkjCcOcE1dL/6y11YDSi6Z/7AYImdGd1Zice4+6qB0azwvncNWXMuyNLQdZcIHg1hBcmYJ2+yIEQ3n2U/VKkq5VCdDuDOX0hTOMAloyEF5bL2rNuKPg52R+vCdrOS6ZT6AW0tcyYSX8WvXZnitUQJTtdKNWyftgc7ie3rYLtBE8mpPW9eWD8fmyzh71C/l+59xg5SqrkUW61NjRIXf7XBHSIOK7RVP+QWRUMSu3npGyxGOgP7UKdyUn6PHuAbppAOeQttN9LsHQDps01U0bFDi38Qq4WNiK1Qw8yBRAStlW+U42g0CCA4MCKivFHRBRMmaTwB5I1TfDoLHD27sGHaQke8r4RbZki7TUA25TxBJzqpLfA52IzinbH8JhS2yRGYsV/f43PwQf2E4WlrKY0bTKuUDpmrnNutWXstX/5df3igbQyAlcNX9U2YD47M464oqR2TfQd2VO5fABFmbLrtHuX6xptR93M6R+1bZC12i+wr2iMevKYTnzTJI7H3u/qX6ZVZ6XhIK+ARWf2MO67Yc2CbvYU4kzrg6BHmHOIzqSW7PNahk5Rek33U1ihQBT1ErDVuOL0orSTS9+DZPX5XJPHwHbv5gaCF8hMVutNZjwrdu9WuslJRl88W28TVLhWbRFfVua9AjcGusma8zqRTTbzGYTh0ZZAqXyXosCgPxRol1fDiT5MyHqv4IUX6gq8A1jQ+ozd891wmU57Jdw4ohZP+7u/Fa9aK7mssi2n0cjPbMxbXi39ILJ3LvmMqTOAVMhiXpBC19uB+E/Vg108AUz31lIMsrFAc1djdt61ClXIWq4vNUnYHAy0dS+uIquxTKzBhN+kzuflNxl6aKdq/DMMKReMpISbuvOBfTc2hosKVnzZafXwU5xBCwL+ljWzN2PiqyHvjOEXIwgLas+31lNYObsnDZx97Yu7i3DcOeOcABlQV8GE/ujaPkwj1NCy0hST2PCj/nOsd6BSOMpjOIkLCkj4lXCo4KH4I1DMb2HrFy+jhnTci0jSrVrojCfu4YZyWmEp6lTbT9oh2ljzx7faBFP76YotoWrgy05FjO5NrJAmd9GYmu7NznlQmm+p8/fm58rgZjMl6t6IWUaIBCR9lh2jXhhm3o0VXZnz3BQJ8ZAcMp8xJbrkSoOTDtW5vgm9WcTqO0Q15Ch+GS73wE0ezRpgAbFOFTyhxpAjakjR6O2A4pdBvA+fxLfZkC4CpcwwSw2ZPdmmULa6GC2IlNjDpVBgDTTk6tEnc73ceGYC5YXlPa9GmPHe1katgq7Ci9sqbpMpYtrsdeM1Z6KEK3V5fM18K/IxrDLsElhjvettUxe2YxBYufuVIp3TX3zG9w6RGGN0wHIIt09TIEF4T0VAg3emIZ19BbW+/CLJJ2oUN8AnU9mobhnUSVsBSxjee/hFzgSCOE3iv94lIQoEeWIDQySp8Mu5qFT3Wq9BwN5/9aPweDRE6oCUktOUrRRyV2TSxn30wVHCYzTAeV7ccDD4Omm9U54Zx2i4hE4AlD24b9xFpy645gv0BxgrSGkZdPonSrSDy1yQs+rwdVlxS8jgA4+zy3elknYDLIstgIprIHqb0CcsbC2rNzJd4R6yknm7SbXnZ0rE1gKthGGopvxww4FVUD6KSPMfMiWOdI2s325Nl2UL+UIJjffSULQzNyAddSQIWWAbhBBr/ARd6h89O0KS0qDmTDC56yK9IVRMnBB1NFCvEFg2x7wiQjDGUwVMEvdpnO6x8S7kKgOeIh18nJyhf4q2ma9D9nVcJ2mbgtAUuBQ1kFjA49T4Zh2ZSw0rmghnQmu217+4IOmDO20zKQsL0hSPn/b9AAgZ791XpCdXWiVP7rK9RadCHwPYEkg8AIM8Xwqlxv2zK56eZ0vXmouDlkin+RrFf0yzFHEIaFvN9u7C4SZbYPR4mgKwWd6kDNnjI8TinWPhFEzQf5Is4U87F8htPGVPE58BYHtayIKpbDzGHjs5LgGlSoM1YNyE7rTDoDPnwgzOl4c51DD5mgBlAOWittL68CnKai1zbP6Ao5O/eaCo9pYa2GH5d2YI0DiYzacEhq3rTI8KgWeXY+vwlLQDHeasedo8TmB/td/mh0wkjGajjr9KE9Q4i4p+/4VY0MIkANSQARTliiGDz/m95QtC8AbFYjacN+dckT9kubSvUxc7OjbuVKHsHrIDbnmnsnZ9LvaxoRT9eYbMzHETUGxuoYMjNnfh6o6eB/KzBHLBcH7aBSTU6JGf3HwaesMH1Uqgv4nN5vnW8J0VUdxhpFUxUJ4nbfGZyXQbKAHXxvoEG+Knh0UTaeFAibIuDc+OTaalDrukWo0oXRq2GL0GoohQAX+/d/xiNqbwx1mNnUM/qnj6H5630XHc0jC5ANFlkH4aBv6zwQGsC+SnG2CgcdFbmFbbzCC4ZHeHZRPRcUPP3qsGzMPOiNX0Zt5xI8gYA6W4+XvuZMC3HwblqxDGKyNYwrGWqCNgdYLlrjDApRuEuoxXhRd2zmzu5nWlATPDYJ0XPfXroEO5zwGeMvsywYTcbWEywvPp3oWZ7azkqxnBUkxGY6P0h4n5b9NaJbckWBDOCjhU6xbzoZbQM5499dt2JEJbFUraQ8obUniU+ZSlQ4Ewzz8+dh9aVWKn6dNkGsBMVZhXkaBaKsVI+EvP06MSzQV/Nsv1p7p88TQxjCQuVLiJPng7wOAtOZ7mxbiC3qb9ut7VX+XtG5E4G4Y1INCcJxs6EjamyxCJ3j02EQFobBrT3PbgTNEfj3TZuMy5dZ+dg2ITE/MVtWgE1xjB4G3mzAgzyUqKhTy9Ljf2S7rzyKK2MvdKo63nrI8GT+YFPPAm5DUmzuULXpBxcab+wyXyzO1Xyw3X1TX+Pny9iQiX1XIEQqV4bZZxOTWIREkOSzuvVI+8vKN6xDOgu/C3OSWXAQPO7LMLjs2HIuXRn5acHLede45wptkLfz+YZbZDNz27jR4V/pVaTfPaF+kt2vQxdNMRRA4F3NswuTjQkDeIH3Fgmc0iwhR3CEQfq83nZq46WGTG1nmp2Xw8IRAEVv083azzyG1FIYWriEdi14u+y6jGlqjor3E+aCmHDIi3IMcURZUVAj3WMxqnP0ifOwc36hOy8IEvjp1SMcxN9k5K51JbhFWHHd1zXNxaMVm1z7UEC1JPg89IAEFy1a3YlqQzY9TlabvLDvakdbj4D3DEPnP0WKNWNc7y6tgAhk9VS+4IHmqhDUSwrKKLW7QnXNm9vcc1UMkScR98D2/82Q2hRI9ituLmWizqM4R+oxL6OqHxJspgt1d3JzkfdSvhwRH76JTEGkITxSAdaBml/RCKOgJPBir2ng4ZjV1l4nhc/VKaDqRp2cpvhHZ0CaeMEe/O5UYFRxWQVmBHuGF0f39jhT56XhBxQZwrD3elichHCMp3TYz9PTZ7B5vIWmwUbHYCOVk5l/Z0B1dQHFKld3TUJuyWhEUizasupB+c5ZoIzft2Tgc/y5stfs2DNXXb9O+h+lScVAIThZzJvMsn4n6c2Hv8Qj1nCqVggWXJ7cElVcKkF4qxJlyJ+HT6UefIVXJhX0VxkHe/ccAsyYTIfNizPZEcUfd9i1Q9RZ7KEjZAAwnQZgGdKuXTKy9G2YfL/F9Hn0zWKZH3+5fsWGn5c8zPgomJw0HBdkfaw9RUgdb5wJfHcLpombcYzrjD6utxVn6QjkUkhmivxpCcsuXMYgB0jiYpki/yJJqdvG9lZzuu3YSod6shW3p1s6ygB4sdBMAIe5Xs26Y9UsrmNucm7L2bqasKnCcl2MN0fqYkNZ6yyVLtIsnb99nnn/vtGSfEaeIrJEczQVD/9tHDA5JpZ8I4AInN3JCmsqR2xsvnSpBpOTUM91G6IO7sZge+I1S6Z0iaJN4Dh0TETMmNY4/3WTu1lvlQXQtTjsDuSgRyvC63m6OyIwE1AUaZ+GrYz1Aj6RtXG6X5vpkDflh+V/aLPbAwuateKwP3Php8YZaVrAjf0gxgwKirOwHi/jieI4B9dLxKOT6vnO+Fy++VWzuvDlcxK/+VYgyziV5jYocndTMs57qd+YDrUHflp9uGlQ2t853TWr/gXDySpxUIihIrPvamXzBdi6BlPrp3ymWK5ITJ4dppckCLdAALoSE4GMznBRb/eBfWGWAMRHCoA+GzBtLbyreqaDf3HBqG0uMFN/xr6CybVCuGleN+vLC3fShHjlhiLN0L3NlTNIXj6ynAi88OyyHH+24S+853k1DWRVKnLn+MmSQ0X1tHdH8QIFPELxWF29zHF/EIEG1UCkn1sfsYGKpbTW4WUuFNyYk7CeV06zkSl8pgMRN6GWFoTZ/FHjfLlSKPfAEStd56OFdQQaWVhejMIK1WComecKrpV1D6vsZHe5Rn5hRCGeyAWCUqRcOScltDujEPIB6Tmkjbpp+oz5kOKimoz8AsDCVDAdz7ONzKpMc7rIUqT1IWRSJe7DdYTpa1fzFvrkfSvl8nTb2AbAvDAoDgQbCGOnMzN29hzK3x+AT/wI5BlwJM59WZRBiFhH0eSmB/YUOhHfYj0sBwKLuieNy9/rVxAOGwwSbK77DfMNQTEqOKdrzShDYghpLCA86QmitES2QcmcWgn2aKNL4HeDrWhNdBWP1wJNbu7vl0PGYh2hiuf6k7/whhzmXnFJNoHe0wdsaHBYJnyE/jBnz9eoScqg+QkrrE0ITxDCpM7UOMhWCgUITCiQtwWsBIQpgpMtdohn1+haeCyABU8Cv8GzQ7Ra6CITVzLCmS/WZfLLUvamcFOB4UYBxCzjWdqmx+1QgcypQkR9y0O251m+momZnV5PWrQasWqdMpOLG5AXPNsoR2gTZEUu7SBNts5h1QgEdF1LVeRVGFQx95GpfgTDq4uvzd0Ry91fWB1+/xjqccE5YLwKWDVQ5sNSwv64b6LKCSyg7As24iQgKjEgxSa7i9MB+gWzFXLw9pESANT5voiILA0XxJC9XPk7tP/C4JKW8QzSq2HFCN0ymE86/Ua4QnuhEzGa7UDPwP403Gu2eiS6IRlXxd3dxb5KQf9X3YYRtXai+20PIDosyBHwpFfF+nsqXP+tTh7Z+fjJMa868DweWnV2N8Rmwfzorla14ukBcqUHEDotXfeJoXZI7UvNWTgxdy/hyGdS/U+lRyNrRGIUrnUDn/8wxGxAmqd1cSBGrjZbxtJ58wkKLrZqdPsTDxxoVdj9epMgxnLSkI1xRQ1/hCbClPNR13VYa29/FSikaHNxMBOw7HNzbi+LHNHccNt6gdrvQwld1F5u2+KxNnF/xL5aB7BivFcEHnVOM0EJI1FwUKBNeyfujnhJ0ksmasjXR3+qhx+O+k+zbJdCdxKpu5c175cpdwHJeAkR7BVaHuOG+7K9/O5domKUhnCozxMZc3H7kEaWWUdjaIcIirbfYAv8cXAfuI9SO1RDbJujedSWCrCftq2c6R/27iE3tawfDMLXUSd2JmEIFF6kiXh+fmu1o1F9V2wEQveBBMqCo3KuUU9mLbdFj6m/uLIOedc+kER33TtajGekMvDQNtLQYOQIn7muTvXZBPh+c7QFdQX1iNrQVWxth69i0/7ieAbQNVjpt/14ERxfjbnTY5nbhZ4jV0QBNscqYJ6XVY+J0FlOsS/ZzRT7a5X7Fsl65TUJjPsPlqnjKTaNQp0bPuuKUOev5OxksR1uwJz+FNXj14dz93a+Bx4hDEBTB9W1Yxkgty7TsFK/Glx17kCkxWeMAZi5Y2LMlWhFslmrsWfPcrTCEILOYatNOEu3rh0IpK3H75i+WRpoOJBHOh2CUtWFL3rB0KFPVex8F/MXhQ+yBjPceN/NHU+jH6/wWEkx1rbwf74SqApgiSPiefNJp8TcEeh+APXtNiK0Ch+nZ7ALpRrkRpSSpk2GPAj4pX221dRCzfWaztFxT/BrKdua9N37Pak9JHTQtJl70p6+Xo77bW4/cm+KHifn9OdSqAHufAJJq2v9NmQj1qa/vrI9k/rNod0lSm7tvaoj29CdT3JMwFsqQerLhb+7ksEJwPdqK8E0V4iAss6eb3QIlsf67K0W/xhhKlPr4UAa6gsrpKYvjLmcDiZMtOAJHV2Y1o/7642OTH2tisk6SWQyijNankOxnqiCbnpWr5fQcY6ZITD8NOMxXzMg/LPlHeQdPxB3PaEoCS1UQRwaxQz27Ml9lPGVdKEBWtltPJ6x0iYI6zhL3aS0ABsStoZJILQzNdoNhlpSYsOFBKdXhXXiM+2R0+nQ2JN4DdxJ/VxhQdgLfXHTki8J42QtMMeAAtZsLqEXMIqhxeeUSH1DAvbGuOTb8DP5nXIRgL2mayD/8NR8Du/uwjWvinUUaTPIyRMlJNA/+NuN+JuLtEr3ITk8E8woEihjRQSjPfWSl4Aw+6nwuoUXaR+NOTkNzyH8FtMOwqnW6c2KvcGl6MGZRtlq7zCP9zatZVv5Wh3PB1/vJm5fYqm2VR45h0fHKHyiZbULo8eS9lBYNGUtWMdnlmlV6kTtLCDtOBnO6+VWL/a5J743aWUVB8m6nD8ioiDlqDsKMl8LTgHh9HXC8BIveyENxsDggqs0xdkByBNJTwcXNHFySC71TgizbUR2h19dOjPEPkWzXRHUOHFIps9pmartikm0l73WdDWzY3CULx8W2CEcQGqRZ+PhadGDbR0/RA6YA/dneVgza+pSGMt8SzlkzjBDvSf2Z3XdPeujQ7uPY3hxsfee+QGLQZPI7Kjp6uHpkGh5/z2filY/teBCFiTT5mO8jjDH0yZdvsvs9BcLHO7AK40LYGvUD3LJxNoD3tiu1uIKEgimGsJiXO+PuxCj4dY+BhVIPtOmn8eH2pImz/zgtyNOIJ4Zc7HhUShLE+f4zsQ2DtwmVF7GeuAOMNxIgA+axk41OLLcUQn/j5FXGA0OgNPl37kUbjA0dO8O+N3K/jDS1nGfs4vGBwe3u2rq/UvqRPio01JhqvOx8HuI7s34rqNIPVLxz4hDaFsjlhgEgc/jHA1rYZHZ9ScHIkgzdBmSbI1JWUlwyVQxjcxNT+dgPhsPq5N03IxVy48sAvWToG6coqFdXsk6xjbXMwDFM/9KX/a94/wWrz5gMMjXbw0VqQv26yqQ0w0NjPt/tcu/KAxx62rWeNG0Lho1Kecj2bS134AILd6TfEkFYdBMHDw0VBh443vmBUT0RuxMyUe+emK1Syp+LJ7UXcGPcRfsRmu+9SSVn4i+90Gpj7W9r2DQx6LpALpyQsfwevP7Q/UBv7IbyPBeNKsKqPDUjTWfW4CPVMMsIMqqzhDMXO9Ho5zqjogg1kIpZHKDZlTiukBlTWmG2csH9/RQuZdegIbPz8zilMRuOHYwQBn2shgTU+eY8X2jPdKaP/6+doC3ybUDN9kzS9wykjHuGyxIqcKbCpij4+9vFwbhqOQov1hHZHpW7BFl1dQrn7oH9zWm2HxfbDk2wnZxwlQMTZjBfVKk2L7d80McqrT3ZneQPZ0Q0WTPvc+D+krevDhvoBwVu9Of9rYsGJs6eNx6bZQuOl4FMFFqR5T6nX32O6ZRQe8FzLvWQ5+JXYmWS/DND93hm4RrKXTAmPBMcMvjty/q4E6mve/O6NIBJMx913ybCNXLaN3Mwap1F5Zzl2GnBmPkE6/nh958bsmShfhsGn7GAVHbbebtj6aMMpkqQu7g26XJUbeezktHAu4VCXm777OX/0Hc95acfixKHw6b9feLxQu/pzzDWy0o5vty7U0+EbuAgRjeKNXtlqavuW8nUK1WqmnGpGObR2fnimLkT4/MmrrEOomHTowTTmM7u7vaA/lDZyeXIc3StJruXJe2Zs+CYaT5sCPesT5Ejp3Gax4qoUTrn6cZ38iX1jO/GZyVmS1Reqgye02U2o2e5NYtPDvvs+1jEpFQLEAQNIQ3JCE6Cee7bWnXjZWRaioAVXTmxoslceRtm1sLVvc54ZXoZNmMsRkk1ItpEX/0ZLHhjwG0S7vme+NXt1Q1SOu06bWbbRTOQ3eBdzJQdF52eQeqo+Y1RuFIUpYT8bjjEe9aPTr1DCYl3E8Yb0QtTGrbmLHowtyL5M+1OStrUqeOJ8t3xEXX1Ve8wJ5KsRxUyUMTN2S0m9osW54INIR/NCZIgJ8zjVvs86UkCFss1nMgaVe4hvkk+lb18vfwM2QtwPllhO32+1CdpKbmLTWxaV1S7RZL+Koeb3SNJlX2U0SLUf1eF1Z2PJ8l7624b22QQCRJsX11C7ugWFmZEOx6bm9+DlfibQ2vcdDMqyoZCNzqH7RSnXZhNRysFFEMih52qSbp3qEUjlp7n6xopr5HCeDhMfLIaYAPlBvMjYOLRRht/KNTs8oenEf/EqYC6lm4FOejqQ7rQudOrKXHPtmIUVNN64PeBkKzxqY0yXhDtLdeb1b3/HUA7xXjUdHr7i0iDbRTZcIdgQEEP0xto502qBwvXprkEctv8zL1eM3T5uJmAA9WkW7B8wjP0VPK6RmutxnpFpehuoNTWcs+8pslZcQUMFkxmoStEY7YyC1fb4+gXzJMngL2GKqfVpLKMnntsviOnEETifi7cWtJuWcIiPS15kcgD1KtL30M6LwK+ek8WMVy0Qul5Bm0q0TyB52Fta7qzzapLae9oTStahxXM+Z2KMkEauhisbs/1lz/x0khkIetDn3SYyYBK7EYhQIsj0e+I8+Q/J4KBsw5LLzOV8ajgu9k0B76pUBZ5nWGhMiCK41NzK+eAU0FKliWZFFmwzhzKeQnyApjxpy6Dp5mjmgUyBRY6S/eN8aJbTj+hCFa3djn2jzMnu+wLNtzOXHxhoe5p/8nnwz1Ue2Oqflj3lg0gk5ybofUAIWw505G+RGkge2WyOA+VmMUdg6o7UdHSVFRk1gEw0pDY5aSUeZlZ9O+NKMSIRgwwRw49gOeOTs52PfyI0Q5lPQsy6dV96CH9/8umsSuB65K2KKeNy7NlUqFKbr1WjN8mE+bf8lmkxyEpUZ1l963NmdK+mvCI8MjT+QR6QTf830XMar/sEXBpdTRd9pQP5QYN9Wes0tp54L3H2z0RkGuHkTyaIU7/z7AG5QCoy5wkUsQoBneToOQ54VbgU8uX7IP45jZCPAref+Fh6DfyYPJKQt4nzq2T+iFqHZPh89oZWRogBZQhDiB07hmaxs1ysu5Qxy5KNaZ9jA0tQT76Ah3koAoxSEwCK2mEEkOe9gtbeLKOil7hfZA9K+RdOzRuxxPUPFRioAJlDKopL3CrPHcgk6nD5TseOwVfHdCM2EpPbim2B2QOA9tE1rUi4swaakl4XUhKI50yCy1wD2cLBMD8gF0bFwvFoZfdtJIZ2IcB1y2QBCciHlKFGbUMrjorO8cTx07X0fzZj1Xt/H4jz0PhiIN1KZxKuCIypALs3itnzsPUvStLfIrbJ/C75kMMJA08Z+oe3Jyf1/y0ffAVuAgXGK1/HdBQJEFMxPwU/t72Yn328JO3q8RmecCR2Z1bnZkiLdp3LuX06KhkpHh+ARGtZKdJM/5AzdpD1t2tpwfDGvetRkjCdv8XxNOOzgzwwn3HnykF3GOx+swI3PgPOfp5zYa3FweY6pHnyce0ClBnCm1QqOHCxbCWbi69EXjgw+pEj1qImFZuDI6LNCwDWy+33IbCViiy2ZwqPCqOA0u5k5BeA7r5hFMhZ0uc8aRtMssA7bK5ZtmeADsUNFDxX5hxbsl40L4fJkA3v4pQnRupDZhkF0ppKUPdIbCn5zPT88jfKVdakbhlcoXcqwcxH7OSgQbQMwsj5if7p8ivxtqgEkGamkkO+98HzhnPhzUb9lx+nnv6lQkwCH03ExFK0kvlxhXuItnmb4TERqA79fLa4Te2RCBCp9wlAKnDlgE98HxsRBOGT8vn2VHcxeMlp5bKquLDM+UJZVbbwPlXsZIHMSLPfVb7zWMCDJGCvFUzjFad0cogSKqDoFleIzTXSFI2UZIQgv/0I6p1uDCJHEQ94niXYOkcmGbqefQ2ajhio5VpQlzEoGrKyxha2pb6a5MRoXYGCpu2qsFXbT8x+rI1meblxh6ktPGzE3XpaOfHTvZtlfxSHb6K7YCTb/vO1YOpU/MN9iTlN8s5C6QR+Wuuqo9OiCG27SkMvFf7c+mlwRK2DhETohtGadxBuFFTawsG7Z6EFQpv6yaJCZO7sC+pfoxoJNZHlI894j87VYlM8DdKL1u6YwX1tRTz0pubPbGGbBXQISJ6PvXoZ19vzk6dz03qZdmkUXaSg/e7iEsaQQdf26s6YmwCHkrzqpNix4bUsLc/3SbHTg/c0ElURe/7SJN6qLvTz760e7Kdx+9vz7wtRO9oXVU+oTsjXsj7fSTA3YvgdvcTzNnigFmMfrCEW/oB0wnMM5FYj8MgbNjLDEC3Mn0KZ+TmyJAaWMmxaTSsfzGweRzaIt4Cvv1EbyHBptyvtLh0iNzBCgiwai0VvtRv+ilumGShzCFQs2Y72b9TY9mlfSjOl7vc6IEFvWTDk1CafOSl5lQjTpEst4s0ja5npv2hB06MUqrUGQ24HLZF7vCPM6+fX3fTIuzL0eB9aU20k1G63DhNx2s4sRCOEOlykt0jBUngajBRvaWcOLzpckEtqz7hytevY6Q4YYlC8Jpg2cR5oyauq3Ii7PujWTdmrtqs5aNXYXtZy1WC4pjC81YaAthObmU8aI3V0SazWCXbNWiwO/ttKscXkaKHePKRVVxdDht8BoQH/A5WwqUTBWLbw7WKzBFNbW8xnZhRWoIQ="}</script>
+<!-- seal:body -->
 
-{% include locked-writeup.html %}
+## 0x01 · two ports and a single quiet page
+
+Reactor answers on two ports and shows you almost nothing worth clicking.
+
+```
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu
+3000/tcp open  http    Next.js (React app "ReactorWatch")
+```
+
+Nmap could not name the thing on 3000. It guessed `ppp?` and gave up, but the response headers give it away. `X-Powered-By: Next.js`, a `Vary` line full of `Next-Router` fields, and a single prerendered HTML page. This is a Next.js app, and the version numbers matter more than the page does. It is Next.js 15.0.3 running React 19.0.0.
+
+You fuzz it the way you fuzz anything. Feroxbuster, route wordlists, a `Host:` header sweep for hidden vhosts. Every one of them comes back empty. There is no `/api`, no login form, no second page. Just the one static dashboard and its bundled JavaScript. That emptiness is the tell. When a modern React app has no routes and no forms, the door is not a page you have to find. The door is the protocol itself.
+
+Pin those versions. A single-page app running a named, recent build of a fast-moving framework is a box telling you which framework bug to go read about.
+
+## 0x02 · the form field that became a function
+
+The way in is a bug in React itself, not in anything the app author wrote. It is CVE-2025-55182, and it lives in the part of React nobody looks at.
+
+Modern React can render components on the server and stream them to your browser in a wire format called the Flight protocol. Server Actions ride that same channel. You trigger one by sending a POST to `/` with a `next-action` header, and the server deserializes whatever you send into the arguments of a server function. That deserializer is the whole game.
+
+Think of it like a mailroom that accepts flat-pack furniture and assembles it before handing it over. You are supposed to ship it legs, a seat, and a back, and it builds a chair. The Flight parser here can be tricked into shipping instructions instead of parts. A crafted multipart body walks the deserializer up the prototype chain until a lookup that should return a helper function resolves to JavaScript's `Function` constructor instead, and a string you control becomes the body of a brand-new function the server runs on the spot. You did not describe a chair. You handed the mailroom a note that says build whatever the next line says, and the next line was a command.
+
+```
+POST /  (header  next-action: x)
+multipart body => [ crafted Flight payload that pollutes the prototype
+                    so a value lookup resolves to Function(),
+                    and the injected string becomes the function body ]
+```
+
+Two things cost real time here, so know them going in. First, React 19.0.0 stable lays out its Flight fields differently from the experimental builds most public PoCs were written against. Point an experimental-build exploit at stable and it hangs or throws a 500 that means nothing. You need a payload built for the 19.0.0 through 19.2.0 field layout. Second, inside the function you have conjured, the usual `require` does not exist. You reach modules through `process.mainModule.require` instead. Small detail, total blocker if you miss it.
+
+## 0x03 · the answer came back as an error
+
+Here is the elegant part, and it is where Reactor quietly mirrors every box that ever cut its own outbound line. You have code execution, but how do you read the output.
+
+The lazy answer is a reverse shell that phones home to you. The clean answer needs no callback at all. When your injected function throws, Next.js catches the exception and reports it, and if you make your command's output become the text of the error, the server prints your loot right back to you inside its own 500 response. You wrap the result in something the framework treats as a redirect error, a `NEXT_REDIRECT`, and the details you smuggle into it come straight back in the reply.
+
+It is like slipping a note under a locked office door that reads please read this note aloud to the hallway. You never get inside the office and you never need the person to call you back. You just phrase your request so that the act of refusing it speaks your answer out loud. The error is the exfil channel.
+
+```
+run:  [ id ]   via the injected function, output wrapped in a NEXT_REDIRECT
+=> the 500 response body carries back:  uid=999(node)  cwd /opt/reactor-app
+```
+
+You are `node`, uid 999, sitting in `/opt/reactor-app`, and this is the real host, not a container. No egress required, no listener, no waiting. The box answered by complaining.
+
+## 0x04 · a password in a database next to the door
+
+Code execution as the app user is not a home. You want a real login, and the app leaves one lying next to itself.
+
+Two files in `/opt/reactor-app` do all the damage. The `.env` carries an internal alert host and a sensor API key. More useful, `reactor.db` is a plain SQLite file, and its `users` table stores passwords as bare MD5 hashes with no salt. Storing a password as unsalted MD5 is like locking a diary with a padlock whose combination is printed on the back. The algorithm has been reversible-at-scale for twenty years, and rockyou plus a laptop turns the engineer's hash into a plaintext password in seconds.
+
+```
+# read straight off disk through the RCE:
+cat /opt/reactor-app/.env
+sqlite3 /opt/reactor-app/reactor.db "select name,password from users;"
+=> engineer : [ an unsalted MD5 hash ]
+
+# crack it offline:
+hashcat -m 0 [ the engineer hash ] rockyou.txt  =>  [ the cracked SSH password ]
+```
+
+The same password is the engineer's SSH login. Password reuse between the app's own user table and a real shell account is the whole pivot. You walk in the front door.
+
+```
+ssh engineer@<target>          # password recovered above
+cat ~/user.txt
+████████████████████████████████
+```
+
+One thing that will waste an hour if you let it. The engineer account is in the `lxd` group, which is the famous one-step-to-root escape everyone reaches for. It is a trap here. LXD is not actually installed. The `lxc` binary on this box is only the snap installer stub, and it hangs forever because the box has no way out to fetch anything. Do not trust a group name to mean the tool behind it is really there.
+
+## 0x05 · the debugger left running as root
+
+Look at what root is running and one process is holding a door open that should never be open in production.
+
+```
+ps aux | grep node
+=> root  /usr/bin/node --inspect=127.0.0.1:9229 /opt/uptime-monitor/worker.js
+```
+
+That `--inspect` flag starts Node's debugger, the same one Chrome DevTools connects to when you step through server code. It speaks a protocol called CDP, and CDP has a method named `Runtime.evaluate` that runs any JavaScript you hand it inside the running process. There is no password on it. Anyone who can reach the port can type code straight into the program. And this program is running as root.
+
+It is a nanny-cam that someone left in two-way-audio mode and never took off the wall. It was only meant for the developer to peek at their own process while debugging. But the microphone is live, it faces the whole room, and whatever you say through it, the process does. As root.
+
+The catch is that the debugger only listens on `127.0.0.1`. You cannot hit it from your box, only from inside a session on the host, which is exactly what your engineer shell is. So you carry a tunnel through your own SSH connection to reach `localhost:9229`, speak just enough of the WebSocket handshake to open a CDP channel by hand (the box has no helper libraries for this, so you do it minimally and from memory), and send one `Runtime.evaluate`.
+
+```
+# from the engineer session, forward a local port to 127.0.0.1:9229 over ssh,
+# then over a hand-rolled CDP/WebSocket client:
+Runtime.evaluate =>  process.mainModule.require('child_process').execSync([ your command ])
+# runs as root, because the inspected process is root
+```
+
+From there root is a formality. You have it run a command that gives you a stable way back in.
+
+```
+run as root:  [ copy /bin/bash aside and mark it setuid-root ]
+# then from the engineer shell:
+[ the copied bash, run with -p ]   =>   uid=0(root)
+cat /root/root.txt
+████████████████████████████████
+```
+
+Root came from a debug flag someone forgot to remove. No CVE, no exploit. A convenience left switched on.
+
+## 0x06 · beyond root, the doors that went nowhere
+
+Reactor spends a lot of your time on doors that look open and are not, so here is the map so you do not walk into the same walls.
+
+The version numbers pull you toward CVE-2025-29927, the Next.js middleware-bypass everyone remembers, because 15.0.3 sits right in its range. It is a dead end on this box. The app has no middleware-gated route to bypass, so every variant of the `x-middleware-subrequest` header changes exactly nothing. The right bug was never the famous one. It was the deserializer.
+
+The client bundle also carries a little routing bloom filter, a compact yes-or-no membership structure the router uses to guess whether a path exists before asking the server. It is tempting to reverse its hash and brute the route list offline. You can, and it tells you the app knows about precisely two paths, `/` and the not-found page. A bloom filter is a bouncer with a rough memory who can only ever tell you probably not on the list or maybe, and here the maybe pile had two names in it and neither helped. Interesting, useless.
+
+The operational note that actually matters. A full template-scanner blast knocked this box offline hard enough to need a respawn. Whatever the worker process is doing, it does not survive being hammered. Enumerate it like it is fragile, because it is.
+
+And the loot you do not need but should notice. The uncracked `administrator` MD5 was not in rockyou, so the app-admin login is still sitting there for anyone with a bigger wordlist. The `.env` sensor key and the internal `alerts.internal.reactor.htb` host would be a pivot on a box with more surface. Here they are just scenery, but on a real network that internal host is the next target.
+
+Leave the box as you found it. The setuid bash you dropped for stable root is the one artifact worth removing on your way out.
+
+## 0x07 · the honest caveat
+
+Reactor is four failures of trust stacked neatly, and only the first one is a real exploit.
+
+The React2Shell bug is the genuine article, a deserializer that let a stranger's data cross the line from description into code. That is command injection wearing a modern framework's clothes, and the lesson is the oldest one there is. A parser that builds objects from untrusted input must never be able to build a function from it. React shipped the patch. The box is a museum piece for a window that is already closing in the real world, which is exactly why it is sealed here until it retires.
+
+The error-based exfil is worth sitting with, because it is the same trick the truly silent boxes teach, arrived at from the other side. There, the box refuses to speak and you make it write notes you can walk up and read. Here, the box speaks only when it fails, so you make failure carry your message. A defender who blocks outbound traffic to kill reverse shells has done real work and still loses this one, because the answer never left through a shell. It left through an error page the app was always going to return.
+
+The last two are not exploits at all. They are the quiet organizational failures that own more machines than any CVE. A password stored as unsalted MD5 in a file sitting next to the web root, then reused as a real login. A debugger flag left burning in production, handing root to anyone already on the box. Neither needed a vulnerability. Both needed someone to have decided this is fine and moved on.
+
+## 0x08 · outro
+
+```
+the version numbers named the bug before the page did.
+a form field crossed the line from data into a function.
+the box would not phone home, so you made its error speak.
+a password sat unsalted in a file beside the door, and it was reused.
+a debugger left running as root turned one command into a crown.
+
+silence on the wire is not silence on disk. block the callback, they answer in the error.
+
+read the version. never build a function from a stranger. wear black.
+
+                                                            EOF
+```
+
+<!-- seal:end -->
 
 ---
 
-*HTB: Reactor, a medium Linux box that is really a lecture on deserialization, exfil through the error channel, and the debug flags people leave burning in production; still active, and the full chain unseals here the day it retires, no live payloads either way.*
+*HTB: Reactor, a medium Linux box about deserialization, exfil through the error channel, and the debug flags people leave burning in production.*

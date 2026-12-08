@@ -3,7 +3,7 @@ layout: post
 title: "The Box That Refused to Answer"
 subtitle: "HTB Silentium, where a staging server hands back the key it was asked to hide, a config field runs the words you type into it, and the machine cuts its own phone line so you make it leave notes in the lobby instead"
 date: 2026-07-18 12:00:00 +0000
-description: "HTB Silentium walkthrough. An easy Linux box named after silence: it drops all outbound traffic and swallows every error, so the whole game is smuggling proof and secrets out the one door it left open. Sealed while the box is live."
+description: "HTB Silentium walkthrough. An easy Linux box named after silence: it drops all outbound traffic and swallows every error, so the whole game is smuggling proof and secrets out the one door it left open."
 image: /assets/og/silentium.png
 tags: [hackthebox, writeup]
 ---
@@ -28,12 +28,193 @@ Silentium is a box that has learned to keep its mouth shut. You get code executi
                                               . . .
 ```
 
-The full chain, from the staging door to root, is written up below in the usual detail. Because Silentium is **still active on Hack The Box**, that write-up is sealed. It unseals the moment the box retires. If you already hold the passphrase, the gate is right here.
+Silentium has retired. The full chain, from the staging door to root, follows below.
 
-<script type="application/json" id="lock-data">{"v":1,"iter":250000,"salt":"xOJdcY4aeM3XiIilK/FJsw==","iv":"GGj0nMveLGMWJZ4f","ct":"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"}</script>
+<!-- seal:body -->
 
-{% include locked-writeup.html %}
+## 0x01 · two ports and a staging door
+
+Silentium answers on two ports and volunteers almost nothing.
+
+```
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu
+80/tcp open  http    nginx 1.24.0 (Ubuntu)
+```
+
+Port 80 bounces you to `silentium.htb`, a flat little lending-company brochure with nothing to click that bites back. The real estate is somewhere else, so you fuzz for virtual hosts, the trick where one IP quietly serves several sites and only hands you the right one if you ask for it by name.
+
+```
+gobuster vhost -u http://silentium.htb --append-domain -w <subdomain wordlist>
+=> staging.silentium.htb
+```
+
+That staging host is a different animal. It is Flowise, a drag-and-drop builder for AI agent pipelines, and it tells you its own version if you just ask.
+
+```
+GET /api/v1/version   =>   {"version":"3.0.5"}
+```
+
+Pin that number. A staging box running a named version of a young, fast-moving app is a box telling you where its unpatched holes are. Flowise 3.0.5 has two, and they stack.
+
+## 0x02 · the reset that told on itself
+
+The way in is the password-reset flow, and it fails in the most human way a login can. You hit `forgot-password` with an email, and instead of quietly mailing a reset link somewhere you cannot see, the server hands the entire user record straight back to you in the response. The reset token is sitting right there in it (CVE-2025-58434).
+
+Picture walking up to a hotel desk and saying you lost your room key. The clerk is supposed to mail a new one to the address on file. Instead they read the new key code aloud across the counter, along with your name, your room number, and the whole guest file. You never needed the mailbox. You just asked.
+
+```
+POST /api/v1/account/forgot-password
+{ "user": { "email": "ben@silentium.htb" } }
+
+=> { "user": { "name":"admin", "tempToken":"[ the reset token, handed right back ]", ... } }
+```
+
+You take that token and set the password to whatever you like. One quirk worth knowing so you do not talk yourself out of a win. The reset endpoint answers with a 500 and a grumble about a transaction that never started, but the reset applies anyway. The error is cosmetic. Log in and you are the admin.
+
+```
+POST /api/v1/account/reset-password
+{ "email":"ben@silentium.htb", "token":"[ token from above ]", "password":"[ your new password ]" }
+
+POST /api/v1/auth/login    =>   200, org-admin
+```
+
+One thing that trips people here. Flowise checks two things to believe you, a JWT cookie and a session cookie, and it wants both together because the token strategy leans on the session to know who you are. So carry a persistent cookie jar through every request. Send one without the other and the app treats you like a stranger again.
+
+## 0x03 · a function that ran your words
+
+Admin is not a shell. The shell comes from a second bug in the same app, and it is the oldest mistake in the book wearing new clothes.
+
+Flowise has a Custom MCP node, and one of its fields takes a chunk of server configuration. Under the hood that field does not get parsed as data. It gets fed to JavaScript's `Function()` with a `return` glued in front, which means whatever you type is not described, it is executed (CVE-2025-59528).
+
+Think of a rental form with a box that says describe your car. You are meant to write down a make and model. This clerk instead takes whatever you wrote and drives it. Write down a real car and nothing looks wrong. Write down an instruction and the clerk carries it out. The fix is the same as it has always been. Never let a value a stranger controls cross the line from text into code.
+
+So you hand it a self-contained expression that reaches for the child-process module and runs a command. It has to be valid JavaScript, so you wrap it as an expression that calls itself and returns a number, keeping the parser happy while the real work happens in the middle.
+
+```
+POST /api/v1/node-load-method/customMCP    (carry the token + session cookies, header x-request-from: internal)
+{ "loadMethod":"listActions",
+  "inputs":{ "mcpServerConfig":
+    "(function(){ [ require child_process, run your command ]; return 1; })()" } }
+```
+
+And here Silentium starts living up to its name, because the response tells you nothing. Whatever happens inside, the endpoint always answers with the same bland no-actions-available line. Exceptions get swallowed whole. You cannot read success off the reply.
+
+## 0x04 · the box that refused to answer
+
+This is the heart of the box and the reason for the name. You have code execution and no way to hear back from it.
+
+First, the obvious move fails. A reverse shell asks the target to phone home to you, and every one of those calls hangs until it times out, on every port you try. The box has had its outbound line cut. Its firewall drops egress, so it can hear you knock but it cannot call out. Before you blame yourself, verify your own listener with a quick local hit so you know the catcher is not the broken part. It is not. The box simply will not talk back the normal way.
+
+So how do you even confirm the code ran, when the reply is a lie and the box will not call you? You measure time. You tell it to stand perfectly still for six seconds, and you watch your own request.
+
+```
+mcpServerConfig => (function(){ [ sleep for 6 seconds ]; return 1; })()
+# request hangs ~6s  ->  it obeyed. instant reply  ->  it did not.
+```
+
+It is knocking on a soundproof door. You cannot hear anyone say yes, but if you knock and then count six full seconds before the latch turns, you know someone inside heard you and did exactly what you asked. The pause is the proof.
+
+Now the real problem. You can run commands but you cannot see their output, and the box will not send it to you. So you make it write the answer somewhere you are already allowed to look. The one door left wide open is the website on port 80, and a web server is just a program that reads files off disk and hands them to whoever asks. So you have your command dump its output into the folder that Flowise serves its front-end from, then you stroll up the front door and read it like any other page.
+
+```
+# via the code-eval, drop output into the served static directory:
+[ run: env  >  <the front-end build folder>/pwn.txt ]
+
+# then read it straight off the open web port:
+curl --resolve staging.silentium.htb:80:<target> http://staging.silentium.htb/pwn.txt
+```
+
+The silence never mattered once you stopped asking the box to speak and started having it leave notes in a room you could walk into.
+
+What comes back is the container's environment, and that is the whole game. The code has been running as root, but root inside a Docker container (`flowiseai/flowise:3.0.5`), a sealed room with no SSH of its own. The way out is not a shell. It is a secret written on the wall of that room.
+
+## 0x05 · the password that lived in a label
+
+The environment dump carries the host's own SSH password, sitting in plain sight as a config value.
+
+```
+FLOWISE_USERNAME=ben
+SMTP_PASSWORD=[ the host user's SSH password, reused here as a mail cred ]
+```
+
+Someone wired the container up with a mail password and, as people do, reused a password they already had. That password is `ben`'s login on the actual host. The container was a locked room, but the house key was taped to the inside wall, and the same key opens the front door.
+
+```
+ssh ben@<target>          # password from SMTP_PASSWORD above
+cat ~/user.txt
+████████████████████████████████
+```
+
+You are finally a real user on the real machine, and the whole pivot came from one secret that was allowed to sit in a label.
+
+## 0x06 · the git server wearing root's coat
+
+Look at what is running and one process wears a coat that does not fit.
+
+```
+ps aux | grep gogs   =>   root  /opt/gogs/gogs/gogs web
+ss -lntp             =>   127.0.0.1:3000 flowise   127.0.0.1:3001 gogs
+```
+
+Gogs, a lightweight self-hosted git server, is running as root and listening only on localhost. A git server running as root is a root-owned program that writes files wherever you tell it to, and that is a privilege-escalation primitive if you can aim it (CVE-2025-8110). One note so you do not waste an hour. On this host Gogs is on 3001, because Flowise already took 3000. Do not trust a port you read in someone else's write-up.
+
+The lever is a symlink. Git will happily track a symlink as a file in your repo, and Gogs, writing as root, will follow that symlink when you push new contents to it. So you make a repo, put a symlink in it that points at root's sudoers folder, and then use the API to write through the symlink. Root does the writing for you.
+
+It is like handing the building superintendent, who carries every key in the place, a sealed note that reads put this letter wherever this string points. You bend the string so it points into the vault, and the superintendent, following orders, files your letter inside.
+
+The dance, start to finish.
+
+```
+# 1. register a user (the signup is captcha-gated; solve it by viewing /captcha/<id>.png, not by OCR)
+# 2. mint an API token  ->  POST /api/v1/users/<user>/tokens   (basic auth is accepted here)
+# 3. create a repo with auto_init false, clone it, and push a symlink:
+git clone http://<user>:<pass>@127.0.0.1:3001/<user>/<repo>.git
+ln -s /etc/sudoers.d/ben malicious_link
+git add malicious_link && git commit -m x && git push origin HEAD:master
+
+# 4. write THROUGH the symlink via the contents API; root does the write:
+#    content = base64 of  ->  ben ALL=(ALL) NOPASSWD: ALL
+PUT /api/v1/repos/<user>/<repo>/contents/malicious_link
+    { "message":"x", "content":"[ base64 of the sudoers line ]", "branch":"master" }
+```
+
+Root has now written a rule that says `ben` can run anything as root without a password. Cash it.
+
+```
+sudo -l                    # ben may run (ALL) NOPASSWD: ALL
+sudo cat /root/root.txt
+████████████████████████████████
+```
+
+## 0x07 · the honest caveat
+
+Silentium is five small acts of misplaced trust wearing an intimidating name, and not one of them is memory corruption.
+
+The reset leak and the code-eval are the same disease twice. Both hand a stranger something they should never touch, once by reading a secret aloud in a response, once by running a config field as live code. A password-reset flow exists to move a secret to a place only the real owner can reach. The moment the secret comes back in the reply, the flow has become the leak. And a configuration field is supposed to be inert description. The moment it can give an order, you have rebuilt command injection in a costume.
+
+The egress filter is the part worth sitting with, because it is a real defense and it still lost. Dropping outbound traffic genuinely kills the easy reverse shell, and against a lazy attacker it wins. But data does not only leave through a shell. It leaves through any door the box already holds open, and this box held its own website open by design. Silence on the phone line means nothing if the intruder can scribble on a wall you have already agreed to show the public. Egress filtering buys time. It is not a wall.
+
+And the last two, the reused container secret and the root-owned git server, are the quiet organizational failures that own more real networks than any exploit. A password copied from one place to another turns a sealed container into a doorway. A convenience service left running as root turns a file write into a crown. Neither needs a CVE. Both need someone to have said this is fine.
+
+## 0x08 · outro
+
+```
+the reset read the new key aloud instead of mailing it.
+the config field ran the words you wrote into it.
+the box cut its own phone line, so you had it leave notes in the lobby.
+a password taped to the container wall opened the front door.
+a git server wearing root's coat filed your rule into the vault.
+
+silence on the wire is not silence on disk. cut the egress, they write to the window.
+
+scrub the reply. never run the label. wear black.
+
+                                                            EOF
+```
+
+<!-- seal:end -->
 
 ---
 
-*HTB: Silentium, an easy Linux box that is really a lecture on egress filtering, the illusion of silence, and the secrets people leave sitting in labels. Still active. The full chain unseals here the day it retires, no live payloads either way.*
+*HTB: Silentium, an easy Linux box about egress filtering, the illusion of silence, and the secrets people leave sitting in labels.*

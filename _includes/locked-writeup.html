@@ -3,7 +3,7 @@
      produced by scripts/lock-writeup.js. On the right passphrase the body is
      decrypted in-browser (crypto.subtle) and rendered with a tiny markdown pass
      that emits the same tags .article already styles. Nothing sensitive exists in
-     the DOM until then. Swap this include for the plaintext body at retirement. -->
+     the DOM until then. A developer must publish the plaintext body after retirement. -->
 <style>
 .lock-gate{border:1px solid var(--border-hi);border-radius:12px;padding:22px 24px;margin:24px 0;
   background:linear-gradient(180deg,var(--panel),var(--bg2));font-family:var(--mono)}
@@ -20,7 +20,7 @@
 </style>
 <div class="lock-gate" id="lockGate">
   <div class="seal">🔒 sealed while the box is live</div>
-  <p>This box is still active on Hack The Box, so the full chain is encrypted. It unseals on retirement. If you hold the passphrase, drop it in.</p>
+  <p>This box is active on Hack The Box, so the full chain is encrypted. If you hold the passphrase, enter it below. The public post is updated after retirement.</p>
   <div class="row">
     <input type="password" id="lockPw" placeholder="passphrase" autocomplete="off" spellcheck="false" aria-label="passphrase">
     <button type="button" id="lockGo">unseal</button>

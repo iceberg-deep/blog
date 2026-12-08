@@ -3,7 +3,7 @@ layout: post
 title: "The Inspector That Ran Your Slip"
 subtitle: "HTB DevHub, where a debug console left facing the street runs whatever command you name, a blind box is made to hold its answer up to the glass, and every service hands you the exact secret that opens the next one"
 date: 2026-07-11 12:00:00 +0000
-description: "HTB DevHub walkthrough. A medium Linux box built as a ladder of MCP services, each running as the next user up and leaking the one secret you need: unauth inspector RCE, blind in-band exfil, ps-leaked token, root key dump. Sealed while the box is live."
+description: "HTB DevHub walkthrough. A medium Linux box built as a ladder of MCP services, each running as the next user up and leaking the one secret you need: unauth inspector RCE, blind in-band exfil, ps-leaked token, root key dump."
 image: /assets/og/devhub.png
 tags: [hackthebox, writeup]
 ---
@@ -30,12 +30,190 @@ DevHub looks like a place that ships developer tooling, and that is exactly how 
                                               . . .
 ```
 
-The full chain, from the one open inspector to root's own key, is written up below in the usual detail. Because DevHub is **still active on Hack The Box**, that write-up is sealed. It unseals the moment the box retires. If you already hold the passphrase, the gate is right here.
+DevHub has retired. The full chain, from the open inspector to root's key, follows below.
 
-<script type="application/json" id="lock-data">{"v":1,"iter":250000,"salt":"XXdfq4GaOhK2RCltT30Vxg==","iv":"NZvysjvMh0fKgLbX","ct":"ulD22u5vkP+jTPwNqfoE80U4l0jrDCyyv9Bwopj5UwKQsaQ/CU7SbrxP3KwlIukEK/DLc95qBSfvufDyTtTlVMzfhTSreFGdQDyFefPD6+dIEq0L98Ysehy0WuVvA4AvLdYVr6ABQ5ypb0+hJLexuDIrokcgyinfXl8oPYcMrUmFV2rSK9rcsRC5P4KsYBeuxRHoLdlInqd3vZW4ho+imaFN+KNHXzN/sV7aiX7xsmB5QKu8YkNyPcfQlsH7LsfiJenZ6saQbwLYf8KIhpHOAeVWPYC+hkcNhhhgRCYQlGVDiW0HNavEY9e9p/VVgpg0VVNqJj6Y4IG646WAjj1wLgnw4LtgDunhgMrWcZIDs6D614ly0MEeAM9Kk7pqDtctkfIL0HVTe8FFOGotUELaPi3pYKDTdXhiAqFD0yCOt94vjESxKd6bOyJ8OGtaAqOkMcxc6kTCcuSNWy8VOkUFO03riDoR0djnYzkt1FHVJc2la7DHrh902SNpHBO5YEIxuHsQRDLePWOgmQ21Z9v7FkPWA1KYKLDoHKGRsg5wW8nRRtH4b/FIFACUDU3YKMV6ti5D2x/RWKV/mrV8QXDHlWJtc8l7vy/kRno09rfzv/yCD1Y6wXHuyY/KcH6zACwdBaBEO49EgReIgJVz12XdXaAflYY2HABSV5BB3Oc4aG9i+vKy7mYVJRrmlZtlQuvxMLus+RjTe9RxccIuOT/xz3EpsVEKda8vvkHpLT8WvBxehVd20ZPvdjjmYTjzyOaIoP7MTANMLkLPeSBbIy/4v3Pq2SO9PQiMN8tnkmvpEvuPeobgTWncZRCytcyu/xVNOOGlnT22oBfsFxdg6OCO5txoRDgTpcffbQ+zzRkuuI9H0P6h7atGLBJF4SZLkmaIkopZXENJ5hUzM2F28ZzguXBs5zxUGZNUgdrjsC9rkCeJRSh/oXz7QJNWng06VKladvy8x4DeFH8w2SzYuQZeZYxz39nXx2C18wi1RiBPGqbHzAdcGEv4VIWbrmHBq+X4gd8d78pe+Y2tZDC2a1E6WimnezYlmlvoBDBkiXBPQt4MomBVGuksfBC0WutXmIsyNzxjx6mpAO4xmk/0k2E/Nt6kb9crADkXXlZt611LnSEhH2wInMv/ZebV1IKdhXnBtpoqUs7sdMXMX0cMuxy5ZnDbF60yiRAHO2ik86FuNDYbfemsEjRWUiPWM6XqeCKLboqaiVunjBcVL+UVfwL9xV0YRN0UNHY5JzKOXdzSoHwToGTCKt1JNXAN8JvTjc+ep67mp9RnMpJhj9n7q2+tc7xPafatzpe7ad7/k/25NGcORFlNXRz5nP/q/Xjt2zMI2JEKY34eZGkYgqGejpfQW+ibKlExMRaj64Yv3KxZRCWZABgb/x6/t3eSQ48SknRrznJbUS/AfnEpG0Y34L347NJIyP1o+lx2d/12RNk3nuEw3gb5flluv6Zh4KRA0bNu/JcPsI9fN6Ymud9cV/W68xOVv9zsKekLkoCdMw178bN19MwhKq0pHKqnpzawKKz8JBeplVIWbitgcCMaGcQOg3KPs3U9aeCDVBwyWmhLHfKINbNHXdfHJNMzfMfAceHSIh9zNQXjrlfIO5fUNsvqUFdYY7XFLg9WYu9FU4VkF6YzxCQeJOvH9Qr0vdd75WJPH9H6KT2EWXCCyloufqa20XMZtAtoU7061xH6AyxirK/AHgSpxOrUqXblUqLHraPb98FQWucX6gX8Ft6akazcnubeaaatCpDsOtmOiE36Bb89OAfcSQJjS/ONDLmFfqGURvJyKdfBE3NoYStU9rzLoYPS4rTeiGmtzBXon7+0iED0MESBC+LgytkT703bINV8OQWexmGQdOO+rHjcvyNABPlZPQuUHXWC62ut4pzYI4LGjZydeyuB+yhjaGVg5dm3qaRcprTkWMv5UmV2gTOfnu9Wu3bM9XoIWgBzkJq9dp2wFOD/O5I3woSxfalYWuhoHLOAw/HGEzFPmXpvjWia7QRgMlEd5F+y6a5AJujIog/q33WjFRxxiGS2Yl4XPWhQgfQL4PBhCNuNqlWe0ZV33ZQIRxjhnwVs6tPGrjmHdR45ryquwenc+l7PRQHJZ0ns2NpTEq0v1nZ6G+S2PRlfR8kfvp+TR07p8nYPRiRsjmpLXcLMA7Ke/qVI4wX/V1dEUYf/hZ2A21BCfmkjTfpUkp5sutDZxi8Rpq/DtLPMuoB56cbVghvJVc8bAar4wGDTRRavy0pXTFI4GtAO9r0ZAzhOEo3N8HNHqwMUtL4k9zRmMMwWubijcPysGw5dz/pyu9Mc+9rcb2cQ/4VynVxvJGn7PpV+U0NiZY+lpTK0KRlfYzcTt2ZlUXs4QpnQ3dzULZoZv0o86pGrqw5KbO3J9AHV5YOeHLP5DxC7M9LoPn4ylKyLDY+4b69BEStE7Wvb6TulEQMiR2PjyN48MaBpaGtP9DpiizCdzS3XzcKGFWaU0Q4MGBNJ4QHfVJST7FWi3bJ/67XLYORl011870SC1dfZRAAzmx+NPXSr0w8qdqPfbKhY06JiTVi8eG2hY8pXMbu/FA8tFiPafwh3FGjWkFVFvE7c2PkFNJc0dEQMvE7UWk51JunTZqYbKXX5lcxecNLjXgaZUJGK3MWOC/eltzX8pjThyIT4Xs8kDXMDjt38aL2n9XXUbhMo6wOJvceX1ZrRanwDqPSzSdnjU0mDOFCjF4/XHbXzylljpmjPMceWTXAmLg1If8nuMlqCJ9/KzktKKcpyqmLFnW/IIND5C7Ocil39bXZfc6YN1Mri2OD6yAoeLbJnMdyOZi761sFSEv8o4BYbqDabGJUPKRw/Y96OQqCKQANoi3S5LrwSY8amHLCsEir4iDlY1kOvZTU5ysKAGIkGMXuaglv+2T8ZrV14dGT0SaSWp/qc+p36RqR9lM1CurXRbg+PNfBed6NzAMIjOm6a/6nI59d7logRbCqlo5cks3UMSgeVaL1C0Po/SR7Eb9CPuQXT4AR33cqrNjkAn32mSiXVItVwDWR7XqAwKuLsVXZNn3keLhBPvwwvG1PjiZXJo7Slh2EHNrVa+wE6jjh45Dp+XSF/dSom3NBhq5hjo+JSTHIR9NBc3O74Qj0yRzgVhS0N6+LhbYPGeFyU21Gzi+lpiL6GY0434g+MtAQj55WJJP5efiXSyHDRH4HvNvep4gppe/ofRUXW/IAj9eiSipSZGmkPPJ6dgDqbraRx8j3qzz8bG2VLLR5FdEjx8SrNRoYU468fVtn4egQAHuiWVNONg5zGbbUXQmjSV1yKpU+/fk27Sfc1Hyc4IGC6YnpRGUNeEhwXtLpkCLvzYNSAJ7yVf+uT/0z4AhOPFmNnS8grKrXmSVANFYp0Ek5e2Ufea4jT7vSVGLCfpWr/a1kOSl1EMPIPf77P7S8u++qrBmpSgePZ9jGFtO4wyk829/C/bBdlRwGnidQ2y8TsyxFvjU7YtflpPH1xCRwV42kARyzmDOauqHkJg+srmU0kRh/3o4iw3FTW5Y54+HUmMSKh3CdUrupilXaxadKFUm/B+hgprn3DeajZEWfDR8fVC/eupLp6dbIE7AheltngvM4n8KTzZU1Y1BZaG3tWo/STf9s7n8BSB7YxsnwlaUPz4rp23e6vD4SnxN/P3hNO5y4apaf4Wj89IZxt1j4Vqcl2eGK9TbVr0anYXl5TqIf+VNV+j0Q215RLU4cgEXBiaKSThLP+RH2ogZuUXIhBHYJUmMFU1sCLLdN23POHWZhlZyh+fogIOapiR6TDa4snd/43+UEfNJGC9ayEJ/dKrOErEUvAkH/lHp34IfJv/s1JUettUii+YR7dmTXiGU6UDNhec/m9aW4RG12BSYeyqx9WYbzE28wIEkY9Gjtvpi2Tub2901NllsMpEpM/Kvkv3yl69iE1UP/KhJ9gMVfZ2eFKs8xTdggYEVto+MH1GG5b7YevAlWOPwr+PfZQ97HHETh+jThhK50CJX1dFzS2sLa0+TgaqvlIm9iZlseLlG6A9VD2LV8oEfCOwUnwmSCcZiOp25KTTSTUpdmx0pN+DPA8LytApVNrupyxYAScdRQZGJcWowhVtmR+6vViNZ59AAASazSbvssxtmfHIIp2Sylw++YhMTQozRetbOBGTRfHLtFhtPZ1PQJZ1/enWnGXsMIHF7UsMg5TtrvjDKSRzwzKcqXBYzSMI3nzUO6KgojtxsQIjTVd4umPPwoE+OHy2y2rPZoiDHuZnPE6qxX7xy1CgRA8dUyrqQugX/Q+ExDfqTjV0SBUCusUv3XwmFKpFfeJOQYBVIO7xQRfGXZATjQZXO0MAC67LgVDoRZ98ZDogCzLJDyuotshIMyN/huS4zL08qKaa6uFSWEng0y5IFduTFq03Qye+RhqUwRjKaDhvGTGYVhYHrI/LDIX7ULOcSin35OEUne2f4ugURCR1ylcVO3TqwjUo/GCtibvxnHkPHFZnhNjvtqmHfBoFZ9cVGlNW1RyNBpqZdnnSkdAnCrUd6a1anpy9j05sXcOyNlRQGm5bRXAqV6lBV/OJhB91rANSadhXh7l8Tr9DpsHmYHDA6RanN36dXiK7FW+e2TaO9OjN9+n9I4EHeHGoRvW9kabVW1FLkjhdEDcZcWm1kYNFeCGzhAq0QjQI50jegf/baNSnXXVY6WCjAvLTpIH5iA7Njw29gytwIKbKPMLfqnaNbALyV+0bYN4gm4fQjb7POerqF27v0jrTNUkRzyG2Sm5H8nh4KDh1aeWbhXU/ygoxWxspxs2w3DrqtD/VFPMMTkbSAIsiFkhGAoRRfTsT6trk93sfVsWAQOjBov7MjPgajJJlvg9UGgNc/jSaZmY3EzJ5u1WGVP2oG2+s+8d9yqyNFq3usw7shRTjh1bGuCHVGLDiOuOngjmTLVbKFWJBsR1Vt4fNi62Ihsey08rGXpnJa8RiDMVa3nT5znUZHa4KcaAA6ujul06Lw6sBRguahm4iXeR0CAGJ5z+nlW/IIqNuhvnt2vMmuWpnlfcWnMMn2X9kaWlXPnoEpINnMnbyC2HxIa56FjPDVgIzp3QlJ12kg9XgC5mCajB6o8aNZyL4HmkLJ+6ye/j6GERdfyXK5T3XCB9l8Uw2BUa+km5UajQk/XDdpsi8LcApRsOXe5xapnNe/fS6MhrV3qlv3WPoh4pX/wrPfKhARDhZ1T9gOyebvseTnBnO1HPCgHI8BFLjmOuhDC9AjdW8vYehEtDGTevzrZdJbvIFvAvfCl19vX5sht2GqweQ4BkUm4eBn56NvHCnPJdtYIY8ONKZFxVNm0ZvMAYULsd44JCIvwTBKRyJZa/g5mlP0ucChnqJN7S7g9ScQBKlV+MM+ibL7guHev7W9tXlyQ4QilmtXjjhJgpCMUORiwEjjs+Kdxy1a7FQ2HGztTpYCLtpk0do/vL94nGesrOw+BkoCYAqhRGDuIdaA7/l2R5KHdMXgU9xN5sdz71nE0HvGtV3mB7HNw7y0iajD8AOaH7Qi1r53Y0rSPBrupXjMJCMu2DgYNfofa7bXqiOf8Ph7dWs6XHgN5wq/WejhYWkd5bFUh+tSbGUlTEa3xXphQSu1wVfFqWQGhhRhRbzw5+CteyceuSsgNLj2PWWudWgOcmaKnY3BhEFwW/RDG90K/VzGRBVds/YD67atZbofOlgfNZfIPLWgjWBjDSDEXyTfwgYHuPQQYyouVEVM2WFG0LPdPHPolv8eSjHbYDLbuYcMZgUp/J3t/eMrD1OZsdZlC2onNqxnr5YgL0dAV3R2/wQhh9+XQ9DDDVNVUY6Uxt67R+V0Tz9kL+1dFKYsafWVBsfr3K8IGmQju7piPTjvPHt+T8uLGH8NFeH52MVifN85D9rB2sZ0apnlTbcUXSfWwKM347cIIqsbLERCRbpyehsv0rSH9qqm9aIaX19cs0x4CP0/Nrt54KVUxpmpdr9dqt0wT90uGB8mP9MboWtzMQoOkccxQKLXSyERUHSRaSEbGSahiilQmp61bqqKstwk53Ar2kuiKnFb+AGY9A/L/zkesZj3R65NAdWiv3dtD72HRtMpKEKQCZaPvbMSMVUuynkA4KheT3cqvbPNppABr9Rvqm61XJs6yFeMS/HtIGdT+D42y0E3Qq9zwWhoTspZCb4J8Vgsf4pb8IbfUyKBZz5+zy3E6PEbbwPVrGqgeyFg2GjjaWVcm6OeTWRnlF2Ao6xXgRuwoD0FZLFqrvdQpiTduTnH1gU7GEVx73sCZ5LgOGjbkalRVYGBO8htltj5Arfo8xuBAaWde6NhZD/XGa/4u2HTAxAX9t1xojVRt9Q92xp/g95YtPKBy5MFflPB2zQgpVSUpl0C8xd+Ax1n+3+IpNShcoFZixhUG4H3GzDoRXS7bkuGimjKYdDOY/0ucZ/QuBpfMA9z8s99yhRERxfZeSuHWE3KnKlUf7IVF/6S49fxowIqksGa0MvPTaqmwjsfIoOROhFS3kDWr8rbaEXqOqBLnXMlqVNMrsIDsjDszZkKkn/lcpPrx67tzOHNkEa2Ir7vHIo/Ux4u5jtEyTbZMPw0jX1iPg3UeEjK9qZKlauNvZ6psG3Cmi/VgsfFjKW9NtC8Rkv06O6vh/+fYZ+Stm0YRqiAxtBPgwzwVC/uP59/nchoXGW5nz2SzXX5DJMp86ZzkTVfnJZxMgvw5Y2WJCRuKHSkS1jddqnmfUdXmrNl/52KJMa30KXijFmh1kC+dHG4EJoEPdxOG2vAi/YOKyUEjmY4dnNxYemDi5WZwFjLKCJBeDHukWXWiYCxvlaLhxKVyGGGBguma7bOCG7GNvBJCJeYvbSFMBgEdgcpxQ11Cwc/kQePLy1nbLFZHs7qnjpBCGIHWTTBz6aJjmQhBsavVRzO4yQiashntbpv5qlV06D9KV5p4EUTVyTA2b3qII5AsFZERhl0Rzuk1GNS+XZRNWgbxzkDWclUcXTLQVqDFl3kVcBS/7MfmjfdMFbCXx2i+FCFMpqTj3fRbV/qbvalW3i6/A/ntAUR4d+QSKOs9jN6GTLAMPjbCGUyQm1xK5up22KdqaURjjAuiEV8b/O6rcO8wIX6O6FgJvF1rhtQX4ltBAUdeNiXmflOTLuCPlK3TwkFLeTGiWeBKySQRtCL8n8B2CQW/CWO4zWPiMTVoTkqeJzsE7bcdZNZ0DnsSzEgjky2Av942ve+xK+eSQE08Ve4hOlanVpR/kkUhtIN9KvLmfnssvdMkWPkNcGyyh6rYarAmfRN0ZkruDjfb6hUYYdTpwzkQTVdW2FUop4+WN5YLKR7nwjYHBgAYuSYnILDbxJRF2VF8IVCZ4Kek7hp64zKQ2DHC8BAdQDO0ttTKwje46wr7fZCApioN8+EbqIRBXGcDFklk/Nm2XrCGfBJjrND+2wHLm8S3iYiD4FF2BNQbWOEeGJ8FHvEy3qh1qfs4dCmLln5kCHAbEd3QqxOYQi07kXTgBkLPm4WlzXimE+fDIFUP2ejyNma7iASmqCiy6rYkCJEYK1O5bqbRXdP97CTyZ/PPbM3pGfw3tdFkW5/DatLnt4J+GMlT77iXWIUjZ+6tWJGf1Y7KE0IbypNc0P2n82E978lciivat0OmY0Lh/QkIBjBD7UZ8Zx+s+d2MXM9qM/vt9VQKdtm75G34chDgfrZmPvdvwBrfF7Ig2ZOh+5I4Pa1EdQZKvFfDltnW9gC24fdpBQ7H6OA2ZbAReaMiNGvvuLpo4RtI27PcnYc1qmjVyo0ndwEFG8+YIBemXGwCimyeUep6+PKxuWGDykAKCsZFq+1FwUfKIsIbKqGyOrImY/ZuXtN7YJzLu0UnogEB/P+xafQ+axejBfr3MjeFy1xtuFiuSbf3+fOV9maRiZhCmAivUoYtuLcP1iBVi3gwAMM+jTF8WiFTzmP8Kw+px9g2ka/eOTI7ilPteKb0WaySSlY9tI2kRcrnatmdk/gBgqQgx5jPRg+S6H7iaeVoDHE3Opi8YdYUHsS/FhbWpcz+PiunkMmuiZ3E06vczBwXsbs43Pv9bFABJEYOKuq3C82VzGoLNCJTmZdtSIjlJ8PHnNLK0pijjdw12yYf5+kR5N5PNq92jDjoRbXHZcaed4x9rn0xCyGFv9xgTXdL5WMoo8PuW2cFBfTCY6vPXpm7IVweMDBvLXlh4ITJRfsEjYvtR4uMcx6I68IR+zXmIOmBTiW6yfjeZfQDM8Wl5bw6oEeqDWcSGs+3l/AqNP3yaIWGQLH1ZCncUIdKZbxh90J8i/Q6rp4d/8vb1Ht7Oar5UCWqBlSCYMj+PtU4nNJVrV+3NPtVH8MipprF1cly1LzVs3WlzhUmQlfOTcpZW1IvxQ3vh+nNCTDPlDqVZ3097ThzI1N1fk+A9tHeSirR3Ie7Jz0LllnWSNtcf5XvTUCKeUL5tFg7dGCF2YeAN5bAGGSrD07aSVZxte/FEEGAtmBHnSqXYRqa/hmKKL4/1QAy7nEntd4ywsbvAdafElKre+fQRrtMyaR3Z+Osasi7HHSir6KH0S45BAs8HtulYiIgVO/PJZ30n6z30iTP7n2WkSchjqYr9qF0p8gsCtToqBHfgP7dS4oT6lAmlNHCDAvOUg+As5hEr3LKQRRIwHKwhaFkRtvWfdibGloDNXYU8aTWceIbam8kJZ0ZuUC/0FNtlLBh1oOFLL7nBPBKISGPOze0VKkT7FGqeHIOjDcXn9riiGNrUUTmfa4A409GSi0IuyUGmedguVT0pzgxxC+G4rvXA/RaBmGEKXefaAPA0GZOvJ5gIdRk8qQZYqzBgC7S9asF3KsfCeVF2MSqs3b4JoZfbi8AOyS/fAI+wSlezQQbfj5m8e+EnSW2ussQIxDNP7/LMZ1Hi3F3WiTKk43ivQqJAeU1YsVNSGVkix2Gqz3nf7cyFJYKbUuX2PfXz+JE4yZQGxddOFERscq+La+gXGnlMEcpBs07Vy0VFxLmO8n1Nz/eJyXBjIgqcD8moHOfxLiqeP6mUALaQ63OkzLpJ4cD/f/K/Qtj4xBi3eIgLMemhI26H8YwbwDoKNywUcB3BgYVhjlSMqitlOuL44o7B9upLEIbkjkRGDgFvElNdL7kMhkfuNKOE35bUY65hzmBtd60Ql2vXSLbzENg9DRHeb8OYq5f27o3Voc8Rn4WRk86MqZrvyV8A3kDDAW4X6WOX/iWTPZq4y7E+RTnefa8phwHwccMflztlPAy2GLTZUlm5DR0j6ckgk/YNH84MbksRcc2BAf+VFBtcIpkMONyjXVyWI5nwFQvnlPKh3gsjvmDK7O539057YiV/GjzaS3MVWeO8zN/uZw//crM/xNy9zYM+goL2L6WvxI1Vg40D4POPlqif8AQwlRwheP1rFGU+53GP5o8oEkCd5XLOxqlXUvZTg0g59BQYe7rDsMnmWH78v5ClP+EAWjIL7haiqQYG/tndp7MeWlFZDFThBQxC4EkfdXvfwQmB8tzW6Qa3IpxVRiIG4zPaBxW9szCZJYPIcCZxeVGoRShZgYrRulDon+TAOmcOji3jFgMui4EOgBhOU3lEtzGOm697GJiwchGmXBct7BYH0m2/4JIzpoC0Au9M07d71hm95ShUC5FNYlaDoCLRTaXPl5QcGHoRXDr2H4YRHYmp/boJuLrtKQZgrPrAdlZgTxYLolwmr4c31p+Edwmwgrx4EYiarJEAHNSBcli5LYh6XJdtbNl2c9HQyncVF/e1b6m3Xyd34w2Zt5q3rRYczzwRSwAmmNcTvtQWiAPvVef/PEHWsaD4yWT1encKDAioxy+I/OJonoAgOnJkImHUGb7awWT/wkwdGAgICle2qEeuoAWKVcqxAyB73W2EbuPI1zIYgBx9bzj6XX7HN8YFU7q1hKPeJKqysGcc2xvHgt9EfSC7Hp6V5rgfYNxulH8KiscbE/FRAEmZp+EsED2UHLoG16ljOLYhkK5s3/wMY7hx3Zd4TKL7otcwuWed24Xs3EP5dXu770JYDyLc1VxMngQg1BEQwfJ4QTvx8axrcsn+wp1T/aNu4Ww78n4AhoITGoWn2DYEPjElOefZBwsEaQj49TNKQq4wPGIjj1PbKkJTFWIsD8fb9pLUXHtXOMlRVzlYE6YPxfFVbvlztW7KfYk5S5IlG9qYgEd25wZh7UvOznEhvZUogoILp2ePsDbyRJ5g3DHRHUhXjE8DYkpNHhwKsrj3ZC5qxZzA51Z5dZmPyOQvx8UfWV/XU/HwBl3r2VXg0XwMRZJqNfJiJ3J9DDhV90ioboV42PLzlKSIqcRPv7sPtbxOYrUUXdBXu76Sz1+H8Ba9OrfmDp5qKcGoku1hI0fGyn4kEYXpGe8gNa37DEe3ITZiyFLoKJkXv/RDe8/BcUfju0oc5pyppR7dbBumveafIw8lPJVfnuQ4g4iDYpXAX8NpiS6dxsq8nu7xDJyI9Kx1BkYjmmHUTHm+ZrENIH4oLt8cjJLe2QgHspMjo7t8qOzk0IBYa8bKo0JPvU2CVTx/c8/JA3FaolTkeZaPGhmnlLAgNBERZhl1KYSDXza/ohrKsqQhf8L4n+Qydb9YxdzourvVRhzEAZsEa6QE3bAq/IRx6Z1vQ68asp6ljZI2pWNHIAa96YCKIhak7lO80sBq0swk2ngdJI6gaP7DcrNSfPG7d25AKD38u9OiGX4czJPwQ5kwa4sFu0MO6roDkpsH2CTwzag+U6RRrg0+Vl0OuRsZCQy4O/IEhzudRRhps4jlM88xu8StPT3qHPCuh37dTh7k41d1yIwTP4nDuabPi612NTnDnTaimTN2ItR9EgVGw8k38+a9NXZ9tPCibJqt6jyhQPWfrkYVH/wbiZAiQlAfA9+3pW9vdFBsDiOYTG2EZ60TwyIL0J9t64iTHJ2m8T1FD8urixCGC64iJmcLulGrUurHFFD+F4I1rgp7OOIo62aSD0xnoBlC0jaTwcjzbv6YNIIjDISxbQmH8UPDomAMfep1/M85I8bChCa3NJuKiQ1tUFSa/TNb3zpjX1QHEv8/ZvUe6mKdt2JC4BEZEyS0PNSEhTtgZgDy3acwcPUSfGgw+FediZszTE14YUsxvU4y9j/1a7Ej1d8vJtHBEMLWtCAbesZxPh6mIl2HnhC3Ec4y0Tk7OziFwkouWO2Bz1LUXvdZyQdrskw/dliHhV4Qk62isWPnYFRVIQ+7G3Xd34aY22/489q0PTidrDdtsFlJ8sPx2sLhwjC+SZ2s4DYEf3Z3he+Pl5kDuKgqe+33gLfNiJSE6mhb5cWK1pqgRbDsFt8DsHnCQdHxrVxyWucNaRyhCUd+rspOnuDM0003YS2HNsP/79LbJa+5XkBrIBbrmTbSYB18OnDLEf5QD3+rEIWB3Z8M54+WsZ1zpQOZN9m/OOQQ02bkatc1aAyIPuDDmsi0kxrwQxxc7+2AbZ8E79cNLslLXb5RyyMbZFiU2UVcvg9e4S/TVOD0CF+5JSsJQMo5HzkrAXGCKIrlKLphPAil02g37PYsV0aPMnkoqdl7B9Az6DT/whs1J2Mrw0h2tJIBMyCYubixjH6z9nR2X82pU4MSwPU5i6J153QVZzo8zh5fup0UH4tue/yrcLvsAMtYdk+mg60HGtedh02FjHTJsK3ou531wLNKeOXrum0+0enLFDoeCyfgKUmuUwAkVdzUMqGTEP/cUpYOvTAoTnqOX4fBhGYcxtgd4pU38dnAbTU2Je7AUFJwue0jj/76nc/reYlyVAEgP94gX6OP1am1Nm/Wp8FTYPXstiQQFIifCPvct7AmB5n13eKIOIdPcr/0CyxG+Q0+l3td37Ry6WHPIevHgHTF8ERgDctZKzu/4zpV+Wzc+WdPJak7NEbXUT92edUo45D4kk02bIIVKKSBnsgz/EBo/itbIlZ/ecbBGy9ztTN4jTIkd1nSa7Ks/BdrH1dudKsJr9nW4G9qe9RLfCcwqwKj9BC7V5vEsMCondZXD+UK4blHCXIyLwzlDKnRDAckv7J3tASd97eJ+7LGXZgUXo+oKVsQoCiJoCPmTuBly56Gmxpx+pvQIfijYjBCS4OfihYmUzQIbv7SirnwRou0ELYdlilrdhezilpaJThhFqLwazEsBpk19ZVUhmA0YX04ueQRNNnZ7llUl//4K0sFm8+KUO57QQU4GR1VhqbqBeTE8mN3p8tQ3V7CxWpXkL/4ENFu1Rwq30nkayOih86LlBG3MhQlyJ3mO5IPqbvS/vKvyHyFc33qzZQ1GXoMVAycNzdxlDyr5jt5zCmA4BIKFyFtSEpivTxAvmNcLJnwgxixYe+cHxz9kwInmCmRSu9/vPR71k3rq21MaDptQtGTtXPxUCsCrcXOgmsyn/uG+P4ESQ15gd5U8dok//ungs08/oJmNsZV9+Och+hgr9swPc9iTocGI11HxVfuam+t25bZjZGNRy4NiIiJ/nGpgc37E+camQ+8xVb2zbreBMEkAZ2QRuX5tw3ekCIJ7+3q76SBI8IAN8XqOIpPEPhhtuIMuxM+gkLpETV3DMGKhvRNmACo5CiKMuqj9DQNP2t/kJsKHwBQ52XqT1Kg2xf9CHe16jSb3rswkQxRfD9cpi2lu2U4yEVVJqiN60DjnrkApSUDPnGE1eZaRaycqRHo/6r4HUYlJtKjO19PWb78gKZSjB9r6iR7LMB5pViFasYCbVeoeDl5fdzxYu6enE+DpyXjM/8SPHq/En6LsDLp5igKl/+T+PLkcp2HiT1TW4ncaTGrWxmb2CWnO5leFuYsasj0vmtAfFkvTKTf0jPcEtIvHz0+n97UJAwdtQvPOcAbju0uyz69fDJX16hItT1po6zdlCc5ZKGShZg+ABQACqPzjjmh4Mnc7w59IIfK5cI7q4a6SxLPuqL2CyPXVIiyPDIOBeETOcJawYIzgtuC149GXw095ptKoEP4S8MBNs0eIb8j7LyRqMYHe3x9qnGvl3w5jZ/h44LtoUnZfHb+aDch+HOS5sdw01YMUnlD2DKgsDUizbK+P25cpymzcm4O3Q1m/0s5nE1Uqr2+eKoM+g7kQzhRCb5aaQkPc5It41Pi+EuaRmIirgP9rph/G9FB+9YHGnpzS/bbO93FFArqRcy0IvgaJkthZPbNNO8jeMwyQkgvB6Yt9Nxo/wPh98JbA6xBAJO6IvNSQRW2eMx2AwprZj5+7KsgM12Nt/BBOyfYFvMbDZAnJVarXKw2PYma6LTBueFPAYMFgEdZMh749Ij+rC2+KdCiJHwmD5NPhWQrSlavPF6TMmPyf43XChFA1bdgGVuE+ZOo6zGicEE2KFvunf5/WKsiVvYTz97fZXc3JtGJ7VRfhZEQrRvnY5C6Bvvl8I8V4QqHWm016Udx3h3GWD1rr9MkTe+NMQq6S557OBlyD038busYon/DHl14fn53ZIzmtnr7UoX8qAAJlG2UhB+HLPjDHvU+QwNZxEZDjTIYvNrcCwHX8a39JRdUw+/0FRCgRAtPLex/4l8ULieUBjKNV0t1+pV8swUhLTOw4LuofEIBuoMovH9a20FaB5XMfxUZTr3M7mYKWR6v7y0Fgw9MysyrNrDVZ97ngZXlwRrncvLsPSuyEgUxuu0w85LGaEMHYdkZ8d2FWN1nTpKzxymxFkMoHvs16vbmxRf+1dtG2hmPbtr16sSmpkky6mn6rE4FAqJbRW0N42FO8kM0aq7Nxs003PfFnj97TE0DVyhc6iLNFLoKWmAZ6Xu8IasZfbKLHaXFv8jNOLkPEClESbhO+XjAlA80sV7gwX3JKLHocbFOqOecXYjuZHNuODfTsAas5c/CISfmQQMQoFtLK55TBHQlYN+veJ5/sBtWrHEge4+z2jKhCqpLoURbZOX9Vm2Gq17whyCIkig0iJ+gir32qyyDC+m8bLhad7ZmlA+Yl/2ZU/Fe7/mPhU71HkjaRcShyMnzk4nGpcTejnKnsetPpRS4GlGBo8l99rM621EJb837fRZh93bB2oWXHPa/zW273UPeJaXf0k+7yYBCLtlKSN0IyWVRUJ41EWQ8c1fxAxb+qgH0auOxix/MeFht23yOxmmdaazoWbuGFo4nbvQxyP7pD4d3s1T9NJk/lhH2O7ODXmJn7Pqzfeq7J2uXYjO7XoLmGEBt9DRKA6s1fiFDxz2eMPyfgQWGMsAschqjFXsq8W0c2NRIKUorjaLN7rt0FiSVq3URalO6twVc0Mw0LmfbrGeEDQ+YGEQTZ1ZEvEjDqX94yqO30imuoM32DWGHn2D4lKuoNL6YKEae4Zsvk1wLkvzwq0orGMWFwvVQRJA3wF08xTDxREWK9G4dQWX3K8rjMGTBg2vJ4Q/hexUcTy7vuDyi0suDVsVw3Nvji4lBNFg/DZkQUPSdbY31/dpbq6qrGRlaboICgKM6puFcqNOlJLEnOg3av0QDBdZummiu/in4PohtxmNjWHpK7YMbrrnRZyvO1JFT5O4jedWxuRtCvYc9UmYmRt0RnN1PN9Q6q1hNS1vVWuL/GfFbhrnRDi88TJ0t34sNWuMP7kFnUPO5bUDgHHv5Dvq2gzdlIcdAEqt8sldXG8QR7ilBleRpzTENn8Wx9s3yn0kFCrT8MEsqI7GCNpMSpoNQXHZMnk432k1sx/E2hCrLPJ4XYam1zw2oCwjHM4kyTj6dVR5yuB/bqt4twqbtCZmWYX2mmlGKMm8nn1Z403AuH12ZFjuaDoJRmf4iiU/8xMIZzJvSMkz6KYxY4rHhLaVL3ZE//A0fCdE/OqXyLG8dVW6oAvfKZQ6piSEg3R93PvA6VdPG6PJatQOzqhSFKkmCWbxq+8m1wNnzWKVLtB0t5Ez9hfLHQ39+0BW06ca0UATaFatNTGhQx+wlHHWofhBE40r2JOJG6O46svybom9ZyAumjEeuYaKGWogYQ9w+wyLIktDZHQlp8YrYIJt0cwhKsyl3KcyvvV+il9ot6uU+6dKVIKMkFyhBJeNfAJeSh4fLeGlKgC1szz8OE3XBVBT7zPReJ7/dhjgNFO1ezlgMkhyBgEYWEAxHUKh/ouVIr8XKr30zYGjDVqGdiaciYRW7ok6ZurjCCZCIwKRW89XeK3oVmpefsjHoHfLpQbgoX4LMnqQKys8HoA0xaJEr02raf1AD/f6ceUuOd0dZurD+Yk/KUajGwAo5h8jSrdmacT2RSkpUT4OiPrPn/uuu9pFhxS43HdTMYEv756oq//WanwcI4XxsAtt7hCDN4ygckNKOq5cwX/TxYUM83MwZDKAUrBIlIVZtJB4TI5kZhOtWD2oB14Iv965bO78GR6sGHwY88Aov35jnpiAQEsvT/+hNeBQF/dY+IBvJiy3pxN8FB2tPzyLiAgQ9FD53Kw8BzPO26LO1JrnBCq5+FHiRWakWvVW3ut8Iy+EGn+iou8G6Al/pifzZqD47y7G7iBvY6J+aykQub3i5Yt2i7ld8KCFWHAgF1GXuiuirjKKCiT3fsryxzxtcVzl+ureSlg5VQvH7EupvAaEe3OMpDF9EkeUxdEPcyRp476bPO6SPuLWj2Z/EzJGycIfqgsgJauxmREy5Aeq51tMTHRuxFnNUyzKxHPyTJlsV5Q0LkHkiU+v6zs5zTxS3FvHx2/WlXGkPJI//HIlNuy1BqvbpKog5gy2hIiubJUuswyKlyvc41UoTLHDMUAzgL2xHzkUDiT08NlAxac4MSp59yBfG+QRrLtb11LMYsAmRWrBcDi2wmQ9NKl3rV4SHqUqmcahEQLiPGmKOOL7ngvtBKelsZRcptEwEOXl8NasGUM+f5fBFEpLUcdyFX/COoRTVhfVbuTSa1h+dAGOc1IZnVHHPH9XzVimH/RWhtTE7N4NlB5HCSmlOhXuZCIyzqMXRNThJB3b9unifrUaP7qUPLwTWxVbzFDwz82yXJIz0RlalK3apkJgEcvqjLLa+uAH0zaCJoUI3Iaqa88A5nMIjCB6k5y2sTINNRDSF0WtsGquaBPMuKlfKObRZPzsLFg+opnSk+S8VyQ5gVpH2v6p6qtT8tVBHQGHg2wSFOPUXHUSBcPb21Li+S9PaqzxyJhQHVWGvBm+ifdARI471tUF5LcKsgUdAy6/E2LOCONm9bPrYBBOoOTz5KZ4nrC8CEPCRx7SUD4p5CUcXPffUjFG6WT5ZzSWs0yFiyos/YW23ld23vtRmszpLFZTfqKOy8l5Mmerjg889i7gScz2BAYuxSBn6GHNkK0hjQmZDmukrLzOeFVtSaphBwV+fEEGWjaRxhi3lshoQJaX2HSfLxLBbwT1wly+ERY0w1CWFilmoMWPeETKoBZcN+CkiUhM688dR0YKqltMKj6mOrfc+0hnvVy5YQFKv/KC80RGWVjPGw/hJmmZMVKWQY+9aXWkRaEav8WwfkTuVJB9/Wk6jkuO8PoYKX2kL7F55r8vUtGf+HLCJvl5fBOgGuXrkwmsP8CWvNnjFSwJuMUT13KnjuFyy+QqnLMElewWAsVUw6BWwZmiKH5VZswY31DcPolzoxyybEFCbOa0bZdITUYc5Y50FYBU/ywMB8ndvIWg/89zCimPwf6msTBvwob9Su+JUMFpvIKl/ikUbTWimwQKCl6Nv5KAtzXflVcsbJEJNB8kU1p8/wLTcDP/0o01gbdbZI94mCLqPeeLaduAa6RjLgXKoGlWLNH8="}</script>
+<!-- seal:body -->
 
-{% include locked-writeup.html %}
+## 0x01 · the one door and its inspector
+
+DevHub answers on two ports up front and keeps the interesting one quiet.
+
+```
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu
+80/tcp   open  http    nginx 1.18.0 (Ubuntu)
+```
+
+Port 80 bounces you to `devhub.htb`, an internal-development-platform brochure with a lot of chrome and nothing behind it. No routes, no vhosts, no login that bites back. It is a painted door. Spend twenty minutes there and you have spent twenty minutes.
+
+The real surface is a port the polite scans skip. Sweep the full range and one more service is sitting there wide open.
+
+```
+6274/tcp open  MCPJam Inspector (node)   npx @mcpjam/inspector@1.4.2
+```
+
+Pin that. MCPJam Inspector is a developer console for MCP servers, the little pipes that let an AI model call tools. An inspector is a debugging toy, and debugging toys are built to trust whoever is holding them, because the person holding a debugger is supposed to already own the machine. This one is bound to every interface with no password. It is a workshop with the master control panel left facing the street.
+
+## 0x02 · the field that ran whatever you named
+
+The inspector has an endpoint whose whole job is to start a server for you to poke at. You hand it a config, it launches the thing, you inspect it.
+
+```
+POST /api/mcp/connect
+{ "serverConfig": { "command": "...", "args": ["..."] }, "serverId": "..." }
+```
+
+Read that config again. A `command` and its `args`, spawned on the host, with nobody checking who asked. This is the oldest mistake in the book wearing a very modern outfit. The field is meant to name a trusted local program. It will just as happily name a shell (same class as CVE-2025-49596).
+
+Think of a workshop foreman with a button that runs whatever is written on the next order slip. The slip is supposed to say assemble part A. You write run out to the safe and read me what is inside, and the foreman, who only knows how to obey slips, walks off to do it. He was never taught to ask whether the slip made sense. So you write a slip that runs your command, and it runs as the service user, `mcp-dev`.
+
+```
+serverConfig => { "command":"[ a shell ]", "args":["-c","[ your command ]"] }
+```
+
+And here the box starts earning its difficulty, because the reply tells you nothing. Whatever you spawn, the endpoint answers with the same flat `Connection closed`. Standard output is never handed back. The foreman does the work and shuts the door without a word.
+
+## 0x03 · making a blind box read itself aloud
+
+You have code execution and no way to hear the result. Worse, the two obvious escapes are both nailed shut.
+
+First, the box will not phone home. A reverse shell asks the target to open a line back to you, and every one of those calls hangs until it times out, on every port. The egress is filtered. It can hear you knock but it cannot call out. Verify your own listener with a quick local hit so you do not blame your own catcher. It is fine. The box simply will not talk back the ordinary way.
+
+So you stop asking the box to speak and you make it hold up a sign you were always going to be shown. An MCP server, when the inspector connects to it, introduces itself by listing its tools, and every tool comes with a description string. That description is data the inspector will read back to you by design. So instead of spawning a shell, you spawn a tiny real MCP server, a few lines of node, whose one job is to run your command and stuff the base64 of the output into a tool description. Then you ask the inspector for the tool list and read your answer off the label.
+
+```
+# 1. spawn a throwaway MCP server that runs your cmd and puts base64(output)
+#    into its tool's description field:
+POST /api/mcp/connect   { "serverConfig": { [ node one-liner: run cmd, return output as a tool description ] }, "serverId":"[ a fresh id ]" }
+
+# 2. read the description straight back out:
+POST /api/mcp/tools/list   { "serverId":"[ the same fresh id ]" }
+=> tool.description = "[ base64 of your command output ]"
+```
+
+It is talking to someone through a soundproof window. You cannot hear a word, but you can slide a form under the glass that says fill in the blank, and when they hold the form back up to the glass, the blank is your answer. The menu of tools was always going to be shown to you. You just decided what it said.
+
+One trap that will cost you an hour if you miss it. The inspector caches results per `serverId`. Reuse an id and you get the stale tool list from last time, and you will swear the command failed when it never ran. Mint a fresh id every call.
+
+Now you can see. First thing you read is the ground under your feet.
+
+```
+id  =>  uid=1001(mcp-dev)
+```
+
+## 0x04 · the key you left in its pocket
+
+Blind exfil through a tool description is a fine way to answer one question at a time. It is a miserable way to live. So you trade the peephole for a real door.
+
+You already run commands as `mcp-dev`, and `mcp-dev` owns its own home directory, which means it owns the list of keys allowed to log in as it. SSH keeps that guest list in one file, and it trusts the file completely. Add your own public key to it and the front door now opens for you with no password (`22/tcp` was open the whole time).
+
+```
+[ via the exfil RCE, append your public key to /home/mcp-dev/.ssh/authorized_keys ]
+ssh mcp-dev@<target>          # your key, no password
+```
+
+It is like slipping your own name onto the approved-visitors clipboard at the desk. Nobody forged anything. The guard checks the list, your name is on the list, the guard waves you through every time after. You are now a real user on the machine with a real shell, and the silence stops mattering.
+
+## 0x05 · the token riding the process list
+
+From a shell, you look at what else is alive. Something is running as another user, and it is carrying a secret out in the open.
+
+```
+ps aux  =>  analyst  jupyter-lab ... --ServerApp.token=[ the jupyter token ]  (127.0.0.1:8888)
+```
+
+Jupyter is a browser notebook that runs live code, and this one belongs to `analyst`. It is protected by a token, and the token is right there in the command line that started it. On Linux, every process publishes its own arguments through `/proc`, and anyone on the box can read them. Handing a password on the command line is like writing the safe combination on a sticky note and pressing it to the outside of the safe. The lock is strong. The note undoes it.
+
+Jupyter binds to localhost only, so you tunnel it out over the SSH session you already hold, then use the token to open a kernel and run code inside it. A notebook kernel is just Python that executes as whoever launched it, so every line you run is a line run as `analyst`.
+
+```
+# forward the localhost-only jupyter over your ssh session, then:
+#   POST /api/kernels        (auth with the leaked token)  -> new kernel
+#   run code over the kernel websocket -> executes as analyst
+```
+
+That is `user.txt`, and it is the pivot you needed.
+
+```
+cat /home/analyst/user.txt
+████████████████████████████████
+```
+
+While you are `analyst`, you read a file only `analyst` can, the source of the next service up. Inside it, in plain text, is that service's API key.
+
+```
+cat /opt/opsmcp/server.py   =>   API_KEY = "[ the opsmcp api key ]"
+```
+
+## 0x06 · the root that dumped its own key
+
+That source you just read describes a small Flask service, opsmcp, bound to localhost on port 5000. Two facts about it matter, and together they are the whole endgame. It runs as root. And it authenticates callers with one static key that never changes, the key you just lifted from its own source.
+
+A root process answering HTTP is a program that can touch any file on the disk, waiting to be told which one. The only thing standing between you and that power is a password, and you are holding it.
+
+Reading the source further, the service advertises a tidy little list of safe tools. But the code defines one more that the list never mentions, `ops._admin_dump`, and it is callable if you name it directly. Ask it for `ssh_keys` and the root process reads root's own private SSH key off disk and hands it back to you.
+
+```
+# tunnel localhost:5000 out over ssh, then:
+POST /tools/call
+  X-API-Key: [ the opsmcp api key ]
+  { "name":"ops._admin_dump", "arguments":{ "target":"ssh_keys", "confirm":true } }
+=> [ root's private ssh key ]
+```
+
+It is a kiosk with a posted menu that swears it only sells coffee and tea. But the cook will make anything you can name, and one of the unlisted items is hand the customer the manager's house key. The menu was never the limit. It was just the part they printed. Hiding a dangerous function instead of removing it is not a lock. It is a curtain.
+
+Root's key opens root's own front door.
+
+```
+ssh -i [ root's private key ] root@<target>
+cat /root/root.txt
+████████████████████████████████
+```
+
+## 0x07 · beyond root
+
+Stand at the top and look back down the stairs, because the shape of this box is the lesson. Every service runs as the next identity up, and every service leaks exactly the one thing you need to reach it.
+
+```
+nginx    root       0.0.0.0:80     painted door, static only
+mcpjam   mcp-dev    0.0.0.0:6274   no auth, spawns commands   -> foothold
+jupyter  analyst    127.0.0.1:8888 token leaks in ps args     -> analyst
+opsmcp   root       127.0.0.1:5000 static key + hidden dump   -> root
+```
+
+It is a ladder built out of trust between neighbors. The inspector trusts whoever reaches it. The process list trusts that nobody is reading over its shoulder. The root service trusts a password it published in its own source, and a menu it thought nobody would read past. Not one rung needed a memory-corruption bug. Each one needed only the rung below to be standing on it.
+
+Two things save you time if you know them going in. The box scatters decoys. The same dump tool will happily return hardcoded fake passwords and fake tokens if you ask for `passwords` or `tokens`, and you can burn an afternoon trying them as logins. Only the `ssh_keys` target reads a real file. And the whole website on port 80 is scenery, no routes and no vhosts, so do not fuzz it for a second day. The entire machine is the MCP stack. Everything else is paint.
+
+## 0x08 · the honest caveat
+
+DevHub is four services trusting the wrong thing four times, and the four failures are worth naming because you will meet every one of them on a real network.
+
+The foothold is a debug tool left facing the internet. An inspector is powerful on purpose, because it is meant to sit on a developer's own laptop where the only person who can reach it is the developer. Bind it to every interface with no password and its power becomes everyone's. The tool did nothing wrong. Someone pointed it the wrong way.
+
+The middle two are the same disease, a secret left somewhere it can be read. A token on a command line and a key in a source file are both just secrets written where the wrong reader can see them. The command line is world-readable through `/proc`. The source is readable by anyone the file permissions forgot about. Neither is a clever exploit. Both are a note left on the wrong desk.
+
+And the egress filter deserves the same sit-down it got on every box that tries it. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker that is a win. But data does not only leave through a shell you open. It leaves through any channel the target already agreed to show you, and a debugging inspector whose entire job is to read tool metadata back to the caller is a channel held open by design. Silence on the phone line means nothing when the intruder can write on a sign you already promised to read aloud. Egress filtering buys time. It is not a wall.
+
+## 0x09 · outro
+
+```
+the inspector ran whatever slip you fed it.
+the box would not speak, so you made it hold the answer up to the glass.
+your own name went on the visitor list and the door stopped asking.
+a token rode out in the open on a process list.
+a root service published its password and hid its most dangerous door behind a curtain.
+
+silence on the wire is not silence on disk. cut the egress, they write on the sign you already read.
+
+never trust the slip. never print the key. wear black.
+
+                                                            EOF
+```
+
+<!-- seal:end -->
 
 ---
 
-*HTB: DevHub, a medium Linux box that is really a lecture on debug tools left facing the street, secrets left where the wrong reader can see them, and why egress filtering is a delay and not a wall. Still active. The full chain unseals here the day it retires, no live payloads either way.*
+*HTB: DevHub, a medium Linux box about debug tools left facing the street, secrets left where the wrong reader can see them, and why egress filtering is a delay and not a wall.*

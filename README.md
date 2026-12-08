@@ -50,3 +50,11 @@ img/               avatars, logos, screenshots
 ```bash
 bundle exec jekyll serve   # http://localhost:4000/
 ```
+
+## Write-up recovery
+
+The original plaintext for the July 2026 HTB posts is backed up in the **private** `iceberg-deep/blog-archive` repository under `source-writeups/`. An authorized maintainer can restore a post from that repository even if its encryption passphrase is lost. The private archive's `source-writeups/RECOVERY.md` has the release steps. Verify retirement before publishing a source file; active-machine solutions stay private.
+
+For future posts, `scripts/writeup-seal.js seal` requires `WRITEUP_BACKUP_DIR` to point to a clean checkout of that private archive. The script verifies the GitHub repository is private, commits and pushes the plaintext source, and only then encrypts the public copy. `WRITEUP_PASS` supplies the passphrase locally; never commit it or paste it into a command argument.
+
+Retirement does not decrypt a post by itself. A maintainer must verify the machine's status and publish the backed-up source, updating the post and `_data/writeups.yml` at the same time.

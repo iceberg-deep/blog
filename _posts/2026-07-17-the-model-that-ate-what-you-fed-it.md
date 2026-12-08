@@ -3,7 +3,7 @@ layout: post
 title: "The Model That Ate What You Fed It"
 subtitle: "HTB SmartHire, where an AI hiring platform hides a model server behind a second name, the model server still wears the login it shipped with, and the model itself is a recipe of actions you get to rewrite"
 date: 2026-07-17 12:00:00 +0000
-description: "HTB SmartHire walkthrough. A medium Linux box: a hidden MLflow server with default creds, a model pickle you overwrite for RCE, blind egress, and a .pth line root runs. Sealed while the box is live."
+description: "HTB SmartHire walkthrough. A medium Linux box: a hidden MLflow server with default creds, a model pickle you overwrite for RCE, blind egress, and a .pth line root runs."
 image: /assets/og/smarthire.png
 tags: [hackthebox, writeup]
 ---
@@ -28,12 +28,204 @@ SmartHire sells the dream of an AI that reads resumes so a human never has to, a
                                               . . .
 ```
 
-The full chain, from the second vhost to host root, is written up below in the usual detail. Because SmartHire is **still active on Hack The Box**, that write-up is sealed. It unseals the moment the box retires. If you already hold the passphrase, the gate is right here.
+SmartHire has retired. The full chain, from the second vhost to host root, follows below.
 
-<script type="application/json" id="lock-data">{"v":1,"iter":250000,"salt":"XJmxqb41HpfmbooATctEXQ==","iv":"aigFt01LaJwu1nf+","ct":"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"}</script>
+<!-- seal:body -->
 
-{% include locked-writeup.html %}
+## 0x01 · two doors and a model server
+
+SmartHire answers on two ports and points you at a name.
+
+```
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu
+80/tcp open  http    nginx 1.18.0 (Ubuntu)
+```
+
+Port 80 bounces you to `smarthire.htb`, a Flask site that calls itself SmartHIRE and sells the dream of an AI that reads resumes so a human never has to. You register, you land on a dashboard, and the app hands you a small ritual. You upload a CSV of hiring data, it trains a model for your company, and then `/predict` runs that model against whatever you ask. The front-end JavaScript talks in a very specific dialect while it does this. It names things `registered_model`, `version`, `creation_timestamp`. That is not generic web noise. That is the vocabulary of MLflow, and it means the site is a thin coat of paint over a machine-learning platform doing the real work behind it.
+
+A site that leaks the name of its backend is a site telling you where to look next. So you fuzz for virtual hosts, the trick where one IP quietly serves several sites and only hands you the right one if you ask for it by name.
+
+```
+ffuf -H "Host: FUZZ.smarthire.htb" -u http://<target> -w <subdomain wordlist>
+=> models.smarthire.htb   ->   401  WWW-Authenticate: Basic realm="mlflow"
+```
+
+There it is. The paint had a door behind it, and the door says mlflow right on the plate.
+
+## 0x02 · the lock that shipped with the combination printed on it
+
+`models.smarthire.htb` is the MLflow tracking server, version 2.14.1, the actual brain the front-end has been quietly using. It is guarded by MLflow's own basic auth, which sounds like a wall until you remember how that feature ships.
+
+MLflow's built-in auth is born with one account already in it. A username and a password baked into the install, meant to be changed on first login and, as always, not changed. You try the factory pair and the server opens.
+
+```
+GET /api/2.0/mlflow/experiments/search    (Basic [ the factory-default mlflow login ])   =>   200
+```
+
+Think of a gym locker that comes from the store preset to 0-0-0-0, with a card taped to the front telling you to please pick your own numbers. Everyone means to. Half the row never does. You do not pick the lock on those lockers. You just try the combination the manufacturer printed and walk in. The default is not a weak password. It is a published one.
+
+You are now talking to the tracking server as its administrator, which means you can list every experiment, every run, and every model it has ever stored.
+
+## 0x03 · the model that ate what you fed it
+
+Admin on the tracking server is not a shell. The shell comes from what these models are made of, and it is the oldest mistake in machine learning wearing a lab coat.
+
+Every registered model here is stored as a Python pickle. Your company's model lives at a run artifact, and its descriptor spells out exactly how it gets loaded.
+
+```
+source: mlflow-artifacts:/0/[ the run id ]/artifacts/model
+MLmodel  =>  flavor: python_function
+             python_model: python_model.pkl        (cloudpickle)
+             loader_module: mlflow.pyfunc.model
+```
+
+That last part is the whole box. A pickle is not a data file you read. It is a set of instructions for rebuilding a Python object, and rebuilding it means running the steps the file describes. When MLflow loads this model, it unpickles `python_model.pkl`, and unpickling is not reading. It is doing.
+
+Picture a recipe card that, instead of listing ingredients, lists actions for the kitchen to perform. A normal card says two eggs, one cup flour. This card says whatever is written in the action boxes, and the cook does not read the boxes aloud, the cook carries them out. Hand the kitchen a card that says crack two eggs and it cooks. Hand it a card whose action box says unlock the back door and it unlocks the back door. The pickle is a recipe of actions, and load-time is the cook reading it with a knife already in hand.
+
+So you do not need to break the model. You need to replace it. And MLflow, running with `--serve-artifacts`, exposes an artifact proxy API that lets you write straight into the store. You forge a pickle whose rebuild instruction is a single command execution, and you `PUT` it over the real one.
+
+```
+# the malicious pickle's rebuild step is [ a call that hands one shell command to the OS ]
+PUT /api/2.0/mlflow-artifacts/artifacts/0/[ the run id ]/artifacts/model/python_model.pkl   =>   200
+```
+
+The exhibit has been swapped while the guard was away. Now you ring the bell on the front-end and ask it to fetch the model.
+
+```
+POST /predict     (as your registered app user)
+# -> the main app calls mlflow.pyfunc.load_model -> downloads your pickle -> unpickles -> your command runs
+```
+
+And here is the first tell that it worked, delivered as an error the app could not help but blurt out. Your rebuild step runs a command, that command returns a plain integer to the operating system, and MLflow then tries to treat that integer as the loaded model. It reaches for a method the number does not have and falls over.
+
+```
+=> 'int' object has no attribute 'load_context'
+```
+
+That stack trace is a confession. The only way MLflow ends up holding an integer where a model should be is if your code ran first and handed it one. The crash is the receipt.
+
+## 0x04 · the box that would not phone home
+
+You have code execution and almost nothing to show for it, because the box will not talk back the way you want it to.
+
+The obvious move fails first. A reverse shell asks the target to call you, and every one of those calls hangs until it times out, on every port you try. The box has had its outbound line cut. Its firewall drops egress, so it can hear you knock but it cannot dial out. Before you blame your own setup, this is the machine, not you. It simply will not phone home.
+
+So how do you even confirm the command ran, when the only sign is a crash that could have a dozen causes? You stop asking it to speak and you time it instead. You send a model whose command is to hold still for six seconds, and you watch your own request.
+
+```
+# the pickle's command is [ sleep for 6 seconds ]
+POST /predict   ->   request returns in ~16s instead of the usual ~10s
+```
+
+It is knocking on a soundproof door. You cannot hear anyone inside say yes, but if you knock and then count six full seconds before the latch turns, someone in there heard you and did exactly what you asked. The pause is the proof, and the extra six seconds are the pause.
+
+Now the real problem. You can run commands but you cannot read their output, and the box will not send it to you. So you make it write the answer somewhere you are already allowed to look. The box already runs one service that holds files and hands them back on request. The MLflow artifact store, the very thing you just wrote your pickle into. So you have your command pipe its output into the artifact store through the box's own localhost, and then you read it back with the same artifact API you used to plant the pickle.
+
+```
+# via the RCE, push command output into the artifact store over localhost:
+[ run: send the output of your command into an artifact PUT on 127.0.0.1 ]
+
+# then read it back from your own machine, using the admin login from 0x02:
+GET /api/2.0/mlflow-artifacts/artifacts/0/[ the run id ]/artifacts/[ your dropped file ]
+```
+
+The silence never mattered once you stopped asking the box to speak and started having it leave notes in a room you already had a key to. What comes back tells you who you are.
+
+```
+uid=1000(svcweb) gid=1000(svcweb) groups=1000(svcweb),1001(mlflowweb),1002(devs)
+host smarthire   home /home/svcweb   cwd /var/www/smarthire.htb
+```
+
+You are `svcweb`, and worth noting for later, you are in the `devs` group.
+
+## 0x05 · a key left in your own pocket
+
+An in-band shell that speaks through timing and file drops is a miserable way to work. You want a real one, and the box left you the means.
+
+Port 22 is open inbound. Egress is dead, but ingress is fine, and SSH does not need the box to call you. It just needs the box to trust a key you already hold. So through the same RCE you append your own public key to `svcweb`'s list of trusted keys, and then you knock on the front door like an invited guest.
+
+```
+# via the RCE, add your public key to svcweb's authorized_keys
+[ run: append your ssh public key to /home/svcweb/.ssh/authorized_keys ]
+
+ssh -i [ your key ] svcweb@<target>
+cat ~/user.txt
+████████████████████████████████
+```
+
+You wrote the lock and the key in the same motion. The box could not call out, but it never had to. You brought the phone line with you.
+
+## 0x06 · the line that ran itself
+
+You are a real user now. The way up is a chore someone left root permission to run.
+
+```
+sudo -l   =>   (root) NOPASSWD: /usr/bin/python3.10 /opt/tools/mlflow_ctl/mlflowctl.py *
+```
+
+You may run one specific admin script as root without a password, and the wildcard at the end lets you pass it any arguments. That script is owned by root and you cannot edit it, so the trick is not in the script's arguments. It is in what the script does the moment it starts. At the top of the file, before it does anything you asked, it walks a plugins folder and registers every directory inside it.
+
+```python
+for path in PLUGINS_DIR.iterdir():
+    if path.is_dir():
+        site.addsitedir(str(path))     # runs at import, for plugins/core and plugins/dev
+```
+
+`site.addsitedir` looks harmless. It is the Python function that tells the interpreter about a folder of libraries. But it carries a decades-old quirk that almost nobody remembers. When it scans a folder, it reads any `.pth` file it finds, and for most lines a `.pth` file is just a path to add. But any line that begins with the word `import` does not get added. It gets executed, on the spot, as Python code.
+
+That is the whole lever. A `.pth` file is supposed to be a list of folders, a boring index card that says also look in here. But the format has a secret rule that any line starting with import is run instead of read. It is a to-do list where most items are locations, except any line you begin with the magic word gets done rather than filed. And you only need one folder in that list to be a folder you can write to.
+
+You check, and `plugins/dev` is owned by `root:devs` and group-writable. You are in `devs`, from that groups line back in 0x04. So you drop a `.pth` file into it whose one line begins with import, and it holds an instruction to hand you a root-owned shell.
+
+```
+# write a .pth into the group-writable plugins/dev folder;
+# its single line begins with `import` so python runs it as root at script start:
+echo '[ import line that makes root drop a setuid copy of a shell ]' > /opt/tools/mlflow_ctl/plugins/dev/zz_pwn.pth
+
+# now run the root script you are allowed to run; it registers the folder and runs your line:
+sudo /usr/bin/python3.10 /opt/tools/mlflow_ctl/mlflowctl.py status
+```
+
+The script never meant to run your code. It just meant to load its plugins. But loading a plugin folder and running an attacker's line are the same motion once a `.pth` file is involved, and root did the running for you. Cash it.
+
+```
+[ run: the root-owned shell copy you just planted, asked for a root prompt ]
+cat /root/root.txt
+████████████████████████████████
+```
+
+Worth knowing so you do not chase a ghost. MLflow itself runs inside a Docker container on this host, but the Flask app, the sudo tooling, and this entire escalation live on the host itself. The root you just took is host root, not a container's.
+
+## 0x07 · the honest caveat
+
+SmartHire is four small acts of misplaced trust dressed up as an AI product, and not one of them is memory corruption.
+
+The default login and the pickle are the same disease at two depths. Both are somebody trusting a thing to be inert that was never inert. A shipped-default credential is a lock whose combination is printed in the manual, and leaving it in place is not a weak choice, it is no choice at all. And a model artifact is not data. The whole point of pickle is that it rebuilds objects by running instructions, so any API that can overwrite a pickle can write code that the next load will run. An ML platform that trains your model server-side still deserializes that model on load. If a stranger can reach the store, the store is a shell.
+
+The egress filter is the part worth sitting with, because it is a real defense and it still lost. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker it wins. But data does not only leave through a shell. It leaves through any door the box already holds open, and this box held its own artifact store open by design, then let you both write to it and read from it. Silence on the phone line means nothing when the intruder can scribble in a room you have already agreed to let them into. Egress filtering buys time. It is not a wall.
+
+And the last one, the `.pth` line that runs as root, is the quiet organizational failure that owns more real networks than any exploit. A convenience script left runnable as root, plus a plugin folder left writable by a group, plus a file format with a forty-year-old habit of running lines that start with import. None of those is a CVE. Each one alone is a shrug. Stacked, they are a crown. All it took was three separate people each deciding their own piece was fine.
+
+## 0x08 · outro
+
+```
+the model server wore the front-end as a mask, and named itself out loud.
+the lock still held the combination it shipped with.
+the model was a recipe of actions, so you rewrote the recipe.
+the box cut its own phone line, so you made it leave notes in a room you held a key to.
+a plugin folder read a line that began with import, and root ran it.
+
+silence on the wire is not silence on disk. cut the egress, they write to the store.
+
+never ship the default. never unpickle a stranger. never run the label. wear black.
+
+                                                            EOF
+```
+
+<!-- seal:end -->
 
 ---
 
-*HTB: SmartHire, a medium Linux box that is really a lecture on shipped defaults, why a model artifact is executable code, and the difference between silence on the wire and silence on disk. Still active. The full chain unseals here the day it retires, no live payloads either way.*
+*HTB: SmartHire, a medium Linux box about shipped defaults, why a model artifact is executable code, and the difference between silence on the wire and silence on disk.*
