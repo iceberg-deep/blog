@@ -1,6 +1,7 @@
 {%- comment -%}
-  Privacy-friendly analytics (GoatCounter). Dashboard-only — no cookies,
-  no personal data. Inert until site.goatcounter is set in _config.yml.
+  GoatCounter is independent from the optional private visitor monitor below.
+  Both honor the same self-exclusion flag. The visitor monitor is inert until
+  its protected admin, collector, and privacy notice are ready.
 
   Self-exclusion: the footer "exclude this device" link, or visiting any page
   with the #gc-toggle hash (bookmarkable), sets the localStorage key
@@ -52,6 +53,32 @@
       if (d && d.count != null) { v.textContent = d.count + (d.count === '1' ? ' view' : ' views'); }
     }).catch(function(){});
   }
+})();
+</script>
+{%- endif -%}
+{%- if site.visitor_monitor_enabled -%}
+<script>
+(function(){
+  try {
+    if (localStorage.getItem('skipgc') === 't') return;
+    var referrer = document.referrer ? new URL(document.referrer) : null;
+    var payload = {
+      path: location.pathname,
+      referrer: referrer ? referrer.origin + referrer.pathname : null,
+      language: navigator.language || null,
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+      viewportWidth: window.innerWidth,
+      viewportHeight: window.innerHeight
+    };
+    fetch('https://events.iceberg-deep.io/visit', {
+      method: 'POST',
+      mode: 'cors',
+      credentials: 'omit',
+      keepalive: true,
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    }).catch(function(){});
+  } catch(e) {}
 })();
 </script>
 {%- endif -%}

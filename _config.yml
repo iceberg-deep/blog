@@ -3,6 +3,7 @@ description: Security research, tools, and field notes by Iceberg-Deep
 author: Iceberg-Deep
 default_image: /assets/og/default.png
 goatcounter: "iceberg-deep"   # privacy-friendly analytics at iceberg-deep.goatcounter.com
+visitor_monitor_enabled: false # enable after the private admin and collector are deployed
 baseurl: ""
 url: "https://iceberg-deep.io"
 future: true   # publish posts even if their date is ahead of build time
