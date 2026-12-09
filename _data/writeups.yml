@@ -12,6 +12,14 @@
 #   - RELEASE when the box retires: move the page into _posts/ dated retire+7,
 #     then delete the  hidden: true  line (or set hidden: false) and push.
 
+- box: Bedside
+  difficulty: Medium
+  url: /2026/12/09/the-pdf-that-issued-orders.html
+  date: 2026-12-09
+  tags: "pdfminer · esm.sh · monai"
+  chain: "recon upload-path-disclosure pdfminer-deserialization container-rce loopback-dev-server encoded-traversal ssh-key-read developer-pivot sudo-trainer monai-checkpoint root"
+  blurb: "A crafted PDF makes the document parser run code, a hidden dev server reads a host key, and a shared model checkpoint turns the trainer's root privileges into a shell."
+
 - box: Silentium
   difficulty: Easy
   url: /2026/07/18/the-box-that-refused-to-answer.html
