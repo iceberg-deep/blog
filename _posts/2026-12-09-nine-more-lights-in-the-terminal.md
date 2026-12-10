@@ -51,3 +51,7 @@ That puts the public ledger at eighteen accepted active challenges across this p
 ## An echo in the dark
 
 **Echoes in Orbit** made the old ground station listen as carefully as it spoke. The reply carried more than a polite acknowledgment, and the second command needed the right rhythm. The full exchange stays in a private walkthrough while the challenge is active. Twenty-three flags now sit in the Iceberg challenge ledger.
+
+## A word in the warehouse
+
+**Forklifts R Us** looked like a small management console bolted to a warehouse floor. Diagnostics opened a deeper conversation with the machine, and one word in its vocabulary mattered more than the whole menu. The working transcript stays in a private draft while the challenge is active. Twenty-four flags in the ledger now. The forklift is parked, but the terminal light is still on.
