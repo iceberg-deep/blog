@@ -39,3 +39,7 @@ That puts the public ledger at eighteen accepted active challenges across this p
 ## A licence in the branches
 
 **Treecrypt** added a Reversing flag to the ledger. Its licence validator had a neat little labyrinth inside, and the answer came from reading the map with a terminal open beside it. The full path and decrypted text stay in the private writeup until retirement. Twenty active challenge flags now sit in the Iceberg ledger.
+
+## A signal without static
+
+**No Errors** joined the Satellite row. We sent a carefully built frame into the black and got a clean answer back. The full frame and flag stay in the private notebook while the challenge is active. Twenty-one flags across the Iceberg challenge ledger now, and the radio is still warm.
