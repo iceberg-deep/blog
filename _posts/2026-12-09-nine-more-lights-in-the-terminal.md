@@ -35,3 +35,7 @@ That puts the public ledger at eighteen accepted active challenges across this p
 ## One more from the game floor
 
 **CubeMadness1** took us out of the hardware room and into GamePwn. The small game had a larger story inside its files, and HTB accepted the answer. Its full walkthrough now waits in the private notebook with the other active challenges. Nineteen flags are on the board across these two field notes. The screen is still lit.
+
+## A licence in the branches
+
+**Treecrypt** added a Reversing flag to the ledger. Its licence validator had a neat little labyrinth inside, and the answer came from reading the map with a terminal open beside it. The full path and decrypted text stay in the private writeup until retirement. Twenty active challenge flags now sit in the Iceberg ledger.
