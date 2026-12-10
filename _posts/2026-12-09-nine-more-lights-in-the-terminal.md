@@ -43,3 +43,7 @@ That puts the public ledger at eighteen accepted active challenges across this p
 ## A signal without static
 
 **No Errors** joined the Satellite row. We sent a carefully built frame into the black and got a clean answer back. The full frame and flag stay in the private notebook while the challenge is active. Twenty-one flags across the Iceberg challenge ledger now, and the radio is still warm.
+
+## The dish at first light
+
+**Antenna Pointing** made us follow another bird across the sky. The station wanted a minute of directions; the answer arrived only when the timing held steady. Its complete working notes wait in a separate private draft. Twenty-two active challenge flags are now recorded in the Iceberg ledger.
