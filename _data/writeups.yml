@@ -12,6 +12,14 @@
 #   - RELEASE when the box retires: move the page into _posts/ dated retire+7,
 #     then delete the  hidden: true  line (or set hidden: false) and push.
 
+- box: Cap
+  difficulty: Easy
+  url: /2026/12/09/the-packet-that-confessed.html
+  date: 2026-12-09
+  tags: "idor · pcap · cap_setuid"
+  chain: "web-idor pcap-disclosure ftp-credential-leak ssh-password-reuse python-cap-setuid root"
+  blurb: "A numbered capture gives away an FTP password that also opens SSH. A Python interpreter with cap_setuid finishes the climb."
+
 - box: Bedside
   difficulty: Medium
   url: /2026/12/09/the-pdf-that-issued-orders.html
