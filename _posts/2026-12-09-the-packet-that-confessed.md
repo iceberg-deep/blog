@@ -3,6 +3,7 @@ layout: post
 title: "The Packet That Confessed"
 subtitle: "HTB Cap, where a numbered capture gives away a password and Python wears root's badge"
 date: 2026-12-09 19:30:00 -0800
+permalink: /2026/12/09/the-packet-that-confessed.html
 description: "HTB Cap walkthrough. An exposed packet capture reveals an FTP password reused for SSH, then a Python capability opens the root account."
 image: /assets/og/the-packet-that-confessed.png
 tags: [hackthebox, writeup]
