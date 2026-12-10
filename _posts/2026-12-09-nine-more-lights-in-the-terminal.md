@@ -47,3 +47,7 @@ That puts the public ledger at eighteen accepted active challenges across this p
 ## The dish at first light
 
 **Antenna Pointing** made us follow another bird across the sky. The station wanted a minute of directions; the answer arrived only when the timing held steady. Its complete working notes wait in a separate private draft. Twenty-two active challenge flags are now recorded in the Iceberg ledger.
+
+## An echo in the dark
+
+**Echoes in Orbit** made the old ground station listen as carefully as it spoke. The reply carried more than a polite acknowledgment, and the second command needed the right rhythm. The full exchange stays in a private walkthrough while the challenge is active. Twenty-three flags now sit in the Iceberg challenge ledger.
