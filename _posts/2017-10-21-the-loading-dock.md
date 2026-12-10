@@ -112,3 +112,5 @@ separate write from run. install your updates. wear black.
 ---
 
 *HTB: Devel, an easy Windows box from the platform's first year. The cleanest possible lesson in why an upload directory must never be an execution directory, with a free reminder to patch.*
+
+*Different IIS research: [NemesIIS (CVE-2026-142748)](/2026/12/09/the-filename-that-became-a-program.html) has a separate [server check and callback PoC](https://github.com/iceberg-deep/nemesiis-callback-poc). Devel's Windows 7 FTP-to-webroot path is unrelated to that CVE.*

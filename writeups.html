@@ -7,6 +7,13 @@ description: "Hack The Box write-ups — the full archive, newest first. Search 
 
 <div class="sec-head" style="margin-top:34px;margin-bottom:18px"><h2><span class="hash">#</span> Write-ups</h2><div class="line"></div></div>
 
+<div class="wu-research-link">
+  <strong>Security research outside the HTB archive:</strong>
+  <a href="/2026/12/09/the-filename-that-became-a-program.html">NemesIIS (CVE-2026-142748)</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://github.com/iceberg-deep/nemesiis-callback-poc">server check and callback PoC</a>
+</div>
+
 <div class="wu-search">
   <span class="wu-prompt">$ grep</span>
   <input id="wuq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search write-ups by box or technique" placeholder="search by box or technique — ssrf, rce, bof, lfi, kerberos, sqli, Active…">
@@ -22,6 +29,8 @@ description: "Hack The Box write-ups — the full archive, newest first. Search 
 <div id="wunone" class="wu-none" hidden>nothing matches <b></b>. try a technique like <code>rce</code>, <code>lfi</code>, <code>kerberos</code>, <code>bof</code>, or a box name.</div>
 
 <style>
+.wu-research-link{margin:0 0 22px;padding:12px 14px;border:1px solid var(--border);border-radius:11px;background:var(--panel);color:var(--muted);font-size:14px;line-height:1.6}
+.wu-research-link strong{color:var(--text)} .wu-research-link a{color:var(--accent)}
 .wu-search{display:flex;align-items:center;gap:10px;margin:0 0 22px;background:var(--panel);
   border:1px solid var(--border);border-radius:11px;padding:11px 14px;transition:border-color .15s,box-shadow .15s}
 .wu-search:focus-within{border-color:var(--border-hi);box-shadow:0 0 0 1px var(--border-hi)}

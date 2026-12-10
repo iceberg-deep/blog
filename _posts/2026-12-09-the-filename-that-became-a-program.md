@@ -10,7 +10,9 @@ tags: [security-research, cve, iis, aspnet, open-source]
 
 Somewhere inside a Windows web server, a request arrived looking like a filename. The server took that name, wrote it into a program, and asked a compiler to make the program real. The name contained a closing quote. After the quote came instructions. The compiler did exactly what compilers do.
 
-That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution flaw in classic ASP.NET on .NET Framework. [Searchlight Cyber and OpenAI reported it to Microsoft on December 2, 2026](https://www.slcyber.io/research/nemesiis); Microsoft shipped the fix on December 8. I did not discover this bug. [Adam Kues's technical writeup](https://www.slcyber.io/research/nemesiis-writeup) and [VulnCheck's root cause analysis](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis) did the heavy lifting. My contribution here is a small, open-source callback probe built to ask one authorized server one question and wait for its answer.
+That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution flaw in classic ASP.NET on .NET Framework. [Searchlight Cyber and OpenAI reported it to Microsoft on December 2, 2026](https://www.slcyber.io/research/nemesiis); Microsoft shipped the fix on December 8. I did not discover this bug. [Adam Kues's technical writeup](https://www.slcyber.io/research/nemesiis-writeup) and [VulnCheck's root cause analysis](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis) did the heavy lifting. My contribution here is a small, open-source tool for server owners and authorized testers.
+
+**Tool:** [NemesIIS server check and callback PoC](https://github.com/iceberg-deep/nemesiis-callback-poc) — a read-only Windows patch check plus an optional one-request execution proof.
 
 ```
         N E M E S I I S
@@ -42,7 +44,9 @@ The full, default-site chain is especially ugly because it does not need an appl
 
 ## 0x02 · a callback instead of a shell
 
-For a proof, I wanted the target to say one thing: **you are vulnerable**. The [open-source callback PoC](https://github.com/iceberg-deep/nemesiis-callback-poc) sends one crafted GET to a target with a known VB-compiled `.aspx` page. Its injected VB creates a `Net.WebClient` and requests a random nonce path on a listener you control. The listener accepts only that exact path, records the source address, and replies with the phrase. It executes no OS command, reads no local file, and leaves no page behind.
+For server owners, the first check is local. Run [`check_host.ps1`](https://github.com/iceberg-deep/nemesiis-callback-poc/blob/main/check_host.ps1) on the Windows server to read its installed .NET Framework release and `System.Web.dll` file versions. It compares them with published fixed builds, makes no network request, and says when a build needs manual review. A file-version check is patch evidence; a restart and the running application still matter.
+
+For an execution proof, I wanted the target to say one thing: **you are vulnerable**. The [callback probe](https://github.com/iceberg-deep/nemesiis-callback-poc/blob/main/probe.py) sends one crafted GET to a target with a known VB-compiled `.aspx` page. Its injected VB creates a `Net.WebClient` and requests a random nonce path on a listener you control. The listener accepts only that exact path, records the source address, and replies with the phrase. It executes no OS command, reads no local file, and leaves no page behind.
 
 ```text
 python3 probe.py --target http://iis-lab.example \
@@ -54,7 +58,7 @@ VULNERABLE: matching callback from <target address>
 
 That callback is a real execution signal. A banner that says “Microsoft-IIS” is only a product hint. A 500 error is only an error. A matching nonce arriving from the server means the VB statement ran in its worker process. The listener must be reachable from the target, so a missing callback means **inconclusive**, not patched. A firewall, wrong page language, URL normalization, or lack of egress can all hide a vulnerable system from this narrow check.
 
-The public probe deliberately uses the **known-page variant** described by [VulnCheck](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis). It does not implement the WinSxS and cookieless path needed for a default-site check. I tested its payload construction and callback listener locally; I have not validated this code against a vulnerable Windows lab. The repository says so in its README. A line of output should never claim more than the test actually proved.
+The public remote probe deliberately uses the **known-page variant** described by [VulnCheck](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis). It does not implement the WinSxS and cookieless path needed for a default-site check. I tested its payload construction and callback listener locally; I have not validated that probe against a vulnerable Windows lab. The local patch checker was exercised on a Windows host, but still needs validation on each supported server build. The repository says so in its README. A line of output should never claim more than the test actually proved.
 
 ## 0x03 · Devel is another ghost
 
