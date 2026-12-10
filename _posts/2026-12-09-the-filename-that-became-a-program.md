@@ -58,7 +58,7 @@ The public probe deliberately uses the **known-page variant** described by [Vuln
 
 ## 0x03 · Devel is another ghost
 
-On the same night I rooted Hack The Box's Devel through anonymous FTP pointing into the IIS web root, followed by an old Windows 7 kernel bug. Devel runs IIS 7.5. That box is an excellent lesson about upload directories and execution directories sharing a floorboard; it is **not** a NemesIIS target. The two paths both end in code running under IIS, but their entry points and affected systems are different. The [Devel writeup](https://github.com/iceberg-deep/blog/blob/main/_posts/2017-10-21-the-loading-dock.md) follows that separate chain.
+On the same night I rooted Hack The Box's Devel through anonymous FTP pointing into the IIS web root, followed by an old Windows 7 kernel bug. Devel runs IIS 7.5. That box is an excellent lesson about upload directories and execution directories sharing a floorboard; it is **not** a NemesIIS target. The two paths both end in code running under IIS, but their entry points and affected systems are different. The [Devel writeup](https://github.com/iceberg-deep/blog/blob/master/_posts/2017-10-21-the-loading-dock.md) follows that separate chain.
 
 ## 0x04 · close the door
 
