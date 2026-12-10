@@ -2,7 +2,7 @@
 layout: post
 title: "The Filename That Became a Program"
 subtitle: "NemesIIS, CVE-2026-142748, and the web server that compiled an address into code"
-date: 2026-12-09 17:00:00 -0800
+date: 2026-12-09 23:00:00 +0000
 description: "A source-level tour of NemesIIS and an open-source, one-request callback probe for authorized IIS research. The filename escaped its quotes; the compiler did the rest."
 image: /assets/og/default.png
 tags: [security-research, cve, iis, aspnet, open-source]
