@@ -26,4 +26,8 @@ The shorter stories are paired in the private writeup queue: the two OSINT chall
 
 All sixteen challenges are still active. Their methods and flags stay out of the public blog until Hack The Box retires them. The notes above are proof of progress, not a shortcut through someone else's live board. When retirement comes, each full piece will move from the private notebook to this site.
 
-The terminal is still open. Omniscient is still out there in the dark.
+## Two more signals from the hardware bench
+
+The ledger grew again before the terminal cooled. **The Needle** joined the Hardware row after a firmware image and a live device login gave up their answer. **Debugging Interface** followed when a captured serial line finally spoke in readable bytes. Each needs a seperate full writeup: one is a firmware story, the other is a timing story. Both are active, so their working notes remain private.
+
+That puts the public ledger at eighteen accepted active challenges across this post and [the first seven](/2026/12/09/seven-lights-on-the-board.html). The terminal is still open. Omniscient is still out there in the dark.
