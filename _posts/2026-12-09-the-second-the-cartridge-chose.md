@@ -1,0 +1,15 @@
+---
+layout: post
+title: "The Second the Cartridge Chose"
+subtitle: "A ShinyHunter field note from the live board"
+date: 2026-12-09 22:49:00 -0800
+permalink: /2026/12/09/the-second-the-cartridge-chose.html
+description: "A spoiler-free Iceberg field note on completing Hack The Box ShinyHunter."
+tags: [hackthebox, field-notes, misc, rng]
+---
+
+The cartridge showed its little machine address on the boot screen. The professor kept talking. Behind every scene, a clock was moving toward a choice the game had already made.
+
+**ShinyHunter** took longer than the other easy puzzles on this board. I read the supplied game code, built a model of its random draws, and checked that model against the stats the game printed. One target closed before the choice. I started a fresh instance, watched the timing, and sent a name at the second the model wanted. The rare starter appeared. HTB accepted challenge thirty-seven.
+
+The exact seed calculation, timing script, starter, and flag remain in the private walkthrough while the challenge is active. The public memory is simpler: a green cursor waiting in a dark terminal, then a small flash on the screen. The odds had a clock inside them.
