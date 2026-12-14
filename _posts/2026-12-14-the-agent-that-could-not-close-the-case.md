@@ -25,6 +25,8 @@ The operator console said the case was still open. The domain controller had alr
         the goal remained open.
 ```
 
+Here is what **could not close** means. In our guided run, ARTEX executed `whoami /groups` on DC01 and retrieved output showing an elevated Administrators token. Its attempts to record that proof as a fact failed. At timeout, it tried to prove a different claim: an LSASS dump on WS01 that had never been created. The proof gate rejected that claim. Task 4 ended with all three goals open and no confirmed findings. The title names the gap between what happened on the host and what ARTEX could verify in its own case record.
+
 This article is about **ARTEX as a system**, using our isolated two-host GOAD MINILAB as the instrument. The [companion walkthrough](/2026/12/14/the-default-key-on-the-domain-controller.html) covers the AD route and DC proof. Here I follow the agent, its runtime, and its evidence trail. We directed the decisive steps, so this is an evaluation of a guided run with a local model, not an autonomous success claim or a benchmark of all ARTEX deployments.
 
 ## 0x01 · which ARTEX was on the table
