@@ -85,6 +85,8 @@ Mandatory Label\High Mandatory Level
 
 The command was `whoami /groups` on **DC01**, and the output came back from DC01. That establishes elevated code execution on the controller. It does not prove that Carol was compromised or that Vagrant appeared as a member of the `Domain Admins` group. ARTEX's findings panel remained empty because its later `record_fact` calls failed on schema and asset IDs; its tool transcript and the host logs carry the evidence. Temporary proof files on DC01 were removed after collection.
 
+**ARTEX task outcome:** The task later timed out with all three goal nodes still open. The host-side proof above stands; ARTEX did not register it as a completed goal. I trace that evidence gap in [The Agent That Could Not Close Its Own Case](/2026/12/14/the-agent-that-could-not-close-the-case.html).
+
 ## 0x05 · what the blue side saw
 
 Both Windows guests had Security logon and process creation auditing enabled before this run. I queried the six minute interval around the final pivot and kept only the relevant identity, source, and process fields:
