@@ -4,13 +4,13 @@ title: "The Orange Wire // The Honey Pot Papers"
 subtitle: "Cloudflare and the anatomy of a surveillance chokepoint"
 date: 2026-12-15 07:00:00 -0800
 author: Iceberg
-excerpt: "Cloudflare received 76 court orders for real-time metadata in 2025. Every one came with a gag order. A line on a 2006 message board sent me looking for what went back up the wire."
-description: "Cloudflare received 76 orders for real-time metadata in 2025. A spam trap, an NSA journal and two Michigan research teams leave a trail of who got what."
+excerpt: "Cloudflare received 76 court orders for real-time metadata in 2025, including extensions. All 76 carried gag orders. A line on a 2006 message board sent me looking for what went back up the wire."
+description: "Cloudflare received 76 orders for real-time metadata in 2025, including extensions. What do a spam trap and an NSA journal tell us about who got what?"
 image: /assets/og/orange-wire-honey-pot-papers.png
 tags: [research, privacy, surveillance, cloudflare]
 ---
 
-In 2025, Cloudflare received **76 court orders for real-time metadata**. Every one came with a gag order. Turn one page in [the same report](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) and the Title III wiretap count is **zero**.
+In 2025, Cloudflare received **76 court orders for real-time metadata**, including extensions of earlier orders. Every one came with a gag order. Turn one page in [the same report](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) and the Title III wiretap count is **zero**.
 
 <pre aria-label="Fictional dial-up bulletin board welcome screen"><code>CONNECT 14400
 
@@ -48,7 +48,7 @@ The word that kept me up was *forward-looking*.
 
 You can spend all night arguing with a sysop about what he did with last Tuesday’s caller log. The order on page nine can get there **before the caller does**.
 
-There’s a footnote. Those 76 orders include extensions covering the same domains. How many separate investigations were there? How many callers had their numbers taken down?
+The footnote on page nine says the extensions covered the same domains as the original orders. How many separate investigations were there? How many callers had their numbers taken down?
 
 The table runs out of columns.
 
