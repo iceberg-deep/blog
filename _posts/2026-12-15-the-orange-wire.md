@@ -86,6 +86,20 @@ I wanted to know how a company got into a position to take down so many numbers 
 </nav>
 </details>
 
+<h3 id="timeline">The dates on the wire</h3>
+
+| When | What the records show |
+|---|---|
+| [October 2006](#honey-pot-papers) | Project Honey Pot catches the spam that Xu and Hero later map in an NSA journal. |
+| [March 2009](#money) | Work begins on Cloudflare. The founders announce financing in November. |
+| [April 2012](#handoff) | Graham-Cumming explains how eight years of bot history helped build ScrapeShield. |
+| [2013–2016](#orders) | The FBI withdraws a demand for customer information. The gag lasts over three more years. |
+| [March 2016](#directory-assistance) | A dispute over Tor puts Cloudflare’s treatment of visitors under scrutiny. |
+| [May 2016](#second-michigan-team) | A team including Michigan researchers samples live connections at Cloudflare. |
+| [July 2018](#michigan-receipt) | A second study examines customers’ country rules. |
+| [2025](#order-counts) | Cloudflare receives 76 orders for real-time metadata, including extensions. |
+| [December 2026](#02--the-size-of-the-wire) | W3Techs measures how many sites use Cloudflare’s reverse proxy. |
+
 <h2 id="spam-trap">01 / THE DEAD LETTER OFFICE</h2>
 
 Picture a telephone with an unlisted number in a locked room. You give the number to exactly one person. Six months later a stranger calls to sell you a time-share in Boca Raton.
@@ -149,36 +163,9 @@ What the authors *did* leave us was a set of three numbers. You can look up ever
 
 <h2 id="money">03 / FOLLOW THE MONEY</h2>
 
-The easiest way to lose a million and a half dollars in Washington is to open the wrong tab.
+I took the three grant numbers on page 34 to the federal books. Every one led to the **Regents of the University of Michigan**. The Navy and the National Science Foundation obligated **$2,748,684** across three research projects.
 
-I started with the grants on page 34. All three led to the Regents of the University of Michigan.
-
-| Sponsor and award | Research | Obligated |
-|---|---|---:|
-| [Navy 1065](https://api.usaspending.gov/api/v2/awards/ASST_NON_N000140811065_097/) | Discovering network structure | $140,000 |
-| [NSF 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) | Detecting anomalies across space and time | $683,154 |
-| [NSF 0325571](https://api.nsf.gov/services/v1/awards/0325571.json) | Monitoring interconnected networks | $1,925,530 |
-| **Total** | **Three whole projects** | **$2,748,684** |
-
-[Item 38 on Hero’s grant list](https://web.eecs.umich.edu/~hero/cv_current.pdf#page=66) supplies the full Navy number, `N00014-08-1-1065`, and identifies the Office of Naval Research. The [NSF entry for 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) has an especially nice detail. Search the field called `publicationResearch` for *spammers*. There’s the paper again, down to the volume of the NSA magazine.
-
-The third grant nearly got me. [USAspending](https://api.usaspending.gov/api/v2/awards/ASST_NON_0325571_049/) shows $434,626. The [NSF record](https://api.nsf.gov/services/v1/awards/0325571.json) shows $1,925,530. Here’s what the foundation put on the books each fiscal year.
-
-```text
-  CCR-0325571        USD
-  ----------------------
-  FY03           278,336
-  FY04           394,845
-  FY05           402,801
-  FY06           414,922
-  FY07           434,626
-               ---------
-               1,925,530
-```
-
-The smaller number matches the last year to the dollar. The previous four entries explain the entire $1,490,904 difference. I used the foundation’s total once. I still don’t know why the federal views differ.
-
-That $2.75 million covers the full research projects. There’s no line in these records for what this paper cost, what a copy of the spam was worth, or a payment to Cloudflare. An empty subaward list can’t settle those questions either. Both NSF awards predate the [first-tier reporting condition for new grants that took effect in October 2010](https://nsf-gov-resources.nsf.gov/pubs/gc1/oct10.pdf?VersionId=zm.RQNOfL_ICkWJZBSTinXadYzlgalhI#page=16).
+Did any of that money pay for the spam? The records don’t price the file or even break out the cost of the paper. I found no payment to Cloudflare in those awards. I’ve put the [grant records and the $1.49 million discrepancy](#grant-notes) in the file drawer.
 
 ### Two Michigans
 
@@ -188,11 +175,9 @@ Different customer. Different job. Nothing in that notice connects the registry 
 
 ### The other set of books
 
-On [November 12, 2009](https://blog.cloudflare.com/taking-cloudflare-to-the-next-level/), Cloudflare co-founder Michelle Zatlyn announced a financing round from Venrock and UV Partners, later called Pelion. Then she told the Project Honey Pot volunteers to watch for their beta invitations.
+Work on Cloudflare began in March 2009. On [November 12, 2009](https://blog.cloudflare.com/taking-cloudflare-to-the-next-level/), Cloudflare co-founder Michelle Zatlyn announced a financing round from Venrock and UV Partners, later called Pelion. Then she told the Project Honey Pot volunteers to watch for their beta invitations.
 
-A [Delaware court opinion, pages 13–14](https://www.courts.delaware.gov/opinions/download.aspx?id=402230#page=14), puts that round at $2.05 million, nearly half from Pelion. It dates the next round, about $20 million led by New Enterprise Associates, to 2010. [Cloudflare announced it in July 2011](https://www.cloudflare.com/en-gb/press/press-releases/2011/cloudflare-raises-usd20-million-to-bring-performance-and-security-to-every/). Prince [explained why the announcement waited](https://blog.cloudflare.com/growing-cloudflare/).
-
-That’s about **$22.05 million in early venture financing**. I found no evidence in those records of an intelligence agency directing the investment or purchasing access to traffic.
+A [Delaware court opinion, pages 13–14](https://www.courts.delaware.gov/opinions/download.aspx?id=402230#page=14) puts that round at $2.05 million, nearly half from Pelion. The next round brought in about $20 million, led by New Enterprise Associates. That puts early venture financing at **about $22.05 million**. I found no evidence in those records of an intelligence agency directing the investment or purchasing access to traffic. [See the financing dates and filings.](#financing-notes)
 
 But I kept thinking about the fellow on the message board. The one who said you could pay for a feed with software.
 
@@ -374,7 +359,9 @@ The gag survived the demand by more than three years.
 
 Here’s the [December 2016 FBI notice](https://www.eff.org/files/2017/01/09/16-16082_dkt_66.pdf#page=3) allowing disclosure of specified facts. One wrinkle in the [case history][11] is worth leaving in the file. The [Ninth Circuit’s amended opinion, pages 19 and 22–23](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/11/16-16067.pdf#page=19), places two litigated Cloudflare letters in 2012. I couldn’t reconcile the dates. February 2013 is Cloudflare’s date for service of the numbered letter.
 
-### The columns in the book
+<h3 id="order-counts">The columns in the book</h3>
+
+<span class="wire-anchor" id="the-columns-in-the-book"></span>
 
 That FBI letter and the orders we met on page nine came out of different legal processes. Here’s how [Cloudflare kept the books in 2025][12].
 
@@ -393,11 +380,15 @@ That FBI letter and the orders we met on page nine came out of different legal p
 | National security demands received, NSL/FISA combined | 0–249 | 0–249 |
 | National security demands answered, NSL/FISA combined | 0–249 | 0–249 |
 
-That’s 690 criminal subpoenas and 116 in the general criminal court order category. The 76 pen register and trap and trace orders are counted separately. For those orders, *some data produced* ran at 88% and 96% in the two halves. You can’t tell which fields went out in any particular case.
+Read down the pen register rows. Every order carried a gag. Cloudflare produced some data for 88% of the orders in the first half and 96% in the second. The report gives a visitor’s IP address as an example. It doesn’t say which fields went out in any particular case.
 
 [18 USC § 3127](https://www.law.cornell.edu/uscode/text/18/3127) excludes communications content from the pen register and trap and trace definitions. Under [§ 3123](https://www.law.cornell.edu/uscode/text/18/3123), an order can run for up to sixty days. A court can grant extensions of up to sixty days each.
 
-Now go back to that footnote about extensions.
+Suppose a judge signs an order in May and extends it in July for the same site. That puts one order in each half of the book. You could add them up and get two orders. You’d still have one site. You wouldn’t know how many people called.
+
+Cloudflare says the 2025 count includes extensions on the same domains. [Page nine](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) lists 45 domains in the first half and 107 in the second. We can’t tell how many appear in both halves. The same problem applies to the 43 and 92 accounts.
+
+So how fast is the order count growing?
 
 | Year | Orders received |
 |---|---:|
@@ -406,32 +397,38 @@ Now go back to that footnote about extensions.
 | [2024](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2BmbjEkYKHyCBKwipz2Hjf/bed72e2328f2967941a17d773005a2d6/H2_2024_LegalRequestsforInformationTransparencyReport_AQFinal.pdf#page=8) | 22 |
 | [2025](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) | 76 |
 
-Start in 2024 and the count more than triples. Back up two years and the increase is about 27%. Neither comparison separates new cases from extensions. If I could put one more column on page nine, I’d take **first orders, extensions excluded**.
+The count more than tripled from 2024 to 2025. Start in 2022 and the rise is about 27%. To see how often surveillance **began**, I’d ask Cloudflare to split first orders from extensions. To measure its reach, I’d want separate annual counts of distinct domains and accounts, with repeats removed. Even then I’d be counting switchboards. I still wouldn’t know how many callers had their numbers taken down.
 
 <span class="wire-anchor" id="static-on-the-line"></span>
 
-The last two rows of the larger table are where a lot of good detective work goes to die. Pick a number between zero and 249. It fits. So does every other number in the band. Cloudflare combines National Security Letters and FISA orders and describes a six-month reporting delay. I’ve used the range printed in the table on page 11. The paragraph above it gives the upper end as 250.
+The national security rows have a different problem. Cloudflare combines National Security Letters and FISA orders, delays reporting by six months and publishes a range. On [page 11](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=11) the table says **0–249** for each half. The paragraph above it says 250 at the upper end. I’ve used the table.
+
+Zero fits that range. So does 249. Identical ranges for demands received and answered can hide different counts. We can’t calculate a response rate or tell how many demands came through either process.
 
 <h2 id="return">0A / THE HONEY POT PAPERS // THE RETURN PATH</h2>
 
 <span class="wire-anchor" id="return-path"></span>
 <span class="wire-anchor" id="09--evidence-ledger"></span>
 
-There’s one little mercy in that table on page nine. Somebody went to the trouble of printing two separate columns. *Orders received.* *Percentage that produced some data.*
+The 2025 report tells us how often Cloudflare handed something over. It leaves us guessing what was in the envelope. For Michigan, I wanted to see inside the envelope.
 
-Try finding that second column in a research agreement.
+Remember Xu and Hero? Their map started with spam caught in 2006. A decade later, a different Michigan team got close enough to hear a caller say hello.
 
-I pulled the Michigan papers back up. This time I started at the back, down where the authors thank the people who gave them things.
+<h3 id="second-michigan-team">May 2016 / The calls</h3>
 
-<h3 id="michigan-receipt">A receipt on page ten</h3>
+Cloudflare’s Nick Sullivan and Michigan’s J. Alex Halderman were among the authors of a [2017 paper on HTTPS interception](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=1).
 
-Open [*403 Forbidden*, page ten](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=10). The authors were studying what happens when you try to read a website from the wrong country. Six sections in, they let us in through the side door.
+From May 13 through 20, 2016, the team [took a random sample of 0.5% of the TLS connections](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=6) on Cloudflare’s front end. One in two hundred. They recorded the opening handshake and the User-Agent string that identifies the browser. They wanted to know when the two introductions disagreed. A machine in the middle can give itself away by saying hello in the wrong accent.
+
+Those were observations of real connections. The paper doesn’t tell me whether anyone shipped the raw records to Ann Arbor or worked on them inside Cloudflare.
+
+<h3 id="michigan-receipt">July 2018 / The rules</h3>
+
+Two years later, Sullivan and Halderman turned up together again. This time the question was what happened when you tried to read a website from the wrong country. On [page ten of *403 Forbidden*](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=10), the authors explain how they checked their work.
 
 > Cloudflare provided us with data that confirmed our measurements and gave further insight into the practice of geoblocking.
 
-Then they do us the uncommon courtesy of saying what was in the box.
-
-Cloudflare supplied a July 2018 snapshot of **all the active country rules its customers had set**. Here’s what the researchers say came with each rule.
+What did Cloudflare hand over? A July 2018 snapshot of **all the active country rules its customers had set**. Five fields per rule.
 
 <pre aria-label="Five fields described in the July 2018 snapshot of country rules"><code>   ACTION        block, allow or challenge
    COUNTRY       which country
@@ -449,19 +446,7 @@ That’s the beauty of getting a look at the sysop’s list of forbidden area co
 
 The authors published aggregate results. [Page one](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=1) lists six researchers at Michigan, one at Penn and Nick Sullivan at Cloudflare. The paper establishes that Cloudflare furnished the team with the rules. It leaves open where the original data sat and which of those eight people could see individual records.
 
-Now check the names in the margin.
-
-**No Xu. No Hero.**
-
-<h3 id="second-michigan-team">The other Michigan connection</h3>
-
-Two names *do* turn up together again. Sullivan and Michigan’s J. Alex Halderman had already signed a [2017 paper on HTTPS interception](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=1). That one gets a hell of a lot closer to the caller.
-
-From May 13 through 20, 2016, the team [took a random sample of 0.5% of the TLS connections](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=6) on Cloudflare’s front end. One in two hundred. They recorded the opening handshake and the User-Agent string that identifies the browser. They wanted to know when the two introductions disagreed. A machine in the middle can give itself away by saying hello in the wrong accent.
-
-Those were observations of real connections. The paper doesn’t tell me whether anyone shipped the raw records to Ann Arbor or worked on them inside Cloudflare.
-
-I ran the grant numbers again. [NSF 1409505](https://api.nsf.gov/services/v1/awards/1409505.json) and [NSF 1518888](https://api.nsf.gov/services/v1/awards/1518888.json) list **both** papers. Together the awards put $1,197,701 on the books for two Michigan projects. A [third award](https://api.nsf.gov/services/v1/awards/1755841.json) lists the geoblocking paper. I found no price for a file in any of them.
+I checked the names and the [grant numbers](#later-grants) against the spam study.
 
 Put your finger on the [2017 credits](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=13), slide it over to [2018](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=12) and the connection holds. Slide it back to [page 34 of the NSA magazine](https://web.eecs.umich.edu/~hero/Preprints/XuTNW10.pdf#page=9) and every author and every grant number changes.
 
@@ -499,7 +484,44 @@ Six files come with this issue. The figures come from public records. No interce
 - [**The Orange Wire · Order book, 2013–2025**](/assets/data/orange-wire-orders.csv) — the received counts, with a page reference for every period. I used the [2023 historical table](https://assets.ctfassets.net/slt3lc6tev37/6g60HDCGGkpcsUyLYlLt72/53bbd3da918b5fdbba3a731e50672e14/2H_2023_Transparency_report.pdf#page=19) through 2023. The [original H2 2020 edition](https://www.cloudflare.com/resources/assets/slt3lc6tev37/7yVWG0hLy1d9627Ia6PoeJ/fb348cc38d32b88df51f72f4e100f5e6/Transparency-Report-H2-2020.pdf#page=12) says three for that half. [Later tables](https://assets.ctfassets.net/slt3lc6tev37/1gCW0y2wGFvYdSMXG4cRPK/02ee106a98df06ca686912663b8448ca/Transparency-Report-2H-2021.pdf#page=15) say four. I used four and couldn’t establish why the count changed.
 - [**Original measurements and calculations**](/assets/data/orange-wire-telemetry.csv) — 43 rows of survey results, routing figures, operator disclosures and arithmetic. The [proxy share][3] rose from 81.6% on December 1, 2025 to 86.8% one year later. The file’s 5.5-point increase runs another fourteen days through December 15.
 
-One last accounting note. The indexed [November 2009 Form D](https://www.sec.gov/Archives/edgar/data/1477333/000147733309000001/primary_doc.xml) lists a $2.05 million offering, zero in the amount-sold field and two investors already in. I couldn’t reconcile those fields. I used the court’s account of the capital raised and the company’s announcement for the investors’ names.
+<h3 id="grant-notes">03 / The $1,490,904 difference</h3>
+
+| Sponsor and award | Research | Obligated |
+|---|---|---:|
+| [Navy 1065](https://api.usaspending.gov/api/v2/awards/ASST_NON_N000140811065_097/) | Discovering network structure | $140,000 |
+| [NSF 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) | Detecting anomalies across space and time | $683,154 |
+| [NSF 0325571](https://api.nsf.gov/services/v1/awards/0325571.json) | Monitoring interconnected networks | $1,925,530 |
+| **Total** | **Three whole projects** | **$2,748,684** |
+
+[Item 38 on Hero’s grant list](https://web.eecs.umich.edu/~hero/cv_current.pdf#page=66) supplies the full Navy number, `N00014-08-1-1065`, and identifies the Office of Naval Research. The [NSF entry for 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) has an especially nice detail. Search the field called `publicationResearch` for *spammers*. There’s the paper again, down to the volume of the NSA magazine.
+
+The third grant nearly got me. [USAspending](https://api.usaspending.gov/api/v2/awards/ASST_NON_0325571_049/) shows $434,626. The [NSF record](https://api.nsf.gov/services/v1/awards/0325571.json) shows $1,925,530. Here’s what the foundation put on the books each fiscal year.
+
+```text
+  CCR-0325571        USD
+  ----------------------
+  FY03           278,336
+  FY04           394,845
+  FY05           402,801
+  FY06           414,922
+  FY07           434,626
+               ---------
+               1,925,530
+```
+
+The smaller number matches the last year to the dollar. The previous four entries explain the entire $1,490,904 difference. I used the foundation’s total once. I still don’t know why the federal views differ.
+
+That $2.75 million covers the full research projects. There’s no line in these records for what this paper cost, what a copy of the spam was worth, or a payment to Cloudflare. An empty subaward list can’t settle those questions either. Both NSF awards predate the [first-tier reporting condition for new grants that took effect in October 2010](https://nsf-gov-resources.nsf.gov/pubs/gc1/oct10.pdf?VersionId=zm.RQNOfL_ICkWJZBSTinXadYzlgalhI#page=16).
+
+<h3 id="financing-notes">03 / The financing dates</h3>
+
+The indexed [November 2009 Form D](https://www.sec.gov/Archives/edgar/data/1477333/000147733309000001/primary_doc.xml) lists a $2.05 million offering, zero in the amount-sold field and two investors already in. I couldn’t reconcile those fields. I used the court’s account of the capital raised and the company’s announcement for the investors’ names.
+
+The Delaware opinion dates the second round to 2010. [Cloudflare announced it in July 2011](https://www.cloudflare.com/en-gb/press/press-releases/2011/cloudflare-raises-usd20-million-to-bring-performance-and-security-to-every/). Prince [explained why the announcement waited](https://blog.cloudflare.com/growing-cloudflare/).
+
+<h3 id="later-grants">0A / The two later studies</h3>
+
+[NSF 1409505](https://api.nsf.gov/services/v1/awards/1409505.json) and [NSF 1518888](https://api.nsf.gov/services/v1/awards/1518888.json) list both the 2017 interception paper and the 2018 geoblocking paper. Together the awards put $1,197,701 on the books for two Michigan projects. A [third award](https://api.nsf.gov/services/v1/awards/1755841.json) lists the geoblocking paper. I found no price for a file in any of them.
 
 <h2 id="last-call">0C / LAST CALL</h2>
 
