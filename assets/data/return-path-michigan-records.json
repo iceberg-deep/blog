@@ -1,0 +1,74 @@
+{
+  "title": "The Return Path — Michigan research cross-check",
+  "retrieved": "2026-12-15",
+  "notes": [
+    "Only selected fields from the three awards acknowledged in McDonald et al. (2018), p. 12. The publication lists connect projects to papers. They do not allocate costs to data transfers or to a particular author.",
+    "Publication entries are reproduced as indexed, including author omissions or punctuation errors. The papers themselves control authorship and affiliation. Hashes refer to original downloads, not these extracts."
+  ],
+  "papers": [
+    {
+      "title": "The Security Impact of HTTPS Interception",
+      "url": "https://files.research.cloudflare.com/publication/Durumeric2017.pdf",
+      "pdf_pages": "1, 6, 13",
+      "download_sha256": "68804AE754F3358BB84B4B0551B7304BD2492DAE2FC883246E35A5E4779C3C1A"
+    },
+    {
+      "title": "403 Forbidden: A Global View of CDN Geoblocking",
+      "url": "https://files.research.cloudflare.com/publication/McDonald2018.pdf",
+      "pdf_pages": "1, 10, 12",
+      "download_sha256": "1C6A3429C08CCE0F1583DE48910C47EA56285D9BDB75FD0766660C21C7FE6B01"
+    }
+  ],
+  "awards": [
+    {
+      "url": "https://api.nsf.gov/services/v1/awards/1409505.json",
+      "download_sha256": "CB63200382B5CE4706100BE3F75FAFFB2907E37ED6ADC30D219818E30546FE3F",
+      "selected_fields": {
+        "id": "1409505",
+        "piFirstName": "J Alex",
+        "piLastName": "Halderman",
+        "awardeeName": "Regents of the University of Michigan - Ann Arbor",
+        "startDate": "10/01/2014",
+        "expDate": "09/30/2018",
+        "fundsObligatedAmt": "399787",
+        "publicationResearch_matches": [
+          "Proc. 18th ACM Internet Measurement Conference (IMC ?18)~2018~Allison McDonald, Matthew Bernhard, Benjamin VanderSloot, Will Scott, J. Alex Halderman, and Roya Ensafi~403 Forbidden: A Global View of CDN Geoblocking~2019-03-04 09:50:30.663",
+          "Proc. 24th Network and Distributed Systems Symposium (NDSS ?17)~2017~Zakir Durumeric, Zane Ma, Drew Springall, Richard Barnes, Nick Sullivan, Elie Bursztein, Michael Bailey, J. Alex Halderman, and Vern Paxson~The Security Impact of HTTPS Interception~2018-04-03 14:01:35.206"
+        ]
+      }
+    },
+    {
+      "url": "https://api.nsf.gov/services/v1/awards/1518888.json",
+      "download_sha256": "7F48E5A26EAA89D7A0A900EDDB71A8A39880774251A328A77C33346AB8DD21DE",
+      "selected_fields": {
+        "id": "1518888",
+        "piFirstName": "J Alex",
+        "piLastName": "Halderman",
+        "awardeeName": "Regents of the University of Michigan - Ann Arbor",
+        "startDate": "09/01/2015",
+        "expDate": "08/31/2023",
+        "fundsObligatedAmt": "797914",
+        "publicationResearch_matches": [
+          "ACM IMC~2018~Allison McDonald, Matthew Bernhard, Benjamin VanderSloot, Will Scott, J. Alex Halderman, and Roya Ensafi~403 Forbidden: A Global View of Geoblocking~2019-07-22 11:37:50.653",
+          "24th Network and Distributed Systems Symposium (NDSS)~2017~Zakir Durumeric, Zane Ma, Drew Springall, Richard Barnes, Nick Sullivan, Elie Bursztein, Michael Bailey, J. Alex Halderman, and Vern Paxson~The Security Impact of HTTPS Interception~2017-08-15 18:28:29.436"
+        ]
+      }
+    },
+    {
+      "url": "https://api.nsf.gov/services/v1/awards/1755841.json",
+      "download_sha256": "CB1B982C3130C716E9CE73DBFEAD745BD14F61AC058153F4EA208104EF88B53D",
+      "selected_fields": {
+        "id": "1755841",
+        "piFirstName": "Roya",
+        "piLastName": "Ensafi",
+        "awardeeName": "Regents of the University of Michigan - Ann Arbor",
+        "startDate": "02/01/2018",
+        "expDate": "01/31/2020",
+        "fundsObligatedAmt": "175000",
+        "publicationResearch_matches": [
+          "Proceedings of the ACM SIGCOMM Internet Measurement Conference~2018~McDonald, Allison and Bernhard, Matthew and Valenta, Luke and VanderSloot, Benjamin and Scott, Will and Sullivan, Nick and Halderman, J Alex and Ensafi, Roya~403 Forbidden: A Global View of Geoblocking~10094508~10094508~OSTI~2019-05-18 09:38:49.276"
+        ]
+      }
+    }
+  ]
+}

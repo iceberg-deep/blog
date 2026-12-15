@@ -4,8 +4,8 @@ title: "The Orange Wire // The Honey Pot Papers"
 subtitle: "Cloudflare and the anatomy of a surveillance chokepoint"
 date: 2026-12-15 07:00:00 -0800
 author: Iceberg
-excerpt: "Cloudflare received 76 court orders for real-time metadata in 2025. Every one came with a gag order. The trail back to a spam trap starts on page nine."
-description: "Cloudflare received 76 court orders for real-time metadata in 2025. Trace a volunteer spam trap into an NSA journal and Cloudflare’s commercial network."
+excerpt: "Cloudflare received 76 court orders for real-time metadata in 2025. Every one came with a gag order. A line on a 2006 message board sent me looking for what went back up the wire."
+description: "Cloudflare received 76 orders for real-time metadata in 2025. A spam trap, an NSA journal and two Michigan research teams leave a trail of who got what."
 image: /assets/og/orange-wire-honey-pot-papers.png
 tags: [research, privacy, surveillance, cloudflare]
 ---
@@ -80,7 +80,7 @@ I wanted to know how a company got into a position to take down so many numbers 
 <a href="#confessional"><b>07</b>The confessional</a>
 <a href="#government"><b>08</b>Who gets a copy?</a>
 <a href="#orders"><b>09</b>The gag that outlived the letter</a>
-<a href="#return"><b>0A</b>The return path</a>
+<a href="#return"><b>0A</b>The Honey Pot Papers // The Return Path</a>
 <a href="#records"><b>0B</b>Download the records</a>
 <a href="#last-call"><b>0C</b>Last call</a>
 </nav>
@@ -102,11 +102,13 @@ A reader kept after him. On August 4, Prince came back with the part of the answ
 
 > There are some IP reputation services that get our data in exchange for data they share back with us.
 
-[Read the rest of his reply.](https://www.projecthoneypot.org/board/read.php?f=8&i=81&t=81) A law firm got a feed to pursue spammers. Other parties traded software or services for data. Researchers got collections of spam to study. Prince recalled making roughly 100,000 messages available at a conference. He said the project wasn’t charging for access at the time.
+[Read the rest of his reply.](https://www.projecthoneypot.org/board/read.php?f=8&i=81&t=81) The Internet Law Group got a feed to pursue spammers. Other parties traded software or services for data. Researchers got collections of spam to study. Prince recalled making roughly 100,000 messages available at a conference. He said the project wasn’t charging for access at the time.
 
 You could go through the books looking for a check made out to Unspam and miss the entire transaction.
 
-The project distinguishes between [a live feed and an archive](https://www.projecthoneypot.org/services_overview.php). Keep that distinction in mind. The next stop is a magazine I never expected to pick up for an article about junk mail.
+Prince left the reputation outfits unnamed. Cloudflare was still years away. When it came along and got the benefit of the old traps, **what went back up the wire?**
+
+I started with the [difference between a live feed and an archive](https://www.projecthoneypot.org/services_overview.php). One keeps coming in after you go to bed. The other can sit on a disk for twenty years and still tell you something about a particular week in October.
 
 <h2 id="honey-pot-papers">02 / THE HONEY POT PAPERS</h2>
 
@@ -140,6 +142,8 @@ That graph has an alibi. The traffic in it predates Cloudflare by more than two 
       vol.18 no.3</code></pre>
 
 The [journal’s masthead](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/the-next-wave/TNW-18-3.pdf#page=2) explains that the authors speak for themselves. The acknowledgments tell us who supplied data to the university. They don’t tell us that the university forwarded the underlying mail to the NSA. For that I’d want the submission inventory or a delivery receipt.
+
+Keep **Xu** and **Hero** in the margin. Eight years after this issue went to press, another paper out of Michigan thanked Cloudflare for supplying data. We’ll need those two names.
 
 What the authors *did* leave us was a set of three numbers. You can look up every one.
 
@@ -208,13 +212,21 @@ On April 11, 2012, Graham-Cumming explained how a new product called ScrapeShiel
 
 Count backward from 2012.
 
-In [2016](https://blog.cloudflare.com/the-trouble-with-tor/), Cloudflare used Project Honey Pot reputation information again, this time in a public analysis of Tor. [The Tor Project disputed the conclusions](https://blog.torproject.org/trouble-cloudflare/). The argument is worth reading for a reason we’ll get back to. How much can you tell about a caller when a whole town shares the phone?
+<h3 id="directory-assistance">Directory assistance</h3>
+
+On [March 30, 2016](https://blog.cloudflare.com/the-trouble-with-tor/), Cloudflare published a graph showing how many Tor exit addresses Project Honey Pot had listed for comment spam. [The Tor Project disputed Cloudflare’s analysis](https://blog.torproject.org/trouble-cloudflare/). How much can you tell about a caller when a whole town shares the phone?
+
+I was interested in the call to directory assistance.
+
+Cloudflare linked the program it said it used to make the graph. I read it. To ask about an address, the program puts that address in the question. Whoever answers can learn which number you’re curious about.
+
+There’s a catch. You could have made that graph with the Belfry unplugged. The list of Tor exits was public. You didn’t need the name of a single caller or a record of which board he dialed. And [Project Honey Pot describes a way to keep the directory locally](https://www.projecthoneypot.org/httpbl.php). A cached answer can also save a trip. I found no log of which questions, if any, reached Unspam.
 
 Graham-Cumming went on to become Cloudflare’s CTO and [moved to its board in 2025](https://blog.cloudflare.com/three-chapters-at-cloudflare-programmer-to-cto-to-board-of-directors/). Cloudflare’s [2019 IPO filing](https://www.sec.gov/Archives/edgar/data/1477333/000119312519222176/d735023ds1.htm) and [2026 proxy statement](https://www.sec.gov/Archives/edgar/data/1477333/000119312526263809/d160227ddef14a.htm) both identify Prince as chair of Unspam Technologies.
 
 **That’s the handoff I could document.** Volunteers became early users. A collaborator became a senior executive. Intelligence gathered by the project informed a commercial product.
 
-I couldn’t find the terms of the exchange. I don’t know whether Cloudflare paid for a feed, used a historical copy, performed ordinary lookups, or did different things at different times. More to the point, I could find no document giving the old recipients of the spam feed a right to the new company’s traffic.
+The graph tells us how Cloudflare checked a list for one study. I couldn’t find the terms under which it used the project’s intelligence in its day-to-day business. Did any of the old recipients get a right to the new company’s traffic?
 
 To see why that missing clause matters, look at what changed at the other end of the line.
 
@@ -273,6 +285,18 @@ And there’s that shared telephone. An IP address might belong to a household, 
 Back in 1994, if the Belfry wanted a second line, the sysop had to explain the bill to somebody at the kitchen table.
 
 Cloudflare will let him put a whole network in front of his archive for free. The company explains the bargain in its [2025 annual report][24]. Free sites bring scale, introduce developers to the platform and get the name in front of prospective customers and employees. The [financial results][21] show $2.168 billion in revenue that year, up 29.8%.
+
+<h3 id="hosting-partner">The bill for a call that never rang</h3>
+
+Suppose you rent the sysop his machine. You’d like a count of all the requests Cloudflare answered before they got to you. Your own log is about the worst place on earth to look.
+
+One of the names on [Project Honey Pot’s sponsor list](https://www.projecthoneypot.org/sponsors.php) is **1&1 Internet**. On January 6, 2014, [Cloudflare announced a hosting partnership with 1&1](https://blog.cloudflare.com/welcome-1-1-internet-cloudflares-newest-optimized-partner/). [The next day 1&1 described the service](https://www.united-internet.de/investor-relations/publikationen/meldungen/meldungen-detail/news/11-web-hosting-takes-security-and-performance-to-a-new-level/).
+
+In [July 2015](https://blog.cloudflare.com/introducing-partner-analytics/), Cloudflare published a chart for a real hosting partner. **234.8 terabytes** of bandwidth saved in thirty days. It had been sending hosts periodic summaries of bandwidth saved, threats blocked and domains protected. Now each host could see running totals across its own customers.
+
+I went looking for the name at the top of that chart.
+
+The example leaves it off. I couldn’t put that chart in 1&1’s hands or tie the reports to sponsorship of the spam traps. But there’s your answer to how a host can count calls that never rang. The phone company sends a statement.
 
 <h3 id="02--the-size-of-the-wire">The size of the wire</h3>
 
@@ -388,9 +412,68 @@ Start in 2024 and the count more than triples. Back up two years and the increas
 
 The last two rows of the larger table are where a lot of good detective work goes to die. Pick a number between zero and 249. It fits. So does every other number in the band. Cloudflare combines National Security Letters and FISA orders and describes a six-month reporting delay. I’ve used the range printed in the table on page 11. The paragraph above it gives the upper end as 250.
 
-<h2 id="return">0A / THE RETURN PATH</h2>
+<h2 id="return">0A / THE HONEY POT PAPERS // THE RETURN PATH</h2>
 
+<span class="wire-anchor" id="return-path"></span>
 <span class="wire-anchor" id="09--evidence-ledger"></span>
+
+There’s one little mercy in that table on page nine. Somebody went to the trouble of printing two separate columns. *Orders received.* *Percentage that produced some data.*
+
+Try finding that second column in a research agreement.
+
+I pulled the Michigan papers back up. This time I started at the back, down where the authors thank the people who gave them things.
+
+<h3 id="michigan-receipt">A receipt on page ten</h3>
+
+Open [*403 Forbidden*, page ten](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=10). The authors were studying what happens when you try to read a website from the wrong country. Six sections in, they let us in through the side door.
+
+> Cloudflare provided us with data that confirmed our measurements and gave further insight into the practice of geoblocking.
+
+Then they do us the uncommon courtesy of saying what was in the box.
+
+Cloudflare supplied a July 2018 snapshot of **all the active country rules its customers had set**. Here’s what the researchers say came with each rule.
+
+<pre aria-label="Five fields described in the July 2018 snapshot of country rules"><code>   ACTION        block, allow or challenge
+   COUNTRY       which country
+   ZONES         how many zones affected
+   PLAN          customer service tier
+   DATE          when the rule took effect</code></pre>
+
+Now look down the page at **North Korea**.
+
+The researchers had no machine there on their measurement network. They couldn’t call out from North Korea to see who’d hang up on them. Yet there it is in Table 9, third on the list of countries Cloudflare customers blocked most often. First among enterprise customers.
+
+They got an answer about a call they couldn’t make.
+
+That’s the beauty of getting a look at the sysop’s list of forbidden area codes. It tells you who would have trouble getting in. It can’t tell you who tried.
+
+The authors published aggregate results. [Page one](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=1) lists six researchers at Michigan, one at Penn and Nick Sullivan at Cloudflare. The paper establishes that Cloudflare furnished the team with the rules. It leaves open where the original data sat and which of those eight people could see individual records.
+
+Now check the names in the margin.
+
+**No Xu. No Hero.**
+
+<h3 id="second-michigan-team">The other Michigan connection</h3>
+
+Two names *do* turn up together again. Sullivan and Michigan’s J. Alex Halderman had already signed a [2017 paper on HTTPS interception](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=1). That one gets a hell of a lot closer to the caller.
+
+From May 13 through 20, 2016, the team [took a random sample of 0.5% of the TLS connections](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=6) on Cloudflare’s front end. One in two hundred. They recorded the opening handshake and the User-Agent string that identifies the browser. They wanted to know when the two introductions disagreed. A machine in the middle can give itself away by saying hello in the wrong accent.
+
+Those were observations of real connections. The paper doesn’t tell me whether anyone shipped the raw records to Ann Arbor or worked on them inside Cloudflare.
+
+I ran the grant numbers again. [NSF 1409505](https://api.nsf.gov/services/v1/awards/1409505.json) and [NSF 1518888](https://api.nsf.gov/services/v1/awards/1518888.json) list **both** papers. Together the awards put $1,197,701 on the books for two Michigan projects. A [third award](https://api.nsf.gov/services/v1/awards/1755841.json) lists the geoblocking paper. I found no price for a file in any of them.
+
+Put your finger on the [2017 credits](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=13), slide it over to [2018](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=12) and the connection holds. Slide it back to [page 34 of the NSA magazine](https://web.eecs.umich.edu/~hero/Preprints/XuTNW10.pdf#page=9) and every author and every grant number changes.
+
+The university name stays put. That’s how easy it is to wire two different research teams together on paper.
+
+<h3 id="what-went-back">What went back up the wire?</h3>
+
+I can put Project Honey Pot’s spam in Xu and Hero’s hands. I can put Cloudflare’s country rules in the later team’s study. I can’t put a copy of Cloudflare’s visitor traffic on Unspam’s desk. I found no delivery record tying Cloudflare to the Internet Law Group, Quova or Townsend Networks under the old exchange, either. Prince never named all the outfits on the other end of it.
+
+The piece of paper I’d most like to see is probably dull enough to get thrown out on moving day. A transmittal slip. From whom, to whom, on what date, under which agreement. A list of the fields in the file. A reply from the other end saying it arrived.
+
+Michigan’s [research office handles agreements even when no money changes hands](https://orsp.umich.edu/project-lifecycle/negotiate-and-accept/unfunded-agreement-types/). That’s where I’d look for the terms. For the second column I’d try the lab’s outgoing mail. Did anybody send back corrections, derived lists or reports? Did a copy go to a third party? A clause permitting it would still leave me looking for the receipt.
 
 So, is Cloudflare an NSA honeypot?
 
@@ -400,19 +483,17 @@ In [June 2013](https://blog.cloudflare.com/cloudflare-prism-secure-ciphers), Pri
 
 The [2023 US oversight report on Section 702][13] documents how intelligence collection through providers worked. It doesn’t name Cloudflare as a participant. An article in an NSA magazine, a Navy grant to a university and a British government contract don’t fill in that blank.
 
-I’ve got one question for Unspam and Cloudflare. When the old project supplied intelligence to the new company, **what went back up the wire, if anything?**
-
-In 2006 some participants paid with information. I’d like to see the terms that applied to Cloudflare, if they were ever put on paper. Did any recipient of Project Honey Pot’s spam data acquire rights to information derived from Cloudflare customers? If so, what was actually delivered, and when?
-
-There’s a big difference between permission to receive a file and a receipt for the file. I don’t have either for that proposed return trip.
+The figure that still bothers me is the one I had before I opened a single grant file. Seventy-six orders. Every one under gag. You can get there with a judge’s signature and the way we’ve strung the wire.
 
 <h2 id="records">0B / THE FILE DRAWER</h2>
 
 <span class="wire-anchor" id="08--check-my-arithmetic"></span>
 <span class="wire-anchor" id="0b--the-file-drawer"></span>
 
-Four files come with this issue. The figures come from public records. No intercepted conversations or private customer logs went into this story.
+Six files come with this issue. The figures come from public records. No intercepted conversations or private customer logs went into this story.
 
+- [**The Return Path · Evidence ledger**](/assets/data/return-path-evidence.csv) — 14 entries tracking who supplied what, who acknowledged it and what the sources leave open.
+- [**The Michigan research records**](/assets/data/return-path-michigan-records.json) — three NSF award extracts, the publication entries that link the two later papers and SHA-256 digests of the five original downloads. Check the papers themselves for the full author lists.
 - [**The Honey Pot Papers · Money and data ledger**](/assets/data/honey-pot-money-and-data.csv) — 19 entries with dates, recipients, amounts, evidence limits and source links. Blank amounts mean no price was established.
 - [**Federal award extracts**](/assets/data/honey-pot-award-records.json) — selected fields from six federal records covering three grants and one procurement. Each digest covers the original downloaded response. The two NSF awards appear twice for comparison.
 - [**The Orange Wire · Order book, 2013–2025**](/assets/data/orange-wire-orders.csv) — the received counts, with a page reference for every period. I used the [2023 historical table](https://assets.ctfassets.net/slt3lc6tev37/6g60HDCGGkpcsUyLYlLt72/53bbd3da918b5fdbba3a731e50672e14/2H_2023_Transparency_report.pdf#page=19) through 2023. The [original H2 2020 edition](https://www.cloudflare.com/resources/assets/slt3lc6tev37/7yVWG0hLy1d9627Ia6PoeJ/fb348cc38d32b88df51f72f4e100f5e6/Transparency-Report-H2-2020.pdf#page=12) says three for that half. [Later tables](https://assets.ctfassets.net/slt3lc6tev37/1gCW0y2wGFvYdSMXG4cRPK/02ee106a98df06ca686912663b8448ca/Transparency-Report-2H-2021.pdf#page=15) say four. I used four and couldn’t establish why the count changed.
