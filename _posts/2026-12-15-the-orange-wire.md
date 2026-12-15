@@ -64,6 +64,9 @@ I wanted to know how a company got into a position to take down so many numbers 
 .article .belfry-menu b{color:var(--accent-dim);margin-right:8px}
 .article :is(h2,h3,[id]){scroll-margin-top:82px}
 .article .wire-anchor{display:block;height:0}
+.article blockquote{margin-inline-start:clamp(12px,3vw,32px);border-left-color:var(--accent)}
+.article blockquote p:last-child{margin-bottom:0}
+.article h3 .wire-back{display:inline-block;margin-left:.6em;font:normal .8rem/1.7 var(--mono);white-space:nowrap}
 .article table{font-variant-numeric:tabular-nums}
 @media(max-width:530px){.article .post-title{font-size:26px;text-wrap:balance}.article th,.article td{padding:6px;overflow-wrap:anywhere}.article pre{padding:12px}.article pre code{font-size:11.5px}}
 </style>
@@ -157,13 +160,15 @@ That graph has an alibi. The traffic in it predates Cloudflare by more than two 
 
 The [journal’s masthead](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/the-next-wave/TNW-18-3.pdf#page=2) explains that the authors speak for themselves. The acknowledgments tell us who supplied data to the university. They don’t tell us that the university forwarded the underlying mail to the NSA. For that I’d want the submission inventory or a delivery receipt.
 
-Keep **Xu** and **Hero** in the margin. Eight years after this issue went to press, another paper out of Michigan thanked Cloudflare for supplying data. We’ll need those two names.
+Keep **Xu** and **Hero** in the margin. We’ll check both names against [the Michigan team that studied Cloudflare connections](#second-michigan-team).
 
 What the authors *did* leave us was a set of three numbers. You can look up every one.
 
 <h2 id="money">03 / FOLLOW THE MONEY</h2>
 
 I took the three grant numbers on page 34 to the federal books. Every one led to the **Regents of the University of Michigan**. The Navy and the National Science Foundation obligated **$2,748,684** across three research projects.
+
+<span class="wire-anchor" id="cite-grant-notes"></span>
 
 Did any of that money pay for the spam? The records don’t price the file or even break out the cost of the paper. I found no payment to Cloudflare in those awards. I’ve put the [grant records and the $1.49 million discrepancy](#grant-notes) in the file drawer.
 
@@ -176,6 +181,8 @@ Different customer. Different job. Nothing in that notice connects the registry 
 ### The other set of books
 
 Work on Cloudflare began in March 2009. On [November 12, 2009](https://blog.cloudflare.com/taking-cloudflare-to-the-next-level/), Cloudflare co-founder Michelle Zatlyn announced a financing round from Venrock and UV Partners, later called Pelion. Then she told the Project Honey Pot volunteers to watch for their beta invitations.
+
+<span class="wire-anchor" id="cite-financing-notes"></span>
 
 A [Delaware court opinion, pages 13–14](https://www.courts.delaware.gov/opinions/download.aspx?id=402230#page=14) puts that round at $2.05 million, nearly half from Pelion. The next round brought in about $20 million, led by New Enterprise Associates. That puts early venture financing at **about $22.05 million**. I found no evidence in those records of an intelligence agency directing the investment or purchasing access to traffic. [See the financing dates and filings.](#financing-notes)
 
@@ -446,6 +453,8 @@ That’s the beauty of getting a look at the sysop’s list of forbidden area co
 
 The authors published aggregate results. [Page one](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=1) lists six researchers at Michigan, one at Penn and Nick Sullivan at Cloudflare. The paper establishes that Cloudflare furnished the team with the rules. It leaves open where the original data sat and which of those eight people could see individual records.
 
+<span class="wire-anchor" id="cite-later-grants"></span>
+
 I checked the names and the [grant numbers](#later-grants) against the spam study.
 
 Put your finger on the [2017 credits](https://files.research.cloudflare.com/publication/Durumeric2017.pdf#page=13), slide it over to [2018](https://files.research.cloudflare.com/publication/McDonald2018.pdf#page=12) and the connection holds. Slide it back to [page 34 of the NSA magazine](https://web.eecs.umich.edu/~hero/Preprints/XuTNW10.pdf#page=9) and every author and every grant number changes.
@@ -484,7 +493,7 @@ Six files come with this issue. The figures come from public records. No interce
 - [**The Orange Wire · Order book, 2013–2025**](/assets/data/orange-wire-orders.csv) — the received counts, with a page reference for every period. I used the [2023 historical table](https://assets.ctfassets.net/slt3lc6tev37/6g60HDCGGkpcsUyLYlLt72/53bbd3da918b5fdbba3a731e50672e14/2H_2023_Transparency_report.pdf#page=19) through 2023. The [original H2 2020 edition](https://www.cloudflare.com/resources/assets/slt3lc6tev37/7yVWG0hLy1d9627Ia6PoeJ/fb348cc38d32b88df51f72f4e100f5e6/Transparency-Report-H2-2020.pdf#page=12) says three for that half. [Later tables](https://assets.ctfassets.net/slt3lc6tev37/1gCW0y2wGFvYdSMXG4cRPK/02ee106a98df06ca686912663b8448ca/Transparency-Report-2H-2021.pdf#page=15) say four. I used four and couldn’t establish why the count changed.
 - [**Original measurements and calculations**](/assets/data/orange-wire-telemetry.csv) — 43 rows of survey results, routing figures, operator disclosures and arithmetic. The [proxy share][3] rose from 81.6% on December 1, 2025 to 86.8% one year later. The file’s 5.5-point increase runs another fourteen days through December 15.
 
-<h3 id="grant-notes">03 / The $1,490,904 difference</h3>
+<h3 id="grant-notes">03 / The $1,490,904 difference <a class="wire-back" href="#cite-grant-notes">↑ Back to 03</a></h3>
 
 | Sponsor and award | Research | Obligated |
 |---|---|---:|
@@ -513,13 +522,13 @@ The smaller number matches the last year to the dollar. The previous four entrie
 
 That $2.75 million covers the full research projects. There’s no line in these records for what this paper cost, what a copy of the spam was worth, or a payment to Cloudflare. An empty subaward list can’t settle those questions either. Both NSF awards predate the [first-tier reporting condition for new grants that took effect in October 2010](https://nsf-gov-resources.nsf.gov/pubs/gc1/oct10.pdf?VersionId=zm.RQNOfL_ICkWJZBSTinXadYzlgalhI#page=16).
 
-<h3 id="financing-notes">03 / The financing dates</h3>
+<h3 id="financing-notes">03 / The financing dates <a class="wire-back" href="#cite-financing-notes">↑ Back to 03</a></h3>
 
 The indexed [November 2009 Form D](https://www.sec.gov/Archives/edgar/data/1477333/000147733309000001/primary_doc.xml) lists a $2.05 million offering, zero in the amount-sold field and two investors already in. I couldn’t reconcile those fields. I used the court’s account of the capital raised and the company’s announcement for the investors’ names.
 
 The Delaware opinion dates the second round to 2010. [Cloudflare announced it in July 2011](https://www.cloudflare.com/en-gb/press/press-releases/2011/cloudflare-raises-usd20-million-to-bring-performance-and-security-to-every/). Prince [explained why the announcement waited](https://blog.cloudflare.com/growing-cloudflare/).
 
-<h3 id="later-grants">0A / The two later studies</h3>
+<h3 id="later-grants">0A / The two later studies <a class="wire-back" href="#cite-later-grants">↑ Back to 0A</a></h3>
 
 [NSF 1409505](https://api.nsf.gov/services/v1/awards/1409505.json) and [NSF 1518888](https://api.nsf.gov/services/v1/awards/1518888.json) list both the 2017 interception paper and the 2018 geoblocking paper. Together the awards put $1,197,701 on the books for two Michigan projects. A [third award](https://api.nsf.gov/services/v1/awards/1755841.json) lists the geoblocking paper. I found no price for a file in any of them.
 
