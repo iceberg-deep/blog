@@ -1,17 +1,16 @@
 ---
 layout: post
-title: "The Orange Wire"
-card_title: "The Orange Wire · Cloudflare and the Anatomy of a Surveillance Chokepoint"
-subtitle: "Cloudflare and the Anatomy of a Surveillance Chokepoint"
+title: "The Orange Wire // The Honey Pot Papers"
+subtitle: "Cloudflare and the anatomy of a surveillance chokepoint"
 date: 2026-12-15 07:00:00 -0800
 author: Iceberg
-excerpt: "In 2025, Cloudflare received 76 court orders for real-time metadata. All 76 came with a gag order. One page later, the Title III wiretap count is zero."
-description: "Cloudflare received 76 court orders for real-time metadata in 2025. Every one came with a gag order. One page later, the Title III wiretap count is zero."
-image: /assets/og/the-orange-wire.png
+excerpt: "Cloudflare received 76 court orders for real-time metadata in 2025. Every one came with a gag order. The trail back to a spam trap starts on page nine."
+description: "Cloudflare received 76 court orders for real-time metadata in 2025. Trace a volunteer spam trap into an NSA journal and Cloudflare’s commercial network."
+image: /assets/og/orange-wire-honey-pot-papers.png
 tags: [research, privacy, surveillance, cloudflare]
 ---
 
-In 2025, Cloudflare received **76 court orders for real-time metadata**. Every one came with a gag order. Turn one page in the same report and the Title III wiretap count is **zero**.
+In 2025, Cloudflare received **76 court orders for real-time metadata**. Every one came with a gag order. Turn one page in [the same report](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) and the Title III wiretap count is **zero**.
 
 <pre aria-label="Fictional dial-up bulletin board welcome screen"><code>CONNECT 14400
 
@@ -27,7 +26,7 @@ In 2025, Cloudflare received **76 court orders for real-time metadata**. Every o
        1 NODE   8N1   ANSI
        NO CALLER LOGS KEPT
 
-Press ESC twice for the menu.</code></pre>
+   LAST CALLER ... UNKNOWN</code></pre>
 
 ## 00 / THE NIGHT SHIFT
 
@@ -39,25 +38,195 @@ I believe the sysop.
 
 I have a few questions for the phone company.
 
-Open Cloudflare’s [transparency report to page ten](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=10). A Title III wiretap would require the company to turn over the contents of communications in real time. Cloudflare says it has never received one.
+Open Cloudflare’s transparency report to [page ten](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=10). A Title III wiretap would require the company to turn over the contents of communications in real time. Cloudflare says it has never received one.
 
-Now hit [Page Up](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9).
+Now hit *Page Up*.
 
-There’s a table for **pen register and trap and trace orders**. Twenty-six in the first half of 2025. Fifty in the second. Under these orders, Cloudflare says it supplies limited information about traffic as it comes in. One example it gives is the IP address of a visitor to a website.
+There’s a table for **pen register and trap and trace orders**. Twenty-six in the first half of 2025. Fifty in the second. Under these orders, Cloudflare says it supplies limited information about traffic as it comes in. One example it gives is a website visitor’s IP address.
 
 The word that kept me up was *forward-looking*.
 
 You can spend all night arguing with a sysop about what he did with last Tuesday’s caller log. The order on page nine can get there **before the caller does**.
 
-There’s a catch in the fine print. The count of 76 includes extensions covering the same domains. How many separate investigations were there? How many people came through the door while somebody was taking down numbers?
+There’s a footnote. Those 76 orders include extensions covering the same domains. How many separate investigations were there? How many callers had their numbers taken down?
 
 The table runs out of columns.
 
-This is a story about where the phone company went when we quit dialing boards. Start with the little orange cloud next to a DNS record.
+I wanted to know how a company got into a position to take down so many numbers in the first place. I wound up on a twenty-year-old message board, reading an argument about who paid for the coffee.
 
-## 01 / FOLLOW THE PACKETS
+<style>
+.article .belfry-menu{margin:18px 0 26px;border:1px solid var(--border);background:#090e09;border-radius:7px;font:14px/1.6 var(--mono)}
+.article .belfry-menu summary{cursor:pointer;color:var(--accent);padding:10px 14px}
+.article .belfry-menu summary:hover,.article .belfry-menu summary:focus-visible{color:#fff}
+.article .belfry-menu nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(266px,100%),1fr));gap:0 10px;padding:0 14px 12px}
+.article .belfry-menu a{padding:6px 0;color:var(--text);text-decoration:none;border-top:1px dotted var(--border)}
+.article .belfry-menu a:hover,.article .belfry-menu a:focus-visible{color:var(--accent);text-decoration:underline}
+.article .belfry-menu b{color:var(--accent-dim);margin-right:8px}
+.article :is(h2,h3,[id]){scroll-margin-top:82px}
+.article .wire-anchor{display:block;height:0}
+.article table{font-variant-numeric:tabular-nums}
+@media(max-width:530px){.article .post-title{font-size:26px;text-wrap:balance}.article th,.article td{padding:6px;overflow-wrap:anywhere}.article pre{padding:12px}.article pre code{font-size:11.5px}}
+</style>
 
-In Cloudflare’s DNS panel, an [orange cloud][28] means the record is proxied. For an ordinary HTTPS request that reaches the origin server in Full (strict) mode, the circuit looks like this.
+<details class="belfry-menu">
+<summary>THE BELFRY BBS &nbsp; / &nbsp; File directory</summary>
+<nav aria-label="Jump to a section of the investigation">
+<a href="#spam-trap"><b>01</b>The dead letter office</a>
+<a href="#honey-pot-papers"><b>02</b>The Honey Pot Papers</a>
+<a href="#money"><b>03</b>Follow the money</a>
+<a href="#handoff"><b>04</b>The man in both files</a>
+<a href="#wire"><b>05</b>The orange wire</a>
+<a href="#cost"><b>06</b>The price of a free line</a>
+<a href="#confessional"><b>07</b>The confessional</a>
+<a href="#government"><b>08</b>Who gets a copy?</a>
+<a href="#orders"><b>09</b>The gag that outlived the letter</a>
+<a href="#return"><b>0A</b>The return path</a>
+<a href="#records"><b>0B</b>Download the records</a>
+<a href="#last-call"><b>0C</b>Last call</a>
+</nav>
+</details>
+
+<h2 id="spam-trap">01 / THE DEAD LETTER OFFICE</h2>
+
+Picture a telephone with an unlisted number in a locked room. You give the number to exactly one person. Six months later a stranger calls to sell you a time-share in Boca Raton.
+
+Now you know something about your friend.
+
+In 2004, [Matthew Prince and Lee Holloway](https://www.cloudflare.com/our-story/) did a rather elegant version of this with email. Project Honey Pot put decoy addresses on the web. Each was tied to a particular visit. When junk mail arrived, the researchers could connect the message to the visit during which the address had been picked up. They could even study how addresses moved between the people collecting them and the people sending the mail.
+
+The outfit behind it, [Unspam Technologies](https://www.projecthoneypot.org/about_us.php), said it worked with law enforcement and shared material with anti-spam developers and researchers. Volunteers supplied places to put the traps.
+
+On July 25, 2006, in a thread titled [*I Got Spam*](https://www.projecthoneypot.org/board/read.php?f=8&i=81&t=81), a poster signing as M.Prince said Unspam did some work for governments. He said it wasn’t using the project’s data to run a blacklist or filter for those clients. As for the project’s income, he figured the ads barely covered the engineers’ coffee.
+
+A reader kept after him. On August 4, Prince came back with the part of the answer I’d been looking for.
+
+> There are some IP reputation services that get our data in exchange for data they share back with us.
+
+[Read the rest of his reply.](https://www.projecthoneypot.org/board/read.php?f=8&i=81&t=81) A law firm got a feed to pursue spammers. Other parties traded software or services for data. Researchers got collections of spam to study. Prince recalled making roughly 100,000 messages available at a conference. He said the project wasn’t charging for access at the time.
+
+You could go through the books looking for a check made out to Unspam and miss the entire transaction.
+
+The project distinguishes between [a live feed and an archive](https://www.projecthoneypot.org/services_overview.php). Keep that distinction in mind. The next stop is a magazine I never expected to pick up for an article about junk mail.
+
+<h2 id="honey-pot-papers">02 / THE HONEY POT PAPERS</h2>
+
+On the cover of [*The Next Wave*, volume 18, number 3](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/the-next-wave/TNW-18-3.pdf), you’ll find the name of the National Security Agency.
+
+On [printed page 34](https://web.eecs.umich.edu/~hero/Preprints/XuTNW10.pdf#page=9), you’ll find two of the men who started Cloudflare.
+
+The article is *Revealing Social Networks of Spammers*. Kevin S. Xu and Alfred O. Hero III at the University of Michigan thank Matthew Prince, Eric Langheinrich and Lee Holloway of Unspam for providing the Project Honey Pot dataset. In the next sentence they credit the Office of Naval Research and the National Science Foundation with partial support for their work.
+
+It’s a hell of a paragraph to come across at two in the morning.
+
+Before anybody starts cutting it out and drawing red circles around it, flip back to [Figure 3](https://web.eecs.umich.edu/~hero/Preprints/XuTNW10.pdf#page=6). There’s a date in the caption.
+
+**October 2006.**
+
+The researchers were drawing a map of spammers who used the same mail servers. They’d already described the period in [an earlier conference paper](https://web.eecs.umich.edu/~hero/Preprints/SpamICC2009Final.pdf#page=4). The [original Cloudflare beta announcement](https://www.projecthoneypot.org/cloudflare_beta.html) dates the start of work on Cloudflare to March 2009.
+
+That graph has an alibi. The traffic in it predates Cloudflare by more than two years.
+
+<pre aria-label="Project Honey Pot data went to Michigan researchers and informed Cloudflare products. The Michigan researchers published an article in The Next Wave."><code>        PROJECT HONEY POT
+                |
+          +-----+-----+
+          |           |
+       spam data   bot history
+          |           |
+       Michigan    Cloudflare
+          |
+       article
+          |
+     THE NEXT WAVE
+      vol.18 no.3</code></pre>
+
+The [journal’s masthead](https://www.nsa.gov/portals/75/documents/resources/everyone/digital-media-center/publications/the-next-wave/TNW-18-3.pdf#page=2) explains that the authors speak for themselves. The acknowledgments tell us who supplied data to the university. They don’t tell us that the university forwarded the underlying mail to the NSA. For that I’d want the submission inventory or a delivery receipt.
+
+What the authors *did* leave us was a set of three numbers. You can look up every one.
+
+<h2 id="money">03 / FOLLOW THE MONEY</h2>
+
+The easiest way to lose a million and a half dollars in Washington is to open the wrong tab.
+
+I started with the grants on page 34. All three led to the Regents of the University of Michigan.
+
+| Sponsor and award | Research | Obligated |
+|---|---|---:|
+| [Navy 1065](https://api.usaspending.gov/api/v2/awards/ASST_NON_N000140811065_097/) | Discovering network structure | $140,000 |
+| [NSF 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) | Detecting anomalies across space and time | $683,154 |
+| [NSF 0325571](https://api.nsf.gov/services/v1/awards/0325571.json) | Monitoring interconnected networks | $1,925,530 |
+| **Total** | **Three whole projects** | **$2,748,684** |
+
+[Item 38 on Hero’s grant list](https://web.eecs.umich.edu/~hero/cv_current.pdf#page=66) supplies the full Navy number, `N00014-08-1-1065`, and identifies the Office of Naval Research. The [NSF entry for 0830490](https://api.nsf.gov/services/v1/awards/0830490.json) has an especially nice detail. Search the field called `publicationResearch` for *spammers*. There’s the paper again, down to the volume of the NSA magazine.
+
+The third grant nearly got me. [USAspending](https://api.usaspending.gov/api/v2/awards/ASST_NON_0325571_049/) shows $434,626. The [NSF record](https://api.nsf.gov/services/v1/awards/0325571.json) shows $1,925,530. Here’s what the foundation put on the books each fiscal year.
+
+```text
+  CCR-0325571        USD
+  ----------------------
+  FY03           278,336
+  FY04           394,845
+  FY05           402,801
+  FY06           414,922
+  FY07           434,626
+               ---------
+               1,925,530
+```
+
+The smaller number matches the last year to the dollar. The previous four entries explain the entire $1,490,904 difference. I used the foundation’s total once. I still don’t know why the federal views differ.
+
+That $2.75 million covers the full research projects. There’s no line in these records for what this paper cost, what a copy of the spam was worth, or a payment to Cloudflare. An empty subaward list can’t settle those questions either. Both NSF awards predate the [first-tier reporting condition for new grants that took effect in October 2010](https://nsf-gov-resources.nsf.gov/pubs/gc1/oct10.pdf?VersionId=zm.RQNOfL_ICkWJZBSTinXadYzlgalhI#page=16).
+
+### Two Michigans
+
+There’s another piece of paper with *Michigan*, *Unspam* and *Matthew Prince* all on the same page. [Change notice 2 to contract 071B5200320](https://www.michigan.gov/dtmb/-/media/Project/Websites/dtmb/Procurement/Contracts/009/5200320.pdf#page=24) names Unspam Registry Services, Inc. The customer was the State of Michigan. The job was the Child Protection Registry.
+
+Different customer. Different job. Nothing in that notice connects the registry money to the university’s spam research.
+
+### The other set of books
+
+On [November 12, 2009](https://blog.cloudflare.com/taking-cloudflare-to-the-next-level/), Cloudflare co-founder Michelle Zatlyn announced a financing round from Venrock and UV Partners, later called Pelion. Then she told the Project Honey Pot volunteers to watch for their beta invitations.
+
+A [Delaware court opinion, pages 13–14](https://www.courts.delaware.gov/opinions/download.aspx?id=402230#page=14), puts that round at $2.05 million, nearly half from Pelion. It dates the next round, about $20 million led by New Enterprise Associates, to 2010. [Cloudflare announced it in July 2011](https://www.cloudflare.com/en-gb/press/press-releases/2011/cloudflare-raises-usd20-million-to-bring-performance-and-security-to-every/). Prince [explained why the announcement waited](https://blog.cloudflare.com/growing-cloudflare/).
+
+That’s about **$22.05 million in early venture financing**. I found no evidence in those records of an intelligence agency directing the investment or purchasing access to traffic.
+
+But I kept thinking about the fellow on the message board. The one who said you could pay for a feed with software.
+
+He’d even given an example.
+
+<h2 id="handoff">04 / THE MAN IN BOTH FILES</h2>
+
+His name was **John Graham-Cumming**.
+
+In [July 2006](https://www.projecthoneypot.org/board/read.php?f=4&i=325&t=204), Prince described working with Graham-Cumming to sort the incoming junk mail. In the [August exchange](https://www.projecthoneypot.org/board/read.php?f=8&i=81&t=81) he mentioned Graham-Cumming’s software, Polymail, while explaining how people traded services for information.
+
+Six years later that name turned up over a [Cloudflare product announcement](https://blog.cloudflare.com/scrapeshield-the-scaled-up-deep-intelligence/).
+
+By then the early company had been quite open about its head start. In [September 2010](https://blog.cloudflare.com/introducing-igor-alex-phil-isla-and-vera-five/), Prince wrote that the team had access to data from Project Honey Pot and other partners. In [April 2011](https://www.pr.com/press-release/313818), hosting company PacificHost described Cloudflare using those data to recognize malicious traffic. PacificHost was selling the service. I wanted to hear from the guy building it.
+
+On April 11, 2012, Graham-Cumming explained how a new product called ScrapeShield could recognize automated visitors that copied the contents of a site. A machine that goes from page to page collecting email addresses has a certain family resemblance to a machine that steals the whole page. Cloudflare, he wrote, had **eight years** of bot intelligence to draw on.
+
+Count backward from 2012.
+
+In [2016](https://blog.cloudflare.com/the-trouble-with-tor/), Cloudflare used Project Honey Pot reputation information again, this time in a public analysis of Tor. [The Tor Project disputed the conclusions](https://blog.torproject.org/trouble-cloudflare/). The argument is worth reading for a reason we’ll get back to. How much can you tell about a caller when a whole town shares the phone?
+
+Graham-Cumming went on to become Cloudflare’s CTO and [moved to its board in 2025](https://blog.cloudflare.com/three-chapters-at-cloudflare-programmer-to-cto-to-board-of-directors/). Cloudflare’s [2019 IPO filing](https://www.sec.gov/Archives/edgar/data/1477333/000119312519222176/d735023ds1.htm) and [2026 proxy statement](https://www.sec.gov/Archives/edgar/data/1477333/000119312526263809/d160227ddef14a.htm) both identify Prince as chair of Unspam Technologies.
+
+**That’s the handoff I could document.** Volunteers became early users. A collaborator became a senior executive. Intelligence gathered by the project informed a commercial product.
+
+I couldn’t find the terms of the exchange. I don’t know whether Cloudflare paid for a feed, used a historical copy, performed ordinary lookups, or did different things at different times. More to the point, I could find no document giving the old recipients of the spam feed a right to the new company’s traffic.
+
+To see why that missing clause matters, look at what changed at the other end of the line.
+
+<h2 id="wire">05 / THE ORANGE WIRE</h2>
+
+<span class="wire-anchor" id="01--follow-the-packets"></span>
+
+In the old scheme, somebody had to pick up a planted address and send it mail. If you were an ordinary reader minding your own business, the trap had very little to do with you.
+
+Now suppose you’re that reader. You’re looking for a back issue of a zine. The guy who keeps the archive has clicked a [little orange cloud][28] next to a DNS record.
+
+His site is now proxied. Here’s an ordinary HTTPS request that reaches the original server in Cloudflare’s Full (strict) mode.
 
 <pre aria-label="Two separate encrypted connections with Cloudflare in the middle"><code>  YOUR BROWSER
        |
@@ -71,115 +240,126 @@ In Cloudflare’s DNS panel, an [orange cloud][28] means the record is proxied. 
        |
   ORIGIN SERVER</code></pre>
 
-[Full (strict)][1] encrypts both legs and validates the certificate at the origin. Both sessions have an end at Cloudflare. There, the proxy can read the HTTP request. If a cached copy will do, the second phone never rings.
+[Full (strict)][1] encrypts both legs and validates the origin certificate. Both sessions have an end at Cloudflare. There, the proxy can read the HTTP request. If it has a cached copy of the zine, the second phone never rings.
 
-A visitor can send the request over a perfectly good encrypted connection. The site can receive it over another perfectly good encrypted connection. The machine in the middle gets a vote on whether to let it through.
+That last bit is worth the price of the call. You got the file. The machine in the middle handled the request. The sysop’s own web server can have a perfectly accurate access log with no entry for your visit.
 
-| At the proxy | What can be visible |
-|---|---|
-| HTTP headers | Host, user agent, cookies and authorization fields |
-| HTTP content | Path, query string and bodies, subject to any separate application encryption |
-| Network metadata | Client IP, connection times and TLS properties |
-| Security processing | Firewall decisions, bot classifications and rate-limit events |
+A DNS-only record leaves the web connection out of that proxy path. Separate application encryption can keep a message opaque to the intermediary. Other products have their own rules. [Access][31] can record authentication events. [Gateway][30] documents what’s required to inspect HTTPS. WARP alone doesn’t establish that inspection took place.
 
-A DNS-only record leaves the web connection out of that proxy path. Other products have their own boundaries. [Access][31] can record authentication events. A DNS resolver sees the questions sent to it. Installing WARP alone doesn’t give the service a clear view inside every third-party HTTPS connection. [Gateway documents the additional requirements][30].
+<h3 id="03--the-log-file-is-a-map">The log file is a map</h3>
 
-Three questions belong in the margin of every one of these diagrams. What can the box see? What does it keep? What can somebody make it hand over?
-
-## 02 / THE SIZE OF THE WIRE
-
-On December 15, 2026, [W3Techs][2] detected Cloudflare’s reverse proxy on **31.3% of all relevant sites in its survey**. Throw away the sites where the survey couldn’t identify a reverse proxy and the figure jumps to **87.1%**.
-
-<pre aria-label="Share among sites with an identified reverse proxy on December 15, 2026"><code>  KNOWN REVERSE PROXY USERS
-  --------------------------------
-  Cloudflare    87.1%  ###########
-  CloudFront     5.0%  #
-  Fastly         2.7%  .
-  --------------------------------
-  Approximate bars. Sites can
-  show up under several names.</code></pre>
-
-The [sample][4] covers more than 20 million sites. Subdomains are grouped. Redirects and duplicates are excluded. A parish newsletter and a site that keeps a million people up all night each get a vote. You can’t turn 87.1% into a share of the Internet’s traffic.
-
-Within the [top 1,000 sites][23], Cloudflare’s share among those with an identified proxy is 61.2%. For an even twelve months across the full known-proxy sample, the [historical series][3] goes from 81.6% on December 1, 2025 to 86.8% on December 1, 2026. That’s a gain of 5.2 percentage points.
-
-Now count the calls. Cloudflare’s [December 2025 review][5] put average HTTP volume above 81 million requests a second, with a peak above 129 million. The company reported about 67 million DNS queries a second across its authoritative and recursive services combined. Its network spanned 330 cities in more than 125 countries and regions.
-
-On [September 30, 2026][36], Cloudflare put the HTTP average at **115 million requests a second**, with peaks above 150 million.
-
-The back of an envelope, using the older rates so you can check the arithmetic against the accompanying data file, looks like this.
-
-```text
- HTTP   81,000,000 x 86,400
-       = 6,998,400,000,000 per day
-
- DNS    67,000,000 x 86,400
-       = 5,788,800,000,000 per day
-```
-
-Those are daily equivalents at constant rates. One human reading a page can cause dozens of requests. A bot can make plenty without a human in the room. The arithmetic tells you nothing about the number of records sitting on disk.
-
-### The view from the routing table
-
-On December 15, the [Hurricane Electric snapshot][6] for Cloudflare’s network, AS13335, listed 6,045 originated prefixes, 12,007 announced prefixes, 2,135 observed peers and 364 exchanges. Those counts depend on what the collector can see. An advertised block of addresses can’t tell you whose traffic was decrypted or what went into a government return.
-
-## 03 / THE LOG FILE IS A MAP
-
-I’ll take a field manual over a conspiracy thread any night. Here are ten names from Cloudflare’s [HTTP request logging schema][7].
-
-```text
-  ClientIP
-  ClientRequestHost
-  ClientRequestURI
-  ClientRequestMethod
-  ClientRequestUserAgent
-  ClientSSLProtocol
-  EdgeColoCode
-  EdgeStartTimestamp
-  EdgeResponseStatus
-  RayID
-```
-
-The third field includes the path and query string. Cloudflare also documents how customers can select [headers and cookies][8] for logging. Here’s a **made-up record** using a few of those standard fields.
+Here’s a **fictional** entry assembled from Cloudflare’s [HTTP request logging fields][7].
 
 ```json
 {
   "ClientIP": "192.0.2.42",
-  "ClientRequestHost": "example.test",
-  "ClientRequestURI": "/account?view=profile",
+  "ClientRequestHost": "belfry.example",
+  "ClientRequestURI": "/archive/issue-07.txt",
   "ClientRequestMethod": "GET",
   "ClientSSLProtocol": "TLSv1.3",
   "EdgeResponseStatus": 200,
-  "RayID": "synthetic-example"
+  "RayID": "fictional-example"
 }
 ```
 
-That field list is a menu. It would be a lousy inventory of what the company actually stores. It would make an even worse inventory of what a particular court order produced.
+The URI field can include the query string. Site operators can also select [headers and cookies][8] for logging. A schema tells you what a record *can* contain. It won’t tell you which fields anyone saved, how long they lasted or which ones went into a government return.
 
-An IP address might belong to a household, an office or a VPN exit shared by a thousand strangers. Even [Ray IDs][27], which help track requests, can repeat. Joining records across sites would require access, a common basis for comparison and some way of separating the people who share a connection. The schema establishes none of those things.
+And there’s that shared telephone. An IP address might belong to a household, an office or a VPN exit used by a thousand strangers. Even [Ray IDs][27], meant to help track requests, can repeat. There’s a long walk from an entry in that file to the name of the person reading the zine.
 
-[Cloudflare Radar][9] gives the public a view of aggregate activity. Page nine of the transparency report describes a much smaller unit of interest. One address coming in the door.
+<h2 id="cost">06 / THE PRICE OF A FREE LINE</h2>
 
-## 04 / THE LETTER THAT COULDN’T BE DISCUSSED
+<span class="wire-anchor" id="07--why-would-anyone-give-this-away"></span>
 
-There’s a reason to take the gag orders seriously. We know something about the shelf life of one.
+Back in 1994, if the Belfry wanted a second line, the sysop had to explain the bill to somebody at the kitchen table.
 
-Cloudflare [says the FBI served it][10] with National Security Letter NSL-12-358696 in February 2013. The company objected. According to [its account of the case][33], the FBI withdrew the demand that July and Cloudflare supplied no customer information under that letter.
+Cloudflare will let him put a whole network in front of his archive for free. The company explains the bargain in its [2025 annual report][24]. Free sites bring scale, introduce developers to the platform and get the name in front of prospective customers and employees. The [financial results][21] show $2.168 billion in revenue that year, up 29.8%.
+
+<h3 id="02--the-size-of-the-wire">The size of the wire</h3>
+
+On December 15, 2026, [W3Techs][2] detected Cloudflare’s reverse proxy on **31.3%** of the relevant sites in its survey. Restrict the count to sites with an identified reverse proxy and Cloudflare’s share becomes **87.1%**. Within the [top 1,000][23], its share among known proxy users was **61.2%**.
+
+The [survey][4] covers more than 20 million sites. Several services can appear on the same site. A parish newsletter and a site that keeps a million people up all night each get a vote. Nobody weighed the traffic.
+
+For traffic, you have to go to a different set of books. Cloudflare’s [December 2025 review][5] reported an average above 81 million HTTP requests per second and about 67 million DNS queries per second across its authoritative and recursive services combined. On [September 30, 2026][36], the company put its HTTP average at **115 million a second**, with peaks above 150 million. One reader can generate dozens of requests. A bot can make plenty with nobody in the room.
+
+<span class="wire-anchor" id="the-view-from-the-routing-table"></span>
+
+The [public routing table][6] gives yet another view. The December 15 snapshot for AS13335 listed 6,045 originated prefixes, 12,007 announced prefixes, 2,135 observed peers and 364 exchanges. The counts depend on what the collector sees. They can’t tell you who read a particular request.
+
+<h3 id="06--three-failures-at-the-edge">Three failures at the edge</h3>
+
+There’s a more visceral way to measure how many people share a machine. Wait for something to break.
+
+**February 2017.** Cloudbleed let scraps of memory turn up in web responses. During the worst stretch, February 13–18, Cloudflare [estimated][16] that about one request in 3.3 million could have leaked memory. Its [follow-up][17] explains how material from an entirely different customer could land on the page.
+
+Consider the sheer indignity of getting your encryption right only to have a scrap of somebody else’s conversation turn up in the mail.
+
+**November 18, 2025.** [Duplicate entries swelled a bot-management configuration file][18]. [Cisco ThousandEyes][19] observed HTTP 500 errors across dependent services. The packets could get there. The machinery answering the door had fallen over.
+
+**December 5, 2025.** A [change to request-body processing][20] caused about 25 minutes of disruption. Affected customers accounted for roughly 28% of Cloudflare’s HTTP traffic. The report doesn’t say what fraction of requests failed.
+
+A leak tells you what can escape by accident. For the question of what leaves by arrangement, we need to go back to the paperwork.
+
+<h2 id="confessional">07 / 1.1.1.1 AND THE CONFESSIONAL</h2>
+
+<span class="wire-anchor" id="05--1111-and-the-confessional"></span>
+
+First, separate two choices people tend to lump together. The sysop chose a web proxy for his archive. You might choose a DNS resolver to look up its address. You can make either choice without the other.
+
+DNS over HTTPS or TLS encrypts the road to the resolver. Somebody at the far end still has to hear the question.
+
+Cloudflare’s [public 1.1.1.1 policy][14] says it truncates source IP addresses and deletes the truncated addresses and ordinary resolver logs within 25 hours. Limited samples without those addresses contribute to aggregates that can persist indefinitely. A separate provision allows random diagnostic sampling of up to 0.05% of network packets across services. That percentage won’t tell you how many DNS queries can be tied to a person.
+
+[KPMG’s examination][15], signed in March 2026, covered specified controls during 2024. They included truncating addresses, deleting the truncated addresses, limiting packet sampling and removing DNS payloads from sampled flow data. The opinion was favorable.
+
+Underline *public resolver*. Now turn to a resolver somebody hired Cloudflare to run for a government.
+
+<h2 id="government">08 / WHO GETS A COPY?</h2>
+
+There’s a reasonable test for a story about a secret arrangement. Find a public one and see how much of it you can nail down. Who signed? What service? Who gets the data?
+
+**Washington, 2021.** [Cloudflare announced](https://blog.cloudflare.com/helping-keep-governments-safe-and-secure/) that the Department of Homeland Security had selected it and Accenture Federal Services to provide protective DNS for federal offices. The design called for events from that service to go to Accenture’s analytics platform. The announcement also mentions NSA guidance on choosing protective DNS. Read it twice. The organization that helped write the guidance and the named recipient of the events are different.
+
+**Washington, 2022.** For money the federal government actually paid Cloudflare, pull up [47QFRA23C0001](https://api.usaspending.gov/api/v2/awards/CONT_AWD_47QFRA23C0001_4732_-NONE-_-NONE-/). The General Services Administration awarded the contract with Homeland Security funding. It covers [the .gov registry and authoritative DNS](https://www.cloudflare.com/press/press-releases/2023/cloudflare-wins-cisa-contract-for-dns-services/). Think of the difference between keeping the directory and answering a caller who wants a number.
+
+```text
+  47QFRA23C0001       USD
+  -----------------------
+  Base + options 7,207,324
+  Obligated      5,204,257
+  Paid out       3,911,187
+```
+
+Rounded to the dollar. [Three views of one contract](https://www.usaspending.gov/federal-spending-guide). Don’t add them.
+
+**US Treasury, 2024.** [Slide four of Treasury’s Project Fortress briefing](https://home.treasury.gov/system/files/311/Project%20Fortress%20-%20Cloud%20FACI%20Presentation%20-%20Sept%202024.pdf#page=4) names Cloudflare as a channel for getting threat indicators to financial institutions. Participating institutions can contribute information voluntarily. [Cloudflare names Treasury and Pacific Northwest National Laboratory](https://blog.cloudflare.com/threat-intelligence-custom-indicator-feeds-treasury-pnnl-partnerships) as partners. Here we can actually put names on a government threat-intelligence relationship and say which way the information moves.
+
+**Britain, 2024.** The UK National Cyber Security Centre [is part of GCHQ](https://www.ncsc.gov.uk/section/about-ncsc/what-we-do). It [announced a three-year contract with Cloudflare](https://www.ncsc.gov.uk/news/ncsc-new-pdns-partnership), working with Accenture, to provide protective DNS from September 2024. The centre says [data from the service supports UK government incident response](https://www.ncsc.gov.uk/information/pdns).
+
+There’s a documented contract with an arm of a signals intelligence agency. The scope is right there in the announcement. Nothing in it gives the NSA a feed of everyone reading a website behind an orange cloud.
+
+There’s one more way to get a copy. You don’t have to buy a service. You can serve a piece of paper.
+
+<h2 id="orders">09 / THE GAG THAT OUTLIVED THE LETTER</h2>
+
+<span class="wire-anchor" id="04--the-letter-that-couldnt-be-discussed"></span>
+
+Cloudflare [says the FBI served it][10] with National Security Letter NSL-12-358696 in February 2013. The company objected. According to [its account of the case][33], the FBI withdrew the demand in July and Cloudflare supplied no customer information under that letter.
 
 The gag survived the demand by more than three years.
 
-Here’s the [December 2016 FBI notice in the court record](https://www.eff.org/files/2017/01/09/16-16082_dkt_66.pdf#page=3) allowing the company to disclose certain facts. One wrinkle worth keeping in the file is that the [Ninth Circuit’s amended opinion, pages 19 and 22–23](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/11/16-16067.pdf#page=19), places two litigated Cloudflare letters in 2012. I couldn’t reconcile the dates from the [public case history][11]. February 2013 is Cloudflare’s date for service of the numbered letter.
+Here’s the [December 2016 FBI notice](https://www.eff.org/files/2017/01/09/16-16082_dkt_66.pdf#page=3) allowing disclosure of specified facts. One wrinkle in the [case history][11] is worth leaving in the file. The [Ninth Circuit’s amended opinion, pages 19 and 22–23](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/11/16-16067.pdf#page=19), places two litigated Cloudflare letters in 2012. I couldn’t reconcile the dates. February 2013 is Cloudflare’s date for service of the numbered letter.
 
 ### The columns in the book
 
-The gag on that FBI letter and the orders on page nine came out of different legal processes. Here’s how Cloudflare [kept the books in 2025][12].
+That FBI letter and the orders we met on page nine came out of different legal processes. Here’s how [Cloudflare kept the books in 2025][12].
 
 | US process | Jan–Jun | Jul–Dec |
 |---|---:|---:|
 | Criminal subpoenas received | 354 | 336 |
 | Some data produced | 61% | 54% |
 | With nondisclosure order | 62% | 65% |
-| Criminal court orders, separate category | 46 | 70 |
+| General criminal court orders | 46 | 70 |
 | Some data produced | 70% | 76% |
 | With nondisclosure order | 85% | 90% |
 | **Pen register / trap and trace orders** | **26** | **50** |
@@ -189,11 +369,11 @@ The gag on that FBI letter and the orders on page nine came out of different leg
 | National security demands received, NSL/FISA combined | 0–249 | 0–249 |
 | National security demands answered, NSL/FISA combined | 0–249 | 0–249 |
 
-That makes 690 criminal subpoenas and 116 in the general criminal court order category. Cloudflare counts the 76 pen register and trap and trace orders separately. The company says it produced *some* data in 88% of those cases in the first half and 96% in the second. The table won’t tell you which fields it turned over in any one case.
+That’s 690 criminal subpoenas and 116 in the general criminal court order category. The 76 pen register and trap and trace orders are counted separately. For those orders, *some data produced* ran at 88% and 96% in the two halves. You can’t tell which fields went out in any particular case.
 
-Under [18 USC § 3127](https://www.law.cornell.edu/uscode/text/18/3127), the pen register and trap and trace definitions exclude the contents of communications. [Section 3123](https://www.law.cornell.edu/uscode/text/18/3123) allows an order under that section to run for up to sixty days. A court can grant extensions of up to sixty days each.
+[18 USC § 3127](https://www.law.cornell.edu/uscode/text/18/3127) excludes communications content from the pen register and trap and trace definitions. Under [§ 3123](https://www.law.cornell.edu/uscode/text/18/3123), an order can run for up to sixty days. A court can grant extensions of up to sixty days each.
 
-And there, down in the footnote, is the bit that spoils a perfectly good scare headline.
+Now go back to that footnote about extensions.
 
 | Year | Orders received |
 |---|---:|
@@ -202,98 +382,62 @@ And there, down in the footnote, is the bit that spoils a perfectly good scare h
 | [2024](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2BmbjEkYKHyCBKwipz2Hjf/bed72e2328f2967941a17d773005a2d6/H2_2024_LegalRequestsforInformationTransparencyReport_AQFinal.pdf#page=8) | 22 |
 | [2025](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) | 76 |
 
-Start the graph in 2024 and the count more than triples. Back up two more years and the increase is about 27%. Cloudflare says the 2025 figure includes extensions on the same domains. The rows don’t say how many new investigations account for the jump.
+Start in 2024 and the count more than triples. Back up two years and the increase is about 27%. Neither comparison separates new cases from extensions. If I could put one more column on page nine, I’d take **first orders, extensions excluded**.
 
-If I could have one more column, I’d take **first orders, extensions excluded**.
+<span class="wire-anchor" id="static-on-the-line"></span>
 
-### Static on the line
+The last two rows of the larger table are where a lot of good detective work goes to die. Pick a number between zero and 249. It fits. So does every other number in the band. Cloudflare combines National Security Letters and FISA orders and describes a six-month reporting delay. I’ve used the range printed in the table on page 11. The paragraph above it gives the upper end as 250.
 
-There’s another temptation down at the bottom of the big table. Pick your favorite number between zero and 249 and call it the answer. They’re all compatible with the published band. Cloudflare combines National Security Letters and FISA orders and describes a six-month reporting delay. I’ve used the range printed in the table on page 11. The prose above it gives the upper end as 250.
+<h2 id="return">0A / THE RETURN PATH</h2>
 
-The US [Privacy and Civil Liberties Oversight Board’s 2023 report][13] describes how intelligence collection through providers worked under Section 702 and how it differed from collection on the backbone. It gives historical context. It supplies no basis for naming Cloudflare as a participant.
+<span class="wire-anchor" id="09--evidence-ledger"></span>
 
-## 05 / 1.1.1.1 AND THE CONFESSIONAL
+So, is Cloudflare an NSA honeypot?
 
-The web proxy and the public DNS resolver are two different services. DNS over HTTPS or TLS encrypts the road to the resolver. Somebody at the far end still has to hear the question.
+**I found evidence that Cloudflare used intelligence from a real honeypot project. I found no evidence that the NSA created or directed Cloudflare, or that it inherited access to Cloudflare traffic through the project.**
 
-Cloudflare’s [1.1.1.1 policy][14] says it truncates source IP addresses and deletes the truncated addresses and ordinary public resolver logs within 25 hours. It describes limited samples without those addresses used to build aggregates. A regional count of queries for a domain, for example, can survive indefinitely.
+In [June 2013](https://blog.cloudflare.com/cloudflare-prism-secure-ciphers), Prince said nobody had approached the company to join PRISM or a similar program. Cloudflare [says today][22] that it has never supplied law enforcement with a feed of customers’ **content** passing through its network. Those statements have dates and limits. The second one can coexist with all 76 orders on page nine.
 
-A separate diagnostic provision permits random sampling of up to 0.05% of network packets across services. Reading that percentage as a sample of identifiable DNS queries would get both the numerator and the denominator wrong.
+The [2023 US oversight report on Section 702][13] documents how intelligence collection through providers worked. It doesn’t name Cloudflare as a participant. An article in an NSA magazine, a Navy grant to a university and a British government contract don’t fill in that blank.
 
-Here’s a document worth keeping if you’re inclined to distrust the whole operation. [KPMG’s examination][15], signed March 23, 2026, covered specified controls during calendar year 2024. They included address truncation, deletion of the truncated addresses, the sampling ceiling and removal of DNS payload from sampled flow data. KPMG issued a favorable opinion on those controls.
+I’ve got one question for Unspam and Cloudflare. When the old project supplied intelligence to the new company, **what went back up the wire, if anything?**
 
-The dates and the product name matter. You can give that examination its due without extending its conclusions to the web proxy or to the government demands in the previous section.
+In 2006 some participants paid with information. I’d like to see the terms that applied to Cloudflare, if they were ever put on paper. Did any recipient of Project Honey Pot’s spam data acquire rights to information derived from Cloudflare customers? If so, what was actually delivered, and when?
 
-## 06 / THREE FAILURES AT THE EDGE
+There’s a big difference between permission to receive a file and a receipt for the file. I don’t have either for that proposed return trip.
 
-**February 2017.** Google’s Project Zero found what came to be called Cloudbleed. A flaw in Cloudflare’s edge software let bits of memory leak into web responses. During the worst stretch, February 13–18, the company [estimated][16] that about one request in 3.3 million could have leaked memory. That’s an estimate of potential exposure. [Cloudflare’s follow-up][17] explains why material from an entirely different customer could wind up on the page.
+<h2 id="records">0B / THE FILE DRAWER</h2>
 
-Consider the sheer indignity of getting your encryption right only to have a scrap of somebody else’s conversation turn up in the mail.
+<span class="wire-anchor" id="08--check-my-arithmetic"></span>
+<span class="wire-anchor" id="0b--the-file-drawer"></span>
 
-**November 18, 2025.** A change in database permissions led to [duplicate entries in a bot-management configuration file][18]. The oversized file spread across the network. [Cisco ThousandEyes][19] observed HTTP 500 errors across dependent services. The packets could get there. It was the machinery answering the door that had fallen over.
+Four files come with this issue. The figures come from public records. No intercepted conversations or private customer logs went into this story.
 
-**December 5, 2025.** Cloudflare says [a change to request-body processing][20] caused about 25 minutes of disruption. Affected customers accounted for roughly 28% of the HTTP traffic Cloudflare served. That figure measures the size of the customer group. It doesn’t tell us what fraction of requests failed.
+- [**The Honey Pot Papers · Money and data ledger**](/assets/data/honey-pot-money-and-data.csv) — 19 entries with dates, recipients, amounts, evidence limits and source links. Blank amounts mean no price was established.
+- [**Federal award extracts**](/assets/data/honey-pot-award-records.json) — selected fields from six federal records covering three grants and one procurement. Each digest covers the original downloaded response. The two NSF awards appear twice for comparison.
+- [**The Orange Wire · Order book, 2013–2025**](/assets/data/orange-wire-orders.csv) — the received counts, with a page reference for every period. I used the [2023 historical table](https://assets.ctfassets.net/slt3lc6tev37/6g60HDCGGkpcsUyLYlLt72/53bbd3da918b5fdbba3a731e50672e14/2H_2023_Transparency_report.pdf#page=19) through 2023. The [original H2 2020 edition](https://www.cloudflare.com/resources/assets/slt3lc6tev37/7yVWG0hLy1d9627Ia6PoeJ/fb348cc38d32b88df51f72f4e100f5e6/Transparency-Report-H2-2020.pdf#page=12) says three for that half. [Later tables](https://assets.ctfassets.net/slt3lc6tev37/1gCW0y2wGFvYdSMXG4cRPK/02ee106a98df06ca686912663b8448ca/Transparency-Report-2H-2021.pdf#page=15) say four. I used four and couldn’t establish why the count changed.
+- [**Original measurements and calculations**](/assets/data/orange-wire-telemetry.csv) — 43 rows of survey results, routing figures, operator disclosures and arithmetic. The [proxy share][3] rose from 81.6% on December 1, 2025 to 86.8% one year later. The file’s 5.5-point increase runs another fourteen days through December 15.
 
-One confidentiality failure. Two outages. Three occasions when somebody else’s machine became your problem.
+One last accounting note. The indexed [November 2009 Form D](https://www.sec.gov/Archives/edgar/data/1477333/000147733309000001/primary_doc.xml) lists a $2.05 million offering, zero in the amount-sold field and two investors already in. I couldn’t reconcile those fields. I used the court’s account of the capital raised and the company’s announcement for the investors’ names.
 
-## 07 / WHY WOULD ANYONE GIVE THIS AWAY?
+<h2 id="last-call">0C / LAST CALL</h2>
 
-The least mysterious document in the file is the annual report.
+<span class="wire-anchor" id="0a--last-call"></span>
 
-In its [2025 Form 10-K][24], Cloudflare describes what it gets out of free customers. They bring scale, put the name in front of developers and help attract the next crop of customers and employees. Its [fiscal 2025 results][21] show $2.168 billion in revenue, up 29.8% from the year before.
+Back at the Belfry, the sysop’s got a day job. He pays for the line out of his own pocket. He wrote that bit about caller logs because he figured the people who called his board deserved to know.
 
-There’s a perfectly ordinary business case for giving away the first account. The free tier also means a fellow putting up a little site on a Sunday afternoon can make the same choice of intermediary as a multinational corporation. Multiply that decision by a few million Sunday afternoons.
+If you run a site today, follow one request all the way in. Find the machine where HTTPS ends. Find out who gets the logs, who has copies and when they go away. If even the intermediary has no business reading the message, give it encryption that ends with the recipient.
 
-## 08 / CHECK MY ARITHMETIC
+I’d leave the little green church alone. Took the poor bastard all night to draw it.
 
-Two files go with this issue.
+I’d give him three more words for the sign.
 
-- [The order book, 2013–2025 (CSV)](/assets/data/orange-wire-orders.csv) gives the counts, reporting periods and source pages for pen register and trap and trace orders.
-- [The original 43 measurements and calculations (CSV)](/assets/data/orange-wire-telemetry.csv) includes survey snapshots, operator figures, legal disclosures, units and caveats. The 5.5-point comparison in that file runs from December 1, 2025 through December 15, 2026. Section 02 uses matching dates for the one-year figure.
+<pre aria-label="The Belfry’s amended promise. No caller logs kept on this machine."><code>       NO CALLER LOGS KEPT
+         ON THIS MACHINE
 
-To reproduce the 76, go to [page nine](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) and add the two entries under *Received*. Leave the accounts and domains columns alone. For the earlier years I used the historical table in [the second half of 2023](https://assets.ctfassets.net/slt3lc6tev37/6g60HDCGGkpcsUyLYlLt72/53bbd3da918b5fdbba3a731e50672e14/2H_2023_Transparency_report.pdf#page=19), then the [2024 edition](https://cf-assets.www.cloudflare.com/slt3lc6tev37/2BmbjEkYKHyCBKwipz2Hjf/bed72e2328f2967941a17d773005a2d6/H2_2024_LegalRequestsforInformationTransparencyReport_AQFinal.pdf#page=8). The first year is a single annual entry. The old *Answered* column and the newer *Some data produced* column ask different questions.
+       NO CARRIER
 
-One loose thread for the archivists. The [original table for the second half of 2020](https://www.cloudflare.com/resources/assets/slt3lc6tev37/7yVWG0hLy1d9627Ia6PoeJ/fb348cc38d32b88df51f72f4e100f5e6/Transparency-Report-H2-2020.pdf#page=12) says three. The [2021 edition](https://assets.ctfassets.net/slt3lc6tev37/1gCW0y2wGFvYdSMXG4cRPK/02ee106a98df06ca686912663b8448ca/Transparency-Report-2H-2021.pdf#page=15) and the later historical table say four. The file uses four. I couldn’t find an explanation for the change.
-
-All the figures here come from public records. I had no private traffic logs, intercepted communications or classified material.
-
-## 09 / EVIDENCE LEDGER
-
-| Claim | What holds up |
-|---|---|
-| A proxied site can put Cloudflare inside the HTTPS trust boundary. | Documented in the architecture. |
-| A provider outage can take many otherwise unrelated services down together. | Independently observed. |
-| A court can require prospective disclosure of limited visitor metadata. | Described by Cloudflare in its legal reporting. |
-| The FBI sought Cloudflare customer information under a gag. | Documented in the NSL record. |
-| Cloudflare was set up as an NSA honeypot or knowingly supplies a mass-surveillance feed to the agency. | I found no evidence establishing either allegation. |
-
-Read the [company’s statement][22] carefully. Cloudflare says it has never provided law enforcement with a feed of its customers’ **content** passing through the network. It also says it has never handed over encryption keys or installed law enforcement equipment on the network.
-
-That word *content* is doing its proper, very specific job. The statement and the seventy-six orders can both be true.
-
-## 0A / LAST CALL
-
-Back at the Belfry, the sysop’s got a day job. He pays for the second phone line out of his own pocket. He wrote the little bit about caller logs because he figured the people who called his board deserved to know.
-
-If you run a site today, make the same promise only as far as you can keep it. Find out where HTTPS ends, which logs leave the machine, who has copies and when they go away. If a message has to stay private even from the intermediary, give it encryption that ends with the recipient.
-
-And if you want a decent question to put to the fellow who runs the switch, try this one.
-
-*When you say you keep no caller logs, what happens if the order comes in before I call?*
-
-```text
-  0D  0A
-  NO CARRIER
-  EOF  //  ICEBERG
-```
-
-## 0B / THE FILE DRAWER
-
-[Cloudflare’s 2025 report, pages 6–11][12] · [The company’s standing commitments][22] · [The FBI notice, page 3](https://www.eff.org/files/2017/01/09/16-16082_dkt_66.pdf#page=3) · [The amended Ninth Circuit opinion](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/05/11/16-16067.pdf#page=19) · [KPMG’s resolver examination][15]
-
-[W3Techs survey methods][4] · [Proxy history][3] · [Cloudflare’s 2025 network review][5] · [September 2026 update][36] · [Independent outage observations][19]
-
-*Filed December 15, 2026. The surveys and routing tables change over time. The two CSV files preserve the figures used in this issue.*
+       EOF  //  ICEBERG</code></pre>
 
 [1]: https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
 [2]: https://w3techs.com/technologies/overview/proxy
@@ -303,7 +447,6 @@ And if you want a decent question to put to the fellow who runs the switch, try 
 [6]: https://bgp.he.net/AS13335
 [7]: https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/
 [8]: https://developers.cloudflare.com/logs/logpush/logpush-job/custom-fields/
-[9]: https://developers.cloudflare.com/radar/
 [10]: https://www.cloudflare.com/transparency/2h2016/
 [11]: https://clearinghouse.net/case/14108/
 [12]: https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf
