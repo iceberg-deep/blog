@@ -17,7 +17,9 @@ def inventory():
         missing = [key for key in ('title','subtitle','date','description','tags') if not fields.get(key)]
         image = fields.get('image','/assets/og/default.png').strip('"\'').split('?')[0]
         if image.startswith('/') and not Path(image[1:]).is_file(): missing.append('image file')
-        body = re.sub(r'<(style|script)\b.*?</\1>|^\[[^]\n]*\]:[^\n]*', '', body, flags=re.S|re.M|re.I)
+        body = re.sub(r'<(style|script)\b.*?</\1>', '', body, flags=re.S|re.I)
+        destinations = set(re.findall(r'https?://[^\s>)"]+', body))
+        body = re.sub(r'^\[[^]\n]*\]:[^\n]*', '', body, flags=re.M)
         blocks = list(re.finditer(r'^```[^\n]*\n.*?^```[ \t]*$|<pre\b.*?</pre>',body,re.M|re.S))
         prose = body
         for block in reversed(blocks):
@@ -30,8 +32,8 @@ def inventory():
         automatic = kind in ('Field note','Brief') and fields.get('custom_frame') != 'true'
         yield {'Frame':'Layout' if automatic else 'Author','File':file.name,'Format':kind,'Metadata gaps':', '.join(missing),'Preview':'Custom' if 'image' in fields else 'Default',
                'Intro candidate':int(automatic or first),'Outro candidate':int(automatic or last),'Prose words':sum(lengths),
-               'Paragraphs over 100':sum(x>100 for x in lengths),'Sections':len(re.findall('^##+ ',body,re.M)),
-               'Link destinations':len(set(re.findall(r'https?://[^\s>)"]+',body))),
+               'Paragraphs over 100':sum(x>100 for x in lengths),'Sections':len(re.findall(r'^(?:##+ |<h[2-6]\b)',body,re.M)),
+               'Link destinations':len(destinations),
                'Blocks':len(blocks)}
 
 if __name__ == '__main__':
