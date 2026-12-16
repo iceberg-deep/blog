@@ -25,7 +25,6 @@ That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution
         one request in.
         one matching signal out.
         the marker probe stops there.
-                                 影
 ```
 
 ## 0x01 · a filename in a compiler directive
