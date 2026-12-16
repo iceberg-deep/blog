@@ -34,6 +34,14 @@ tags: [research, cybercrime, corporate-espionage, mergers, acquisitions]
 }
 </style>
 
+```text
+.--- I C E B E R G / D E E P ---.
+| PHILE 16 DEC 26   /   M & A   |
+| [lawyer]--[inbox]--[trader]   |
+|              '-----[buyer?]   |
+'-------------------------------'
+```
+
 ## 0x00 · the price before the announcement
 
 On August 7, 2014, a New York lawyer got an email attachment with a number in it.
@@ -207,7 +215,14 @@ I haven't found it.
 
 Follow the money. Keep the question mark until you find the receipt.
 
-`CARRIER LOST.`
+```text
+the trade left a timestamp.
+the other file left another.
+
+[ inbox ]--- ? ---[ boardroom ]
+
+CARRIER LOST.                EOF
+```
 
 ---
 
