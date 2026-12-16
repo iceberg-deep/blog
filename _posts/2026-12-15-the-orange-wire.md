@@ -12,21 +12,20 @@ tags: [research, privacy, surveillance, cloudflare]
 
 In 2025, Cloudflare received **76 court orders for real-time metadata**, including extensions of earlier orders. Every one came with a gag order. Turn one page in [the same report](https://cf-assets.www.cloudflare.com/slt3lc6tev37/zItVXCvbb4LZpYG4Uh10R/7b27bba39755f0a4344acb946977704d/2H_2025_Cloudflare_s_Transparency_Report_Legal-v2.pdf#page=9) and the Title III wiretap count is **zero**.
 
-<pre aria-label="Fictional dial-up bulletin board welcome screen"><code>CONNECT 14400
-
-                +
-               /|\
-          ____/ | \____
-         /    __|__    \
-        /____/     \____\
-          |  |  +  |  |
-       ___|__|_____|__|___
-
-       THE BELFRY BBS
-       1 NODE   8N1   ANSI
-       NO CALLER LOGS KEPT
-
-   LAST CALLER ... UNKNOWN</code></pre>
+<pre aria-label="Iceberg-Deep, The Orange Wire. The fictional Belfry BBS welcomes callers and promises no caller logs."><code>.--- I C E B E R G / D E E P ---.
+| PHILE 15 DEC 26 / ORANGE WIRE |
+|   CONNECT 14400   8N1   ANSI  |
+|               +               |
+|              /|\              |
+|         ____/ | \____         |
+|        /    __|__    \        |
+|       /____/     \____\       |
+|         |  |  +  |  |         |
+|      ___|__|_____|__|___      |
+|  THE BELFRY BBS   /   1 NODE  |
+|      NO CALLER LOGS KEPT      |
+|    LAST CALLER ... UNKNOWN    |
+'-------------------------------'</code></pre>
 
 ## 00 / THE NIGHT SHIFT
 
@@ -544,12 +543,17 @@ I’d leave the little green church alone. Took the poor bastard all night to dr
 
 I’d give him three more words for the sign.
 
-<pre aria-label="The Belfry’s amended promise. No caller logs kept on this machine."><code>       NO CALLER LOGS KEPT
-         ON THIS MACHINE
-
-       NO CARRIER
-
-       EOF  //  ICEBERG</code></pre>
+<pre aria-label="The Belfry’s amended promise. No caller logs kept on this machine. Who else is on the wire? No carrier. End of file."><code>.--- I C E B E R G / D E E P ---.
+|  THE BELFRY BBS  /  LAST CALL |
+|                               |
+|      NO CALLER LOGS KEPT      |
+|        ON THIS MACHINE        |
+|                               |
+|   [caller]---[wire]---[BBS]   |
+|                |              |
+|                ?              |
+|    NO CARRIER           EOF   |
+'-------------------------------'</code></pre>
 
 [1]: https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/
 [2]: https://w3techs.com/technologies/overview/proxy
