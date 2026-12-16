@@ -8,7 +8,7 @@ image: /assets/og/the-carpenter.png?v=2
 tags: [scripture, work, faith]
 ---
 
-Heres a thing that should bother you more than it does. The Savior of the world spent the overwhelming majority of His life not preaching, not healing, not raising anybody from anything. He spent it working. Making things. Fixing things. Hands in the material, sweat on the brow, like every other working person who ever lived. We skip past that to get to the miracles. God didn't. God lingered there for decades. So lets sit in the part He thought was worth thirty years.
+Here’s a thing that should bother you more than it does. The Savior of the world spent the overwhelming majority of His life not preaching, not healing, not raising anybody from anything. He spent it working. Making things. Fixing things. Hands in the material, sweat on the brow, like every other working person who ever lived. We skip past that to get to the miracles. God didn't. God lingered there for decades. So lets sit in the part He thought was worth thirty years.
 
 ```
         T H E   B E N C H

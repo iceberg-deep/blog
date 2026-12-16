@@ -8,7 +8,7 @@ image: /assets/og/everything-dies-eventually.png
 tags: [post-quantum, cryptography, security]
 ---
 
-Lets get the melodrama out of the way early so we can be sad together responsibly. Yes the quantum threat to cryptography is real. No it is not the apocalypse your timeline keeps promising you. Its worse in some ways and so much more boring in others, which is honestly the most on brand thing the universe has ever done.
+Let’s get the melodrama out of the way early so we can be sad together responsibly. Yes the quantum threat to cryptography is real. No it is not the apocalypse your timeline keeps promising you. Its worse in some ways and so much more boring in others, which is honestly the most on brand thing the universe has ever done.
 
 ```
             +----------------------+
@@ -36,7 +36,7 @@ Everything else? annoyingly alive. AES 256 strolls out of the funeral completely
 
 ## The plot twist nobody screenshots
 
-Heres the part that ruins a good doom post. We already built the replacement.
+Here’s the part that ruins a good doom post. We already built the replacement.
 
 While everyone was busy being terrified, NIST quietly finalized the post quantum standards back in 2024. ML KEM. ML DSA. SLH DSA. They are already crawling into TLS and your browser and the big cloud providers like ivy through a graveyard fence. This is not a cliff we walk off blindfolded into the void. Its a migration. With a roadmap. With change management tickets. Somehow that is the most depressing sentence in this entire article.
 
@@ -52,7 +52,7 @@ You are not being attacked in the future. you are being recorded in the present.
 
 ## About that doomsday date
 
-Lets talk timelines, since everyone loves to pick a year and panic.
+Let’s talk timelines, since everyone loves to pick a year and panic.
 
 No cryptographically relevant quantum computer exists today. The biggest machines are still embarrassingly far from what breaking RSA 2048 actually demands, thousands of error corrected logical qubits running deep circuits without falling apart. Expert consensus lands somewhere around ten to fifteen years, which in this industry is code for "we genuinely do not know."
 
