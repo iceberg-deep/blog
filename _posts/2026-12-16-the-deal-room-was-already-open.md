@@ -10,6 +10,7 @@ tags: [research, cybercrime, corporate-espionage, mergers, acquisitions]
 ---
 
 <style>
+@media(max-width:360px){.article pre{padding-inline:8px}}
 .article .deal-notes{margin:12px 0 20px;border-block:1px solid var(--border)}
 .article .deal-notes summary{padding:12px 0;cursor:pointer;font:14px/1.5 var(--mono);color:var(--accent)}
 .article .deal-notes summary:hover,.article .deal-notes summary:focus-visible{color:var(--text);text-decoration:underline}
@@ -216,8 +217,8 @@ I haven't found it.
 Follow the money. Keep the question mark until you find the receipt.
 
 ```text
-the trade left a timestamp.
-the other file left another.
+two clocks. one trade.
+still waiting on the receipt.
 
 [ inbox ]--- ? ---[ boardroom ]
 
