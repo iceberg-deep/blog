@@ -3,7 +3,7 @@ layout: post
 title: "The Filename That Became a Program"
 subtitle: "NemesIIS, CVE-2026-142748, and the web server that compiled an address into code"
 date: 2026-12-09 23:00:00 +0000
-description: "A source-level tour of NemesIIS and a one-request execution probe validated in an authorized lab. The filename escaped its quotes; the compiler did the rest."
+description: "NemesIIS turned a request path into VB code. A nonce probe and a separate IIS-worker foothold show where the proof ends and the shell begins."
 image: /assets/og/default.png
 tags: [security-research, cve, iis, aspnet, open-source]
 ---
@@ -24,7 +24,7 @@ That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution
 
         one request in.
         one matching signal out.
-        no shell, no stolen files.
+        the marker probe stops there.
                                  影
 ```
 
@@ -63,9 +63,15 @@ That matching signal is the line between suspicion and proof. A banner that says
 
 In an authorized Windows Server 2025 lab, the first version of my **known-page callback** route received HTTP 400 and no callback. It could not validate that default-site setup. The corrected **WinSxS marker** route returned HTTP 200 with the exact injected nonce in the response header. A wrong-component control returned HTTP 404 with no marker, and the revised tool classified it as inconclusive. That is a live execution proof for one lab route. I have not tested a patched clone or established that every IIS build behaves the same way. I am withholding the active lab machine's identifying details and walkthrough under [Hack The Box's publication rules](https://help.hackthebox.com/en/articles/12325897-hack-the-box-platform-rules). The local patch checker was exercised on a Windows host, but still needs validation on each supported server build.
 
+**Update, December 15:** I ran a separate, publicly documented full-chain lab script after the marker test. The target fetched its second-stage assembly and returned HTTP 500. Then a command shell connected from the target. `whoami` identified a web-service account; `tasklist` showed the IIS worker; `netstat -ano` put the established callback socket on that same `w3wp.exe` process ID. The 500 alone would prove nothing. The fetched stage, interactive command output, and process/socket match together establish a foothold under the worker's identity in this one authorized lab. They do not establish administrator access, a foothold on every IIS host, or a patched-build control.
+
+The distinction matters. My published marker probe stops after the nonce response and does not fetch code or start a shell. The separate full-chain script did both. I did not discover that chain. The active machine's address, component path, account name, flags, and later lab route stay in private notes under HTB's publication rules.
+
 ## 0x03 · what the defender sees
 
-The request is a good place to start hunting, but the logs may tell different stories. The raw request target carries an encoded Unicode quote, U+2028 separators, a cookieless token, repeated `...` segments, and a `?`/backslash traversal tail. A normalized IIS path may lose some of that context. Preserve the raw URL where possible, then correlate it with ASP.NET compilation activity and unusual response headers. A matching marker in my test is proof for the researcher; a suspicious URL in a production log is a lead for the defender. It still needs investigation.
+The request is a good place to start hunting, but the logs may tell different stories. The raw request target carries an encoded Unicode quote, U+2028 separators, a cookieless token, repeated `...` segments, and a `?`/backslash traversal tail. A normalized IIS path may lose some of that context. Preserve the raw URL where possible, then correlate it with ASP.NET compilation activity, unusual response headers, and worker-process network connections. A matching marker in my test is proof for the researcher; a suspicious URL in a production log is a lead for the defender. It still needs investigation.
+
+On the lab host, the usual `C:\inetpub\logs\LogFiles` directory was absent. A small sample of Application events predated the test. Those checks yielded **no request record in the places examined**; they did not show that the server kept no records anywhere. For this test, the most concrete host-side trace was the `w3wp.exe` socket. Its process ID and client port were temporary artifacts of the experiment, not reusable detection signatures.
 
 The next controlled experiment is a patched clone of the same Windows build, with the same request and a fresh nonce. That would show which layer rejects it and what telemetry survives. A second experiment would collect HTTP.sys, IIS, and ASP.NET records side by side. The important question is not just whether a request was blocked. It is where each parser believed the path ended.
 
