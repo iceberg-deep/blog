@@ -1,15 +1,13 @@
 ---
 layout: post
 title: "The Deal Room Was Already Open"
-subtitle: "Seven minutes, 7,500 shares and a law firm’s inbox."
+subtitle: "Two clocks, 7,500 shares and a law firm’s inbox."
 date: 2026-12-16
 description: "Stolen merger information, a rival bid and an attempted sale. Six ways private information can pay, and the missing evidence for a buyer commissioning an intrusion."
 image: /assets/og/the-deal-room-was-already-open.png
 card_excerpt: "Prosecutors traced stolen merger information to stock trades. Could I trace a stolen file into the price a buyer offered for a company?"
 tags: [research, cybercrime, corporate-espionage, mergers, acquisitions]
 ---
-
-
 
 <style>
 .article .deal-notes{margin:12px 0 20px;border-block:1px solid var(--border)}
@@ -38,35 +36,43 @@ tags: [research, cybercrime, corporate-espionage, mergers, acquisitions]
 
 ## 0x00 · the price before the announcement
 
-At about **1:06 p.m.** on August 13, 2014, Iat Hong finished buying 7,500 shares of a biotech company called InterMune, according to [federal prosecutors][trades].
+On August 7, 2014, a New York lawyer got an email attachment with a number in it.
 
-At about **1:13 p.m.**, a financial newspaper reported that InterMune was weighing its options.
+**$67 a share.**
 
-Seven minutes.
+That was what his client was willing to pay for a biotech company called InterMune, according to the [SEC complaint][letter]. Six days later, the SEC says, Iat Hong bought 7,500 shares before word of a possible deal hit the news.
 
-Go back one entry in the indictment. Prosecutors say Hong and two others had access to the mail server of a New York law firm advising a potential buyer.
+I thought I knew how close he'd cut it. Then I opened the other case file.
 
-Wall Street calls it getting in early.
+The [criminal indictment][trades] puts the buying at roughly 10:46 a.m. to 1:06 p.m. and a newspaper report at 1:13. Seven minutes. The [SEC's civil complaint][clock] puts the purchases between about 10:45 a.m. and **12:32 p.m.** I couldn't reconcile the clocks.
 
-I wanted to know what happened on the other side of the deal. **Has a buyer ever commissioned a break-in to find out what a company was worth?** A trader leaves a trail of orders. A buyer might leave one altered cell in a spreadsheet.
+Both accounts put the buying ahead of the news. And the SEC says the news left out the best part. The price.
+
+Prosecutors alleged that traders got inside the law firm's email. I wanted to follow the money the other way. **Has a buyer ever commissioned a break-in to find out what a company was worth?**
 
 ## 0x01 · the ledger under the floorboards
 
-Imagine a clause buried on page 80 of a customer contract. If the company changes hands, its biggest customer can walk.
+Why break into a company that's about to give you a password?
 
-To a bidder, that sentence could knock millions off the price. To a rival, it's a date to call the customer. To an extortion crew, it's a lovely week to introduce themselves.
+I pulled [InterMune's account of the negotiations][diligence]. Another bidder was already in the picture. On July 26, before that $67 letter landed in the lawyer's inbox, InterMune's board received a proposal from Roche for **$70 a share**. Roche said it had worked from public information. InterMune wanted a better price.
 
-[Verizon's 2026 breach report][dbir] puts financial gain at **88%** across 18,175 breaches with a classified motive. All three people standing around that mailbox could tick the box marked *financial*.
+They agreed to a review in stages. Roche could check the essentials, revise its offer and finish the review if the price was right. On August 5 and 6, the parties negotiated and signed a confidentiality agreement. InterMune then began giving Roche access. On August 12, Roche executives spent a day in California listening to management presentations.
 
-Back to the guy who bought the stock.
+That's normal due diligence. It also explains why finding an internal document on a bidder's laptop would tell me very little on its own.
+
+What would interest me is a document the seller **never shared**. Imagine a clause buried on page 80 of a contract. If the company changes hands, its biggest customer can walk.
+
+A bidder might cut the price. A rival might call the customer. An extortion crew might decide it's a lovely week to introduce themselves.
+
+All three could tick the box marked *financial* in [Verizon's breach report, Figure 25][dbir]. That box covers 88% of 18,175 breaches with a classified motive. Good luck picking a suspect out of that lineup.
 
 <span class="deal-anchor" id="0x02--two-law-firms-one-trading-desk"></span>
 
 ## 0x02 · two law firms and 18,000 shares
 
-In 2016 the [SEC charged three traders][sec] with trading on information stolen from two New York law firms. Prosecutors say the intruders copied more than 40 gigabytes from one firm's mail server over at least eight days.
+Back to the lawyer with the **$67** attachment. His client never bought InterMune. The SEC alleges the traders acted on information in that correspondence. Nothing in these filings implicates Roche in the intrusion.
 
-According to [the indictment][ind], nobody had bought InterMune through those accounts before August 13.
+In 2016 the [SEC charged three traders][sec] with trading on information stolen from two New York law firms. Here's how the [criminal indictment][ind] describes their InterMune position.
 
 | August 2014 | What prosecutors described | Shares held |
 |---|---|---:|
@@ -75,14 +81,14 @@ According to [the indictment][ind], nobody had bought InterMune through those ac
 | 18–21 | Hong and Bo Zheng buy 9,500 more | 18,000 |
 | 25 | Hong and Zheng sell the position | 0 |
 
-On Sunday, August 24, [Roche announced a deal to buy InterMune][roche]. On Monday, Hong and Zheng sold for [about **$380,000** in profit][sale], prosecutors say.
+On Sunday, August 24, [Roche announced a deal at **$74 a share**][roche]. The $67 bid went nowhere. The trade paid out.
 
-**Roche wasn't the buyer those lawyers were advising.** Their deal died. The trade paid out.
+How much? The [indictment][sale] says about $380,000. [Paragraph 53 of the SEC complaint][profits] says over $393,000. Both describe the sale of 18,000 shares. Neither explains the difference.
 
-The [SEC obtained civil default judgments][civil] in 2017. I couldn't verify a final criminal disposition. And I found no payment from a buyer to the intruders in either set of filings.
+The [SEC obtained civil default judgments][civil] in 2017. I couldn't verify a final criminal disposition. And neither set of filings shows a buyer paying the intruders.
 
 <details class="deal-notes">
-<summary>Open the court file · two profit figures and an extradition attempt</summary>
+<summary>Open the court file · case totals and an extradition attempt</summary>
 <p>The SEC reported nearly $3 million in illegal profits. The <a href="https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-arrest-macau-resident-and-unsealing-charges-against">Justice Department</a> put the figure above $4 million. Alongside InterMune, Intel–Altera and Pitney Bowes–Borderfree, <a href="https://www.justice.gov/archives/opa/press-release/file/921041/dl?inline=#page=15">paragraph 39</a> alleges trading tied to at least ten other transactions. I couldn't reconcile the two totals trade by trade.</p>
 <p>On May 5, 2017, a federal judge entered <a href="https://www.sec.gov/files/Judg16-cv-09947Hong.pdf">default judgments</a> against Iat Hong, Bo Zheng and Hung Chin. They hadn't answered the SEC complaint. There was no contested civil trial.</p>
 <p>In the criminal case, <i>United States v. Hong et al.</i>, S.D.N.Y. 16 Cr. 360, the Justice Department reported Hong's arrest in December 2016. A later account in <a href="https://www.hk-lawyer.org/content/%E2%80%9Cno-more-special-treatment%E2%80%9D-likely-legal-effects-hong-kong%E2%80%99s-loss-preferred-trading-status">Hong Kong Lawyer</a> says the effort to extradite him failed in October 2017.</p>
@@ -94,13 +100,11 @@ The [SEC obtained civil default judgments][civil] in 2017. I couldn't verify a f
 
 Ever wonder how many copies of a secret exist by the time everybody's signed the nondisclosure agreement?
 
-In 2014, FireEye reported that a group it called FIN4 had targeted more than 100 organizations. Sometimes the intruders went after several parties to one deal. FireEye could see the targeting. What anybody traded afterward was another matter. Look at the punctuation on [*Hacking the Street?*][fin]
+**The ones who followed the deal.** FireEye saw intruders pursue several parties to a single transaction. The group, FIN4, targeted more than 100 organizations. FireEye couldn't say what anyone traded afterward. Look at the punctuation on its 2014 report, [*Hacking the Street?*][fin]
 
-Another group collected mail from executives and merger teams. In one environment, [Mandiant found][apt] they'd been there for at least **18 months**. In November 2022, Mandiant attributed the activity it had tracked as UNC3524 to APT29. Still no trading ledger.
+**The ones who stayed.** Another group collected mail from executives and merger teams. In one environment, [Mandiant found][apt] they'd been there for at least **18 months**. In November 2022, Mandiant attributed that activity, previously tracked as UNC3524, to APT29. Still no trading ledger.
 
-Extortionists are more forthcoming about their revenue model.
-
-From January through May 2026, [Mandiant tracked UNC3753][ext] targeting US law firms and other businesses. The crew stole legal agreements, financial records and personal information for extortion. A firm can hold tomorrow's merger announcement and get robbed for entirely different paperwork.
+**The ones who named their price.** Extortionists are more forthcoming about their revenue model. From January through May 2026, [Mandiant tracked][ext] a crew stealing legal agreements, financial records and personal information for extortion. The investigators call them UNC3753. A law firm can hold tomorrow's merger announcement and get robbed for entirely different paperwork.
 
 <span class="deal-anchor" id="0x04--intrusion-at-the-table"></span>
 
@@ -122,11 +126,15 @@ The [indictment against Jia Wei][jia], unsealed in 2024, also describes a wider 
 
 ### A bid that actually changed
 
-In 2019, three companies were bidding to build a power plant. An insider passed confidential rival bid information to Siemens employees. They studied the numbers. An account manager recommended cutting the price to underbid GE. Siemens did, and won.
+In 2019, three companies were bidding to build a power plant. An insider at the customer passed confidential details of two bids to Siemens employees. One of the private email accounts along the way was a Hotmail address belonging to the wife of a Siemens account manager.
 
-[Siemens Energy pleaded guilty in September 2024][siemens]. What caught my eye was the account manager's recommendation. There, in the record of a power plant bid, was the thing I wanted from a merger file.
+Somewhere, a corporate email retention policy enjoyed a quiet afternoon.
 
-Somebody wrote down what to do with the stolen number.
+In the [Justice Department's account of Siemens Energy's September 2024 guilty plea][siemens], a Siemens account manager reviewed the numbers and recommended lowering the bid to undercut GE. Siemens lowered its bid and won. Here's why I kept that page.
+
+> **I could follow the number from a rival's bid to the desk of the man who recommended changing the price.**
+
+That's the link I wanted in a merger file. I found it in a power plant contract.
 
 ### The seller's side of the ledger
 
@@ -161,7 +169,7 @@ Trade, negotiate, compete, raise the sale price, extort. I could put a case besi
 </tbody></table>
 </details>
 
-[Download the evidence ledger (CSV)](/assets/data/deal-room-evidence.csv) · 13 entries with sources and limits.
+[Download the evidence ledger (CSV)](/assets/data/deal-room-evidence.csv) · 15 entries with sources and limits.
 
 ## 0x06 · the proof that would change the headline
 
@@ -191,13 +199,19 @@ The headline was easy to write.
 
 *The buyer read the company before buying it.*
 
-I went looking for the paperwork. The closest I got was a buyer with somebody reading over its shoulder.
+In the InterMune file I found two clocks and three prices. In the power plant case I found the recommendation that changed a bid.
+
+One spreadsheet could change the ending of this article.
+
+I haven't found it.
 
 Follow the money. Keep the question mark until you find the receipt.
 
 `CARRIER LOST.`
 
 ---
+
+**Revision note.** The earlier subtitle used the indictment’s seven-minute interval. The SEC gives a different end time. Both accounts now appear above.
 
 **File note · December 16, 2026.** I reviewed public filings, agency statements and published reports. I didn't interview the investigators or affected companies, inspect forensic images or review private deal records. I found no case in these sources establishing that an acquirer commissioned an intrusion to value a target. The customer clause, $12 million example and spreadsheet filename are illustrations.
 
@@ -222,3 +236,7 @@ Follow the money. Keep the question mark until you find the receipt.
 [sale]: https://www.justice.gov/archives/opa/press-release/file/921041/dl?inline=#page=10
 [other]: https://www.justice.gov/archives/opa/press-release/file/921041/dl?inline=#page=15
 [rules]: https://www.williamsnyder.net/wp-content/uploads/2014/12/FireEye-Report-Hacking-the-Street.pdf#page=10
+[letter]: https://www.sec.gov/files/litigation/complaints/2016/comp-pr2016-280.pdf#page=12
+[clock]: https://www.sec.gov/files/litigation/complaints/2016/comp-pr2016-280.pdf#page=13
+[profits]: https://www.sec.gov/files/litigation/complaints/2016/comp-pr2016-280.pdf#page=14
+[diligence]: https://www.sec.gov/Archives/edgar/data/1087432/000119312514327597/d780291dsc14d9.htm
