@@ -33,3 +33,8 @@ The full chain, from the archive download to root, is encrypted while Paperwork 
 ---
 
 *HTB Paperwork, a Linux box about strings trusted to stay strings and a door handed open across the wall. The full walkthrough remains encrypted while the machine is active.*
+
+```text
+[ evidence locker ]  sealed.
++---------------------- EOF --+
+```

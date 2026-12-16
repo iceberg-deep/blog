@@ -1,6 +1,9 @@
 ---
 layout: post
 title: "TIL: AS-REP roasting in one line"
+date: 2026-06-24
+subtitle: "A field note from Forest"
+description: "A short Kerberos field note on why a single account setting deserves a second look during an Active Directory review."
 tags: [active-directory, kerberos, til]
 ---
 

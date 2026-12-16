@@ -25,7 +25,7 @@ img/               avatars, logos, screenshots
 
 ## Adding content
 
-- **Blog post** — copy `_drafts/TEMPLATE.md` to `_posts/YYYY-MM-DD-slug.md`. Every post keeps the same cadence:
+- **Blog post** — copy `_editorial/TEMPLATE.md` to `_posts/YYYY-MM-DD-slug.md`. Use the [editorial standard and 12 scores](_editorial/STANDARD.md). Run `python3 _editorial/check.py > /tmp/review.csv` to inventory the archive.
   ```yaml
   ---
   layout: post
@@ -37,7 +37,7 @@ img/               avatars, logos, screenshots
   tags: [tag-one, tag-two]
   ---
   ```
-  - **Voice cadence:** cold-open hook, a thematic ASCII art code block right after the first paragraph, short `##` section turns, visceral/confident tone, edge aimed at the work not the reader, one-line takeaway to close.
+  - **Voice cadence:** cold-open hook, a thematic ASCII art code block right after the first paragraph, short `##` section turns, visceral/confident tone, edge aimed at the work not the reader, one-line takeaway and ASCII sign-off to close. Short field notes get compact frames from the layout.
   - **Link preview is required.** A real `description:` + a 1200×630 `image:` are what make the post look like it has substance everywhere (Discord/iMessage/LinkedIn all read the same `og:` tags). Generate the card in-style:
     ```bash
     scripts/og-card.sh slug "cat slug.md" "Title 1" "Title 2" "Subtitle." "tag · tag · tag"

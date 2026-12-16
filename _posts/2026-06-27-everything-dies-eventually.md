@@ -79,3 +79,8 @@ The sky is not falling. It never is. It just lowers itself slowly while everyone
 The machine is coming. Maybe not on the schedule the panic merchants sold you, but its coming, and the people quietly preparing right now get to stand in the wreckage later wearing the insufferable little smirk of someone who read the warning label. And honestly in a field like this that smug survival is about the only reward any of us ever get. Take it. wear the black. migrate your keys.
 
 Everything dies eventually. Your encryption just has a date. Plan around it.
+
+```text
+[ epitaph ]  check the date.
++---------------------- EOF --+
+```

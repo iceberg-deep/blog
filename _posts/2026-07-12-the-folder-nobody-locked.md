@@ -37,3 +37,8 @@ The full chain, from the folder on the curb to root, is encrypted while Enigma r
 ---
 
 *HTB: Enigma, an easy Linux box about shared folders, reused passwords, and the difference between a label and an order. The full walkthrough remains encrypted while the machine is active.*
+
+```text
+[ reading room ]  closed.
++---------------------- EOF --+
+```

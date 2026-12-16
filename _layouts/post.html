@@ -6,7 +6,17 @@ layout: default
   <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: " · " }}{% endif %}</div>
   <h1 class="post-title">{{ page.title }}</h1>
   {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+  {% assign frame = false %}
+  {% if page.tags contains 'field-notes' or page.tags contains 'til' %}
+    {% unless page.custom_frame %}
+      {% assign frame = true %}
+      <pre aria-label="Field note begins"><code>+-- FIELD LOG // {{ page.date | date: "%Y.%m.%d" }} --+</code></pre>
+    {% endunless %}
+  {% endif %}
   {{ content }}
+  {% if frame %}
+    <pre aria-label="End of field note"><code>+-- SIGNAL LOST -------- EOF --+</code></pre>
+  {% endif %}
 
   <div class="post-share">
     <button class="share-btn" type="button" data-url="{{ page.url | absolute_url }}" data-title="{{ page.title | escape }}" aria-label="Share this post">

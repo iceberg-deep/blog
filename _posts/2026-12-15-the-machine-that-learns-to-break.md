@@ -183,9 +183,9 @@ The fact that an agent can explain why something might work is not a test result
 
 ## 0x06 — One hundred percent of what?
 
-**Evidence audit.** The headline number is attractive, but the denominator matters. The comparison above is an observed result from the authors' test conditions, not a population-wide success probability.
+Two undertakers advertise a perfect record. One has buried five people. The other has buried five hundred. Neither has had a complaint.
 
-Here is the epistemic boundary:
+A percentage can hide the size of the experiment just as neatly. How many runs went into that 100%?
 
 ```text
   KNOWN       : success in all reported model-assisted runs
@@ -196,7 +196,9 @@ Here is the epistemic boundary:
   NOT PROVEN  : independent replication
 ```
 
-If a system succeeds in five out of five trials, and another succeeds in five hundred out of five hundred, both have identical observed success percentages. They do not have identical statistical support. Under an illustrative independent Bernoulli model, the two-sided 95% exact lower confidence bounds are approximately 48% and 99.3%, respectively. Those are **hypothetical examples**, not the NGINX trial counts.
+Take those same **hypothetical** numbers. Five wins in five tries and 500 wins in 500 tries both print as 100%. Which record would you bet on for the next run?
+
+If each try is independent and the odds stay the same, the lower end of an exact two-sided 95% confidence interval for the success rate rises from about 48% in the first example to 99.3% in the second. The authors didn’t publish the trial counts needed to do that calculation for NGINX.
 
 And real security experiments may violate the independence assumption: repeated runs can share state, a build, a model checkpoint or an experimental setup.
 

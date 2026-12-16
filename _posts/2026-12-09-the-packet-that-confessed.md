@@ -101,3 +101,8 @@ No kernel exploit. No brute force. The box let a general purpose interpreter act
 The web app exposed someone else's capture because it treated a predictable ID as permission. FTP supplied a secret in plain text. SSH accepted that same secret. Python carried a power its user should never have held. Each step crossed a seperate trust boundary, and every crossing was visible in the terminal if you stopped to ask what the last result actually proved.
 
 The fix starts at those boundaries: authorize every capture download, retire clear text FTP, keep service credentials distinct, and remove `cap_setuid` from the Python binary. The packet did not attack the box. It confessed what the box had already decided to trust.
+
+```text
+[ tape ends ]  witness excused.
++---------------------- EOF --+
+```

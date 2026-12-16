@@ -271,7 +271,7 @@ Our sysop has put the Belfry’s back issues on the web. You want issue seven.
 
 He’s clicked a [little orange cloud][28] beside the archive’s address in his domain settings. That makes Cloudflare the **reverse proxy**, the machine that answers your browser on behalf of his site.
 
-Suppose you’re the second reader tonight. The first reader came along a minute ago, while the archive was cold. Cloudflare had to fetch issue seven from the sysop’s server. In Full (strict) mode that took two encrypted connections, each using a protocol called TLS.
+Suppose you’re the second reader tonight. A minute ago the first reader asked for issue seven. The nearest Cloudflare server had no copy handy. It had to fetch the issue from the sysop’s server. In Full (strict) mode that took two encrypted connections, each using a protocol called TLS.
 
 <pre aria-label="Two separate encrypted connections with Cloudflare in the middle"><code>  YOUR BROWSER
        |
@@ -287,7 +287,7 @@ Suppose you’re the second reader tonight. The first reader came along a minute
 
 [Full (strict)][1] encrypts both connections and checks the certificate on the sysop’s server. Both connections end at Cloudflare, so it can read the web request between them.
 
-Now it’s your turn. If Cloudflare has a fresh copy in its cache, it can send you the file itself. The second phone never rings.
+Now it’s your turn. Picture a librarian keeping the last issue someone requested on the desk. That’s a cache. If the copy is still fresh, Cloudflare can hand it straight to you. The second phone never rings.
 
 That last bit is worth the price of the call. You got the file. The machine in the middle handled the request. The sysop’s own web server can have a perfectly accurate access log with no entry for your visit.
 

@@ -67,7 +67,7 @@ I pulled [InterMune's account of the negotiations][diligence]. Another bidder wa
 
 They agreed to a review in stages. Roche could check the essentials, revise its offer and finish the review if the price was right. On August 5 and 6, the parties negotiated and signed a confidentiality agreement. InterMune then began giving Roche access. On August 12, Roche executives spent a day in California listening to management presentations.
 
-That's normal due diligence. It also explains why finding an internal document on a bidder's laptop would tell me very little on its own.
+That staged inspection is called due diligence. Finding an internal document on a bidder’s laptop is like finding a hotel key in a guest’s pocket. My first question is what the front desk handed out.
 
 What would interest me is a document the seller **never shared**. Imagine a clause buried on page 80 of a contract. If the company changes hands, its biggest customer can walk.
 
