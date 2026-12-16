@@ -13,7 +13,7 @@ description: "Iceberg-Deep — Breaking ● Building ● working"
   <a class="post-card" href="{{ post.url | relative_url }}">
     <div class="date">{{ post.date | date: "%b %d, %Y" }}</div>{% if post.tags.size > 0 %}<div class="ptags">{{ post.tags | join: " · " }}</div>{% endif %}
     <h3>{{ post.card_title | default: post.title }}</h3>
-    <p>{{ post.excerpt | strip_html | truncate: 200 }}</p>
+    <p>{{ post.card_excerpt | default: post.excerpt | strip_html | truncate: 200 }}</p>
   </a>
   {% endfor %}
 </div>
