@@ -3,7 +3,7 @@ layout: post
 title: "The Filename That Became a Program"
 subtitle: "NemesIIS, CVE-2026-142748, and the web server that compiled an address into code"
 date: 2026-12-09 23:00:00 +0000
-description: "A source-level tour of NemesIIS and an open-source, one-request callback probe for authorized IIS research. The filename escaped its quotes; the compiler did the rest."
+description: "A source-level tour of NemesIIS and a one-request execution probe validated in an authorized lab. The filename escaped its quotes; the compiler did the rest."
 image: /assets/og/default.png
 tags: [security-research, cve, iis, aspnet, open-source]
 ---
@@ -12,7 +12,7 @@ Somewhere inside a Windows web server, a request arrived looking like a filename
 
 That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution flaw in classic ASP.NET on .NET Framework. [Searchlight Cyber and OpenAI reported it to Microsoft on December 2, 2026](https://www.slcyber.io/research/nemesiis); Microsoft shipped the fix on December 8. I did not discover this bug. [Adam Kues's technical writeup](https://www.slcyber.io/research/nemesiis-writeup) and [VulnCheck's root cause analysis](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis) did the heavy lifting. My contribution here is a small, open-source tool for server owners and authorized testers.
 
-**Tool:** [NemesIIS server check and callback PoC](https://github.com/iceberg-deep/nemesiis-callback-poc) — a read-only Windows patch check plus an optional one-request execution proof.
+**Tool:** [NemesIIS server check and execution probe](https://github.com/iceberg-deep/nemesiis-callback-poc) — a read-only Windows patch check plus a one-request execution proof for authorized tests.
 
 ```
         N E M E S I I S
@@ -23,7 +23,7 @@ That is NemesIIS, **CVE-2026-142748**. It is a pre-authentication code execution
         VB reads past the closing quote
 
         one request in.
-        one callback out.
+        one matching signal out.
         no shell, no stolen files.
                                  影
 ```
@@ -38,35 +38,44 @@ ASP.NET Framework compiles `.aspx` pages on the server. To make compiler errors 
 
 The dangerous part is the quote around the path. Before the patch, the path could carry attacker-controlled characters into that directive without safe escaping. A Unicode closing quote ends the filename. A Unicode line separator starts another line. If those bytes make it all the way through the URL parser and path checks, the next line is code chosen by the requester. This is a code-generation bug, not a magic `.aspx` upload.
 
-The street map is crowded. HTTP.sys parses the request first. IIS rewrites it. ASP.NET resolves a physical path. Windows decides what file that path names. Each one has a slightly different idea of where the path ends. [Searchlight's analysis](https://www.slcyber.io/research/nemesiis-writeup) shows how a long path triggers weaker legacy checking, how a cookieless token and `?..` mismatch can move query bytes into the path, and how triple-dot traversal reaches a VB-compiled ASPX file outside the web root. Those quirks are the tunnel. The unescaped `#ExternalSource` filename is the door at the end.
+The street map is crowded. HTTP.sys parses the request first. IIS rewrites it. ASP.NET resolves a physical path. Windows decides what file that path names. Each one has a slightly different idea of where the path ends. Those quirks are the tunnel. The unescaped `#ExternalSource` filename is the door at the end.
 
-The full, default-site chain is especially ugly because it does not need an application page supplied by the operator. A compressed ASPX page in WinSxS can become the compilable page. That is why an unchanged IIS site with classic ASP.NET may be exposed. The bug is in the platform's handling, not in a developer's login form or a forgotten admin panel.
+The first mismatch is a directory named `...`. HTTP.sys and IIS can let that name pass as an ordinary segment. Under legacy .NET Framework path handling, ASP.NET can collapse it as parent traversal. The setting follows the application's **target framework**, which can remain old even when the installed .NET Framework runtime is current. A long path also trips a weaker fallback in ASP.NET's suspicious-path check. [Searchlight's source-level analysis](https://www.slcyber.io/research/nemesiis-writeup) traces both decisions. The same bytes have now been treated as a directory by one layer and a way out by another.
 
-## 0x02 · a callback instead of a shell
+The second mismatch is stranger. ASP.NET's cookieless session feature puts a token in the URL, shaped like `/(S(id))/page.aspx`. In the vulnerable rewrite path, a saved offset for the query does not move back when traversal removes characters from the path being built. Characters that HTTP.sys checked as query text can become path text later. This is how a request crosses the validation boundary with a dangerous path intact. It is also why a normal-looking 404 or 400 from a different request shape tells us almost nothing about this chain.
+
+The full, default-site chain is especially ugly because it does not need an application page supplied by the operator. Traversal can reach a compressed ASPX page in Windows' WinSxS component store. That page can compile as VB.NET. The request's encoded curly quote closes the string in `#ExternalSource`; U+2028 starts another source line; an injected static initializer can run before ASP.NET produces a later path error. The page address became a program. [Searchlight](https://www.slcyber.io/research/nemesiis-writeup) and [VulnCheck](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis) published the chain. This is platform behavior, not an uploaded web shell or a forgotten login form.
+
+## 0x02 · one request, one honest signal
 
 For server owners, the first check is local. Run [`check_host.ps1`](https://github.com/iceberg-deep/nemesiis-callback-poc/blob/main/check_host.ps1) on the Windows server to read its installed .NET Framework release and `System.Web.dll` file versions. It compares them with published fixed builds, makes no network request, and says when a build needs manual review. A file-version check is patch evidence; a restart and the running application still matter.
 
-For an execution proof, I wanted the target to say one thing: **you are vulnerable**. The [callback probe](https://github.com/iceberg-deep/nemesiis-callback-poc/blob/main/probe.py) sends one crafted GET to a target with a known VB-compiled `.aspx` page. Its injected VB creates a `Net.WebClient` and requests a random nonce path on a listener you control. The listener accepts only that exact path, records the source address, and replies with the phrase. It executes no OS command, reads no local file, and leaves no page behind.
+For an execution proof, I wanted the target to say one thing: **you are vulnerable**. The [probe](https://github.com/iceberg-deep/nemesiis-callback-poc/blob/main/probe.py) now has two narrow routes. With a known VB-compiled `.aspx` page, injected VB makes one HTTP callback to a listener holding a random nonce. With the cookieless/WinSxS route, injected VB sets a response header to a fresh nonce. The second route needs the correct component directory for the target Windows build. Neither route runs an OS command, reads a target file, or leaves a page behind.
 
 ```text
-python3 probe.py --target http://iis-lab.example \
-  --page /v.aspx \
-  --callback http://researcher.example:8000
+python3 probe.py --target https://authorized-iis.example \
+  --winsxs-dir <component-directory>
 
-VULNERABLE: matching callback from <target address>
+VULNERABLE: matching injected response header
 ```
 
-That callback is a real execution signal. A banner that says “Microsoft-IIS” is only a product hint. A 500 error is only an error. A matching nonce arriving from the server means the VB statement ran in its worker process. The listener must be reachable from the target, so a missing callback means **inconclusive**, not patched. A firewall, wrong page language, URL normalization, or lack of egress can all hide a vulnerable system from this narrow check.
+That matching signal is the line between suspicion and proof. A banner that says “Microsoft-IIS” identifies a product. A 500 error identifies an error. A response header with the **exact nonce injected into the VB statement** means the statement ran in the worker process. A missing header remains **inconclusive**: the component name may be wrong, a filter may normalize the URL, the application may compile as C#, or the runtime may be patched. The callback route has its own limits, including target egress to the listener.
 
-The public remote probe deliberately uses the **known-page variant** described by [VulnCheck](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis). It does not implement the WinSxS and cookieless path needed for a default-site check. I tested its payload construction and callback listener locally; I have not validated that probe against a vulnerable Windows lab. The local patch checker was exercised on a Windows host, but still needs validation on each supported server build. The repository says so in its README. A line of output should never claim more than the test actually proved.
+In an authorized Windows Server 2025 lab, the first version of my **known-page callback** route received HTTP 400 and no callback. It could not validate that default-site setup. The corrected **WinSxS marker** route returned HTTP 200 with the exact injected nonce in the response header. A wrong-component control returned HTTP 404 with no marker, and the revised tool classified it as inconclusive. That is a live execution proof for one lab route. I have not tested a patched clone or established that every IIS build behaves the same way. I am withholding the active lab machine's identifying details and walkthrough under [Hack The Box's publication rules](https://help.hackthebox.com/en/articles/12325897-hack-the-box-platform-rules). The local patch checker was exercised on a Windows host, but still needs validation on each supported server build.
 
-## 0x03 · close the door
+## 0x03 · what the defender sees
+
+The request is a good place to start hunting, but the logs may tell different stories. The raw request target carries an encoded Unicode quote, U+2028 separators, a cookieless token, repeated `...` segments, and a `?`/backslash traversal tail. A normalized IIS path may lose some of that context. Preserve the raw URL where possible, then correlate it with ASP.NET compilation activity and unusual response headers. A matching marker in my test is proof for the researcher; a suspicious URL in a production log is a lead for the defender. It still needs investigation.
+
+The next controlled experiment is a patched clone of the same Windows build, with the same request and a fresh nonce. That would show which layer rejects it and what telemetry survives. A second experiment would collect HTTP.sys, IIS, and ASP.NET records side by side. The important question is not just whether a request was blocked. It is where each parser believed the path ended.
+
+## 0x04 · close the door
 
 The fix is the [December 2026 .NET Framework security update for the affected Windows build](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748), followed by the required restart. Do not decide patch state from the HTTP banner. Confirm the installed .NET Framework update on the host. Where an update cannot land immediately, [VulnCheck documents a legacy-path-handling mitigation](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis), but that is a temporary bridge and needs careful validation in the application.
 
 For a hunt, look for unusually long URL paths, encoded Unicode quotation marks and line separators, `..%20` or triple-dot traversal, and cookieless path tokens. Those are leads, not a one-line verdict. [CERT-EU's advisory](https://www.cert.europa.eu/publications/security-advisories/2026-024/) collects detection and patch guidance. Published reports describe exploitation in the wild; I have no independent count for the circulating claim of thousands of ARTEX nodes, so I am not printing that number as fact.
 
-## 0x04 · outro
+## 0x05 · outro
 
 ```
 the address was supposed to name a page.
