@@ -60,17 +60,13 @@ That callback is a real execution signal. A banner that says “Microsoft-IIS”
 
 The public remote probe deliberately uses the **known-page variant** described by [VulnCheck](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis). It does not implement the WinSxS and cookieless path needed for a default-site check. I tested its payload construction and callback listener locally; I have not validated that probe against a vulnerable Windows lab. The local patch checker was exercised on a Windows host, but still needs validation on each supported server build. The repository says so in its README. A line of output should never claim more than the test actually proved.
 
-## 0x03 · Devel is another ghost
-
-On the same night I rooted Hack The Box's Devel through anonymous FTP pointing into the IIS web root, followed by an old Windows 7 kernel bug. Devel runs IIS 7.5. That box is an excellent lesson about upload directories and execution directories sharing a floorboard; it is **not** a NemesIIS target. The two paths both end in code running under IIS, but their entry points and affected systems are different. The [Devel writeup](https://github.com/iceberg-deep/blog/blob/master/_posts/2017-10-21-the-loading-dock.md) follows that separate chain.
-
-## 0x04 · close the door
+## 0x03 · close the door
 
 The fix is the [December 2026 .NET Framework security update for the affected Windows build](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748), followed by the required restart. Do not decide patch state from the HTTP banner. Confirm the installed .NET Framework update on the host. Where an update cannot land immediately, [VulnCheck documents a legacy-path-handling mitigation](https://www.vulncheck.com/blog/cve-2026-142748-nemesiis), but that is a temporary bridge and needs careful validation in the application.
 
 For a hunt, look for unusually long URL paths, encoded Unicode quotation marks and line separators, `..%20` or triple-dot traversal, and cookieless path tokens. Those are leads, not a one-line verdict. [CERT-EU's advisory](https://www.cert.europa.eu/publications/security-advisories/2026-024/) collects detection and patch guidance. Published reports describe exploitation in the wild; I have no independent count for the circulating claim of thousands of ARTEX nodes, so I am not printing that number as fact.
 
-## 0x05 · outro
+## 0x04 · outro
 
 ```
 the address was supposed to name a page.

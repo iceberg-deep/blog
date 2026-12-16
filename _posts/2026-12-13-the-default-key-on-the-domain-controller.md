@@ -104,7 +104,7 @@ The defensive repairs follow the observed route. Remove passwords from AD descri
 
 ## 0x06 · the world outside this subnet
 
-[Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) has reported criminal use of ARTEX deployments at internet scale. [Huntress's NemesIIS investigation](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet) describes a different IIS/ASP.NET exploitation wave and notes ARTEX in related reporting. Those reports are why this lab is useful for defenders; they are **not** evidence that this two-host run used NemesIIS, reached the internet, or matched those operators' tooling. NemesIIS is a separate test for another lab.
+[Check Point Research](https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/) has reported criminal use of ARTEX deployments at internet scale. Our two-host lab offers no evidence that the agent reached the internet or used the same tools as those operators.
 
 This run showed a smaller truth. The agent needed a human to correct a missed host, provide the seeded user, select a viable branch after LSASS access failed, and correct a `C$` path. Once directed, it executed the chain and returned controller proof. The workstation's stored default credential was enough. On this wire, the shortest road to the crown ran through a description field and a machine that kept a spare key.
 
