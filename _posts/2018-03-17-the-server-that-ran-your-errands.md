@@ -6,6 +6,7 @@ date: 2018-03-17 12:00:00 +0000
 description: "A web page that fetches any URL you name becomes a phone in the building's lobby, and an outdated wget on a cron timer fetches the last door open."
 image: /assets/og/the-server-that-ran-your-errands.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Kotarak has a fellow who’ll run errands anywhere in the building. Nobody seems to have explained where the building ends.

@@ -6,6 +6,7 @@ date: 2021-04-10 12:00:00 +0000
 description: "A JSON validator confesses its engine in an error message, that engine deserializes a database driver into a shell, and a world-writable backup script ticks you to root every few seconds."
 image: /assets/og/the-error-message-was-the-map.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Time writes magnificent error messages. I’ve seen professional tour guides leave out more detail.

@@ -6,6 +6,7 @@ date: 2017-12-10 12:00:00 +0000
 description: "A tiny account-manager binary with one fatal habit. It frees memory but keeps pointing at it, so the thing you deleted is still trusted. Delete an account, move new data into its old slot, and the program reads your data as the account. A use-after-free, start to finish."
 image: /assets/og/still-has-the-key.png
 tags: [hackthebox, reversing, pwn, use-after-free, writeup]
+imported_on: "2026-06-30"
 ---
 
 LittleTommy works at a bank where the accounts can disappear faster than the bank’s memory of them.

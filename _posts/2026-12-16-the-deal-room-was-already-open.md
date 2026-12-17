@@ -7,6 +7,7 @@ description: "Stolen merger information, a rival bid and an attempted sale. Six 
 image: /assets/og/the-deal-room-was-already-open.png
 card_excerpt: "Prosecutors traced stolen merger information to stock trades. Could I trace a stolen file into the price a buyer offered for a company?"
 tags: [research, cybercrime, corporate-espionage, mergers, acquisitions]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 <style>
@@ -73,7 +74,7 @@ What would interest me is a document the seller **never shared**. Imagine a clau
 
 A bidder might cut the price. A rival might call the customer. An extortion crew might decide it's a lovely week to introduce themselves.
 
-All three could tick the box marked *financial* in [Verizon's breach report, Figure 25][dbir]. That box covers 88% of 18,175 breaches with a classified motive. Good luck picking a suspect out of that lineup.
+All three could tick the box marked *financial* in [Verizon's breach report, Figure 25][dbir]. In that figure, Verizon lists financial gain in 88% of the 18,175 breaches it charts. Good luck picking a suspect out of that lineup.
 
 <span class="deal-anchor" id="0x02--two-law-firms-one-trading-desk"></span>
 

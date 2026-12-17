@@ -6,6 +6,7 @@ date: 2023-04-22 12:00:00 +0000
 description: "A file-fetching API that will read anything you name, a leaked git repo, and a privilege chain built entirely out of small trusts nobody locked."
 image: /assets/og/the-envelope-that-fetched-itself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 I came to Encoding expecting a translation problem. Instead I got the postal service, complete with an envelope that seemed quite capable of running its own errands.

@@ -6,6 +6,7 @@ date: 2022-01-29 12:00:00 +0000
 description: "Forge is a server that runs your errands. Teach it to walk back to its own front door and it fetches the user's SSH key, and a debugger left wired to a crash hands you root."
 image: /assets/og/the-errand-boy-who-trusted-his-own-address.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Forge will run your errands. Like any good butler in a murder mystery, it knows the house much better than you do.

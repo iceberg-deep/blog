@@ -6,6 +6,9 @@ date: 2026-12-09 23:30:00 -0800
 permalink: /2026/12/09/the-static-that-gave-up-its-anchor.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Noise Codex."
 tags: [hackthebox, field-notes, crypto, lattice]
+card_excerpt: "A wall of static casts a shadow. The trick is deciding where to stand."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Turn the volume down on ECHO MIRAGE and the static still fills the room. The supplied file looked like a wall of huge integers, each one loud enough to drown a single bit. I left it scrolling in the Kali terminal until the pattern behind the noise began to show.

@@ -6,6 +6,7 @@ date: 2020-08-01 12:00:00 +0000
 description: "A medium Windows box that is really a four-link credential chain, ending with an admin password recovered from a deleted account in the AD Recycle Bin."
 image: /assets/og/the-password-that-refused-to-die.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Cascade holds a funeral for an old password. Nobody has the heart to tell the mourners it’s still going to work on Monday.

@@ -6,6 +6,9 @@ date: 2026-12-09 22:09:00 -0800
 permalink: /2026/12/09/the-name-the-archive-kept.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box WebVault Time Machine Investigation."
 tags: [hackthebox, field-notes, osint]
+card_excerpt: "The reviews are spotless. The archive remembers a much messier first draft."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The review site had scrubbed up beautifully. A little too beautifully. The copy promised independence, the product critiques sounded measured, and the contact page offered the usual ways to get in touch. The pattern across one company's products still felt too even. Every review leaned into the same shadow.

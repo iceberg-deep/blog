@@ -6,6 +6,7 @@ date: 2018-12-15 12:00:00 +0000
 description: "A domain controller leaks a service password from an old group policy file, then lets a low user roast the Administrator's ticket straight out of Kerberos."
 image: /assets/og/the-password-in-the-filing-cabinet.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Active, the filing clerk did exactly what the job required. That’s the part that should keep management awake.

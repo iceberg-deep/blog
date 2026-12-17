@@ -7,6 +7,7 @@ date: 2026-06-28 02:30:00 +0000
 description: "What does a student model learn from the answers it sees? The fourth dispatch asks what evidence would show that judgment traveled with the skill."
 image: /assets/og/conscience-doesnt.png
 tags: [ai-security, distillation, the-finale]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The professor’s nervous cough made it through the keyhole. Did his judgment travel with it? That’s the question I keep coming back to after four nights with this story.
@@ -17,13 +18,13 @@ The professor’s nervous cough made it through the keyhole. Did his judgment tr
    the cough         the conscience
 ```
 
-## 0x01 · the thing that doesn't copy
+## 0x01 · what a refusal teaches
 
 A refusal is an answer too. If the training examples include it, a student can learn to imitate it. That still leaves the harder test of when to refuse a new request.
 
 Here’s the limit of my title. A copied answer gives me no guarantee that the judgment behind it survived the trip.
 
-## 0x02 · the asymmetry is the whole story
+## 0x02 · a fire alarm in the second act
 
 [Anthropic’s February disclosure](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) describes what the company says it observed at its end of the connection. It doesn’t give me a matched set of safety tests on the systems on the other end.
 
@@ -47,7 +48,7 @@ If you make policy, aim at the extraction, not the math, because banning distill
 
 And if you just use this stuff, drop the tribe. The model that helps you was made careful by people, slowly, on purpose. The cheap clone that skips that step is not a bargain. It is the loaded gun without the safety, sold to you as a discount.
 
-## 0x05 · the honest caveat
+## 0x05 · the student might surprise you
 
 A student might be more cautious than its teacher. A separate training program could change the outcome again. That possibility is exactly why I want the exam papers.
 
@@ -68,4 +69,4 @@ then somebody asked a new question.
 
 ---
 
-*field note 4 of 4. the series ends here. start over: [Stealing a Mind Through the Keyhole]({{ '/2026/06/27/stealing-a-mind-through-the-keyhole.html' | relative_url }}).*
+*Dispatch 4 of 4*  ·  [The keyhole](/2026/06/27/stealing-a-mind-through-the-keyhole.html)  /  [Mythos](/2026/06/28/mythos.html)  /  [Guarding the keyhole](/2026/06/28/guarding-the-keyhole.html)  /  **Conscience**

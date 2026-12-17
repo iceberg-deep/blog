@@ -6,6 +6,7 @@ date: 2023-03-25 12:00:00 +0000
 description: "Extension is a five-link chain where every link is somebody trusting input they never measured, ending in a hash you can grow past its own seal and a docker socket that hands over the host."
 image: /assets/og/the-length-of-the-lie.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Every good lie has to get its story straight. Extension has to get the length right, too.

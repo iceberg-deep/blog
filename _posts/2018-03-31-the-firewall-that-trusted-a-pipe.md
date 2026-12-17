@@ -6,6 +6,7 @@ date: 2018-03-31 12:00:00 +0000
 description: "A pfSense firewall leaks its own login in a forgotten text file, then runs whatever you pipe into a graph URL, as root."
 image: /assets/og/the-firewall-that-trusted-a-pipe.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Sense stands between the house and a very unfriendly neighborhood. I’d like to meet the plumber who signed off on the installation.

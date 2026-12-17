@@ -6,6 +6,7 @@ date: 2018-10-13 12:00:00 +0000
 description: "Fighter is a login form that runs your SQL, an allow-list you walk around instead of through, and a signed game-cheat driver that rents you the kernel."
 image: /assets/og/the-driver-wore-a-games-name.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Fighter borrows its name from a game. Somebody gave a supporting character a startling amount of influence over the outcome.

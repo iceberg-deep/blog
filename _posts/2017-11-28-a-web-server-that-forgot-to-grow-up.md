@@ -6,6 +6,7 @@ date: 2017-11-28 12:00:00 +0000
 description: "One open port, a fifteen-year-old web server, and a request header long enough to spill into kernel memory. Grandpa is a single CVE for the door and one stolen token for the crown."
 image: /assets/og/a-web-server-that-forgot-to-grow-up.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Grandpa is exactly as old as the name promises. Imagine inheriting a house where keeping the lights on was the entire maintenance plan.

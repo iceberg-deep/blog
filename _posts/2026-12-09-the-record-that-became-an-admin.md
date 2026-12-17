@@ -6,6 +6,9 @@ date: 2026-12-09 22:15:00 -0800
 permalink: /2026/12/09/the-record-that-became-an-admin.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Powergrid."
 tags: [hackthebox, field-notes, secure-coding]
+card_excerpt: "The lights go out. On the dashboard, one little record gets a promotion."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Powergrid came dressed as a blackout story. Inside the challenge editor sat a small web application and a user file that had been asked to carry more trust than it could hold. The login flow looked ordinary. The registration path was where the old record format started to crack.

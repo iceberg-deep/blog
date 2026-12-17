@@ -6,6 +6,9 @@ date: 2026-12-09 22:26:00 -0800
 permalink: /2026/12/09/the-minus-one-ghost.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Not Posixtive."
 tags: [hackthebox, field-notes, misc, python]
+card_excerpt: "Two shapes enter. One shadow comes out."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The screen was all menus and confidence. Pick a mode. Pick a program. Pick its arguments. Then make two different results pass a comparison that seemed to know the difference between them.

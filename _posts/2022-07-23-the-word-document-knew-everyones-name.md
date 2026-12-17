@@ -6,6 +6,7 @@ date: 2022-07-23 12:00:00 +0000
 description: "A single HTTPS port, a leaky onboarding doc, and a five-minute scheduled task that runs whatever anyone drops in a folder. Acute is a relay race where every baton is a stolen identity."
 image: /assets/og/the-word-document-knew-everyones-name.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The staff directory at Acute has an unlikely understudy. One Word document seems to know everybody in the building.

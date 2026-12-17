@@ -6,6 +6,9 @@ date: 2026-12-09 22:49:00 -0800
 permalink: /2026/12/09/the-second-the-cartridge-chose.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box ShinyHunter."
 tags: [hackthebox, field-notes, misc, rng]
+card_excerpt: "The professor keeps talking. Somewhere inside the cartridge a clock is making decisions."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Somewhere in that cartridge a clock was doing more than keeping time. The boot screen showed a little machine address. The professor kept talking. Behind every scene, a clock was moving toward a choice the game had already made.

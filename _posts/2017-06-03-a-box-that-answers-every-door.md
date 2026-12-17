@@ -6,6 +6,7 @@ date: 2017-06-03 12:00:00 +0000
 description: "An ancient Elastix PBX with a directory-traversal bug that bleeds a root password into half a dozen open services, and you only have to walk through one of them."
 image: /assets/og/a-box-that-answers-every-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Beep answers every door. After a few greetings, hospitality starts to sound a little desperate.

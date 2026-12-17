@@ -6,6 +6,9 @@ date: 2026-12-09 23:27:00 -0800
 permalink: /2026/12/09/the-last-jingle-at-pixel-palace.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Last Call."
 tags: [hackthebox, field-notes, pwn, binary]
+card_excerpt: "The arcade has gone dark. There’s one last jingle left in the cabinet."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The lights in Pixel Palace were already dead when I reached the high score cabinet. Its screen still glowed. Ten names sat on the board like gravestones, but the machine remembered a champion that no player could see.

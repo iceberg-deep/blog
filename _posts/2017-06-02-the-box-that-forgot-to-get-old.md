@@ -6,6 +6,7 @@ date: 2017-06-02 12:00:00 +0000
 description: "A Windows XP box that never patched the two SMB bugs worms were built from, exploited by hand with no Metasploit."
 image: /assets/og/the-box-that-forgot-to-get-old.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Legacy stopped aging in 2008. The rest of the world kept careful notes.

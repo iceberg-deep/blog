@@ -6,6 +6,7 @@ date: 2019-06-08 12:00:00 +0000
 description: "Sizzle is a full Active Directory tour: a poisoned shortcut leaks a hash, a certificate authority forges your identity, and a service account quietly holds the keys to replicate every secret in the domain."
 image: /assets/og/a-bait-file-and-a-borrowed-crown.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Sizzle is a long con. The crown makes an appearance early enough that you ought to be suspicious of the jeweler.

@@ -6,6 +6,7 @@ date: 2019-10-19 12:00:00 +0000
 description: "A blind SQL injection bleeds an admin hash out of CMS Made Simple, and a group membership lets you write the very command root runs when it greets you at login."
 image: /assets/og/the-page-that-logged-itself-in.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Writeup is a story about a reader. For once, the most interesting visitor to the page was somebody other than me.

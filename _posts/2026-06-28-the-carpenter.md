@@ -1,106 +1,81 @@
 ---
 layout: post
 title: "The Carpenter"
-subtitle: "Or: Why God Spent Thirty Years on a Workbench Before Saying a Word"
+subtitle: "One workbench, two splinters and the hour when it’s time to go home."
 date: 2026-06-28 03:00:00 +0000
-description: "The Savior spent most of His life not preaching but working, hands in the material. Why God lingered thirty years at the bench, why the craftsmanship was the worship, and the trap built into the same hands."
+description: "Mark gives us a trade. Luke gives us an age. What can a carpenter teach someone still answering work messages at two in the morning?"
 image: /assets/og/the-carpenter.png?v=2
 tags: [scripture, work, faith]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Put a carpenter’s hands on a Sunday-school flannel board. Leave off the halo for a minute. Would anybody recognize Him?
 
-In [Mark 6:3](https://www.biblegateway.com/passage/?search=Mark%206%3A3&version=KJV), the people back home recognize Jesus by His trade. I keep coming back to that. We hurry past the workbench to get to the miracles.
+The people back home did. That was part of the trouble.
 
-```
-        T H E   B E N C H
-        =================
-        thirty years.
-        no sermon. no miracle.
-        just the cut made straight,
-        because a crooked one
-        is a lie told in wood.
-        =================
-        the hands that gripped the hammer
-        were the hands they nailed.
-        one labor you do.  one done to you.
-                                          ✝
+```text
+      T H E   B E N C H
+      =================
+      make the cut straight.
+      a crooked one is a lie
+      told in wood.
+      =================
+                         +
 ```
 
----
+## 0x01 · what the neighbors knew
 
-## The Carpenter's Hands
+In [Mark 6:3][mark], the neighbors hear Jesus teach and reach for the occupation they know. *Is not this the carpenter?* They know His family, too. You can almost hear a chair scrape back across the floor. Who does He think He is?
 
-*Text: Mark 6:3 — "Is not this the carpenter, the son of Mary?"*
+I used to hurry past the trade to get to the miracles. Then I made the opposite mistake. I gave Him thirty years at the workbench.
 
-The people of Nazareth thought they had Jesus figured out. *Is not this the tektōn?* The builder. The craftsman. They knew the hands that had shaped beams and squared stone, the man who'd sweated through the heat of the workday like everyone else. And in their familiarity, they missed who stood before them.
+[Luke 3:23][luke] gives His approximate age when His ministry began. Mark gives His trade. Neither hands me a time sheet. I’d taken two lines of Scripture and built a shop around them, right down to the sawdust.
 
-But notice what God chose. Before Jesus preached a single sermon, before He healed or fed or raised the dead, He worked. For most of His years on this earth, the Savior of the world made yokes and doors and mended what was broken. He didn't despise the labor of His hands. He sanctified it.
+I still picture that shop. Here’s what I see when I do.
 
-So let me say it plainly: your work is not beneath your faith. Whatever your trade... whether you build with wood or stone or spreadsheets or service... Paul tells us in Colossians, *"Whatever you do, work heartily, as for the Lord and not for men"* (Colossians 3:23). The carpenter's bench is an altar when the heart is right.
+## 0x02 · the underside of the table
 
-But hear the warning too. Jesus worked, but He was never *owned* by His work. In Matthew 6 He says, *"Do not be anxious, saying, What shall we eat? or What shall we drink?... your heavenly Father knows that you need them all. But seek first the kingdom of God and his righteousness, and all these things will be added to you"* (Matthew 6:31-33).
+A man runs his hand under a table before he sends it home. He finds a splinter. Nobody paying for the table is ever going to look down there.
 
-There's the line we so easily cross. Diligence becomes dread. Provision becomes obsession. We start out building a life and end up serving the building. And Jesus says: *"Do not lay up for yourselves treasures on earth... but lay up for yourselves treasures in heaven... For where your treasure is, there your heart will be also"* (Matthew 6:19-21).
+A small child will.
 
-The carpenter of Nazareth shows us both halves of the truth. Work hard... His hands were calloused, His labor real. But don't let the work become your god. The same hands that gripped the hammer were, in the end, stretched out and nailed to a cross... and that was the labor that saved you.
+That’s the part of [Colossians 3:23][paul] I can get my hands around. Work with your whole heart. The child under the table has no idea who made it. If you did the job well, the child may never have occasion to wonder.
 
-So go and work. Build well. Provide for your house. But build your soul too. Love the people in front of you. Seek the kingdom first. And leave the anxious striving at the foot of the One who already knows what you need.
+There are people reading this who spent Friday afternoon fixing an error message a stranger will see at two in the morning. Somebody else checked the payroll twice because rent was due. There’s a dignity in that work that a round of applause can barely touch.
 
-*Amen.*
+## 0x03 · the second splinter
 
----
+Now it’s two in the morning and the table is finished. The edge is smooth. The child is safe. You’re still in the shop.
 
-## The dignity nobody preaches
+What are you working on?
 
-A quick honesty check before we build anything on it, because this blog doesnt get to assert what it cant cite. Scripture never timestamps the workshop. Mark just calls Him *the carpenter* (Mark 6:3). Luke has Him *about thirty* when the public ministry begins (Luke 3:23).
+I know my answer on a bad night. I’m trying to make myself indispensable. One more fix, one more answered message, one more little offering to the green light beside my name. An excellent arrangement for the green light. It has never once offered to sit with me when I’m sick.
 
-Stitch those two together and you get a man who spent the overwhelming bulk of His life at a trade before He spent a day of it preaching. Thats an inference, not a proof-text. A good one, the kind the gap in the text invites... but its ours, drawn from the silence. And the silence is the point. God left most of the story unwritten because most of the story was ordinary work.
+In [Matthew 6][matthew], Jesus talks about treasure and the heart, then about the things that keep us awake. What will we eat? What will we wear? Those are real bills. I don’t read that passage as permission to tell a frightened person to quit worrying and get back to work.
 
-We spiritualize everything except the part Jesus actually spent His life doing.
+I read it as a question about whom I trust when the work runs out.
 
-Theres a quiet heresy in the way we talk about work, where the "real" calling is always the pulpit, the mission field, the visible holy thing, and the day job is just the rent you pay to do that on weekends. Scripture doesn't carve it up like that. The same God who'll stand in front of crowds and silence storms first stood at a bench and made the cut straight because a crooked one is a lie told in wood.
+## 0x04 · closing time
 
-That matters. The craftsmanship *was* the worship. Not a warm-up for it. Not a distraction from it. The yoke made well, the door that hangs true, the job done right when nobody important is watching... that was thirty years of God showing you what faithfulness looks like with the cameras off.
+The same hands I picture running over the underside of a table are the hands I picture nailed to the cross.
 
-So the first thing the bench preaches is this: there is no sacred-versus-secular line running through your week. Colossians collapses it. *Whatever you do.* The whatever is doing a lot of work in that sentence. It means the unglamorous Tuesday counts. It means the thing you're good at and tired of counts. The altar isn't only the one with candles on it.
+That’s where the whole ledger comes apart for me. The work I believe saved me was done on my behalf. I didn’t put in a single hour toward it.
 
-## The trap built into the same hands
+So take out the splinter. Check the payroll. Write the message you’d want to find at two in the morning.
 
-But heres where it turns, and Jesus turns it Himself, fast, in the same breath as the praise.
+And when the job is done, let the light beside your name go dark.
 
-Work is honorable right up until it becomes the thing you trust instead of God. And that line is almost invisible from the inside. Nobody decides to make an idol of their labor. You just start out providing and somewhere along the way the providing starts running you. The diligence curdles into dread. The hustle stops being something you do and becomes something that owns you. You're still calling it responsibility. Its quietly become fear wearing a work shirt.
+```text
+       the bench is empty.
+       the table holds.
+       the child is playing underneath.
 
-Thats the exact anxiety Matthew 6 names. *Do not be anxious, what shall we eat, what shall we drink.* Notice He doesn't say stop working. He says stop *worrying* like an orphan with no Father watching the books. The provision was never actually yours to manufacture out of sheer effort. *Your heavenly Father knows that you need them all.* The striving was supposed to be participation, not panic.
-
-And the tell, the diagnostic line, is the treasure one. *Where your treasure is, there your heart will be also.* You don't find out what you worship by what you say on Sunday. You find out by following your anxiety home. Whatever you're most afraid of losing... thats the thing currently sitting on the throne. For most of us it isn't sin in the obvious sense. Its the bank balance. The career. The build.
-
-## Both halves, or neither
-
-So you can't take half this scripture. The people who only hear "work hard" turn faith into a productivity cult and grind themselves into the ground for a God who never asked for the burnout. The people who only hear "don't be anxious, don't store up treasure" turn it into an excuse for sloth and call their laziness trust.
-
-The carpenter holds both. Diligent and unafraid. Hands full and grip loose. He built things that lasted and He never once believed the building was His salvation.
-
-That's the whole posture. Work like it matters, because it does. Hold it like it doesn't own you, because it mustn't. Provide for your house and refuse to bow to the providing. Seek the kingdom first and let the rest get added in its own time, by a Father who already has the numbers.
-
-The hands that built the yokes were the hands that got nailed to the beam. That second labor is the one that actually saved you, and you didn't lift a finger for it. Maybe thats the quiet center of the whole thing. The most important work ever done on your behalf was done *to* those hands, not *by* them. Which means you can put the anxious striving down. It was never holding the universe together anyway.
-
-```
-// God spent thirty years working
-// before He said a word.
-//
-// no sermon. no miracle. just the bench.
-// the craftsmanship was the worship.
-//
-// but work is honorable only until
-// it owns you.
-// nobody decides to idolize their labor...
-// it just slowly starts running you.
-//
-// diligent and unafraid.
-// hands full, grip loose.
-//
-// go build. build well. just don't worship the build.
+                              EOF
 ```
 
 *Amen.*
+
+[mark]: https://www.biblegateway.com/passage/?search=Mark%206%3A3&version=KJV
+[luke]: https://www.biblegateway.com/passage/?search=Luke%203%3A23&version=KJV
+[paul]: https://www.biblegateway.com/passage/?search=Colossians%203%3A23&version=KJV
+[matthew]: https://www.biblegateway.com/passage/?search=Matthew%206%3A21-34&version=KJV

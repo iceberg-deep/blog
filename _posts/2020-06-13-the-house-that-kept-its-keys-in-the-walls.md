@@ -6,6 +6,7 @@ date: 2020-06-13 12:00:00 +0000
 description: "A medium Windows box with no exploit at all — just a chain of secrets, each one decrypted to find the address of the next, all the way down to a binary you have to read."
 image: /assets/og/the-house-that-kept-its-keys-in-the-walls.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Nest is a house with no broken windows. Even the dust looks undisturbed. Somebody here knew where everything was kept.

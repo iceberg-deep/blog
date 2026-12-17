@@ -6,6 +6,7 @@ date: 2018-09-29 12:00:00 +0000
 description: "A debug port wired to the open internet kicks off a relay race through three containers, a cracked wifi handshake, and a docker group that quietly owns the whole machine."
 image: /assets/og/twelve-labors-for-a-shell.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Olympus is a relay race dressed as a Greek myth. Watch what changes hands between the labors.

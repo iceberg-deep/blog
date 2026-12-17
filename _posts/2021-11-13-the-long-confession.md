@@ -6,6 +6,7 @@ date: 2021-11-13 12:00:00 +0000
 description: "An insane Windows box that is one long confession, every layer handing up the secret it was told to hide, from a name in a PDF to the LAPS password for administrador."
 image: /assets/og/the-long-confession.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 PivotAPI reads like a confession taken over several nights. Every time the pen goes down, somebody remembers one more detail.

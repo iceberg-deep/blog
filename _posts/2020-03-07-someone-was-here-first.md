@@ -6,6 +6,7 @@ date: 2020-03-07 12:00:00 +0000
 description: "A whois server with a SQL bug hands you a map of hacked sites, one of which a previous attacker already backdoored, and the rootkit they left becomes your road to root."
 image: /assets/og/someone-was-here-first.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The first thing you need to know about Scavenger is that we’re late. Somebody else has already been through the drawers.

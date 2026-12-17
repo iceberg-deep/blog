@@ -6,6 +6,7 @@ date: 2021-05-22 12:00:00 +0000
 description: "An outdated GitLab talks its own Redis into running your code, a backup file hands back the root password, and a privileged container turns out to be a wall with a door cut in it."
 image: /assets/og/the-box-inside-the-box.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Ready is one machine doing a very convincing impression of three. The trouble starts when you try to count the walls between them.

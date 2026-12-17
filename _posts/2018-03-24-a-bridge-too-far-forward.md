@@ -6,6 +6,7 @@ date: 2018-03-24 12:00:00 +0000
 description: "A Star Trek box that leaks its own passwords through a custom WordPress plugin, lets you walk container to container on reused creds, and finishes with a textbook buffer overflow on a SUID bridge console."
 image: /assets/og/a-bridge-too-far-forward.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Enterprise gives you a splendid view of the bridge. From this far back in the cheap seats, that feels like an architectural mistake.

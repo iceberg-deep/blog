@@ -6,6 +6,7 @@ date: 2023-07-01 12:00:00 +0000
 description: "A login bypass made of pure logic, a checkout receipt that leaks the app's own source, and a sudo rule one asterisk too generous."
 image: /assets/og/the-cart-that-read-the-filesystem.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 I’d like an itemized receipt from Stocker. There are things in this cart I’m fairly sure the shop never put on sale.

@@ -6,6 +6,7 @@ date: 2021-09-04 12:00:00 +0000
 description: "A real-world poisoned PHP build runs your code from a misspelled header, and a sudo-blessed kitchen tool carves a path straight to root."
 image: /assets/og/the-typo-that-shipped-a-backdoor.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Knife has the sort of typo that makes a copy editor wake up at three in the morning and check yesterday’s edition.

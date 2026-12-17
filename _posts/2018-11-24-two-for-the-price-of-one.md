@@ -6,6 +6,7 @@ date: 2018-11-24 12:00:00 +0000
 description: "One open port, a manager login that still uses its factory password, and a war file that hands you SYSTEM in a single move."
 image: /assets/og/two-for-the-price-of-one.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Jerry takes less time than a cup of coffee. The front door opens straight into the throne room. Who signed off on that floor plan?

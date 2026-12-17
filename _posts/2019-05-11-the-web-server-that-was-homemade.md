@@ -6,6 +6,7 @@ date: 2019-05-11 12:00:00 +0000
 description: "A custom web server with its source on GitHub eats a stack overflow through an egg hunter, then the root flag turns out to be a KeePass database hidden in an alternate data stream."
 image: /assets/og/the-web-server-that-was-homemade.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 BigHead built its own web server. I admire the craftsmanship. I’m less certain about the measurements they sent the undertaker.

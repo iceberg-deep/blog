@@ -6,6 +6,7 @@ date: 2017-09-30 12:00:00 +0000
 description: "An IIS 6 WebDAV server refuses to accept an aspx shell, so you upload it as a text file and ask the server to rename it. Then a service account with one extra privilege hands you the whole machine."
 image: /assets/og/through-the-side-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Granny has a perfectly good lock on the front door. The family seems to have spent the last decade using the side entrance.

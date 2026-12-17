@@ -6,6 +6,7 @@ date: 2018-05-12 12:00:00 +0000
 description: "A Hard Windows box that is one long paper trail: a SharePoint library leaks an FTP password, the FTP hides a KeePass vault, the vault opens a share, the share hides a database password, and the database hands you a shell you escalate twice over."
 image: /assets/og/the-ledger-that-audited-itself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Tally keeps beautiful books. Just before closing time the ledger develops an unhealthy interest in auditing itself.

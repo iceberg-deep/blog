@@ -6,6 +6,7 @@ date: 2022-05-07 12:00:00 +0000
 description: "A password hidden in a website photo starts a long walk through Active Directory, where every account you reach is holding the key to the next one."
 image: /assets/og/a-secret-read-aloud-down-a-hallway.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Try whispering a secret down a tiled hospital corridor. That’s roughly the level of discretion I came to expect from Search.

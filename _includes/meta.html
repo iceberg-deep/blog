@@ -3,7 +3,7 @@
   Save as _includes/meta.html and add {% include meta.html %} inside <head>.
 {%- endcomment -%}
 {%- assign og_title = page.title | default: site.title -%}
-{%- assign og_desc = page.description | default: page.excerpt | default: site.description -%}
+{%- assign og_desc = page.card_excerpt | default: page.description | default: page.excerpt | default: site.description -%}
 {%- assign og_desc = og_desc | strip_html | normalize_whitespace | strip | truncate: 200 -%}
 {%- assign og_image = page.image | default: site.default_image -%}
 {%- assign og_url = page.url | absolute_url -%}
@@ -53,7 +53,9 @@
   "image": {{ og_image | absolute_url | jsonify }},
   {%- endif %}
   "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
+  {%- if page.last_modified_at %}
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+  {%- endif %}
   "author": { "@type": "Person", "name": {{ site.author | default: site.title | jsonify }} },
   "publisher": {
     "@type": "Organization",

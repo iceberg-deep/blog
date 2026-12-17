@@ -6,6 +6,7 @@ date: 2019-05-04 12:00:00 +0000
 description: "A chat server shipped with a stranger's backdoor sewn into its source, and a root binary trusts a script that does not exist yet."
 image: /assets/og/the-backdoor-someone-else-left.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Somebody did me a favor at Irked long before I arrived. I’d like to register a complaint on behalf of the owner.

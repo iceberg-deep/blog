@@ -6,6 +6,7 @@ date: 2017-06-02 12:00:00 +0000
 description: "Lame is box number one, and it teaches the oldest lesson there is: a login field that runs your shell."
 image: /assets/og/the-username-was-the-weapon.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Every archive has a first page. On Hack The Box it belongs to Lame, a machine with a surprisingly strong opinion about introductions.

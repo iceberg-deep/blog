@@ -6,6 +6,7 @@ date: 2017-06-02 12:00:00 +0000
 description: "A torrent host that trusts the label on a file, and a login routine that follows a symlink straight into /etc/passwd."
 image: /assets/og/the-poster-was-a-payload.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Popcorn is a movie pirate’s clubhouse. The feature presentation can wait. Something’s happening to the poster in the lobby.

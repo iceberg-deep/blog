@@ -6,6 +6,7 @@ date: 2018-05-05 12:00:00 +0000
 description: "Bashed is a box you walk into through a tool the developer built to make their own life easier, then climb to root on a cron job that trusts whatever file it finds."
 image: /assets/og/a-shell-someone-left-in-the-front-window.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 There’s a tool in the front window at Bashed. I kept waiting for somebody to come back from lunch and put it away.

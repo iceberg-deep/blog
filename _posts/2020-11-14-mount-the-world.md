@@ -6,6 +6,7 @@ date: 2020-11-14 12:00:00 +0000
 description: "Tabby is a clean easy box with one big idea at the end: if you're in the lxd group, you don't escalate to root — you build a container, mount the host's whole filesystem inside it, and walk in as root through the side you built yourself."
 image: /assets/og/mount-the-world.png
 tags: [hackthebox, tomcat, lxd, linux, privesc, writeup]
+imported_on: "2026-06-30"
 ---
 
 The interesting question at Tabby is one of scale. When did this little room acquire a view of the whole estate?

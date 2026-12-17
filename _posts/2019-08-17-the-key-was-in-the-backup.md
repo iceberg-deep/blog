@@ -6,6 +6,7 @@ date: 2019-08-17 12:00:00 +0000
 description: "A backup disk image leaks the secret that signs the server's session state, and a forged ViewState turns that signature into a shell."
 image: /assets/og/the-key-was-in-the-backup.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Arkham’s records department is haunted by a decision somebody thought they’d put safely in the past.

@@ -6,6 +6,8 @@ date: 2026-12-10 00:04:00 -0800
 permalink: /2026/12/10/the-password-behind-the-decoy.html
 description: "Spoiler-free Iceberg field notes on the active Hack The Box RAuth reversing challenge."
 tags: [hackthebox, field-notes, reversing]
+card_excerpt: "The clerk at the vault says the password is right. Listen for the bolt."
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The Rust program greeted me like a vault clerk after midnight. It asked for a password and promised a flag. The code carried a cipher and a fixed answer to compare against, so I followed the bytes back through the lock instead of guessing at the door.

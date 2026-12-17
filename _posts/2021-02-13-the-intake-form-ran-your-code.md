@@ -6,6 +6,7 @@ date: 2021-02-13 12:00:00 +0000
 description: "A healthcare message board renders your post title as a live template, a forgotten Apache log keeps a password in plain sight, and a root-run Splunk happily installs the app you send it."
 image: /assets/og/the-intake-form-ran-your-code.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Doctor hands you a clipboard before you get anywhere near the examination room. I’d like to know who reads the form next.

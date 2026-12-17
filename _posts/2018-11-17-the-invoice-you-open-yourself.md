@@ -6,6 +6,7 @@ date: 2018-11-17 12:00:00 +0000
 description: "Reel mails the box its own exploit. A readme asks for RTF files, so you send one that bites, then ride a chain of Active Directory permissions from a low clerk to Administrator."
 image: /assets/og/the-invoice-you-open-yourself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Reel gets invited in. Someone even took the trouble to draw up an invoice.

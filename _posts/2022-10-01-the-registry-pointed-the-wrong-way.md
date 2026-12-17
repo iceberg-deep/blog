@@ -6,6 +6,7 @@ date: 2022-10-01 12:00:00 +0000
 description: "A blind exam form bleeds a database, a forgotten installer runs your uploaded shell, and a registry pointed the wrong way installs your code as root."
 image: /assets/og/the-registry-pointed-the-wrong-way.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Seventeen is a school with too many buildings. Somewhere on campus there’s a directory, and somebody has been giving the new arrivals very strange directions.

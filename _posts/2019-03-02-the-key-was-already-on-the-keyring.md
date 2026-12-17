@@ -6,6 +6,7 @@ date: 2019-03-02 12:00:00 +0000
 description: "Anonymous FTP leaks a backup, a chain of stale passwords leads to a telnet shell, and Windows coughs up the admin password it swore to protect."
 image: /assets/og/the-key-was-already-on-the-keyring.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Access sells building security. I wonder how often the people who install the locks have to account for every key on the ring.

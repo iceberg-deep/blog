@@ -6,6 +6,7 @@ date: 2022-05-28 12:00:00 +0000
 description: "An over-sharing SNMP port hands you a password, a vulnerable Pandora FMS console forges its own admin session, and a SUID backup tool that trusts a bare word called tar finishes the climb to root."
 image: /assets/og/the-box-that-leaked-its-own-keys.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Pandora is a rotten name for anything you expect a curious person to leave shut.

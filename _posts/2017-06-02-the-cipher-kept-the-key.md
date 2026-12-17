@@ -6,6 +6,7 @@ date: 2017-06-02 12:00:00 +0000
 description: "A WordPress bypass leaks a mail password, a one-time pad reused too long leaks an SSH key URL, and the lxd group hands over the host. Four locks, every key hidden in the lock before it."
 image: /assets/og/the-cipher-kept-the-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Brainfuck wants you to admire the cipher. I kept wondering who was looking after the key while we were all busy admiring it.

@@ -6,6 +6,7 @@ date: 2019-10-05 12:00:00 +0000
 description: "A Magento shop where the Shoplift SQLi mints you an admin, a deserialization bug turns that admin into a shell, and sudo vi finishes the job as root."
 image: /assets/og/the-storefront-with-no-lock-on-the-till.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 SwagShop looks ready for the holiday rush. The person responsible for locking up appears to have started the holiday early.

@@ -6,6 +6,7 @@ date: 2018-05-26 12:00:00 +0000
 description: "An unauthenticated Jenkins console, a KeePass database cracked with rockyou, a hash that logs in without ever becoming a password, and a final flag tucked into an NTFS alternate data stream."
 image: /assets/og/the-butler-kept-a-hidden-drawer.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Jeeves runs an immaculate house. One drawer in the study appears to have escaped the inventory.

@@ -6,6 +6,7 @@ date: 2020-03-21 12:00:00 +0000
 description: "An open Redis writes your SSH key to disk, a cracked password walks you to the user it was locking out, and a Webmin panel hands you root one pipe at a time."
 image: /assets/og/the-mail-slot-that-wrote-your-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Postman has a charming old brass mail slot. From the street it looks much too small to admit a guest.

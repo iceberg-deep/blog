@@ -6,6 +6,7 @@ date: 2021-05-29 12:00:00 +0000
 description: "A help desk gives every stranger a working company mailbox, and a chat server trusts that mailbox enough to let you read the staff room. The rest is one password worn in a few different costumes."
 image: /assets/og/a-mailbox-of-your-own.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Delivery gave me a mailbox. I was surprised by how quickly the neighbors began to take my word for things.

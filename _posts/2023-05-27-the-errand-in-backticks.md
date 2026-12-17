@@ -6,6 +6,7 @@ date: 2023-05-27 12:00:00 +0000
 description: "A PDF generator pastes your URL into a shell, so you hand it a backtick and an errand. Then a config-file password and an unsafe YAML loader walk you the rest of the way to root."
 image: /assets/og/the-errand-in-backticks.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Precious runs a print shop. Somewhere between the order and the finished page, the clerk loses track of which side of the counter is in charge.

@@ -6,6 +6,9 @@ date: 2026-12-09 23:48:00 -0800
 permalink: /2026/12/09/the-matrix-behind-the-glass.html
 description: "Spoiler-free Iceberg field notes on the active Hack The Box Quantum-Safe crypto challenge."
 tags: [hackthebox, field-notes, crypto]
+card_excerpt: "Somebody put the future in a paper sleeve. The warranty deserves a closer look."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Quantum-Safe came in a paper sleeve marked with a promise about the future. The prompt invoked Shor and RSA, then offered a new way to guard a flag. I opened the tiny source file expecting a machine with deep gears. What I found was a pane of glass covered in numbers.

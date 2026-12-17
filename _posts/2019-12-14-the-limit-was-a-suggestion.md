@@ -6,6 +6,7 @@ date: 2019-12-14 12:00:00 +0000
 description: "A login guards GET and forgets POST, a firewall hates spaces but loves ${IFS}, and an old screen binary hands over root."
 image: /assets/og/the-limit-was-a-suggestion.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Wall has posted the house rules in large friendly letters. Enforcement appears to be a separate department.

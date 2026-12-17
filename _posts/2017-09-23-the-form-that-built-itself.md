@@ -6,6 +6,7 @@ date: 2017-09-23 12:00:00 +0000
 description: "A Drupal form that trusts the names you give its fields, and a Windows kernel that never met a patch — two old doors, both wide open."
 image: /assets/og/the-form-that-built-itself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Bastard has a form for everything. At some point the stationery department appears to have taken over the business.

@@ -6,6 +6,9 @@ date: 2026-12-09 20:58:00 -0800
 permalink: /2026/12/09/nine-more-lights-in-the-terminal.html
 description: "Nine more active Hack The Box challenges completed from Kali, bringing the Iceberg challenge ledger to sixteen. No active solutions disclosed."
 tags: [hackthebox, field-notes]
+card_excerpt: "Nine more entries in the midnight ledger bring the count to sixteen."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The screen had that old phosphor look by midnight, even though it was just another modern terminal in a VMware window. Sixteen flags now sit in the ledger. The [first seven lights](/2026/12/09/seven-lights-on-the-board.html) are in an earlier field note. These are the nine that followed.

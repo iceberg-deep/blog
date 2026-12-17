@@ -6,6 +6,7 @@ date: 2022-03-07 12:00:00 +0000
 description: "Object is a build server in a locked room. It will run anything you ask, but a firewall means it can never speak back, so you have it write the answers on slips of paper and read them through the window. Then you decrypt its stored secrets and walk an Active Directory permission chain to Domain Admin."
 image: /assets/og/notes-passed-under-the-door.png
 tags: [hackthebox, active-directory, jenkins, writeup]
+imported_on: "2026-06-30"
 ---
 
 Object begins with a prisoner who can still pass notes. A locked door means something different when there’s a gap underneath it.

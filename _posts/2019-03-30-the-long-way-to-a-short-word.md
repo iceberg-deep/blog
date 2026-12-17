@@ -6,6 +6,7 @@ date: 2019-03-30 12:00:00 +0000
 description: "A puzzle box that makes you decode your way to a login, then ends on a clean ret2libc that turns a four-line C program into root."
 image: /assets/og/the-long-way-to-a-short-word.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Frolic takes the scenic route to a very short word. Pack a lunch.

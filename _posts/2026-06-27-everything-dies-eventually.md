@@ -3,9 +3,10 @@ layout: post
 title: "Everything Dies Eventually."
 subtitle: "Your Encryption Just Has a Date."
 date: 2026-06-27
-description: "The quantum threat to crypto is real. The doomsday version on your feed isn't. What actually breaks, what survives, and why harvest now decrypt later is the part that should scare you."
+description: "A hospital changes its records system in 2030. Who updates the copy that left the building two years earlier? A field note on the long life of a secret."
 image: /assets/og/everything-dies-eventually.png
 tags: [post-quantum, cryptography, security]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The obituary for your encryption is missing a date. That hasn’t stopped the funeral industry from sending estimates.
@@ -30,13 +31,13 @@ The question worth asking today is how long your secrets have to last.
 
 So pour yourself something dark, put on something from 2004 that your parents hated, and let me walk you through how the lights actually go out.
 
-## What dies first
+## The names on the headstone
 
 A sufficiently powerful quantum computer would put widely used forms of public-key cryptography at risk. Think about two jobs. A key exchange lets strangers agree on a secret. A digital signature lets you check who signed a message and whether it changed.
 
 The obituary above names families of public-key systems. A file encrypted with AES is a different question. Start with the filing cabinet, then ask how the key got to the person who locked it.
 
-## The plot twist nobody screenshots
+## Three standards and a change request
 
 Here’s the part that ruins a good doom post. We already built the replacement.
 
@@ -44,7 +45,7 @@ In August 2024, [NIST finalized the first three post-quantum standards](https://
 
 The future arrives as a deprecation notice.
 
-## The thing that should actually keep you awake
+## The unopened diary
 
 A secret has two dates on its headstone. The day somebody got a copy and the day it stopped mattering.
 
@@ -52,21 +53,21 @@ The risk is called “harvest now, decrypt later.” Someone might keep encrypte
 
 I don’t know who has a copy of your diary. That’s rather the point.
 
-## About that doomsday date
+## A deadline you can actually calculate
 
-Let’s talk timelines, since everyone loves to pick a year and panic.
+Try a little calendar arithmetic. These are made-up dates.
 
-I can give you the publication date of a standard. I can’t give you the day a future computer will put your particular archive at risk.
+Suppose a hospital has to keep a record private until 2046. Replacing its old records system takes four years. If it starts in 2026, the new system goes live in 2030. What happens to a copy somebody made in 2028?
 
-Those two clocks explain the urgency. A hospital may need to keep a record confidential for decades. A system upgrade may take years. Neither deadline waits for a prediction market to settle.
+The upgrade reaches the hospital’s archive. It can’t reach into a stranger’s desk drawer and replace the copy sitting there. That’s why the useful planning meeting starts with a list of records and how long each one matters.
 
-## And no, quantum does not make deepfakes
+## A signed photograph can still lie
 
-Please for the love of everything, stop welding these two monsters into one. A quantum computer does not forge your video evidence. That is generative AI, an entirely separate creature with its own body count. They are not the same beast wearing different eyeliner.
+Picture a genuine photograph of an empty hospital ward. The caption reads *Five minutes after the evacuation*. The photographer took it three weeks before the ward opened.
 
 A signature can help establish the history of a file. Even a perfectly authentic photograph can come with a lying caption. The camera never took an oath.
 
-## What you actually do, since you did not ask
+## Three jobs for Monday
 
 - Inventory the cryptography you rely on.
 - Check whether you can replace an algorithm without rebuilding the whole system.
@@ -74,15 +75,16 @@ A signature can help establish the history of a file. Even a perfectly authentic
 
 That’s the ritual. Deeply unglamorous. The cryptographic equivalent of flossing.
 
-## The closing nobody wants
+## The date in ink
 
-The sky is not falling. It never is. It just lowers itself slowly while everyone argues about the exact hour.
+The blank on that headstone bothered me less once I noticed the blank on the work order.
 
-The only date I’d write in ink is the day you plan to start the migration.
+Somebody has to fill in the box marked *start date*.
 
-Everything dies eventually. Your encryption just has a date. Plan around it.
+Everything dies eventually. The diary has a long life ahead of it.
 
 ```text
-[ epitaph ]  check the date.
+[ epitaph ]   date unknown
+[ work order ]  start ________
 +---------------------- EOF --+
 ```

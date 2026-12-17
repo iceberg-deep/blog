@@ -6,6 +6,7 @@ date: 2019-11-16 12:00:00 +0000
 description: "A booking page that writes files, a blacklist with a hole in it, and a SUID systemctl that runs any service you hand it. Three locks, none of them held."
 image: /assets/og/the-filter-that-forgot-a-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Jarvis is a hotel with a conscientious doorman and a bewildering number of entrances.

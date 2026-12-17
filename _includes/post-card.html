@@ -1,0 +1,12 @@
+{%- assign entry = include.entry -%}
+{%- assign display_date = entry.display_date | default: entry.date -%}
+{%- assign preview = entry.card_excerpt | default: entry.description | default: entry.excerpt -%}
+{%- if entry.tags contains 'writeup' and entry.card_excerpt == nil -%}
+  {%- assign preview = entry.excerpt -%}
+{%- endif -%}
+<a class="post-card" href="{{ entry.url | relative_url }}">
+  <div class="date">{% if entry.imported_on %}Archive · {% endif %}{{ display_date | date: "%b %d, %Y" }}</div>
+  {% if entry.tags.size > 0 %}<div class="ptags">{{ entry.tags | join: " · " | escape }}</div>{% endif %}
+  <h3>{{ entry.card_title | default: entry.title | escape_once }}</h3>
+  <p>{{ preview | strip_html | normalize_whitespace | truncate: 200 | escape_once }}</p>
+</a>

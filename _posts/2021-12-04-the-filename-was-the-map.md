@@ -6,6 +6,7 @@ date: 2021-12-04 12:00:00 +0000
 description: "A predictable filename leaks a hundred documents, one of them hands out the default password, and a service account nobody guarded walks you to Administrator."
 image: /assets/og/the-filename-was-the-map.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The records office at Intelligence could black out every page and I’d still want to see the labels on the drawers.

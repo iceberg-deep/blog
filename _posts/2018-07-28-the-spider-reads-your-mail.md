@@ -6,6 +6,7 @@ date: 2018-07-28 12:00:00 +0000
 description: "An XML parser that fetches any file you name leaks an SSH key, then a root cron that endlessly restores a world-writable WordPress hands you the admin's password on a timer."
 image: /assets/og/the-spider-reads-your-mail.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Aragog has spun an impressive web. I’m more interested in the correspondence piling up underneath it.

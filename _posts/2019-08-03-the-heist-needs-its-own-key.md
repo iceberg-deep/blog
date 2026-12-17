@@ -6,6 +6,7 @@ date: 2019-08-03 12:00:00 +0000
 description: "A 2011 FTP backdoor drops you into a caged PHP console, the box hands you the very key that signs your own entry badge, and a root job left in a writable office walks you the rest of the way in."
 image: /assets/og/the-heist-needs-its-own-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 LaCasaDePapel has all the trappings of a decent heist. The snag is that the crew still has to get into its own hideout.

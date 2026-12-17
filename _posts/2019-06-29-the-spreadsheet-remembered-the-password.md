@@ -6,6 +6,7 @@ date: 2019-06-29 12:00:00 +0000
 description: "A macro-enabled spreadsheet leaks a database login, the database calls back to you and gives up its hash, and an old group policy file still holds the admin password in the open."
 image: /assets/og/the-spreadsheet-remembered-the-password.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Querier gave me a spreadsheet with a memory like an elephant. Somewhere an accountant is praying for a very selective case of amnesia.

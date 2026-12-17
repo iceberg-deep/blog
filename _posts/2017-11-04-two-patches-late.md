@@ -6,6 +6,7 @@ date: 2017-11-04 12:00:00 +0000
 description: "A single open port, a file server that never got patched, and a kernel that never got patched either. Optimum is a lesson in how two missing Tuesdays become one full SYSTEM shell."
 image: /assets/og/two-patches-late.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Optimum is running two patches behind. On a calendar that looks like a scheduling problem. On a long enough night it starts to look like a plot.

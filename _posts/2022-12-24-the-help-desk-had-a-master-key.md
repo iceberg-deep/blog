@@ -6,6 +6,7 @@ date: 2022-12-24 12:00:00 +0000
 description: "A reversed support tool leaks one password, an LDAP comment field leaks another, and a help desk's quiet authority over the domain controller mints a fake computer that becomes Administrator."
 image: /assets/og/the-help-desk-had-a-master-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Support has the thankless job of helping people who’ve locked themselves out. Somebody had to decide how many keys the help desk should carry.

@@ -6,6 +6,9 @@ date: 2026-12-09 23:54:00 -0800
 permalink: /2026/12/09/the-code-that-woke-in-pieces.html
 description: "Spoiler-free Iceberg field notes on the active Hack The Box Partial Encryption reversing challenge."
 tags: [hackthebox, field-notes, reversing]
+card_excerpt: "The theater looks empty. Perhaps we arrived before curtain."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The first look inside that little executable felt like arriving at a theater an hour before curtain. The prompt said static analysis had not revealed much. It was right in the narrow sense: the parts I wanted were sleeping elsewhere in the file.

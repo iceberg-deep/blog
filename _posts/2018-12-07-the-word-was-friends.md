@@ -6,6 +6,7 @@ date: 2018-12-07 12:00:00 +0000
 description: "A free FTP download decrypts to a Drupal admin password, a content module runs your PHP, and a root-owned H2 database alias hands you the crown."
 image: /assets/og/the-word-was-friends.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Hawk wants a word with you. By the time I heard it, we were apparently on very friendly terms.

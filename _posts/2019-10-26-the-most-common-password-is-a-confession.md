@@ -6,6 +6,7 @@ date: 2019-10-26 12:00:00 +0000
 description: "A production debugger writes your SSH key, a forgotten shadow backup leaks the hashes, and a SUID binary falls to a hand-built ret2libc that leaks its way past ASLR."
 image: /assets/og/the-most-common-password-is-a-confession.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Welcome to the Ellingson Mineral Company. Fans of *Hackers* can enjoy a little nostalgia while the rest of us wait for corporate security to pick up.

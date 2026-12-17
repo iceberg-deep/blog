@@ -3,14 +3,18 @@ layout: default
 ---
 <article class="article">
   <div class="crumb"><a href="{{ '/blog/' | relative_url }}">← all posts</a></div>
-  <div class="post-meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: " · " }}{% endif %}</div>
+  {% assign published_day = page.display_date | default: page.date %}
+  <div class="post-meta">{% if page.imported_on %}Archive · {% endif %}{{ published_day | date: "%B %-d, %Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: " · " }}{% endif %}</div>
   <h1 class="post-title">{{ page.title }}</h1>
   {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+  {% if page.imported_on %}
+    <p class="archive-note">Added to this repository on <a href="https://github.com/iceberg-deep/blog/commit/8b86667bfad3e2a9c4b04e9df657f4332c669e4e">{{ page.imported_on | date: "%B %-d, %Y" }}</a>. The archive date comes from the original file.</p>
+  {% endif %}
   {% assign frame = false %}
   {% if page.tags contains 'field-notes' or page.tags contains 'til' %}
     {% unless page.custom_frame %}
       {% assign frame = true %}
-      <pre aria-label="Field note begins"><code>+-- FIELD LOG // {{ page.date | date: "%Y.%m.%d" }} --+</code></pre>
+      <pre aria-label="Field note begins"><code>+-- FIELD LOG // {{ published_day | date: "%Y.%m.%d" }} --+</code></pre>
     {% endunless %}
   {% endif %}
   {{ content }}

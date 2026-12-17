@@ -6,6 +6,9 @@ date: 2026-12-09 22:55:00 -0800
 permalink: /2026/12/09/the-words-under-the-glove.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Like a Glove."
 tags: [hackthebox, field-notes, ai, ml]
+card_excerpt: "Two machines whisper in the dark. The conversation gets stranger when the translation comes through."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The file read like two machines whispering in a language assembled from dead forums. A Russian word slid into French. Fullwidth digits stood beside stray punctuation. Every line promised an analogy, and none of them made human sense.

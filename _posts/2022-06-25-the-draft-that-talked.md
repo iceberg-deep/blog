@@ -6,6 +6,7 @@ date: 2022-06-25 12:00:00 +0000
 description: "A WordPress draft nobody published spills a private chat URL, a customer-service bot traverses out of its own folder, and a race against polkit hands over root."
 image: /assets/og/the-draft-that-talked.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 There’s a reason writers keep a drawer for the drafts. Paper appears to have mistaken it for the outgoing mail.

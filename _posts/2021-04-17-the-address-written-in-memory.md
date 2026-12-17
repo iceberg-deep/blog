@@ -6,6 +6,7 @@ date: 2021-04-17 12:00:00 +0000
 description: "An Insane Windows DC that shows you only two ports, then leaks its real address, its old backups, and a machine account that still answers in DES."
 image: /assets/og/the-address-written-in-memory.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 APT has the street presence of a condemned building. Somewhere inside, somebody still remembers the address.

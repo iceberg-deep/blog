@@ -6,6 +6,7 @@ date: 2019-05-25 12:00:00 +0000
 description: "Conceal answers nothing on TCP until you build the VPN it told you the password to, then anonymous FTP drops a shell straight into the web root."
 image: /assets/og/the-host-behind-the-curtain.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Conceal is determined to give the impression that nobody’s home. The curtain just moved.

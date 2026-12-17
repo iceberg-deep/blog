@@ -6,6 +6,7 @@ date: 2017-10-21 12:00:00 +0000
 description: "Devel is one folder doing two jobs it should never share. The FTP drop box and the live web root are the same directory, so you upload a shell as a guest and the web server runs it. Then an old, unpatched kernel hands you SYSTEM."
 image: /assets/og/the-loading-dock.png
 tags: [hackthebox, windows, privesc, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Devel the loading dock doubles as a showroom. That saves a bit of floor space and raises some delicate questions about quality control.

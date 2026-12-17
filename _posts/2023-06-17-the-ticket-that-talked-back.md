@@ -6,6 +6,7 @@ date: 2023-06-17 12:00:00 +0000
 description: "A factory password, a ticket validator that answers true or false, and a stats tool that loads any Python it finds. Three doors nobody bothered to lock."
 image: /assets/og/the-ticket-that-talked-back.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The ticket office at Soccer has a peculiar idea of customer service. Ask a question and the ticket itself picks up the phone.

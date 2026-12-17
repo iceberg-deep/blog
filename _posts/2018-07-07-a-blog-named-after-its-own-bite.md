@@ -6,6 +6,7 @@ date: 2018-07-07 12:00:00 +0000
 description: "A guessed admin password and a sudo script anyone could edit turn an easy blog box into a clean lesson on trusting your own filesystem."
 image: /assets/og/a-blog-named-after-its-own-bite.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Nibbles is a snack-sized blog with surprisingly sharp teeth. I should have paid more attention to the name.

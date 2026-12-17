@@ -6,6 +6,7 @@ date: 2020-05-26 12:00:00 +0000
 description: "A null byte walks ColdFusion 8 back to its own password file, a scheduled task plants a shell, and an unpatched 2008 kernel does the rest."
 image: /assets/og/the-server-that-read-its-own-password-aloud.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Arctic takes its time answering. By the end of the conversation I wished it had taken a moment longer to think.

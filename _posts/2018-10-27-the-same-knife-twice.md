@@ -6,6 +6,7 @@ date: 2018-10-27 12:00:00 +0000
 description: "A guestbook plugin fetches and runs your file, then tar gets turned against the box twice in a row, once through a sudo rule and once through a root-owned backup robot that trusts whatever it unpacks."
 image: /assets/og/the-same-knife-twice.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The first time the knife appears in TartarSauce, make a mental note of the handle. You’ll recognize it later.

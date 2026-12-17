@@ -6,6 +6,7 @@ date: 2018-02-24 12:00:00 +0000
 description: "A four-year-old Bash bug, smuggled in through a header nobody reads, and a sudo rule that hands you root in one line."
 image: /assets/og/a-word-said-in-the-wrong-doorway.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Shocker the acoustics are terrible. Say a word in one doorway and somebody in another room takes it personally.

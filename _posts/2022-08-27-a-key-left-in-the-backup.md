@@ -6,6 +6,7 @@ date: 2022-08-27 12:00:00 +0000
 description: "An easy Active Directory box that is really a lecture on secrets that outlive the cleanup: a certificate in a backup zip, a password typed into history, and LAPS handing out the admin key to whoever was on the list."
 image: /assets/og/a-key-left-in-the-backup.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Time passes. People leave. At Timelapse, the backup stays exactly the age it was when somebody put it away.

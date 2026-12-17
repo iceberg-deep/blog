@@ -6,6 +6,7 @@ date: 2018-06-30 12:00:00 +0000
 description: "Falafel is a clinic in PHP's worst habit: a password hash that starts 0e equals every number you throw at it. Bluff your way to admin, truncate a filename into a webshell, photograph the screen through /dev/fb0, then read root off the raw disk because a group said you could."
 image: /assets/og/every-password-at-once.png
 tags: [hackthebox, php, type-juggling, linux, privesc, writeup]
+imported_on: "2026-06-30"
 ---
 
 The menu at Falafel offers a remarkable number of choices. The cashier seems prepared to ring them all up at once.

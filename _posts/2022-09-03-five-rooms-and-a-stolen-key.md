@@ -6,6 +6,7 @@ date: 2022-09-03 12:00:00 +0000
 description: "A statistics tool runs your code, a saved file leaks every password, and four containers later a forgotten Linux capability reads the host's secrets through the floorboards."
 image: /assets/og/five-rooms-and-a-stolen-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Talkative, five rooms share a single uncomfortable question. How far does a private conversation travel once somebody else has a copy?

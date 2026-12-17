@@ -6,6 +6,7 @@ date: 2021-01-16 12:00:00 +0000
 description: "Windows IoT Core ships a factory debug channel that runs any command as SYSTEM, and Omni turns that one forgotten port into a full takeover."
 image: /assets/og/the-thing-that-forgot-to-lock-its-own-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Omni is small enough to lose in a drawer and important enough to make that everybody’s problem.

@@ -6,6 +6,7 @@ date: 2021-12-11 12:00:00 +0000
 description: "A single missing slash slips you past the front desk, FTP logs hand you a shell, and a Perl script reads a filename as a command to give up root."
 image: /assets/og/the-slash-that-wasnt-there.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 I owe my English teachers an apology. Pikaboo managed to make me care quite deeply about a single piece of punctuation.

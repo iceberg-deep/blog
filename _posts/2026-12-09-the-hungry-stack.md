@@ -6,6 +6,9 @@ date: 2026-12-09 23:11:00 -0800
 permalink: /2026/12/09/the-hungry-stack.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Execute."
 tags: [hackthebox, field-notes, pwn, shellcode]
+card_excerpt: "The program asks for a meal, picks through the first bite and rings the bell for more."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The program promised to eat code, then picked through the first mouthful for bytes it disliked. The stack waited behind that little inspection like an open trapdoor.

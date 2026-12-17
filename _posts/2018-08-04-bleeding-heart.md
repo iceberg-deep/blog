@@ -6,6 +6,7 @@ date: 2018-08-04 12:00:00 +0000
 description: "Heartbleed dressed up as a love note. The bug bleeds the passphrase to an encrypted SSH key straight out of server memory, and then the box hands you root two different ways — a tmux session someone left running, and a kernel that never grew up."
 image: /assets/og/bleeding-heart.png
 tags: [hackthebox, heartbleed, linux, privesc, writeup]
+imported_on: "2026-06-30"
 ---
 
 Valentine is a love letter written in borrowed memories. Some of the people quoted in it would probably like a word with the editor.

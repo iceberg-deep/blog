@@ -6,6 +6,7 @@ date: 2019-06-15 12:00:00 +0000
 description: "An API hands over a password to anyone who asks nicely, a help-desk app keeps the very files it claims to reject, and a year-old kernel hands out root for free."
 image: /assets/og/the-help-desk-that-helped-itself-out.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Help opens with a support request. Halfway through, I lost track of which of us was doing the other a favor.

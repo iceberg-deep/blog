@@ -6,6 +6,7 @@ date: 2020-12-05 12:00:00 +0000
 description: "A medium Linux box where the attacker becomes the scammer: send the staff a phishing link, harvest the credential they post back, and follow a password-reset email and a sudo pip rule to root."
 image: /assets/og/the-phish-you-sent-yourself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 SneakyMailer runs a remarkably efficient post office. Even the staff seem a little hazy on which side of the counter they’re standing.

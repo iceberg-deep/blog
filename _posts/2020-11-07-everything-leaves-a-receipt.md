@@ -6,6 +6,7 @@ date: 2020-11-07 12:00:00 +0000
 description: "Fuse keeps a log of every print job, and that log quietly names every employee and leaks a password. From there it is an expired credential traded for a working one, a service password hidden in a printer's description, and SeLoadDriverPrivilege, the small-sounding right that is really permission to run code as the kernel."
 image: /assets/og/everything-leaves-a-receipt.png
 tags: [hackthebox, windows, active-directory, writeup]
+imported_on: "2026-06-30"
 ---
 
 Fuse keeps receipts. Years from now, when the last witness has forgotten what happened, the printer will still have an opinion.

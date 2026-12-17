@@ -6,6 +6,9 @@ date: 2026-12-09 23:00:00 -0800
 permalink: /2026/12/09/the-map-that-refused-coordinates.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box AI SPACE."
 tags: [hackthebox, field-notes, ai, ml]
+card_excerpt: "The coordinates are gone. The mapmaker left something more personal in their place."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The archive held a map with every coordinate scratched out. Only distances survived. A square of numbers sat where the stars should have been, cold and precise.

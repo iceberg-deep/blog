@@ -6,6 +6,7 @@ date: 2018-09-01 12:00:00 +0000
 description: "A Node.js app trusts a cookie enough to run it, and a root cron job trusts a file enough to execute it. Two acts of misplaced faith and you walk to root."
 image: /assets/og/the-cookie-that-came-back-to-life.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Celestial belongs in the small but distinguished literature of things that refuse to stay buried. This particular revenant fits in a cookie jar.

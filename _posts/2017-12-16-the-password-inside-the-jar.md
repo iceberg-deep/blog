@@ -6,6 +6,7 @@ date: 2017-12-16 12:00:00 +0000
 description: "A Minecraft server leaks its own database password inside a plugin jar, and the same word unlocks the admin's SSH and then root."
 image: /assets/og/the-password-inside-the-jar.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Blocky has a whole world made of cubes. The object that kept my attention was a single jar.

@@ -6,6 +6,7 @@ date: 2023-05-13 12:00:00 +0000
 description: "Flight is a domain controller that keeps introducing itself to your machine over SMB, and each introduction is a credential you didn't have a second ago."
 image: /assets/og/the-server-that-phoned-home.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Flight has an expensive habit of returning calls. I kept wondering who’d given the switchboard permission to speak for the whole company.

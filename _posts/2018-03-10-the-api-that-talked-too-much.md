@@ -6,6 +6,7 @@ date: 2018-03-10 12:00:00 +0000
 description: "A REST API that returns every user's password hash, a backup zip that leaks the database, and a root-owned SUID binary that trusts the shell to expand its own path."
 image: /assets/og/the-api-that-talked-too-much.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Node has the conversational habits of a small-town barber. Sit down for five minutes and you’ll hear about everybody else who’s been in the chair.

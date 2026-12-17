@@ -6,6 +6,9 @@ date: 2026-12-09 22:45:00 -0800
 permalink: /2026/12/09/the-directory-the-loader-erased.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Suspicious Threat."
 tags: [hackthebox, field-notes, forensics]
+card_excerpt: "The folders are right there. The witness swears the room is empty."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The folders were there. The tools swore they were gone. That is a different kind of haunting.

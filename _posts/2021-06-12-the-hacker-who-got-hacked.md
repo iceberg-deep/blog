@@ -6,6 +6,7 @@ date: 2021-06-12 12:00:00 +0000
 description: "A wannabe hacker built a web panel to run his tools for him, and every one of those tools became the door we walked through."
 image: /assets/og/the-hacker-who-got-hacked.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 ScriptKiddie is a cautionary tale about opening a novelty shop and then volunteering to demonstrate every item in the window.

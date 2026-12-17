@@ -6,6 +6,7 @@ date: 2021-04-03 12:00:00 +0000
 description: "A Lua weather API treats the city name as code, and the whole box unzips from there."
 image: /assets/og/the-weather-took-a-command.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Today’s forecast from Luanne calls for clear skies and a small administrative disaster before lunch.

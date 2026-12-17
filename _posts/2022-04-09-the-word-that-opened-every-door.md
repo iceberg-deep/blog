@@ -6,6 +6,7 @@ date: 2022-04-09 12:00:00 +0000
 description: "A management chip hands out an admin hash before you authenticate, and one cracked word unlocks Zabbix, a second user, and finally a database daemon running as root."
 image: /assets/og/the-word-that-opened-every-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 A shibboleth is a word you say to prove you belong. At Shibboleth, I started wondering how many people had heard the rehearsal.

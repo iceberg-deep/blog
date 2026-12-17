@@ -6,6 +6,7 @@ date: 2020-05-09 12:00:00 +0000
 description: "An old network-admin panel runs your command, a reused database password unlocks a user, a hardcoded login leaks an encrypted SSH key, and sudo nano hands over root."
 image: /assets/og/the-password-wore-three-faces.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 OpenAdmin has a small cast. Watch the credits carefully and you’ll notice the same actor playing three different parts.

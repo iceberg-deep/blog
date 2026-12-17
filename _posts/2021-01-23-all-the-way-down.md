@@ -6,6 +6,7 @@ date: 2021-01-23 12:00:00 +0000
 description: "RopeTwo is three exploit-dev projects wearing one IP address. Break a patched V8 JavaScript engine for a foothold, corrupt a userland heap in a SUID binary for the next user, then pwn the kernel heap for root. The deep end of Hack The Box, mapped in plain language."
 image: /assets/og/all-the-way-down.png
 tags: [hackthebox, pwn, browser-exploitation, kernel, writeup]
+imported_on: "2026-06-30"
 ---
 
 RopeTwo earns its difficulty rating the way a well earns its depth. You keep waiting to hear the bucket hit water.

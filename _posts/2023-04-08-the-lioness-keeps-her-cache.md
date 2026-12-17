@@ -6,6 +6,7 @@ date: 2023-04-08 12:00:00 +0000
 description: "An Express cookie that runs your code, a backup zip cracked by what was already inside it, and a phone field that turns into a shell, all stacked into one of the longest roads to Domain Admin the platform ever paved."
 image: /assets/og/the-lioness-keeps-her-cache.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Sekhmet takes her name from a lion-headed war goddess. By the third act you’ll appreciate the choice. This one has the patience to wait for you to get tired.

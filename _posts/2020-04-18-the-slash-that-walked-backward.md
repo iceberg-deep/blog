@@ -6,6 +6,7 @@ date: 2020-04-18 12:00:00 +0000
 description: "An off-brand web server reads an attacker's poisoned path into a command, a backup nobody deleted leaks david's keys, and journalctl's own pager hands over root."
 image: /assets/og/the-slash-that-walked-backward.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Traverxec is a little story about directions. The man at the desk points down the hall. His feet are facing the other way.

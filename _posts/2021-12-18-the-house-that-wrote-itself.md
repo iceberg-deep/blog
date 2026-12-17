@@ -6,6 +6,7 @@ date: 2021-12-18 12:00:00 +0000
 description: "A login bypass that turns into a file reader, a filename that turns into a shell, and a mail disclaimer that signs every message and one stolen account."
 image: /assets/og/the-house-that-wrote-itself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 A publishing house lives by its corrections. At Writer, the interesting question is who gets to make the last edit before the presses roll.

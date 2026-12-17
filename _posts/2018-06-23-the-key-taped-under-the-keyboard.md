@@ -6,6 +6,7 @@ date: 2018-06-23 12:00:00 +0000
 description: "A decade-old chat program overflows into a shell, then the registry hands you the autologon password in plain text, the same word the Administrator was using."
 image: /assets/og/the-key-taped-under-the-keyboard.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Chatterbox says almost nothing. After a while you start to notice the little things people have left lying around the office.

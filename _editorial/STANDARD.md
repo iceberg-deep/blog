@@ -36,3 +36,11 @@ Calculate the unweighted mean once all applicable marks are in. Round once to on
 ## Before release
 
 Run python3 _editorial/check.py from the root and redirect to a private CSV. It recognizes the current single-line metadata format and estimates prose lengths and framing from markup. A block is only a candidate. Inspect it. A long paragraph is a reading prompt. Link counts say nothing about reliability. Check the rendered cards, phone layout, section links, sources, disclosures and sign-off. Compare the live article to the saved revision. Keep score sheets outside the public site.
+
+## Dates and previews
+
+Use the original timestamp with its UTC offset in date. If Pages would display a different calendar day, add display_date as a quoted YYYY-MM-DD for the author’s local day. Preserve existing permalinks. Set last_modified_at to a real ISO 8601 revision timestamp when editing prose. Use imported_on only for a documented import.
+
+Give a field note a short card_excerpt that raises a question without disclosing the answer. Writeup cards use the opening paragraph unless an explicit card_excerpt overrides it. Check the card and headline together at phone width.
+
+For a reported number, link the original file or dated revision and state what one unit counts. Where a live dashboard disagrees with another record, name both versions, show the calculation and keep unresolved explanations open.

@@ -6,6 +6,7 @@ date: 2019-11-02 12:00:00 +0000
 description: "A custom binary that trusts your input too far gives a shell, and a KeePass vault keyed to a single vacation photo gives root."
 image: /assets/og/the-vault-with-a-sticky-note-inside.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Safe has the reassuring heft of a proper vault. Then you hear the faint rustle of stationery inside.

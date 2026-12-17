@@ -6,6 +6,7 @@ date: 2022-10-08 12:00:00 +0000
 description: "Scrambled disables NTLM to dodge relay attacks, and every step of the box flows down the Kerberos pipe it opened instead."
 image: /assets/og/the-ticket-was-always-yours.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Scrambled spent a fortune on the front door. I’d like a word with the fellow at the ticket window.

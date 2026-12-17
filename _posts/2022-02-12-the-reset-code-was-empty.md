@@ -6,6 +6,7 @@ date: 2022-02-12 12:00:00 +0000
 description: "An empty reset code resets the admin's password, a plugin installer runs your shell, and a debug page left on in production poisons its own log into a root deserialization chain."
 image: /assets/og/the-reset-code-was-empty.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Horizontall sent me looking for a missing number. Eventually I had to entertain the much uglier possibility that the blank was intentional.

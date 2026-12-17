@@ -6,6 +6,7 @@ date: 2018-10-20 12:00:00 +0000
 description: "An XML upload form reads a stranger any file on disk, then the box hands you root because a deleted secret was never actually deleted, only hidden one commit back in git."
 image: /assets/og/the-key-was-never-deleted.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 DevOops held a small ceremony for a departed secret. The archivist was conspicuously absent.

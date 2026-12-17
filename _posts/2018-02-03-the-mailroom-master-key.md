@@ -6,6 +6,7 @@ date: 2018-02-03 12:00:00 +0000
 description: "A mail server still wearing its factory password lets you reset every inbox, read an SSH password out of a welcome email, escape a toy shell, and ride a root cron job to the crown."
 image: /assets/og/the-mailroom-master-key.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The mailroom at SolidState handles everybody’s correspondence. I’d never really thought about what that means for the person with the master key.

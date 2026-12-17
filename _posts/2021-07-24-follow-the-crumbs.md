@@ -6,6 +6,7 @@ date: 2021-07-24 12:00:00 +0000
 description: "A hard Windows box that hands you nothing whole. You read its source code through a traversal bug, forge its cookies from leaked math, and chase a trail of reused secrets all the way to a database that coughs up the admin password."
 image: /assets/og/follow-the-crumbs.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 BreadCrumbs sounds like a favor to the lost. It took a while to ask why anybody would want me to follow that particular trail.

@@ -6,6 +6,7 @@ date: 2021-10-02 12:00:00 +0000
 description: "A talkative SNMP daemon leaks a hidden web app, an upload form runs your code, and the same daemon hands you root because it executes scripts on command."
 image: /assets/og/the-box-that-talked-too-much.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Drop a stone into Pit and listen. That’s an awfully elaborate answer for an echo.

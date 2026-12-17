@@ -6,6 +6,7 @@ date: 2022-09-24 12:00:00 +0000
 description: "A search box bleeds the user table, a forgotten debug flag runs your code, and a saved Firefox password walks you all the way to the domain."
 image: /assets/og/the-streaming-service-that-streamed-itself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 StreamIO offers a fine selection of films. Stick around after the credits. The service has a much more interesting story about itself.

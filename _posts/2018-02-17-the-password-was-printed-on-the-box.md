@@ -6,6 +6,7 @@ date: 2018-02-17 12:00:00 +0000
 description: "Mirai is a Raspberry Pi that never changed its factory password, the same hole a famous botnet drove a truck through, and the only puzzle worth the name is forensic recovery of a flag someone deleted."
 image: /assets/og/the-password-was-printed-on-the-box.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Mirai arrives with instructions printed on the packaging. Convenient for the customer. Generous, even, to the rest of the neighborhood.

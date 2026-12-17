@@ -6,6 +6,7 @@ date: 2023-06-03 12:00:00 +0000
 description: "Absolute turns a stock-photo homepage into a roster of real names, then forces you to attack a domain that refuses every NTLM handshake and only speaks Kerberos."
 image: /assets/og/the-names-in-the-photographs.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Imagine a family album with the names rubbed off. At Absolute, the photographs still have plenty to say about who belongs here.

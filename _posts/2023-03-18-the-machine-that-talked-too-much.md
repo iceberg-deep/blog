@@ -6,6 +6,7 @@ date: 2023-03-18 12:00:00 +0000
 description: "A monitoring service that answers a second name reads a password straight off a running process, and a backup endpoint runs whatever path you hand it."
 image: /assets/og/the-machine-that-talked-too-much.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 A quotation site should know when to give somebody else the last word. Mentor has a few things of its own to add.

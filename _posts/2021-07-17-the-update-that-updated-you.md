@@ -6,6 +6,7 @@ date: 2021-07-17 12:00:00 +0000
 description: "A note-taking app phones home for updates to a share that anyone can write to, and one apostrophe in a filename turns its security check into a yes."
 image: /assets/og/the-update-that-updated-you.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Atom brings good news. An update is available. I miss the few seconds when that sentence still sounded reassuring.

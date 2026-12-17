@@ -6,6 +6,7 @@ date: 2021-07-10 12:00:00 +0000
 description: "A YAML parser that doesn't just read text but builds the objects you describe, a Tomcat password reused on a real account, and a root deploy gated by one number inside a WebAssembly module you get to write."
 image: /assets/og/the-snake-that-reads-your-mind.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Ophiuchi takes its name from the serpent bearer. In this little sideshow, the snake gets to interpret the instructions.

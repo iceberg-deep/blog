@@ -6,6 +6,7 @@ date: 2026-06-27 09:00:00 -0700
 description: "Two sets of account totals, a vendor’s allegations and a missing report card. What model distillation means and how much the public numbers can establish."
 image: /assets/og/stealing-a-mind-through-the-keyhole.png
 tags: [ai-security, model-extraction, distillation]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Suppose a student spends a term taking notes through the keyhole. By June he can give the lecture, right down to the professor’s nervous cough. What, exactly, has he learned? And who let him into the hall?
@@ -20,7 +21,7 @@ Suppose a student spends a term taking notes through the keyhole. By June he can
           +-- what carried over?
 ```
 
-## 0x01 · The thing itself
+## 0x01 · how a student learns from a teacher
 
 Distillation is old and boring and completely legitimate. You take a big, expensive, smart model. You ask it a mountain of questions. You write down the answers. Then you train a smaller, cheaper model to imitate those answers. The little model never sees how the big model thinks. It only sees what the big model says, and it learns to say the same kind of thing.
 
@@ -56,7 +57,7 @@ Imagine the school handing you a list of every book a pupil borrowed. You could 
 
 You’d still need to see the exam.
 
-## 0x05 · The part that should scare you
+## 0x05 · did the student learn when to say no?
 
 Here’s the risk I’d put on the exam.
 
@@ -70,7 +71,7 @@ The political appeal of the story is obvious. A rival appears to have found a ch
 
 A bill for questions leaves out the cost of training a student and checking its work. If I sold you a university education for the price of a library card, you’d have questions about the diploma.
 
-## 0x07 · The honest caveat
+## 0x07 · who had permission?
 
 Do not let the war drums rewrite the definition. Distillation is a normal, legitimate, widely used training method. The math is not evil. A small model learning from a big one is how half the cheap fast models you actually use got made.
 
@@ -86,3 +87,7 @@ the grade book is still shut.
 ```
 
 *December 16 revision. I’ve separated provider allegations from my interpretation and clarified what account counts can establish.*
+
+---
+
+*Dispatch 1 of 4*  ·  **The keyhole**  /  [Mythos](/2026/06/28/mythos.html)  /  [Guarding the keyhole](/2026/06/28/guarding-the-keyhole.html)  /  [Conscience](/2026/06/28/conscience-doesnt.html)

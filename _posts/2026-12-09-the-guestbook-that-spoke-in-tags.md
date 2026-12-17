@@ -6,6 +6,9 @@ date: 2026-12-09 23:06:00 -0800
 permalink: /2026/12/09/the-guestbook-that-spoke-in-tags.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Fishy HTTP."
 tags: [hackthebox, field-notes, forensics, malware]
+card_excerpt: "The guestbook keeps filling up. Nobody at reception remembers seeing a pen."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Somebody kept coming back to sign the guestbook. A page arrived. A guestbook received its feedback. The same exchange happened again, like a caller checking whether the line was still alive.

@@ -6,6 +6,7 @@ date: 2026-12-13 23:50:00 -0800
 description: "A scoped ARTEX run reached elevated execution on GOAD's DC01 through an exposed AD description and a workstation LSA default credential, with red and blue team evidence."
 image: /assets/og/default-key-on-the-domain-controller.png
 tags: [active-directory, goad, artex, red-team, blue-team, lab]
+display_date: "2026-12-13"
 ---
 
 The domain controller did not answer the first knock. Ping was silent, and the agent wrote it off. But the wire was not empty. Behind one user description sat a workstation administrator; beneath that workstation sat a default key. The key fit a second door.

@@ -6,6 +6,8 @@ date: 2026-12-10 00:14:00 -0800
 permalink: /2026/12/10/the-job-the-printer-kept.html
 description: "Spoiler-free Iceberg field notes on the active Hack The Box Wander hardware challenge."
 tags: [hackthebox, field-notes, hardware]
+card_excerpt: "An empty office. A printer with a better memory than anyone on the payroll."
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The dashboard looked like a printer left running in an empty office. A job form waited under a plain heading, and the story asked for the PIN that would release a document. I could almost hear the paper rollers turning behind the wall.

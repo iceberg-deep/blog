@@ -6,13 +6,16 @@ date: 2026-12-09 21:30:00 -0800
 permalink: /2026/12/09/nine-calls-from-the-dark.html
 description: "Nine more active Hack The Box challenges completed from Kali, bringing the Iceberg ledger to twenty-five. Public field notes, with the working methods held until retirement."
 tags: [hackthebox, field-notes]
+card_excerpt: "The night shift takes nine more calls. One line keeps ringing."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Nine calls came in on the night shift. The window on the screen never changed. The terminal changed names, the targets changed faces, and nine more answers came out of the dark. The ledger had [seven early lights](/2026/12/09/seven-lights-on-the-board.html), then [nine more](/2026/12/09/nine-more-lights-in-the-terminal.html). These are the next nine. All are still active on Hack The Box, so the full working notes wait in private drafts.
 
 ## Two signals from the hardware bench
 
-**The Needle** joined the Hardware row after a firmware image and a live device login gave up their answer. **Debugging Interface** followed when a captured serial line finally spoke in readable bytes. Each needs a seperate full writeup: one is a firmware story, the other is a timing story. Both are active, so their working notes remain private.
+**The Needle** joined the Hardware row after a firmware image and a live device login gave up their answer. **Debugging Interface** followed when a captured serial line finally spoke in readable bytes. Each needs a separate full writeup: one is a firmware story, the other is a timing story. Both are active, so their working notes remain private.
 
 ## One from the game floor
 

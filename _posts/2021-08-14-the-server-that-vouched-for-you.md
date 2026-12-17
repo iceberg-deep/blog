@@ -6,6 +6,7 @@ date: 2021-08-14 12:00:00 +0000
 description: "A locked page, a scanner that fetches it for you, and a Windows installer setting that runs as SYSTEM by design."
 image: /assets/og/the-server-that-vouched-for-you.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Love will happily put in a good word for a stranger. Around here, a character reference carries an alarming amount of weight.

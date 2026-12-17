@@ -6,6 +6,9 @@ date: 2026-12-09 21:58:00 -0800
 permalink: /2026/12/09/the-receipt-in-the-dark.html
 description: "A spoiler-free Iceberg field note on completing the active Hack The Box Offlinea challenge."
 tags: [hackthebox, field-notes, web]
+card_excerpt: "The bartender wants a trade. Read the receipt before you leave."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The bartender offered a trade. Give up a secret, ask to see a page, take a PDF receipt. No internet in the story, no easy view into the back room. Just a small form and a service that claimed it knew which addresses were safe.

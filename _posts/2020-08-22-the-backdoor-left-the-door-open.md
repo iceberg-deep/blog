@@ -6,6 +6,7 @@ date: 2020-08-22 12:00:00 +0000
 description: "Someone defaced Traceback and left their webshell behind. You walk in through it, ride a sudo Lua interpreter to a second user, then poison the login banner to become root."
 image: /assets/og/the-backdoor-left-the-door-open.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Traceback opens after the burglary. The previous visitor has gone to considerable trouble to make a second visit convenient.

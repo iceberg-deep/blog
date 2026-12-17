@@ -6,6 +6,7 @@ date: 2017-08-12 12:00:00 +0000
 description: "A DNS server that lists its own secrets, a login form that believes a lie, and a root cron job pointed at a file you can edit."
 image: /assets/og/the-minute-hand-was-root.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The minute hand on the clock at Cronos has a better job than I do. Once a minute, the whole place answers to it.

@@ -6,6 +6,7 @@ date: 2020-10-24 12:00:00 +0000
 description: "A blog confesses its own user in a to-do file, a spoofed header sidesteps the login lockout, and a forgotten old copy of the CMS hands over the password that walks straight to root through one missing minus sign."
 image: /assets/og/the-blog-that-kept-a-diary.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 There’s the version of events Blunder put on the blog. Then there’s the diary.

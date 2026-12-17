@@ -6,6 +6,7 @@ date: 2020-04-04 12:00:00 +0000
 description: "Sniper is two tricks of misplaced trust. A web page that fetches and runs any file you name, even one on your own server over SMB, and an admin who opens a help file you mailed them. Remote inclusion to a shell, a reused password, then a booby-trapped CHM for Administrator."
 image: /assets/og/return-to-sender.png
 tags: [hackthebox, windows, rfi, privesc, writeup]
+imported_on: "2026-06-30"
 ---
 
 Sniper runs a delivery company. It pays to read the return address before you sign for anything.

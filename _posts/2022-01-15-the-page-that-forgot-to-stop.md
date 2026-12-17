@@ -6,6 +6,7 @@ date: 2022-01-15 12:00:00 +0000
 description: "A login check that sends you away but renders the page anyway, a leaked source zip, and a sudo script that trusts whatever gzip it finds first."
 image: /assets/og/the-page-that-forgot-to-stop.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Previse has a perfectly serviceable sign that says STOP. Somebody should tell the rest of the page.

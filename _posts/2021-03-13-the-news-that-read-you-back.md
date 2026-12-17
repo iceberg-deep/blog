@@ -6,6 +6,7 @@ date: 2021-03-13 12:00:00 +0000
 description: "A profile picture that runs as PHP, a CMS that files everyone's hashes by the front of their name, one SSH key shared between two accounts, and a desktop helper that writes anywhere as root without a password."
 image: /assets/og/the-news-that-read-you-back.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The newspaper at Passage keeps its back issues. Unfortunately for the editorial staff, so does the building.

@@ -6,6 +6,7 @@ date: 2020-09-12 12:00:00 +0000
 description: "An open NFS backup leaks a CMS hash, an authenticated Umbraco bug runs your code, and TeamViewer hands over the admin password it encrypted with a key everyone already has."
 image: /assets/og/the-backup-that-talked.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Remote has a backup with a very good memory and absolutely no sense of professional discretion.

@@ -6,6 +6,7 @@ date: 2020-09-05 12:00:00 +0000
 description: "Quick hides its front door behind a protocol your tools cannot speak, then loses the keys to an edge cache, a printer race, and a config file that never forgot a password."
 image: /assets/og/the-door-that-only-spoke-a-newer-language.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The first time I knocked at Quick, nobody answered. Turns out we were having a generational disagreement about the doorbell.

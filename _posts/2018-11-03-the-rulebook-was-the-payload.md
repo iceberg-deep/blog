@@ -6,6 +6,7 @@ date: 2018-11-03 12:00:00 +0000
 description: "Bounty blocks every script extension you can name, then lets you upload the rulebook that decides which extensions count, and a forgotten service privilege does the rest."
 image: /assets/og/the-rulebook-was-the-payload.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Bounty the guard is a stickler for the rules. An admirable quality, provided you know who wrote the rulebook.

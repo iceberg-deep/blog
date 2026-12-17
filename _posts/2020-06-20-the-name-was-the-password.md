@@ -6,6 +6,7 @@ date: 2020-06-20 12:00:00 +0000
 description: "A batch account named after its own password, an XML file left in a share, and a cloud sync service that keeps the domain admin's credential in a drawer it can be talked into opening."
 image: /assets/og/the-name-was-the-password.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Monteverde is a bank with a shiny new wing and a much older basement. The wiring between them deserves a building inspection.

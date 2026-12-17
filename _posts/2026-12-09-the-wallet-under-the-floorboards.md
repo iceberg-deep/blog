@@ -6,6 +6,9 @@ date: 2026-12-09 22:05:00 -0800
 permalink: /2026/12/09/the-wallet-under-the-floorboards.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Follow The Money."
 tags: [hackthebox, field-notes, osint]
+card_excerpt: "Somebody paid for the applause. Whoever swept up afterward missed a spot under the floorboards."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 Somebody had paid for the applause. The first scraps of evidence came from a fake review campaign. A social account spoke of payments. Domains appeared near the same trail. Somewhere beneath the noise was a wallet that had been feeding the operation.

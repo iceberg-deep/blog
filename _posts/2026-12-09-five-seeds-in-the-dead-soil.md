@@ -6,6 +6,9 @@ date: 2026-12-09 23:47:00 -0800
 permalink: /2026/12/09/five-seeds-in-the-dead-soil.html
 description: "Spoiler-free Iceberg field notes on the active Hack The Box Embryonic Plant crypto challenge."
 tags: [hackthebox, field-notes, crypto]
+card_excerpt: "Five seeds, a dead landscape and a set of tracks that refuse to disappear."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The world in Embryonic Plant is ash and wind. Somewhere in it, five plants are supposed to be enough. That sounds like the start of a bad science fiction film until the service prints its numbers and asks you to look more closely.

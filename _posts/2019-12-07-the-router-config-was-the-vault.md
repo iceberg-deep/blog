@@ -6,6 +6,7 @@ date: 2019-12-07 12:00:00 +0000
 description: "A leaked Cisco config, two password schemes that were never really encryption, and a browser that kept the admin's password in plain memory."
 image: /assets/og/the-router-config-was-the-vault.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 In a respectable heist, somebody spends half the night listening to a safe. Heist gave the speaking part to the office equipment.

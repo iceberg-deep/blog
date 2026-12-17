@@ -6,6 +6,7 @@ date: 2018-01-20 12:00:00 +0000
 description: "One unpatched SMB service, one kernel-level RCE, and Blue hands you the whole machine before you have time to enumerate anything."
 image: /assets/og/the-door-that-was-never-locked.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 There are two ways to tell the story of Blue. One takes a history book. The other takes a walk to the door and a turn of the handle.

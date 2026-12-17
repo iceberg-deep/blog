@@ -6,6 +6,7 @@ date: 2021-02-06 12:00:00 +0000
 description: "A deleted password lives forever in SVN history, and a build pipeline that runs as SYSTEM will gladly compile your reverse shell."
 image: /assets/og/what-the-repo-remembered.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Worker, the factory floor gets swept every night. The company archives are another matter.

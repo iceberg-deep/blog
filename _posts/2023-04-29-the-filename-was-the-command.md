@@ -6,6 +6,7 @@ date: 2023-04-29 12:00:00 +0000
 description: "A forensics shop runs ExifTool on your upload and never checks the filename, so the filename becomes the command, and the climb to root is one typo and one trusting download away."
 image: /assets/og/the-filename-was-the-command.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 There’s a special shelf in the evidence room for things that happened *after* the investigator opened the bag. Make some space for Investigation.

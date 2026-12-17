@@ -6,6 +6,7 @@ date: 2022-06-18 12:00:00 +0000
 description: "Meta is three parsers in a row that read the caption on a picture and ran it. Exiftool to a shell, an ImageMagick cron to a user, a sudo'd neofetch config to root."
 image: /assets/og/the-picture-was-the-payload.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 The photograph at Meta has two audiences. You and I get the picture. The machinery in the darkroom gets a rather different impression.

@@ -6,6 +6,7 @@ date: 2018-08-11 12:00:00 +0000
 description: "Silo is an Oracle database running as SYSTEM that you log into with a 1977 default password, then make it write a shell into IIS for you. Root is a password and a hash, no exploit in sight."
 image: /assets/og/the-database-wore-a-crown.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 In the little kingdom of Silo, the bookkeeper wears the crown. How did the succession get that far out of hand?

@@ -36,11 +36,7 @@ description: "Iceberg-Deep — Research, tools, and field notes"
   {% if site.posts.size > 0 %}
   <div class="posts">
     {% for post in site.posts limit:3 %}
-    <a class="post-card" href="{{ post.url | relative_url }}">
-      <div class="date">{{ post.date | date: "%b %d, %Y" }}</div>{% if post.tags.size > 0 %}<div class="ptags">{{ post.tags | join: " · " }}</div>{% endif %}
-      <h3>{{ post.card_title | default: post.title }}</h3>
-      <p>{{ post.card_excerpt | default: post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 200 | escape_once }}</p>
-    </a>
+    {% include post-card.html entry=post %}
     {% endfor %}
   </div>
   {% else %}

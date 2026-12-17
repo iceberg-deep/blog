@@ -6,6 +6,7 @@ date: 2018-09-15 12:00:00 +0000
 description: "A form that loads any file you name, a password wrapped in thirteen layers of base64, and a root VNC session hiding behind localhost."
 image: /assets/og/thirteen-coats-of-paint.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Thirteen coats of paint on a single door. At Poison, I began to suspect the decorator was charging by the hour.

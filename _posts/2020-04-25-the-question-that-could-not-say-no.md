@@ -6,6 +6,7 @@ date: 2020-04-25 12:00:00 +0000
 description: "A NoSQL login form gets asked the wrong question, leaks both passwords one letter at a time, and a forgotten SUID Java shell hands over root."
 image: /assets/og/the-question-that-could-not-say-no.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Mango is a cross-examination of a witness with a pathological desire to agree.

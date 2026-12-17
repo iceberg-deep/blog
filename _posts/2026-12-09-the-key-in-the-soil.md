@@ -6,6 +6,9 @@ date: 2026-12-09 22:18:00 -0800
 permalink: /2026/12/09/the-key-in-the-soil.html
 description: "A spoiler-free Iceberg field note on completing Hack The Box Agriweb."
 tags: [hackthebox, field-notes, secure-coding]
+card_excerpt: "A quiet farm, a freshly mended fence and something the last tenant buried."
+display_date: "2026-12-09"
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 The farm dashboard had weather, crops, and a quiet promise that the controls belonged to the right person. Beneath it, a profile update tried to blend old data with new. It followed the shape of the incoming object farther than it should have.

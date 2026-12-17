@@ -6,6 +6,7 @@ date: 2020-06-27 12:00:00 +0000
 description: "ServMon is a box built entirely out of notes left lying around, and each one tells you exactly where the next door is."
 image: /assets/og/the-note-on-the-desk.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 You can spend a lot of money on surveillance equipment. At ServMon I kept coming back to the little note on the desk.

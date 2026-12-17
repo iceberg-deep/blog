@@ -6,6 +6,7 @@ date: 2023-03-11 12:00:00 +0000
 description: "A reset link mailed to the wrong house, a cache that serves the admin's session to a stranger, and a security model that evaluates the very thing it was built to catch."
 image: /assets/og/the-letter-you-mailed-yourself.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Forgot offers a small kindness to people with bad memories. A letter arrives. The unsettling part is figuring out who wrote it.

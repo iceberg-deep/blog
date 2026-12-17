@@ -6,6 +6,7 @@ date: 2020-05-02 12:00:00 +0000
 description: "A spoofed proxy header opens the admin panel, a FILE-privileged database writes a webshell to the web root, and a user with write access to the Services registry key turns himself into SYSTEM."
 image: /assets/og/who-gets-to-say-yes.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Control, everybody seems to need permission. That leaves one unpleasant question. Who appointed the person who gets to say yes?

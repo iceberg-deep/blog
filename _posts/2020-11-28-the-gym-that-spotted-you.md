@@ -6,6 +6,7 @@ date: 2020-11-28 12:00:00 +0000
 description: "A gym app takes a picture that is really code, then a cloud-sync tool that only listens to localhost gets reached through a tunnel and overflowed into Administrator."
 image: /assets/og/the-gym-that-spotted-you.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Buff offers to spot you at the gym. Before I get under that much iron, I’d like to know exactly who’s holding the bar.

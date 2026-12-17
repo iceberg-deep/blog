@@ -7,6 +7,7 @@ permalink: /2026/12/09/the-packet-that-confessed.html
 description: "HTB Cap walkthrough. An exposed packet capture reveals an FTP password reused for SSH, then a Python capability opens the root account."
 image: /assets/og/the-packet-that-confessed.png
 tags: [hackthebox, writeup]
+display_date: "2026-12-09"
 ---
 
 The dashboard calls it a security snapshot. Five seconds of traffic, bottled and labeled for inspection. On Cap, the question is who gets to take a bottle home.

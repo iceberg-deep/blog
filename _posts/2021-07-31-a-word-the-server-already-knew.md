@@ -6,6 +6,7 @@ date: 2021-07-31 12:00:00 +0000
 description: "A four-year-old Drupal bug hands you a shell on the forgot-password page, a cracked admin hash gets reused for SSH, and a single permissive sudo rule lets you install your own root."
 image: /assets/og/a-word-the-server-already-knew.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 By the time I arrived at Armageddon, the end of the world was running a little behind schedule. An old promise was still being honored.

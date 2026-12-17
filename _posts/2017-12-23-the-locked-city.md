@@ -6,6 +6,7 @@ date: 2017-12-23 12:00:00 +0000
 description: "A guessed password writes a shell into a SQLite file, a picture hides the keys, the door only opens if you knock in the right order, and a root janitor reads a filename as a command."
 image: /assets/og/the-locked-city.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Nineveh is a walled city. Ask three people where the city limits are and you’ll get three very interesting maps.

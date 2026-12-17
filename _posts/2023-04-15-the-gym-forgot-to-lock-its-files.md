@@ -6,6 +6,7 @@ date: 2023-04-15 12:00:00 +0000
 description: "A fitness site that reads any file you name, trusts a clock to keep its secrets, and unwraps your cookie straight into running code."
 image: /assets/og/the-gym-forgot-to-lock-its-files.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 BroScience has a strict routine for putting the weights back. I wish somebody had applied the principle to the filing cabinet.

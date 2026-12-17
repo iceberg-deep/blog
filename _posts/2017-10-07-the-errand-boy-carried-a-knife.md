@@ -6,6 +6,7 @@ date: 2017-10-07 12:00:00 +0000
 description: "A web page that fetches URLs on your behalf gets talked into fetching a backdoor, and a SUID screen binary writes a root shell into existence."
 image: /assets/og/the-errand-boy-carried-a-knife.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Haircut offers a small errand service. Given the number of sharp objects in the room, I’d have preferred a much stricter job description.

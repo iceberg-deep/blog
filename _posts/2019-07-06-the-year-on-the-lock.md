@@ -6,6 +6,7 @@ date: 2019-07-06 12:00:00 +0000
 description: "Anonymous FTP gives you the entire C: drive, a stale backup leaks a 2018 password, and changing one digit lets you walk into a monitoring tool that runs commands as SYSTEM."
 image: /assets/og/the-year-on-the-lock.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Netmon is a short story. The date stamped on the lock does most of the exposition.

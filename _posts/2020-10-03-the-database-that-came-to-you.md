@@ -6,6 +6,7 @@ date: 2020-10-03 12:00:00 +0000
 description: "A database login form you connect to your own server, which then quietly hands you the box's source code, followed by one environment variable that turns a backup script into root."
 image: /assets/og/the-database-that-came-to-you.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 I was expecting to make a house call at Admirer. Imagine my surprise when the patient came to see me.

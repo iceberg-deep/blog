@@ -6,6 +6,7 @@ date: 2019-11-09 12:00:00 +0000
 description: "A photo hides a hint, a search engine leaks the password, and a single line of Spanish in the right file gets executed as root."
 image: /assets/og/the-needle-spoke-spanish.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Somewhere in Haystack a needle is trying to get my attention. My Spanish is about to get a little exercise.

@@ -6,6 +6,7 @@ date: 2018-10-06 12:00:00 +0000
 description: "An old Solaris box that talks too much, trusts a one-word password, and lets a download tool with root's blessing overwrite the very file root is told to run."
 image: /assets/og/the-day-the-fetch-boy-ran-the-house.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 It’s Sunday, the household staff have the day off, and the fellow who runs errands appears to be in charge of the estate.

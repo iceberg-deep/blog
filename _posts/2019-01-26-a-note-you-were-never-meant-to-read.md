@@ -6,6 +6,7 @@ date: 2019-01-26 12:00:00 +0000
 description: "A notes app where your account name is a query, a file share that runs PHP, and an admin password left behind in a Linux shell living quietly inside Windows."
 image: /assets/og/a-note-you-were-never-meant-to-read.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 SecNotes promises a quiet place to write. There’s a second chair at the desk.

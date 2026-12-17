@@ -6,6 +6,7 @@ date: 2019-11-23 12:00:00 +0000
 description: "A photo upload that runs as code, a filename that runs as a command, and a single space in a network config that runs as root."
 image: /assets/og/a-picture-that-ran.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Networked, the gallery attendant has spent a great deal of time studying the frames. I have a few questions about the pictures.

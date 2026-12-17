@@ -6,6 +6,7 @@ date: 2021-03-20 12:00:00 +0000
 description: "Reel2 is four small trusts in a row: a season guessed into a password, an email that mails you a hash, a cage you walk out of with one symbol, and a fence that only checks the front of the path."
 image: /assets/og/the-cage-that-read-its-own-name-backwards.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Reel2 has a cage with a lovely polished brass plaque. The longer I looked at the inscription, the less I trusted the bars.

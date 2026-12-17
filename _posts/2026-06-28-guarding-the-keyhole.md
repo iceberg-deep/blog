@@ -6,6 +6,7 @@ date: 2026-06-28 02:00:00 +0000
 description: "You cannot lock a door that has to answer paying customers. So how do you actually catch a distillation attack? Read the shape of the traffic, salt the outputs, and price the heist."
 image: /assets/og/guarding-the-keyhole.png
 tags: [ai-security, defense, distillation]
+last_modified_at: "2026-12-17T05:52:22+00:00"
 ---
 
 You cannot lock a door that has to stay open. That is the whole defensive problem in one sentence. The API exists to answer paying customers, and the extractor is paying, or at least laundering money that looks enough like paying. You cannot block the queries without blocking the business. So defense against a distillation attack is not a lock. It is everything you do once you accept that the door stays open.
@@ -56,7 +57,11 @@ Every extra identity check, payment review or limit has a cost. A small research
 
 Ask who abandoned the service after the check. That number belongs next to the number of accounts it stopped.
 
-## 0x05 · the honest caveat
+Imagine a hundred people in the queue and ten turned away. The night manager writes “ten stopped” and calls it a success. In the morning, nine people come back with valid tickets.
+
+Nine of the ten rejections were mistakes. Was the tenth a good catch? We still don’t know. An empty chair in the complaints office makes a rotten witness.
+
+## 0x05 · the customer who never came back
 
 Here is the part the vendor pitch leaves out. Every one of these defenses is also a tax on the people you actually want. Identity checks annoy legitimate users. Rate limits throttle your biggest fans. Aggressive anomaly detection flags the harmless weirdo who really does ask ten thousand coding questions. Defense is a dial, not a switch, and cranking it hurts the business you are protecting.
 
@@ -82,4 +87,4 @@ watch your traffic. mark your outputs. wear black.
 
 ---
 
-*field note 3 of 4. previously: [Mythos]({{ '/2026/06/28/mythos.html' | relative_url }}).*
+*Dispatch 3 of 4*  ·  [The keyhole](/2026/06/27/stealing-a-mind-through-the-keyhole.html)  /  [Mythos](/2026/06/28/mythos.html)  /  **Guarding the keyhole**  /  [Conscience](/2026/06/28/conscience-doesnt.html)

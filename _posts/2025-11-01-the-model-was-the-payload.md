@@ -6,6 +6,7 @@ date: 2025-11-01 12:00:00 +0000
 description: "A saved AI model is just code in a trenchcoat, and Artificial loads it without asking what is inside, then hands you root through a backup tool that never learned to say no."
 image: /assets/og/the-model-was-the-payload.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 At Artificial, a model arrives like a parcel marked FRAGILE. Everybody worries about what the trip might do to the contents. Spare a thought for the person opening it.

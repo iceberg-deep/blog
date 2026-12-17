@@ -6,6 +6,7 @@ date: 2019-09-14 12:00:00 +0000
 description: "A guest-readable backup share holds an entire Windows disk image, and mounting it spills the SAM, then a password manager coughs up Administrator."
 image: /assets/og/the-backup-that-forgot-to-lock-the-door.png
 tags: [hackthebox, writeup]
+imported_on: "2026-06-30"
 ---
 
 Bastion has taken admirable precautions against losing the family silver. I’m less convinced by the arrangements for storing the spare set.
