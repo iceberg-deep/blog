@@ -3,6 +3,7 @@ layout: post
 title: "Pass It Sideways."
 subtitle: "A Red Team Story, and the Encrypted Whisper That Carried the Secret Home."
 date: 2026-06-28 16:30:00 -0700
+card_excerpt: "A phone, a server closet and the worst possible moment to need a clipboard. The story behind Lateral P455 and the limits of trusting your own tools."
 description: "On a sanctioned red team job the phone was the only tool in the room, and the secret had to cross the open internet without touching the client's network or some random cloud. Here's the whole chain, and the encrypted relay that closed it."
 image: /assets/og/pass-it-sideways.png
 tags: [red-team, opsec, lateral-p455]
