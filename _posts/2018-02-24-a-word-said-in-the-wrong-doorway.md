@@ -8,7 +8,7 @@ image: /assets/og/a-word-said-in-the-wrong-doorway.png
 tags: [hackthebox, writeup]
 ---
 
-Shocker wears its whole confession in its name, the way a man with a knife behind his back still walks like a man with a knife behind his back. There is one web server, one little CGI script that nobody should have left runnable, and a copy of Bash old enough to remember 2014. The script asks the shell a polite question and the shell, being four years behind on its reading, answers a different question entirely. You whisper a command into a header the script never meant to trust, the shell runs it, and you are inside. From there the box does not even make you fight. There is a single sudo rule with your name on it, and Perl walks you straight to root. It is an Easy box, and it is honest about it, but the lesson underneath is older and meaner than the box looks.
+At Shocker the acoustics are terrible. Say a word in one doorway and somebody in another room takes it personally.
 
 ```
         S H O C K E R

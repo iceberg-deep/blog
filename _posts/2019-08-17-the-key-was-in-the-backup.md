@@ -8,7 +8,7 @@ image: /assets/og/the-key-was-in-the-backup.png
 tags: [hackthebox, writeup]
 ---
 
-Arkham is a box about a key that should never have left the building. There is a web app that hands its users a sealed token and trusts them to hand it back unopened, the way every Java Server Faces site does. The seal is real, a signature the server checks before it ever looks inside. The problem is that the key to that seal is sitting in a backup, the backup is an encrypted disk image on an open file share, and the password on the encryption is a Batman pun. So you crack the image, you read the signing key off the disk, and now you can seal anything you want. You seal a command. The server checks the signature, sees its own key, trusts the token, and opens it. What falls out is a shell. Then the box makes you do it twice, because the admin account you find is admin in name only until you talk Windows out of its own seatbelt.
+Arkham’s records department is haunted by a decision somebody thought they’d put safely in the past.
 
 ```
         A R K H A M   A S Y L U M

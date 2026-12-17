@@ -12,4 +12,4 @@ The file read like two machines whispering in a language assembled from dead for
 
 **Like a Glove** was an easy AI/ML challenge with a large word embedding behind a small text file. I loaded the named model, tested the obvious interpretation, and got noise that almost looked deliberate. The answer appeared when I paid attention to what the vectors still remembered before comparison. Their lengths mattered. A final pass through Unicode made the recovered text obey the challenge's ASCII rule. HTB accepted challenge thirty-eight.
 
-The exact calculation, script, and flag stay in my private walkthrough while the challenge is active. For now, the field note is this: words can wear the same face after normalization and carry very different weight underneath. I recieved the last line from a terminal that looked like it was translating a ghost.
+The exact calculation, script, and flag stay in my private walkthrough while the challenge is active. For now, the field note is this: words can wear the same face after normalization and carry very different weight underneath. I received the last line from a terminal that looked like it was translating a ghost.

@@ -8,7 +8,7 @@ image: /assets/og/the-error-message-was-the-map.png
 tags: [hackthebox, writeup]
 ---
 
-Time is a box that talks too much. It puts a JSON validator on the front page, the kind of helpful little tool that checks your braces and commas, and the moment you feed it something it does not like it answers in a full Java stack trace. That stack trace names the library doing the work, and the library has a flaw old enough to have its own CVE. From there the box deserializes a database driver into a remote shell, drops you onto the host as a regular user, and then makes you wait. Root is not an exploit on Time. Root is a backup script that anyone on the box can edit, run by the system on a clock that never stops ticking. You write your line, you sit back, and the schedule does the rest.
+Time writes magnificent error messages. I’ve seen professional tour guides leave out more detail.
 
 ```
         T I M E

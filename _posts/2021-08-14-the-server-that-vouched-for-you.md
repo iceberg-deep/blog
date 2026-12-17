@@ -8,7 +8,7 @@ image: /assets/og/the-server-that-vouched-for-you.png
 tags: [hackthebox, writeup]
 ---
 
-Love is a box about a server that does favors for the wrong people. There is a page on this machine that says no to outsiders, a clean 403, locked tight. So you find a different part of the same machine, a little file scanner that fetches URLs for you, and you ask it to go read the locked page. It does. It is already inside the building, so the lock does not apply to it, and it carries the contents back out to you like a clerk who never thought to wonder why you could not just walk in yourself. Inside that page is a password. The password opens a voting application, the voting application lets you upload a file it should have refused, and the file is a shell. Then the box ends on a Windows setting so reckless it might as well be a confession, an installer permission that runs anything you hand it as SYSTEM. Three moves, and not one of them is a memory-corruption trick. Each one is a system trusting the wrong messenger.
+Love will happily put in a good word for a stranger. Around here, a character reference carries an alarming amount of weight.
 
 ```
         L O V E . H T B

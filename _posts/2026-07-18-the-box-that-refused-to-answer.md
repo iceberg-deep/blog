@@ -8,7 +8,7 @@ image: /assets/og/silentium.png
 tags: [hackthebox, writeup]
 ---
 
-Silentium is a box that has learned to keep its mouth shut. You get code execution early and it does you almost no good, because the machine will not call you back, will not tell you whether anything worked, and answers every question with the same bland non-answer. It is named for silence and it earns the name. The whole box is a lesson in what you do when the target has cut its own phone line and you still need to hear the truth come out of it. You stop asking it to speak, and you start making it leave notes in rooms you are already allowed to walk into.
+Silentium has been very busy for a machine that swears it has nothing to say. How much can you learn from the silence?
 
 ```
         s i l e n t i u m            (easy · linux)

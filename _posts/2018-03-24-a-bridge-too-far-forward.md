@@ -8,7 +8,7 @@ image: /assets/og/a-bridge-too-far-forward.png
 tags: [hackthebox, writeup]
 ---
 
-Enterprise is a starship with the bridge console left unlocked. The whole box is dressed in Star Trek, but underneath the LCARS paint it is a very ordinary chain of people trusting the wrong thing. A custom WordPress plugin reads your input straight into a SQL query, so you ask the database for its own secrets and it reads them back. One of those secrets is a draft blog post titled "Passwords," sitting in the database in plaintext, which is exactly as bad as it sounds. From there you hop container to container, because the crew used the same handful of passwords everywhere, and you ride a directory that the host accidentally shared with a container straight onto the real machine. Then the box does the thing old boxes love to do. It leaves a program running as root that reads a wall of input without checking how long it is, and you reach root the way people did before stack canaries were polite.
+Enterprise gives you a splendid view of the bridge. From this far back in the cheap seats, that feels like an architectural mistake.
 
 ```
         U S S   E N T E R P R I S E

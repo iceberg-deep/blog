@@ -8,7 +8,7 @@ image: /assets/og/through-the-side-door.png
 tags: [hackthebox, writeup]
 ---
 
-Granny is a locked front door with the side door propped open and a doormat that says "please do not steal the spare key, which is under this mat." The whole box is a 2003-vintage Windows server running an IIS 6 web stack with WebDAV still switched on, and WebDAV is a feature that lets you write files to the web root over plain HTTP. The server has been told not to accept aspx files, which are the kind that run code. So it refuses your shell at the door. Then it cheerfully accepts the exact same bytes as a harmless text file, and when you ask it to rename that file to aspx, it does, because renaming was never on the list of forbidden things. You did not pick the lock. You handed the bytes through one window and asked the doorman to carry them to the next room. From there the box hands you a low service account, and that account is holding one privilege too many, the kind that lets a nobody borrow the identity of the king.
+Granny has a perfectly good lock on the front door. The family seems to have spent the last decade using the side entrance.
 
 ```
         G R A N N Y

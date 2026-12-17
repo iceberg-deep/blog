@@ -8,7 +8,7 @@ image: /assets/og/a-word-the-server-already-knew.png
 tags: [hackthebox, writeup]
 ---
 
-Armageddon is a box about trust that outlived its reason to exist. An old Drupal install still answers the door, and the forgot-password form, of all places, will run code you mail it. From there the box never makes you break anything again. It just keeps handing you keys that were copied one too many times. The admin's stored hash cracks to a word the server already knew, and that same word logs you in over SSH. Then a single line in the sudo config says you may install any software package you like, as root, and a software package is just a recipe with a setup step nobody reads. So you write the setup step. The whole machine is a chain of doors that were each, at some point, left open on purpose.
+By the time I arrived at Armageddon, the end of the world was running a little behind schedule. An old promise was still being honored.
 
 ```
         A R M A G E D D O N

@@ -8,7 +8,7 @@ image: /assets/og/smarthire.png
 tags: [hackthebox, writeup]
 ---
 
-SmartHire sells the dream of an AI that reads resumes so a human never has to, and the dream is a thin coat of paint over a machine-learning platform doing the real work behind it. The front-end tells on that platform in the words it uses, and a second name fuzzed out of the same IP leads you straight to it. The model server there never changed the login it shipped with, and the models it stores are not data at all. They are pickles, which means they are recipes of actions that get run the moment something loads them. The whole box is what happens when a platform trusts a stranger to feed it something inert and gets handed code instead. And when the machine will not phone home, you stop asking it to speak and make it leave notes in a room you already hold a key to.
+SmartHire has automated the worst part of applying for a job. Now even the machine can read your résumé and never get back to you.
 
 ```
         s m a r t h i r e        (medium · linux)

@@ -8,7 +8,7 @@ image: /assets/og/the-storefront-with-no-lock-on-the-till.png
 tags: [hackthebox, writeup]
 ---
 
-SwagShop is an online store that forgot to lock its own till. The front page sells Hack The Box merch on an old Magento install, and the whole box is the story of one shopping cart that trusts the wrong stranger three times in a row. First you talk to a reporting page that was supposed to filter products and instead writes a brand new administrator into the database for you. Then you log in as that administrator and feed the admin panel a poisoned object that it unpacks without checking, which runs your command on the server. Then, sitting on the box as the web user, you find that the site's owner left a text editor wired to run as root. None of it is a memory-corruption magic trick. It is a shop where every counter, every drawer, and the manager's office all left their doors swinging, and the box just walks you from one to the next.
+SwagShop looks ready for the holiday rush. The person responsible for locking up appears to have started the holiday early.
 
 ```
         S W A G   S H O P

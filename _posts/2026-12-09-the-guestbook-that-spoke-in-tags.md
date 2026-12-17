@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing Hack The Box Fishy
 tags: [hackthebox, field-notes, forensics, malware]
 ---
 
-The wire showed a little conversation. A page arrived. A guestbook recieved its feedback. The same exchange happened again, like a caller checking whether the line was still alive.
+Somebody kept coming back to sign the guestbook. A page arrived. A guestbook received its feedback. The same exchange happened again, like a caller checking whether the line was still alive.
 
 **Fishy HTTP** came with a capture and a Windows executable. I traced what the program read from the page and what it sent back. The traffic looked ordinary until the words began to carry another alphabet. The executable explained the other half of the exchange. The flag came in two pieces, and HTB accepted challenge forty when they met.
 

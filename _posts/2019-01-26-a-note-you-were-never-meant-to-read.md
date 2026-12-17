@@ -8,7 +8,7 @@ image: /assets/og/a-note-you-were-never-meant-to-read.png
 tags: [hackthebox, writeup]
 ---
 
-SecNotes is a little web app that promises to keep your secrets safe, which is the first joke. It lets you sign up, log in, and write private notes, and it does almost everything wrong on the way. You register an account whose name is secretly a fragment of a database query, and the moment you log in, the app reads you everyone else's private notes out loud. One of those notes is a password. The password opens a file share you can write to, and that share happens to be the same folder a web server runs scripts out of, so the file you drop becomes the file the server executes. That lands you on the box as a regular user. Then the box does the strangest, most modern thing of all. It turns out this Windows machine has a whole Linux living inside it, and somebody typed the administrator password into that Linux in plain sight, and the shell wrote it down in its diary. We just read the diary.
+SecNotes promises a quiet place to write. There’s a second chair at the desk.
 
 ```
         S E C N O T E S

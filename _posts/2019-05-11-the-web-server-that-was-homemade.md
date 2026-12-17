@@ -8,7 +8,7 @@ image: /assets/og/the-web-server-that-was-homemade.png
 tags: [hackthebox, writeup]
 ---
 
-BigHead is a box that builds its own coffin. Somebody wrote a web server from scratch, in C, on Windows, and then published the source on GitHub so you could read exactly where the wood is rotten. One open port answers, and behind it sits a tower of custom code and inside jokes. You reverse the binary, find an `strcpy` with no seatbelt, and then spend a long night squeezing a working exploit through a space barely big enough to hold a sentence. That gets you a foothold. Climbing the rest takes a leaked registry password, an SSH jail you have to tunnel into and then break out of, a PHP include that loads any file you name, and finally a root flag that is not a flag at all but a password database hidden inside an alternate data stream, locked with a key hidden inside a picture. Insane is the right label. Nothing here is one trick. It is six tricks stacked into a ladder.
+BigHead built its own web server. I admire the craftsmanship. I’m less certain about the measurements they sent the undertaker.
 
 ```
         B I G H E A D   W E B   S V R   1 . 0

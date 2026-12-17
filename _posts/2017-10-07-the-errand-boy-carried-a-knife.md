@@ -8,7 +8,7 @@ image: /assets/og/the-errand-boy-carried-a-knife.png
 tags: [hackthebox, writeup]
 ---
 
-Haircut is a box about an errand boy. You hand a web form a URL, it runs `curl` to go fetch the thing for you, and that is the whole sanctioned feature. The trouble is that the form pastes your text straight into the command it runs, and `curl` is not a single trick. It is a whole toolbox with a flag for everything, including a flag that means "save this to a file right here." So you stop asking the errand boy to fetch a page and start asking him to fetch a backdoor and drop it in the one folder the web server will happily run. The filter on the door slaps away the obvious knives, the semicolons and the pipes, and never notices the backtick. Then root is just an old copy of `screen` wearing a SUID bit it should never have been given, the kind of binary that will write a file as root because you asked nicely with the wrong flag.
+Haircut offers a small errand service. Given the number of sharp objects in the room, I’d have preferred a much stricter job description.
 
 ```
         H A I R C U T

@@ -8,7 +8,7 @@ image: /assets/og/the-gym-that-spotted-you.png
 tags: [hackthebox, writeup]
 ---
 
-Buff is a fitness website that wants to help you, and that eagerness is the entire problem. The site runs a free PHP gym-management app that lets anyone, logged in or not, upload a profile photo. It does not look very hard at what a photo actually is. So you hand it a picture that happens to also be code, and the server runs the code. That drops you onto the box as a low user named shaun, and from there the box turns into a smaller, stranger puzzle. A cloud-sync program is running on the machine, but it refuses to talk to anyone except the machine itself. You cannot reach it from outside. So you dig a tunnel back through your own foothold, knock on the door from the inside, and feed that program a string so long it forgets where its own return address lives. The program falls over, and on the way down it hands you Administrator. No memory-corruption wizardry on the front door. Just an app that trusted a filename and a service that trusted that nobody on its own host would ever be unkind.
+Buff offers to spot you at the gym. Before I get under that much iron, I’d like to know exactly who’s holding the bar.
 
 ```
         B U F F   F I T N E S S

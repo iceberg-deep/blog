@@ -8,7 +8,7 @@ image: /assets/og/a-box-that-answers-every-door.png
 tags: [hackthebox, writeup]
 ---
 
-Beep is the box that cannot say no. Scan it and a dozen ports answer at once, a whole switchboard lit up and waiting, every one of them running software old enough to have grey hair. Somewhere in that pile sits an Elastix phone system with a directory-traversal bug, and that bug reads one config file off the disk that happens to hold the administrator password in plain text. The cruel joke is that this box reuses that one password everywhere. SSH, Webmin, the database, the admin panel. Find the leak once and the machine hands you root through whichever door you feel like opening. People remember Beep for the embarrassment of riches. It is less a lock to pick than a hallway of unlocked doors, and the only hard part is deciding which one to walk through.
+Beep answers every door. After a few greetings, hospitality starts to sound a little desperate.
 
 ```
         B E E P

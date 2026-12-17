@@ -8,7 +8,7 @@ image: /assets/og/the-year-on-the-lock.png
 tags: [hackthebox, writeup]
 ---
 
-Netmon is one of the shortest boxes the platform ever shipped, and it is short for a reason worth sitting with. The front door is an FTP server that lets anyone in with no password and then, instead of dropping you in some quiet upload folder, drops you at the root of the C: drive with the whole machine spread out underneath you. The user flag is just sitting there. The root flag takes one more move, and that move is not an exploit so much as a guess. A monitoring tool keeps a backup of its own config, the backup holds the admin password from last year, and last year's password ends in `2018`. Somebody rotated it the laziest way a human can rotate a password. They changed the year. So you change the year too, log into a tool that runs whatever you tell it as SYSTEM, and the box is over. The whole thing is a story about secrets that were never really hidden and a lock whose combination was a calendar.
+Netmon is a short story. The date stamped on the lock does most of the exposition.
 
 ```
         N E T M O N

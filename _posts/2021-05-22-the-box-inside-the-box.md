@@ -8,7 +8,7 @@ image: /assets/og/the-box-inside-the-box.png
 tags: [hackthebox, writeup]
 ---
 
-Ready is a machine pretending to be three machines. There is a GitLab server that is too old to know better, a Docker container that thinks it is a fortress, and a host that is hiding directly underneath it, one thin layer down. The whole climb is about realizing those three things are stacked on top of each other and that the walls between them are mostly decoration. An outdated GitLab can be talked into whispering a command to its own internal Redis, and Redis, being a trusting sort, runs it. A backup file left lying in the open reuses the same password the container's root account uses. And the container itself was started with one careless flag that turns its floor into a trapdoor straight onto the host. Nobody forces a single door here. Each one was already standing open, and the box just asks whether you will notice.
+Ready is one machine doing a very convincing impression of three. The trouble starts when you try to count the walls between them.
 
 ```
         R E A D Y

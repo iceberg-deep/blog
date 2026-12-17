@@ -8,7 +8,7 @@ image: /assets/og/who-gets-to-say-yes.png
 tags: [hackthebox, writeup]
 ---
 
-Control is a box about permission, and about every place a system gets confused over who is allowed to grant it. The admin panel will not talk to you until a header claims you arrived through the right gateway, so you write that header yourself. The product search lets a database account with one extra privilege spill its own password table and then write a file straight to the web root. And the privilege escalation is the cleanest version of the whole theme: a user who is allowed to edit the rulebook that decides which programs run as the machine itself. Nobody overpowers anything here. At every turn, the box asks "who said you could do that," and you simply produce a yes that nobody checked hard enough.
+At Control, everybody seems to need permission. That leaves one unpleasant question. Who appointed the person who gets to say yes?
 
 ```
         C O N T R O L

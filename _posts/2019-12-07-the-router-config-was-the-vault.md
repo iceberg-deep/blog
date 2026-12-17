@@ -8,7 +8,7 @@ image: /assets/og/the-router-config-was-the-vault.png
 tags: [hackthebox, writeup]
 ---
 
-Heist is a box about secrets that were never as locked as their owners believed. It opens on a help desk, and the first ticket on the board is an engineer complaining that his Cisco router is misbehaving. He pastes the config to prove it. That config is the whole heist, because two of the password formats Cisco ships are not encryption at all, just scrambling you can undo on a napkin. You unscramble them, spray the recovered words across the domain, and land as a low user. Then you notice the real prize. Someone left a browser open and logged in, and a logged-in browser keeps the password it sent sitting in plain memory. You dump the process, read the password off the floor, and it is the administrator's. Nobody picked a single lock. Every door on this box was already holding its key in its hand.
+In a respectable heist, somebody spends half the night listening to a safe. Heist gave the speaking part to the office equipment.
 
 ```
         H E I S T   S U P P O R T   D E S K

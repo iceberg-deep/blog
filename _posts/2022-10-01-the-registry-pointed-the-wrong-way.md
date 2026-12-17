@@ -8,7 +8,7 @@ image: /assets/og/the-registry-pointed-the-wrong-way.png
 tags: [hackthebox, writeup]
 ---
 
-Seventeen is a school with too many buildings. There is a campus website out front, an exam portal in one wing, an old file-management system in another, and a webmail server nobody finished installing. None of these buildings know the others exist, and that is the whole game. You ask the exam form a yes-or-no question ten thousand times until it spells out the student database one letter at a time. You take a student's password into the old file system and leave a shell behind. You point the half-built webmail installer at that shell, and it runs it without ever asking who you are. From there it is three borrowed secrets in a row. A database password that doubles as a login, a second password hardcoded into a logging package somebody wrote, and finally a private software registry that was supposed to point at the company server and instead points at yours. Root does not arrive because anything was forced. It arrives because every wall on this box had a secret already written on the other side, and nobody checked which direction the doors faced.
+Seventeen is a school with too many buildings. Somewhere on campus there’s a directory, and somebody has been giving the new arrivals very strange directions.
 
 ```
         S E V E N T E E N

@@ -8,7 +8,7 @@ image: /assets/og/the-draft-that-talked.png
 tags: [hackthebox, writeup]
 ---
 
-Paper is a box about things that were never supposed to be read out loud. A blog draft, half-finished and unpublished, sitting in a database where the author assumed nobody could see it. A chatbot built to fetch files for the office, doing exactly that with no sense of where the office ends. A private password parked in a config file because config files feel like a back room nobody visits. None of it is a memory-corruption trick. The whole machine is one long lesson in the gap between "hidden" and "secured," and every step is somebody confusing the two. You read the words they meant to keep private, you follow the address those words give you, and you walk in.
+There’s a reason writers keep a drawer for the drafts. Paper appears to have mistaken it for the outgoing mail.
 
 ```
         P A P E R   C O.

@@ -8,7 +8,7 @@ image: /assets/og/everything-leaves-a-receipt.png
 tags: [hackthebox, windows, active-directory, writeup]
 ---
 
-Fuse is a domain controller that keeps the receipts. Somewhere on this network there is a printer, and a web page that logs every job it ever ran, and that log is a confession. It names every employee who ever hit print, and tucked into the job titles is a password somebody used as a temporary default. From there the box is a relay of small trusts. An expired password you are allowed to reset yourself. A service account whose password is sitting in a printer's description field. And at the end, a privilege with a boring name that turns out to mean you get to run code as the operating system itself.
+Fuse keeps receipts. Years from now, when the last witness has forgotten what happened, the printer will still have an opinion.
 
 ```
         F U S E   ( fabricorp )

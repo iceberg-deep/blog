@@ -8,7 +8,9 @@ image: /assets/og/the-carpenter.png?v=2
 tags: [scripture, work, faith]
 ---
 
-Here’s a thing that should bother you more than it does. The Savior of the world spent the overwhelming majority of His life not preaching, not healing, not raising anybody from anything. He spent it working. Making things. Fixing things. Hands in the material, sweat on the brow, like every other working person who ever lived. We skip past that to get to the miracles. God didn't. God lingered there for decades. So lets sit in the part He thought was worth thirty years.
+Put a carpenter’s hands on a Sunday-school flannel board. Leave off the halo for a minute. Would anybody recognize Him?
+
+In [Mark 6:3](https://www.biblegateway.com/passage/?search=Mark%206%3A3&version=KJV), the people back home recognize Jesus by His trade. I keep coming back to that. We hurry past the workbench to get to the miracles.
 
 ```
         T H E   B E N C H
@@ -51,7 +53,9 @@ So go and work. Build well. Provide for your house. But build your soul too. Lov
 
 ## The dignity nobody preaches
 
-A quick honesty check before we build anything on it, because this blog doesnt get to assert what it cant cite. Scripture never timestamps the workshop. Mark just calls Him *the carpenter* (Mark 6:3). Luke has Him *about thirty* when the public ministry begins (Luke 3:23). Stitch those two together and you get a man who spent the overwhelming bulk of His life at a trade before He spent a day of it preaching. Thats an inference, not a proof-text. A good one, the kind the gap in the text invites... but its ours, drawn from the silence. And the silence is the point. God left most of the story unwritten because most of the story was ordinary work.
+A quick honesty check before we build anything on it, because this blog doesnt get to assert what it cant cite. Scripture never timestamps the workshop. Mark just calls Him *the carpenter* (Mark 6:3). Luke has Him *about thirty* when the public ministry begins (Luke 3:23).
+
+Stitch those two together and you get a man who spent the overwhelming bulk of His life at a trade before He spent a day of it preaching. Thats an inference, not a proof-text. A good one, the kind the gap in the text invites... but its ours, drawn from the silence. And the silence is the point. God left most of the story unwritten because most of the story was ordinary work.
 
 We spiritualize everything except the part Jesus actually spent His life doing.
 

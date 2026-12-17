@@ -8,7 +8,7 @@ image: /assets/og/the-password-inside-the-jar.png
 tags: [hackthebox, writeup]
 ---
 
-Blocky is a Minecraft server that forgot its own admin was famous. The whole box is a kid's hobby project left running on the open internet, themed end to end around the game, right down to a user named after the man who built it. Somewhere on the web root sits a folder of server plugins, and one of those plugins is a Java jar that carries the database password compiled straight into its bytecode. You pull the jar, you read the code back out of it, and the password falls into your hand. Then comes the part that turns a leak into a takeover. That same password is also the admin's login, and the admin is allowed to do absolutely anything. Two reused words and a sudo rule with no brakes, and you walk in the front door wearing the owner's coat.
+Blocky has a whole world made of cubes. The object that kept my attention was a single jar.
 
 ```
         B L O C K Y

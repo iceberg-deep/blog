@@ -8,7 +8,7 @@ image: /assets/og/a-mailbox-of-your-own.png
 tags: [hackthebox, writeup]
 ---
 
-Delivery is a box about trust that was handed out for free. There is no exploit here in the usual sense, no overflow, no CVE you fire like a gun. You open a support ticket, and the help desk politely gives you a working email address on the company's own domain. The chat server, seeing that company address, decides you must be staff and lets you walk into the back room. Inside the back room, an admin has left a note. The note tells you a password, and then it tells you, almost as a courtesy, how the rest of the passwords on the box are built. Everything after that is just trying the same key in a few different locks. The whole climb is the box trusting paperwork instead of people.
+Delivery gave me a mailbox. I was surprised by how quickly the neighbors began to take my word for things.
 
 ```
         D E L I V E R Y

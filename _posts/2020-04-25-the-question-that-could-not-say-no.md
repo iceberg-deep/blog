@@ -8,7 +8,7 @@ image: /assets/og/the-question-that-could-not-say-no.png
 tags: [hackthebox, writeup]
 ---
 
-Mango is a box about asking the wrong question and getting an honest answer anyway. There is a login form here, and behind it sits a database that does not speak SQL. It speaks documents, and it takes the username and password you type and folds them straight into a query object without thinking twice about their shape. So instead of handing it a password, you hand it a clause. You stop saying "the password is this word" and start saying "the password is not equal to nothing," which is true for everybody, and the door swings open. Then you turn the same trick into a slow drip, asking the database one letter at a time whether the real password starts with an a, a b, a c, until both accounts bleed their secrets onto the floor. The climb to root is almost gentle by comparison. A reused password, a friendly su, and a little Java toy left wearing root's badge.
+Mango is a cross-examination of a witness with a pathological desire to agree.
 
 ```
         M A N G O

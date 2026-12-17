@@ -12,4 +12,6 @@ The farm dashboard had weather, crops, and a quiet promise that the controls bel
 
 Agriweb was another repair job in the live editor. I traced the profile route, read the provided attack script, and tightened the merge so it stayed inside the user's data. The target accepted the saved file. A restart loaded the repair, verification returned a flag, and HTB accepted **Agriweb** as challenge thirty-two. The profile climbed to level 47.
 
-The exact keys, patch, and flag are in the private walkthrough until Agriweb retires. The public note is the image that stayed with me: a key buried in the soil, waiting for the next process to dig it up. The boundary held after we put it back.
+The exact keys, patch, and flag are in the private walkthrough until Agriweb retires.
+
+What stayed with me was the image of a key buried in the soil. You can put the fence back up in an afternoon. Who remembers where the last tenant dug?

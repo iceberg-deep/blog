@@ -8,7 +8,7 @@ image: /assets/og/the-name-was-the-password.png
 tags: [hackthebox, writeup]
 ---
 
-Monteverde is a bank that wired its old basement vault to a brand-new cloud, and forgot that the wire runs both directions. There is no exploit binary here, no overflow, no clever payload. There is a service account so tired of remembering its own password that it just used its own name, a config file left in a share that anyone with a login can read, and a synchronization service whose entire job is to hold a copy of the domain admin's credential where it can reach it on demand. You do not break Monteverde. You ask each layer the obvious question and each layer, being helpful, answers. The last answer it gives you is the keys to the kingdom, because the tool that bridges the on-prem directory and Azure was built to know that secret, and a secret a program can decrypt is a secret you can decrypt too.
+Monteverde is a bank with a shiny new wing and a much older basement. The wiring between them deserves a building inspection.
 
 ```
         M E G A B A N K

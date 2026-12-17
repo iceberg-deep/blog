@@ -8,7 +8,7 @@ image: /assets/og/the-slash-that-wasnt-there.png
 tags: [hackthebox, writeup]
 ---
 
-Pikaboo is a box about punctuation. Not the dramatic kind, not a buffer that overflows or a kernel that melts, but the quiet kind. A slash that should have been there and wasn't. A pipe character at the front of a filename that nobody thought to strip. Every door on this machine swings open because a single piece of punctuation got read the wrong way by something that trusted it too much. You walk past an authentication wall because nginx forgot a trailing slash. You turn a log file into a shell because a web app will include anything you name. And you become root because a Perl script reads a filename and, seeing a pipe, decides the filename is actually a command to run. Three small marks, three open doors. The box is named for hide-and-seek, and the joke is that nothing here was ever really hidden. It was just one keystroke out of place.
+I owe my English teachers an apology. Pikaboo managed to make me care quite deeply about a single piece of punctuation.
 
 ```
         P I K A B O O

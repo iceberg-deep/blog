@@ -8,7 +8,7 @@ image: /assets/og/the-address-written-in-memory.png
 tags: [hackthebox, writeup]
 ---
 
-APT shows you almost nothing. Two ports answer on the front of the house, a web server and a bare RPC endpoint, and a casual scan walks away convinced there is no box here at all. But RPC is a chatterbox, and if you ask it the right dull question it volunteers the machine's other address, the one nobody advertised, hanging off in IPv6 space. Follow that address and a whole domain controller blooms into view, ports you never saw, including a file share with the company's old life zipped up inside it. Crack the zip and you are holding a backup of the entire directory, two thousand accounts and their hashes, frozen from some earlier day. The trick is not breaking in. The trick is realizing one of those old keys still turns a live lock, then noticing that the machine itself, the domain controller, still answers strangers in a dialect from the nineties that cracks in the time it takes to get coffee.
+APT has the street presence of a condemned building. Somewhere inside, somebody still remembers the address.
 
 ```
         A P T

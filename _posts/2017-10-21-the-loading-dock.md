@@ -8,7 +8,7 @@ image: /assets/og/the-loading-dock.png
 tags: [hackthebox, windows, privesc, writeup]
 ---
 
-Devel is a box about one folder doing two jobs that should never have been the same job. There is an FTP server that lets anyone log in as a guest and drop files, and there is a web server that runs code out of a folder. The twist, the whole box really, is that those two folders are the same folder. So you walk in the unlocked back door, leave a package on the shelf, and the storefront out front hands it to a customer and runs it. After that it is just an old building that never installed the security patch every newer building got, and the master key still works.
+At Devel the loading dock doubles as a showroom. That saves a bit of floor space and raises some delicate questions about quality control.
 
 ```
         D E V E L

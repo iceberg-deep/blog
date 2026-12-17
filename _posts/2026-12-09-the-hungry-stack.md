@@ -12,4 +12,6 @@ The program promised to eat code, then picked through the first mouthful for byt
 
 **Execute** was a compact pwn challenge with source code and a remote target. I read the filter, checked the memory permissions, and gave the program a small first course. The next course reached a shell. A test flag in the archive stayed on the desk while the real one came back from the target. HTB accepted challenge forty-two.
 
-The payload bytes, shell steps, and flag remain in the private walkthrough until retirement. The public trace is a simple sound from the live terminal: `READY`, then the path where the program was standing.
+The payload bytes, shell steps, and flag remain in the private walkthrough until retirement.
+
+After all that chewing, the thing had one word for me. `READY`. Apparently that was the appetizer.

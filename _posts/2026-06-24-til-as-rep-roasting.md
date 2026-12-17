@@ -7,7 +7,7 @@ description: "A short Kerberos field note on why a single account setting deserv
 tags: [active-directory, kerberos, til]
 ---
 
-Revisiting **Forest** reminded me how clean AS-REP roasting is when an account has *Kerberos pre-authentication* disabled (`DONT_REQ_PREAUTH`). You can ask the KDC for an AS-REP and crack the encrypted timestamp offline — no creds needed beyond a valid username.
+Forest has one loose floorboard that still bothers me. On an account review, a single checkbox can look like the least interesting thing in the room. This is the one I’d circle in red.
 
 ### The one-liner
 

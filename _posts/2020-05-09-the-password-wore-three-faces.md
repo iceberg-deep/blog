@@ -8,7 +8,7 @@ image: /assets/og/the-password-wore-three-faces.png
 tags: [hackthebox, writeup]
 ---
 
-OpenAdmin is a box about a single password that keeps walking through doors it was never supposed to touch. It starts with a forgotten network-management panel old enough to run any command you mail it. From there the box is not really a hacking puzzle anymore. It is a paper trail. A database password lives in a config file, and that same password is also a man's login. A login panel has the next set of keys typed straight into its own source code. An encrypted SSH key sits behind that panel waiting for a passphrase you can guess. And at the very end, a text editor that someone let run as root because they only ever meant it to edit one little file. Nothing here is forced. Every lock opens because a secret got reused, written down, or trusted one inch too far.
+OpenAdmin has a small cast. Watch the credits carefully and you’ll notice the same actor playing three different parts.
 
 ```
         O P E N   A D M I N

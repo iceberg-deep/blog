@@ -8,7 +8,7 @@ image: /assets/og/the-errand-boy-who-trusted-his-own-address.png
 tags: [hackthebox, writeup]
 ---
 
-Forge is a server that will run your errands. You hand it a web address, it walks over, fetches whatever is there, and brings it back to you. That sounds harmless until you notice the server can reach places you cannot. There is an admin door that only opens for visitors coming from inside the building, and there is an FTP closet locked behind a firewall. So you stop trying to walk through those doors yourself. You write the address on a slip of paper, hand it to the errand boy, and let him walk in for you. He trusts the building. He trusts his own front step. He never once asks why a stranger keeps sending him to fetch his own secrets. At the end of the climb sits the real prize, a maintenance script running as root that drops you into a debugger the second it trips, and a debugger is just a shell with better manners.
+Forge will run your errands. Like any good butler in a murder mystery, it knows the house much better than you do.
 
 ```
         F O R G E   D E L I V E R Y   C O .

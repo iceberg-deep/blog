@@ -8,7 +8,7 @@ image: /assets/og/the-api-that-talked-too-much.png
 tags: [hackthebox, writeup]
 ---
 
-Node is a machine that never learned to keep a secret. It runs a tidy little Express app on port 3000, the kind of single-page thing where the page is empty and all the real action happens in the API behind it. Ask that API the wrong question and it answers honestly, completely, and without checking who you are. It will read you the full user table. Hashes included. From there the box is a relay race of leaked things: a hash becomes a login, a login pulls a backup, the backup spills a database password, the database hands you a second user, and a SUID binary that was supposed to archive folders turns out to trust the shell more than it trusts itself. Nothing here is forced. Every door was left open by something that was just being helpful.
+Node has the conversational habits of a small-town barber. Sit down for five minutes and you’ll hear about everybody else who’s been in the chair.
 
 ```
         N O D E   /   :3000

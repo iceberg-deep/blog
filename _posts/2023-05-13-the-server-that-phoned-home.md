@@ -8,7 +8,7 @@ image: /assets/og/the-server-that-phoned-home.png
 tags: [hackthebox, writeup]
 ---
 
-Flight is a Windows domain controller that cannot stop introducing itself. You find a web page with a parameter that loads files, you point that parameter at your own machine over SMB, and the server walks across the network and authenticates to you. That handshake is a hashed password, and from there the box becomes a ladder built entirely out of one move repeated. Crack the first identity. Spray it to find a second. Use the second to plant a file that makes a human leak a third. Use the third to plant a webshell that runs as the machine account, and the machine account, on a domain controller, can ask the directory for every secret it keeps. Nothing here is a memory-corruption trick. It is a building that keeps phoning home, and you keep answering with a recorder running.
+Flight has an expensive habit of returning calls. I kept wondering who’d given the switchboard permission to speak for the whole company.
 
 ```
         F L I G H T   ( D C )

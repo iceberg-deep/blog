@@ -8,7 +8,7 @@ image: /assets/og/the-form-that-built-itself.png
 tags: [hackthebox, writeup]
 ---
 
-Bastard is a content management system that never learned to mind its own fields. The front page is a stock Drupal install, version 7.54, sitting one number behind the patch that mattered. Underneath that calm blue theme is a registration form that will let you describe the shape of its own internals, and once you can describe a thing in Drupal you can make it run. So you do not break the form. You fill it out. You hand it a field whose name is secretly a set of instructions, the form helpfully assembles those instructions into live code, and a shell falls out the back as the lowly web account. Then you look at the operating system underneath, a Windows Server 2008 R2 that has never met a patch, and the second half is just picking which old kernel hole to climb. The whole box is two doors left open by two different kinds of trust.
+Bastard has a form for everything. At some point the stationery department appears to have taken over the business.
 
 ```
         B A S T A R D

@@ -8,7 +8,7 @@ image: /assets/og/the-needle-spoke-spanish.png
 tags: [hackthebox, writeup]
 ---
 
-Haystack is a box that keeps telling you the answer in a language you maybe don't read. The name is the joke and the map. There is a needle, the needle is hidden in a haystack, and the whole machine is a chain of haystacks you sift one secret out of. A photo holds a sentence. A search engine holds the password. A help-desk dashboard holds a way in. And a logging pipeline, the most boring service on the box, sits there reading every file in a folder and politely running any command it finds, as long as you phrase the request correctly. In Spanish. None of this is a memory-corruption trick. Every step is a service doing exactly what it was configured to do, for the wrong person.
+Somewhere in Haystack a needle is trying to get my attention. My Spanish is about to get a little exercise.
 
 ```
         H A Y S T A C K

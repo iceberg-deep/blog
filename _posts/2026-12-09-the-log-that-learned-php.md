@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing Hack The Box Secur
 tags: [hackthebox, field-notes, secure-coding]
 ---
 
-The site looked harmless in the browser. A few project pages, old colors, a menu that changed the room when you clicked it. Behind the wall was a log that could be read as something far more dangerous than a record.
+The wallpaper on this old website was starting to peel. A few project pages, old colors, a menu that changed the room when you clicked it. Behind the wall was a log that could be read as something far more dangerous than a record.
 
 **Secure Server** gave me source code and an attack sketch. I replayed the failure on the HTB instance, then followed the trail to the page that chose project files. The repair was small enough to fit on one screen. I sent it through the site's shared directory and ran the checker. The ordinary pages still worked. A fresh project name worked too. The two attack tests went dark, and HTB accepted challenge thirty-five.
 

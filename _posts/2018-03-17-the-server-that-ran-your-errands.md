@@ -8,7 +8,7 @@ image: /assets/og/the-server-that-ran-your-errands.png
 tags: [hackthebox, writeup]
 ---
 
-Kotarak is a box about errands. Every door on this machine is opened by getting something else to walk through it for you. A web page on a high port will fetch any URL you hand it, so you make it dial the building's own private extensions and read back the rooms you were never supposed to see. One of those rooms leaks a Tomcat password, and Tomcat will run any application you upload, so you upload one that calls home. On disk you find a box that already pentested somebody else, with the password database still sitting in the loot. And the final move is the purest of all. An old copy of wget on a timer reaches out for a file every two minutes, and you stand where the file should be and hand it a poisoned one. Nobody forces a single lock here. You just keep finding things that fetch on your behalf, and you keep being the address they fetch from.
+Kotarak has a fellow who’ll run errands anywhere in the building. Nobody seems to have explained where the building ends.
 
 ```
         K O T A R A K

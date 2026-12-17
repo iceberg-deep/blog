@@ -8,7 +8,7 @@ image: /assets/og/the-butler-kept-a-hidden-drawer.png
 tags: [hackthebox, writeup]
 ---
 
-Jeeves is a house run by a butler who never locks anything. The front door is a build server with the authentication ripped out, so you walk in and ask it to run commands and it does, politely, every time. From there you find the butler keeps a little encrypted notebook, and the lock on that notebook is a word out of a leaked password list. Inside is a hash that does not need to be turned back into a password to work. You hand it to the front door of the administrator account and the door opens, because Windows was happy to accept the hash as proof all along. And then the last flag is not on the desk where flags live. It is folded into a seam of the filesystem itself, a hidden drawer built into a file you can already see. Nothing here is forced. Every lock was either left open or made of something you could already read.
+Jeeves runs an immaculate house. One drawer in the study appears to have escaped the inventory.
 
 ```
         J E E V E S

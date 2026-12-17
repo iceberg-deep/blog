@@ -8,7 +8,7 @@ image: /assets/og/a-picture-that-ran.png
 tags: [hackthebox, writeup]
 ---
 
-Networked is a box that never stops asking the same question. Three times it hands a stranger's text to something that runs text, and three times nobody checks whether the text was supposed to be a command. First a photo gallery accepts an image that is secretly a script, and runs it. Then a janitor cron sweeps the upload folder by feeding filenames straight to a shell, and a filename built like a command runs as the next user up. Then a tidy little wrapper around a network config lets a space slip past its own filter, and the space runs as root. No memory corruption, no exotic CVE chain, no twelve-hour climb. Just one mistake wearing three different costumes, and a server that keeps confusing the envelope for the letter inside it.
+At Networked, the gallery attendant has spent a great deal of time studying the frames. I have a few questions about the pictures.
 
 ```
         N E T W O R K E D

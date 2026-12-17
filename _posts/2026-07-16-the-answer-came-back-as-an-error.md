@@ -8,7 +8,7 @@ image: /assets/og/reactor.png
 tags: [hackthebox, writeup]
 ---
 
-Reactor shows you one static page and dares you to find a second one. There is no login, no API, no hidden vhost, and that emptiness is the whole message, because when a modern React app has no routes to knock on, the door stops being a page and becomes the protocol underneath it. The way in is a bug in React itself, a deserializer that will build a running function out of a string you control. The clever part is not the code execution, it is how you hear back from it. The box will not phone home, so you phrase your request as something the framework has to refuse, and it prints your answer inside its own error. From there it is a reused password sitting unsalted in a file and a debugger someone forgot to switch off.
+Reactor gives you one page. The first interesting thing it has to say comes in the form of an apology.
 
 ```
         r e a c t o r            (medium · linux)

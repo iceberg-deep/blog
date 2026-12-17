@@ -8,7 +8,7 @@ image: /assets/og/the-errand-in-backticks.png
 tags: [hackthebox, writeup]
 ---
 
-Precious is a print shop, and the whole box is about what happens when a machine reads a URL out loud. You hand the website a web address, it renders that page into a tidy PDF, and somewhere behind the counter an old Ruby library stitches your address into a shell command without ever wondering whether you meant it as an address or as an order. So you stop giving it an address. You give it a sentence shaped like a command, wrapped in backticks, and the print shop runs your errand instead of printing your page. From there the box is a quiet trail of secrets left in the open. A password in a config file, a script the admin trusts too much, and a YAML loader that builds whatever object you describe to it. None of it is a magic trick. All of it is misplaced trust, end to end.
+Precious runs a print shop. Somewhere between the order and the finished page, the clerk loses track of which side of the counter is in charge.
 
 ```
         P R E C I O U S

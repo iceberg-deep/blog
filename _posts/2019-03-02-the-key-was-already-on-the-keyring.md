@@ -8,7 +8,7 @@ image: /assets/og/the-key-was-already-on-the-keyring.png
 tags: [hackthebox, writeup]
 ---
 
-Access is a building-security company, and the joke writes itself, because the building leaves its own door propped open. There is no exploit on this box in the usual sense. No memory corruption, no clever overflow, no CVE you can point to. There is an FTP server that lets a stranger in with no password, an old database backup sitting in the share, a chain of reused credentials that each unlock the next, and a Windows feature that politely stores the administrator's password and then hands it to anyone who knows how to ask. You do not break Access. You follow a trail of keys somebody left out, and the last key was on the keyring the whole time.
+Access sells building security. I wonder how often the people who install the locks have to account for every key on the ring.
 
 ```
         A C C E S S   C O N T R O L

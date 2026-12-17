@@ -8,7 +8,7 @@ image: /assets/og/the-lioness-keeps-her-cache.png
 tags: [hackthebox, writeup]
 ---
 
-Sekhmet is named for a war goddess with the head of a lioness, and the box fights like one. It does not have a vulnerability so much as a campaign. You start at a cookie that the server deserializes into running code, claw your way past a firewall that thinks it has seen every trick, and land in a Linux virtual machine bolted on top of a Windows host. Inside that VM sits a backup zip you cannot open, until you realize the thing that unlocks it was packed inside it the whole time. From there a directory hash, a Kerberos ticket, a phone number rewritten into a command, a captured password sprayed across a domain, and finally a browser quietly holding the keys to the kingdom. Every single step is a person trusting input they should have searched at the door. The box is long, but it is honest. It never once cheats you. It just refuses to let go.
+Sekhmet takes her name from a lion-headed war goddess. By the third act you’ll appreciate the choice. This one has the patience to wait for you to get tired.
 
 ```
         S E K H M E T

@@ -8,7 +8,7 @@ image: /assets/og/the-key-was-never-deleted.png
 tags: [hackthebox, writeup]
 ---
 
-DevOops is a box about things that were supposed to go away and didn't. A developer built a little blog API that accepts XML, and the parser was too trusting, so the upload form will read you any file on the machine if you ask in the right dialect. That gets you a private key and a shell. Then the box twists the knife. Somewhere along the way the developer committed the root SSH key into the project repository, noticed the mistake, and committed again to take it back out. They thought they had cleaned it up. But git does not forget, and the key that was deleted from the working tree is still sitting one commit back in the history, perfectly intact, waiting for anyone who runs `git log`. The whole machine is a lesson about the difference between hiding something and removing it.
+DevOops held a small ceremony for a departed secret. The archivist was conspicuously absent.
 
 ```
         D E V O O P S

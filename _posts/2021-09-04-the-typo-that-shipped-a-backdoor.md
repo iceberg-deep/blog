@@ -8,7 +8,7 @@ image: /assets/og/the-typo-that-shipped-a-backdoor.png
 tags: [hackthebox, writeup]
 ---
 
-Knife is a box about trust that left the building before anyone noticed. The web server is running a development build of PHP that, for one weekend in March 2021, carried a backdoor sewn into its own source by someone who had quietly walked into the project's git server. The trap is almost insulting in how little it asks of you. Send a request with a misspelled header that starts with a magic word, and the interpreter runs whatever you tacked on after it. From there the box hands you root through a tool meant for managing servers, not breaking into them. Two doors, neither one forced. The first was held open by a supply chain that got poisoned upstream. The second was held open by an admin who handed out a sharper knife than they realized.
+Knife has the sort of typo that makes a copy editor wake up at three in the morning and check yesterday’s edition.
 
 ```
         K N I F E

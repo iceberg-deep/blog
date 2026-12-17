@@ -8,7 +8,7 @@ image: /assets/og/someone-was-here-first.png
 tags: [hackthebox, writeup]
 ---
 
-Scavenger is a box about arriving late to a crime scene. You break in and find that someone already broke in before you, left their fingerprints everywhere, and built a back door you can walk through if you are willing to read their notes. The front of the box is a custom whois server with a SQL injection in it, and that bug hands you a list of websites this host pretends to register. One of those sites was hacked months ago by a stranger, and the stranger was sloppy. They left a webshell, a packet capture of their own attack, a trail of plaintext passwords, and a rootkit dropped in a hidden folder. The whole back half of the box is you following another hacker's muddy footprints to the same root they reached, and the final move is reverse engineering their rootkit because they changed the secret knock and never told you. You do not out-hack the box. You out-read the person who hacked it first.
+The first thing you need to know about Scavenger is that we’re late. Somebody else has already been through the drawers.
 
 ```
         S C A V E N G E R

@@ -8,7 +8,7 @@ image: /assets/og/the-hacker-who-got-hacked.png
 tags: [hackthebox, writeup]
 ---
 
-ScriptKiddie is a box about a kid who wanted to be a hacker so badly that he built himself a control panel for it. A little web app that runs nmap for him, generates payloads for him, searches exploits for him, so he never has to learn the commands underneath. The joke writes itself, because every one of those convenience features is a place where his tools take a stranger's input and run it. We hand the payload generator a poisoned Android template and the box runs our command instead of building his. We poke a log file that his housemate's script reads back as orders. And at the very top, we find a root shell hiding in plain sight inside the one program a script kiddie trusts most. The whole box is a kid who automated his own tools and never noticed that automation cuts both ways.
+ScriptKiddie is a cautionary tale about opening a novelty shop and then volunteering to demonstrate every item in the window.
 
 ```
         S C R I P T K I D D I E

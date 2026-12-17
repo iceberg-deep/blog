@@ -8,7 +8,7 @@ image: /assets/og/the-filename-was-the-command.png
 tags: [hackthebox, writeup]
 ---
 
-Investigation is a forensics company that cannot read its own evidence. The whole box is about names and what people do with them. You hand the site a photo, and instead of looking at the picture it looks at the filename and runs it. Later you read a Windows log the company was supposed to be analyzing and find a password sitting in the wrong field, typed by an admin who fat-fingered a login years ago and never knew the mistake got written down. Then root signs for a package it never inspected. Three turns, and not one of them is a memory-corruption trick. Each one is somebody trusting a label, a log line, or a download to be exactly the harmless thing it claimed to be.
+There’s a special shelf in the evidence room for things that happened *after* the investigator opened the bag. Make some space for Investigation.
 
 ```
         e F O R E N Z I C S

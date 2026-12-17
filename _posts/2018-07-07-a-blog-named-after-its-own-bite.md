@@ -8,7 +8,7 @@ image: /assets/og/a-blog-named-after-its-own-bite.png
 tags: [hackthebox, writeup]
 ---
 
-Nibbles is rated Easy and spends its whole life living up to the name. Nothing here is a feat of exploitation. You find a blog the front page tries to hide, guess a password a child could guess, ride a five-year-old upload bug into a webshell, and then discover the box has left a root-owned errand boy lying in the open with a sign on his back reading *edit me*. There is no clever payload. There is no memory corruption. There is just a chain of small, ordinary trusts, each one bitten through in a single move, until the host has handed you everything one nibble at a time.
+Nibbles is a snack-sized blog with surprisingly sharp teeth. I should have paid more attention to the name.
 
 ```
         N I B B L E S

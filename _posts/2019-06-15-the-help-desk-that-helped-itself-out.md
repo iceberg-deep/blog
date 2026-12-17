@@ -8,7 +8,7 @@ image: /assets/og/the-help-desk-that-helped-itself-out.png
 tags: [hackthebox, writeup]
 ---
 
-Help is a box named for a help-desk app, but the real theme is everything on it answering questions it was never asked. An API on a high port hands you a username and a password hash to anyone who knows the magic word, and the magic word is just "please describe yourself." A help-desk application takes the file you upload, decides it does not like the look of it, prints a polite refusal, and then keeps the file anyway, sitting right where you can reach it. And underneath all of it runs a kernel old enough that root is less a climb than a formality. Three layers, and not one of them needed to be forced. Each one simply offered up more than it should have, to anyone who walked up and asked.
+Help opens with a support request. Halfway through, I lost track of which of us was doing the other a favor.
 
 ```
         H E L P   D E S K

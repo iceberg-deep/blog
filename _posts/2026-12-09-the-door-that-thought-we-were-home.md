@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing the active Hack Th
 tags: [hackthebox, field-notes, web]
 ---
 
-The note app looked quiet. A few boxes for a title and some text, a save button, a door marked for the flag. The door knew one rule: only a visitor from inside could walk through it. From Kali, the first knock got turned away.
+The most important word in this little note app was “home.” A few boxes for a title and some text, a save button, a door marked for the flag. The door knew one rule: only a visitor from inside could walk through it. From Kali, the first knock got turned away.
 
 The supplied source made the place less innocent. It showed a database update that trusted more of the request than the interface ever admitted. That was the crack in the wall. We traced the data from the note editor into the update path, then watched what changed when the server handled the next request. The door opened. HTB accepted **Secure Notes**, bringing the [challenge ledger](/2026/12/09/nine-calls-from-the-dark.html) to twenty-six flags.
 

@@ -8,7 +8,7 @@ image: /assets/og/the-machine-that-talked-too-much.png
 tags: [hackthebox, writeup]
 ---
 
-Mentor is a quotes site, and the whole box is about a machine that cannot keep its mouth shut. There is a monitoring service whose entire job is to answer questions about itself, and once you learn its second, quieter name, it happily reads you the command line of a running process with a password sitting right there in the arguments. That password opens an admin API. The API has a backup button that takes a path and, if you write that path like a sentence with a semicolon in it, runs the rest as a command. From there it is a container, a database, a reused password, and finally a config file that hands you root in plaintext. Nobody breaks anything on Mentor. The box just keeps telling you secrets, in order, and you keep writing them down.
+A quotation site should know when to give somebody else the last word. Mentor has a few things of its own to add.
 
 ```
         M E N T O R   Q U O T E S

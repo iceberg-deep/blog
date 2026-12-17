@@ -8,7 +8,7 @@ image: /assets/og/the-most-common-password-is-a-confession.png
 tags: [hackthebox, writeup]
 ---
 
-Ellingson is the Ellingson Mineral Company, the fictional corporation a teenager robs in a 1995 movie about people in sunglasses typing very fast, and the box wears that skin all the way down. The front door is a website that crashes politely and, instead of an error page, hands you a live Python prompt running on the server. From there you write your own key into a user's account and walk in. Then a backup nobody deleted leaks the password hashes, and the password that cracks is a movie punchline about how everyone picks the same handful of secrets. The last step is the only honest fight on the box, a custom binary that overflows, where you have to leak an address out of the program to find out where its own library lives before you can aim a single shot. Three doors. The first two were left open by accident. The third you actually have to pick.
+Welcome to the Ellingson Mineral Company. Fans of *Hackers* can enjoy a little nostalgia while the rest of us wait for corporate security to pick up.
 
 ```
         E L L I N G S O N   M I N E R A L   C O .

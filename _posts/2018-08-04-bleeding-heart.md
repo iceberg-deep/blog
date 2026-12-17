@@ -8,7 +8,7 @@ image: /assets/og/bleeding-heart.png
 tags: [hackthebox, heartbleed, linux, privesc, writeup]
 ---
 
-Valentine is a love letter written in leaked memory. It came out the year everyone was still scared of a heartbeat — and it knows it, because the whole front page is just the Heartbleed logo, mounted like a trophy. There's no subtlety to the hint. The box is wearing the exploit on its chest and daring you to read it. So we read it, and the server bleeds us a passphrase one stolen chunk of RAM at a time.
+Valentine is a love letter written in borrowed memories. Some of the people quoted in it would probably like a word with the editor.
 
 ```
         V A L E N T I N E

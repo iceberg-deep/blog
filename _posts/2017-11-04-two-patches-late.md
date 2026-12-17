@@ -8,7 +8,7 @@ image: /assets/og/two-patches-late.png
 tags: [hackthebox, writeup]
 ---
 
-Optimum is the kind of box that makes you feel like you cheated, and you did not. There is exactly one open port. Behind it sits a small file server that someone downloaded years ago and never touched again, and that file server has a hole you can drive a shell through by typing a single weird URL into a browser. That gets you a user. Then the machine underneath that file server turns out to be just as stale as the program running on it, because the operating system itself is missing a patch from the same dry spell. So you climb the second missing patch the way you climbed the first. Two locks, both left open by the same kind of neglect, one click apart.
+Optimum is running two patches behind. On a calendar that looks like a scheduling problem. On a long enough night it starts to look like a plot.
 
 ```
         O P T I M U M

@@ -8,7 +8,7 @@ image: /assets/og/the-mailroom-master-key.png
 tags: [hackthebox, writeup]
 ---
 
-SolidState is a building with a mailroom, and the mailroom never changed its lock. The admin console for the mail server still answers to the password it shipped with from the factory, and once you are inside that console you are not reading mail, you are the postmaster. You reset anybody's mailbox password to whatever you like, open their inbox, and there, sitting in a welcome email a real person actually sent, is a plaintext SSH password. You walk in the front door with it, land in a toy shell built to keep you boxed in, step over the box in a single move, and then notice a script that root runs on a timer and that anyone on the system is allowed to rewrite. None of it is a memory-corruption magic trick. The whole box is a chain of doors that were each held open by a small, human shortcut.
+The mailroom at SolidState handles everybody’s correspondence. I’d never really thought about what that means for the person with the master key.
 
 ```
         S O L I D S T A T E   M A I L

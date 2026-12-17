@@ -8,7 +8,7 @@ image: /assets/og/every-password-at-once.png
 tags: [hackthebox, php, type-juggling, linux, privesc, writeup]
 ---
 
-Falafel is the rare box that teaches you something true about the language it's written in. PHP has a habit — a default, not a bug, which is the worst kind — of looking at two things that obviously aren't equal and deciding they're close enough. Falafel takes that habit and walks it all the way to root: a password that is secretly every password, a filename that lies about its own length, a screen you can photograph without a camera, and a disk that answers to a group instead of a user.
+The menu at Falafel offers a remarkable number of choices. The cashier seems prepared to ring them all up at once.
 
 ```
         F A L A F E L

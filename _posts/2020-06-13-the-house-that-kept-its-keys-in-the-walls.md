@@ -8,7 +8,7 @@ image: /assets/og/the-house-that-kept-its-keys-in-the-walls.png
 tags: [hackthebox, writeup]
 ---
 
-Nest is a house with no broken windows. Nobody pries a lock, nobody throws a brick, nobody finds a single overflow or injection in the whole place. Instead you walk a long hallway, and every door has a key taped to the back of the door before it. An anonymous share gives up a welcome email. The email's password opens a second share. A config file in that share quietly names a folder you were not supposed to find. Inside the folder is a developer's old project, and the project's source teaches you how to decrypt the password sitting right next to it. That password reaches a hidden service, the service hides its debug password in the empty space behind a file, and debug mode finally coughs up a binary you have to read like a book to pull the administrator's password out of memory. No exploit. Just patience, and a refusal to accept that any locked door is actually the end of the hall.
+Nest is a house with no broken windows. Even the dust looks undisturbed. Somebody here knew where everything was kept.
 
 ```
         N E S T   ( H Q K )

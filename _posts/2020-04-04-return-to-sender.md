@@ -8,7 +8,7 @@ image: /assets/og/return-to-sender.png
 tags: [hackthebox, windows, rfi, privesc, writeup]
 ---
 
-Sniper is a delivery company, and the whole box is about delivery. You get the server to deliver your code, then you deliver the admin a package that goes off when they open it. There are two acts of misplaced trust here. A web page fetches and runs whatever file you point it at, and a human cannot resist opening a help file marked "instructions." Neither one is a memory-corruption magic trick. Both are someone trusting the address written on an envelope.
+Sniper runs a delivery company. It pays to read the return address before you sign for anything.
 
 ```
         S N I P E R   C O .

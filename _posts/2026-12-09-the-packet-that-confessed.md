@@ -9,7 +9,7 @@ image: /assets/og/the-packet-that-confessed.png
 tags: [hackthebox, writeup]
 ---
 
-The dashboard calls it a security snapshot. Five seconds of traffic, bottled and shelved behind a number. One bottle holds an FTP login in clear text. The web app lets you change the number in the address, so the bottle marked `0` belongs to anyone who knows how to count backward. From there Cap has a second bad habit: Python can change its own user ID. Two small permissions, each easy to excuse in isolation. Together they hand you the machine.
+The dashboard calls it a security snapshot. Five seconds of traffic, bottled and labeled for inspection. On Cap, the question is who gets to take a bottle home.
 
 ```
         C A P                         (easy · linux)

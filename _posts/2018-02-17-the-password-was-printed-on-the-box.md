@@ -8,7 +8,7 @@ image: /assets/og/the-password-was-printed-on-the-box.png
 tags: [hackthebox, writeup]
 ---
 
-Mirai is named after the botnet, and the botnet is named after the laziest mistake in computing. In 2016 a worm called Mirai ate a chunk of the internet by doing nothing clever at all. It walked up to hundreds of thousands of cameras and routers and tried the passwords printed in their manuals, and the devices, still wearing their factory logins, let it in. This box is that joke rebuilt in a lab. It is a Raspberry Pi running PiHole, and the Pi still answers to `pi` / `raspberry`, the default every Raspberry Pi ships with. You do not exploit Mirai. You log into it the way the manual tells you to, then `sudo` your way to root because the account was handed the keys to the whole house. The one moment that asks you to think comes at the very end, when the root flag turns out to be deleted, and you have to coax it back out of a USB stick that someone wiped.
+Mirai arrives with instructions printed on the packaging. Convenient for the customer. Generous, even, to the rest of the neighborhood.
 
 ```
         M I R A I

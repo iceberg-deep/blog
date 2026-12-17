@@ -8,7 +8,7 @@ image: /assets/og/the-spreadsheet-remembered-the-password.png
 tags: [hackthebox, writeup]
 ---
 
-Querier is a box about things that keep secrets long after they should have forgotten them. A report file remembers the login it was built to use. A database, asked to look at a folder, walks across the network and announces who it is to whoever is listening. And a group policy file that did its job once, years ago, still holds the administrator password in a drawer the whole company can open. Nothing here is forced. Every door swings on a secret that was written down somewhere and never wiped. You just have to be the one who reads it.
+Querier gave me a spreadsheet with a memory like an elephant. Somewhere an accountant is praying for a very selective case of amnesia.
 
 ```
         Q U E R I E R

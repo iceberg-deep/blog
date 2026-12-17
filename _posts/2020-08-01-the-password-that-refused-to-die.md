@@ -8,7 +8,7 @@ image: /assets/og/the-password-that-refused-to-die.png
 tags: [hackthebox, writeup]
 ---
 
-Cascade is a domain that never threw anything away. Every step forward is a password somebody left lying somewhere they thought was safe, and the whole box is one long chain of those: a name in a directory listing leaks the first, a registry export coughs up the second, a hand-rolled crypto binary surrenders the third, and the fourth, the one that opens the kingdom, gets fished out of a user that was supposedly deleted months ago. Nobody on Cascade gets hacked in the action-movie sense. They just kept secrets in places that remember, and an old account that should have been ash still had a heartbeat. The name is the lesson. Each credential pours into the next like water down a flight of stairs, and the last drop lands in the Administrator's lap.
+Cascade holds a funeral for an old password. Nobody has the heart to tell the mourners it’s still going to work on Monday.
 
 ```
         C A S C A D E

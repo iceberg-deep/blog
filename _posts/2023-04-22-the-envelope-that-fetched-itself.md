@@ -8,7 +8,7 @@ image: /assets/og/the-envelope-that-fetched-itself.png
 tags: [hackthebox, writeup]
 ---
 
-Encoding is a box about a helpful little tool that fetches files for you. You give it a URL, it grabs whatever is on the other end, and it hands the contents back encoded however you asked. That is the whole pitch, and it is also the whole wound. Because the tool never stops to ask whether the URL points at the wide internet or at the inside of its own house. Tell it `file:///etc/passwd` and it walks down its own hallway and reads you the locked drawer. From there the box is a relay race of small, reasonable-looking trusts, each one handing the baton to the next: a leaked git repo, a request the server makes on your behalf, a commit hook that runs as someone better than you, and a service file that runs as the best account on the machine. Nobody forces a single door. Every one of them was held open from the inside.
+I came to Encoding expecting a translation problem. Instead I got the postal service, complete with an envelope that seemed quite capable of running its own errands.
 
 ```
         H A X T A B L E S

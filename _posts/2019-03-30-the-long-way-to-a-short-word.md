@@ -8,7 +8,7 @@ image: /assets/og/the-long-way-to-a-short-word.png
 tags: [hackthebox, writeup]
 ---
 
-Frolic is a treasure hunt that pretends to be a hack. Most of the box is enumeration dressed as a riddle, a chain of breadcrumbs where every clue is encoded in some way designed to waste an afternoon. You decode an esoteric language into a word, crack a zip into another file, peel hex off that file to reveal base64, and the base64 is yet another esoteric language that prints one more word. At the end of all that ceremony the prize is a single short password. Then the box drops the costume entirely and hands you a real lesson: a tiny setuid binary sitting in a user's home folder that crumbles to the oldest memory trick in the book. The riddles are the bouncer. The buffer overflow is the door.
+Frolic takes the scenic route to a very short word. Pack a lunch.
 
 ```
         F R O L I C

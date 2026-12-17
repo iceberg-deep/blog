@@ -8,7 +8,7 @@ image: /assets/og/the-gym-forgot-to-lock-its-files.png
 tags: [hackthebox, writeup]
 ---
 
-BroScience is a weightlifting forum that left every one of its secrets sitting in an unlocked drawer, then handed you the key to the building one paper at a time. You start with an image loader that will fetch any file you name, and you double-encode your way past the one flimsy filter standing between you and the source code. The source is the whole confession. It shows you a registration token seeded by the wall clock, which means it is not random, which means you can forge it. It shows you a cookie that the server unwraps and trusts, which means a cookie you write is a cookie the server will run. From there it is hashes out of a database, a password reused at the SSH door, and a root cron job that splices an attacker-supplied name straight into a shell. No memory corruption anywhere. Just a building where every lock was decorative.
+BroScience has a strict routine for putting the weights back. I wish somebody had applied the principle to the filing cabinet.
 
 ```
         B R O S C I E N C E

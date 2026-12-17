@@ -8,7 +8,7 @@ image: /assets/og/the-thing-that-forgot-to-lock-its-own-door.png
 tags: [hackthebox, writeup]
 ---
 
-Omni is a tiny computer pretending to be a server. Underneath the Windows badge it is Windows IoT Core, the stripped-down build meant to run on a Raspberry Pi behind a smart fridge or a factory sensor, and it carries a habit from the factory floor that nobody ever told it to drop. There is a debug channel called Sirep, left listening on a high port, that exists so a developer at a workbench can push code onto the device while they build it. It never learned to ask who you are. You speak the protocol, you name a command, and the device runs it for you as SYSTEM, the highest account on the machine. The rest of the box is just the strange way a locked-down appliance hides its secrets, with the two flags sealed inside encryption that only unwraps for the exact account that wrote it. So the whole machine is one forgotten door and one clever lockbox, and both of them open if you stand in the right place.
+Omni is small enough to lose in a drawer and important enough to make that everybody’s problem.
 
 ```
         O M N I   /   IoT CORE

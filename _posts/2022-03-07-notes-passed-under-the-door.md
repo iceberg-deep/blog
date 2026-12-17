@@ -8,7 +8,7 @@ image: /assets/og/notes-passed-under-the-door.png
 tags: [hackthebox, active-directory, jenkins, writeup]
 ---
 
-Object is a box about working with a prisoner. There is a Jenkins build server that will run any command you hand it, which sounds like instant victory, except the room it sits in has no phone line out. The firewall blocks every outbound connection, so the usual move of having the server call you back with a shell simply dies in silence. You have to change how you think. Instead of asking the server to phone home, you make it write its answers on slips of paper and slide them under the door, where you can walk around and read them. Once you accept that, Object becomes a patient game of passing notes, decrypting a safe whose key was left in the same drawer, and following a chain of people who each have permission to reset the next one's password, all the way up to the top.
+Object begins with a prisoner who can still pass notes. A locked door means something different when there’s a gap underneath it.
 
 ```
         O B J E C T

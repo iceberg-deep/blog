@@ -8,7 +8,7 @@ image: /assets/og/thirteen-coats-of-paint.png
 tags: [hackthebox, writeup]
 ---
 
-Poison is a box about a thing that reads files out loud without ever asking who is listening. The front page is a small form that politely offers to load a PHP script for you, and it means any script, including ones you never intended it to find. From there the whole machine unspools in a straight line. You point the form at its own web log, you write a command into that log by lying about your browser, and the form reads your command back to itself and runs it. Then you find a password that someone wrapped in thirteen layers of base64 thinking that counted as hiding it, and that one password walks you through SSH, through a locked zip, and finally into a VNC session that has been running as root on localhost the entire time, sitting in the dark waiting for anyone who knew it was there.
+Thirteen coats of paint on a single door. At Poison, I began to suspect the decorator was charging by the hour.
 
 ```
         P O I S O N

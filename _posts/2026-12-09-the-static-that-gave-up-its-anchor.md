@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing Hack The Box Noise
 tags: [hackthebox, field-notes, crypto, lattice]
 ---
 
-ECHO MIRAGE wanted the truth buried under static. The supplied file looked like a wall of huge integers, each one loud enough to drown a single bit. I left it scrolling in the Kali terminal until the pattern behind the noise began to show.
+Turn the volume down on ECHO MIRAGE and the static still fills the room. The supplied file looked like a wall of huge integers, each one loud enough to drown a single bit. I left it scrolling in the Kali terminal until the pattern behind the noise began to show.
 
 **Noise Codex** did not need a magic word or a lucky guess. Its numbers shared an anchor. A lattice reduction found the quiet relations between them, and a second pass pulled the small noise out of the dark. When the bytes were put back in order, HTB accepted challenge forty-six. The account also crossed level 50, though the old Omniscient rank still asks for the whole active board.
 

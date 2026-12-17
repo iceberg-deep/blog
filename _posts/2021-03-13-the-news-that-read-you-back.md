@@ -8,7 +8,7 @@ image: /assets/og/the-news-that-read-you-back.png
 tags: [hackthebox, writeup]
 ---
 
-Passage is a little news site that never threw anything away. The front page runs an old build of CuteNews, the kind of homemade CMS that lets you sign up, set a profile picture, and post. The trouble is that the profile picture is allowed to be code, the user database is a pile of base64 left where anyone can read it, and the same SSH key got copied into two accounts because copying a key was easier than making two. You climb in through an avatar, read the password hashes the site was supposed to be guarding, walk one key into a second user, and then ask a desktop helper meant for writing USB sticks to please overwrite a system file as root. It does, because nobody ever taught it to say no. Four turns, and not one of them is a memory-corruption magic trick. Every one is a thing that was supposed to be harmless quietly being handed the keys.
+The newspaper at Passage keeps its back issues. Unfortunately for the editorial staff, so does the building.
 
 ```
         P A S S A G E   D A I L Y

@@ -8,7 +8,7 @@ description: "Spoiler-free Iceberg field notes on the active Hack The Box RSAisE
 tags: [hackthebox, field-notes, cryptography]
 ---
 
-The challenge arrived as a tiny Python file and a page of enormous integers. At first glance the numbers had the usual RSA stare: a wall of digits asking you to believe size is the same thing as safety.
+A tiny Python file arrived with a phone book’s worth of digits. The file was the thin end of the joke. At first glance the numbers had the usual RSA stare: a wall of digits asking you to believe size is the same thing as safety.
 
 I read the generator before touching the ciphertext. Two locks had been made with one piece of metal in common, and the output carried a little more structure than its author meant to show. A short script on the Kali terminal turned that structure into the two plaintext pieces. They fit together without a seam. HTB accepted challenge fifty-six a few minutes after midnight.
 

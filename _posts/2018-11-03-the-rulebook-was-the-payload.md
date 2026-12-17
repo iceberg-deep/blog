@@ -8,7 +8,7 @@ image: /assets/og/the-rulebook-was-the-payload.png
 tags: [hackthebox, writeup]
 ---
 
-Bounty is a box about a guard who checks every name on the list except his own. The upload form on this little IIS site refuses your scripts. It will not take an `.aspx`, will not take an `.asp`, slaps your hand for anything that smells executable. So you hand it the one file it never thought to suspect, the very rulebook that tells the server what is allowed to run, and inside that rulebook you write a new rule plus a small classic-ASP payload. The server reads its own config, obeys the rule you smuggled in, and runs your code. From there you land as a low service account named merlin, notice it is carrying a sleepy little privilege almost nobody remembers to take away, and ride that privilege straight up to SYSTEM. No memory corruption. No zero-day. Just a filter that forgot to filter the thing that defines the filter.
+At Bounty the guard is a stickler for the rules. An admirable quality, provided you know who wrote the rulebook.
 
 ```
         B O U N T Y

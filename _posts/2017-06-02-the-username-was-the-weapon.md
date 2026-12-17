@@ -8,7 +8,7 @@ image: /assets/og/the-username-was-the-weapon.png
 tags: [hackthebox, writeup]
 ---
 
-Lame is box number one. The first machine Hack The Box ever published, the front door to a whole community, and it is named for exactly how it plays. There is no clever chain here, no twelve-hour climb, no leak that hands you blueprints. There is an old Samba server that, when you type a username with a backslash and a backtick in it, runs whatever you put after the backtick. As root. You do not break in so much as walk up to the login window and hand it a sentence that happens to also be a command. The server reads the command. That is the entire box, and that is also the whole reason it still matters: it is the cleanest possible demonstration of the oldest bug in the book, the one where data and instructions get mixed up at the door.
+Every archive has a first page. On Hack The Box it belongs to Lame, a machine with a surprisingly strong opinion about introductions.
 
 ```
         L A M E

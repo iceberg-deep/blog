@@ -200,7 +200,11 @@ Take those same **hypothetical** numbers. Five wins in five tries and 500 wins i
 
 If each try is independent and the odds stay the same, the lower end of an exact two-sided 95% confidence interval for the success rate rises from about 48% in the first example to 99.3% in the second. The authors didn’t publish the trial counts needed to do that calculation for NGINX.
 
-And real security experiments may violate the independence assumption: repeated runs can share state, a build, a model checkpoint or an experimental setup.
+I ran the arithmetic backward. How many straight successes would put that lower bound above 95%? **Seventy-two.** With 71, the lower limit is 94.94%. With 72, it’s 95.01%. The headline would read “100%” either way.
+
+For anyone checking my math, raise 0.025 to the power of 1 divided by the number of trials. That’s the exact lower endpoint when every trial succeeds. The 0.025 is half the uncertainty left outside a two-sided 95% interval.
+
+That figure is a thought experiment. Repeated runs can share state or conditions. If the outcomes depend on each other, counting them as independent tries gives us confidence we haven’t earned.
 
 A serious replication should publish:
 

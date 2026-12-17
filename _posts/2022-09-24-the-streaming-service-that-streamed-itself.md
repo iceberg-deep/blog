@@ -8,7 +8,7 @@ image: /assets/og/the-streaming-service-that-streamed-itself.png
 tags: [hackthebox, writeup]
 ---
 
-StreamIO is a movie site that cannot stop oversharing. You type into its search box and it hands back rows from a table it should never have shown you. You find an admin panel and it has a leftover debug switch that does not just read files, it runs them. You land a shell and the database is keeping a second copy of every password in a backup nobody locked. You climb to one user and their browser has been quietly remembering a login that turns out to be a key to the whole domain. Nothing here is a zero-day. It is a chain of small confessions, each one a system telling a stranger something it was supposed to keep to itself, and at the end of the chain a Windows feature called LAPS reads you the administrator password out loud because a permission said you were allowed to ask.
+StreamIO offers a fine selection of films. Stick around after the credits. The service has a much more interesting story about itself.
 
 ```
         S T R E A M I O

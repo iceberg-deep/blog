@@ -8,7 +8,7 @@ image: /assets/og/the-cookie-that-came-back-to-life.png
 tags: [hackthebox, writeup]
 ---
 
-Celestial is a box about trusting a piece of paper too much. A single Node.js app hands you a cookie, a little base64 packet that holds your name and your hometown, and then makes the one mistake that ends careers: when the cookie comes back, the server does not just read it, it rebuilds it. It takes the text you stored and turns it back into a living object. And if you wrote that object cleverly enough, the act of bringing it back to life runs your code. Then, once you are inside as a low user, a clock on the wall does the rest. Every five minutes root walks past your desk, picks up a script you left lying there, and runs it without reading it. Two doors, both held open by the same habit, which is mistaking a label for an instruction and then trusting it anyway.
+Celestial belongs in the small but distinguished literature of things that refuse to stay buried. This particular revenant fits in a cookie jar.
 
 ```
         C E L E S T I A L

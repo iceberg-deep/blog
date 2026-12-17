@@ -8,7 +8,7 @@ image: /assets/og/twelve-labors-for-a-shell.png
 tags: [hackthebox, writeup]
 ---
 
-Olympus is a relay race dressed as a Greek myth. There is no single break here, no one bug that hands you everything. Instead the box makes you run a baton from hand to hand, container to container, each leg unlocked by a secret you stole on the leg before. It opens with a debugging tool that someone wired straight to the public internet, the kind of thing meant to live on a developer's laptop and nowhere else. From that first foothold the box turns into a scavenger hunt: a wifi handshake you have to crack offline, a riddle hidden in a DNS record, a door that only opens if you knock on three other doors in the right order first. And at the very end, after all that mythology, root is just a boring misconfiguration that has nothing to do with any of it. The whole climb is a lesson in how a system is only as locked as its weakest container, and how a single careless group membership can flatten every wall you spent hours climbing.
+Olympus is a relay race dressed as a Greek myth. Watch what changes hands between the labors.
 
 ```
         O L Y M P U S

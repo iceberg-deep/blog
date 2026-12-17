@@ -8,7 +8,7 @@ description: "Spoiler-free Iceberg field notes on Hack The Box Cyberpsychosis an
 tags: [hackthebox, field-notes, reversing, forensics]
 ---
 
-Two more signals came through the Kali screen tonight. One hid the evidence from the operating system. The other dressed a hostile instruction as a document about layoffs. They fit together in one notebook because both asked the same question: what did the machine decide to leave out of view?
+Two ghosts turned up on the screen tonight. One hid the evidence from the operating system. The other dressed a hostile instruction as a document about layoffs. They fit together in one notebook because both asked the same question: what did the machine decide to leave out of view?
 
 ## Cyberpsychosis
 

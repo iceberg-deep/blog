@@ -8,7 +8,7 @@ image: /assets/og/the-length-of-the-lie.png
 tags: [hackthebox, writeup]
 ---
 
-Extension is a long con, and that is the joke buried in the name. It is not one bug, it is five small acts of misplaced trust shaken hands in a line, and every single one is a thing that trusted input it never bothered to measure. A dump endpoint hands you the password table without asking who you are. A reset token that is mostly a name spray your way to an account. A browser plugin meant to preview a help ticket runs the ticket instead. A signature you can grow longer than the secret that signed it. And at the bottom, a socket that quietly is the whole machine. None of it is a memory-corruption magic trick. Each link is somebody who looked at the front of a thing and never checked the length of it.
+Every good lie has to get its story straight. Extension has to get the length right, too.
 
 ```
         E X T E N S I O N

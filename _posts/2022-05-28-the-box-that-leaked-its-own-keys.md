@@ -8,7 +8,7 @@ image: /assets/og/the-box-that-leaked-its-own-keys.png
 tags: [hackthebox, writeup]
 ---
 
-Pandora is a box about things that talk too much. A monitoring service that answers a stranger and reads the running processes aloud, password and all. A management console two versions past the patch that quietly forges its own admin. And a backup tool, owned by root, that trusts a single bare word and never asks where it came from. Nothing here is a memory-corruption magic trick. Every step is something on the box volunteering a secret it was supposed to keep, and us standing close enough to catch it. The name is the spoiler. Open the box and everything inside spills out.
+Pandora is a rotten name for anything you expect a curious person to leave shut.
 
 ```
         P A N D O R A

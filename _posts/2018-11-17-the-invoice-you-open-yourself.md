@@ -8,7 +8,7 @@ image: /assets/og/the-invoice-you-open-yourself.png
 tags: [hackthebox, writeup]
 ---
 
-Reel does not break in. Reel gets invited. The box leaves a note on an open FTP server that says, in so many words, mail me any RTF procedures and I will review them, and that note is the whole front door. You do not find a bug in a web app or a buffer you can smash. You write a Word document that bites, you mail it to the address stamped in another file's metadata, and a simulated employee opens it because opening documents is his entire job. That is the foothold. The rest of the box is a different kind of climb, one with no memory corruption and no exploit binary at all. It is Active Directory permissions, person pointing at person pointing at group, and you walk that chain of who-can-edit-whom from a nobody named nico all the way to Administrator. The bug here is not in any one machine. The bug is the org chart.
+Reel gets invited in. Someone even took the trouble to draw up an invoice.
 
 ```
         R E E L   S T U D I O S

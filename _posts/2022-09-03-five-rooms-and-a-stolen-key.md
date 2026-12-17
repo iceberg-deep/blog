@@ -8,7 +8,7 @@ image: /assets/og/five-rooms-and-a-stolen-key.png
 tags: [hackthebox, writeup]
 ---
 
-Talkative is a company that sells chat software, and the box is built like an office building made of locked rooms inside locked rooms. You start in a statistics app that politely runs any code you type, which drops you into the first container. In that room you find a saved file someone left on the desk, and the file is a ring of keys to every other door. From there it is a walk. A content manager that lets you rewrite its own templates. An SSH login that was waiting for a password you already stole. A database in a back room that never asks who you are. A chat server you talk your way into admin on, then a webhook that runs your code instead of posting a message. Five rooms, and not one lock was picked. Every single door opened because somebody, somewhere, handed out a key and never took it back.
+At Talkative, five rooms share a single uncomfortable question. How far does a private conversation travel once somebody else has a copy?
 
 ```
         T A L K A T I V E   C O.

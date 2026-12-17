@@ -8,7 +8,7 @@ image: /assets/og/follow-the-crumbs.png
 tags: [hackthebox, writeup]
 ---
 
-BreadCrumbs is named like a confession. There is no single break here, no one CVE that pops a shell and ends the night. There is a trail. The box leaks its own source code one file at a time through a sloppy path check, and inside that source sits the recipe for its own cookies. You bake a session, forge a token, and walk into the admin panel. Then it gets honest about what it really is, which is a story about secrets that refused to stay put. A password in a JSON file. The same password scrawled in a Sticky Note. A second password in that same note. A localhost service that hands out an encrypted master key to anyone who asks the database nicely. Nobody on this box forces a single lock. They just keep finding the next key sitting next to the last one, and the box is generous enough to leave a crumb pointing at each drawer.
+BreadCrumbs sounds like a favor to the lost. It took a while to ask why anybody would want me to follow that particular trail.
 
 ```
         B R E A D C R U M B S

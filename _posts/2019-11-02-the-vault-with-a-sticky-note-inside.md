@@ -8,7 +8,7 @@ image: /assets/og/the-vault-with-a-sticky-note-inside.png
 tags: [hackthebox, writeup]
 ---
 
-Safe is a box named after the thing it pretends to be and isn't. There are two locks here, and both were defeated before you ever showed up. The first is a little C program listening on a strange port that asks for your input and then reads far more of it than it has room for, the oldest mistake a compiled program can make. You hand it a careful pile of bytes and it ends up running the part of itself it was never meant to run. The second lock is a real password manager, a KeePass vault, and on paper that is good security. Except the owner protected it with one of their own holiday snapshots as the key file and left all six candidate photos sitting right next to the vault. A safe is only as good as where you hide the combination, and on this box the combination is taped to the door.
+Safe has the reassuring heft of a proper vault. Then you hear the faint rustle of stationery inside.
 
 ```
         S A F E

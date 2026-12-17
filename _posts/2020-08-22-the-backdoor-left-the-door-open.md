@@ -8,7 +8,7 @@ image: /assets/og/the-backdoor-left-the-door-open.png
 tags: [hackthebox, writeup]
 ---
 
-Traceback is a box about a thief who left the window open behind them. Someone got here first, defaced the homepage, and bragged about it in plain text: a backdoor left for all the net. They meant it as a trophy. They did not realize they had just turned their own webshell into the front door for everyone who came after. So the first move on this box is not breaking in. It is guessing the name of a door that is already cut into the wall. From there a sudo rule hands you a Lua interpreter that runs as a second user, and that user happens to be able to edit the file that prints the login banner. Edit the banner, log in, and root runs your line for you.
+Traceback opens after the burglary. The previous visitor has gone to considerable trouble to make a second visit convenient.
 
 ```
         T R A C E B A C K

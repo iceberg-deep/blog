@@ -8,7 +8,7 @@ image: /assets/og/the-door-that-only-spoke-a-newer-language.png
 tags: [hackthebox, writeup]
 ---
 
-Quick is a box that wins the first round by refusing to be on the right port. You scan it, you find almost nothing, and the one website you do find points at a second site that simply will not load. The link says HTTPS, the obvious port is dead, and your browser and your scanner both shrug and walk away. The trick is that the second site speaks a newer dialect of the web, HTTP/3 over QUIC, riding UDP instead of TCP, and almost no off-the-shelf tool in 2020 knows how to make that call. Once you build a client that can, the box stops being clever and starts being careless. A PDF hands you a login. An edge cache runs a stylesheet you wrote. A printer reads a file it was tricked into pointing at. And a forgotten config file is still holding the password to root, encoded just enough to feel safe and not nearly enough to be.
+The first time I knocked at Quick, nobody answered. Turns out we were having a generational disagreement about the doorbell.
 
 ```
         Q U I C K

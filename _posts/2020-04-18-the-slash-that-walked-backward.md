@@ -8,7 +8,7 @@ image: /assets/og/the-slash-that-walked-backward.png
 tags: [hackthebox, writeup]
 ---
 
-Traverxec is named after the move that opens it, a traversal that runs code. There is one web server here you have probably never heard of, an old build of Nostromo, and it has a hole where a poisoned path walks backward out of the web root and lands in a shell. From there the box is a tour of things people leave lying around. A password file the server itself reads aloud. A homedir feature that quietly serves david's private folder to the whole internet. A backup of his SSH keys that nobody ever deleted. And at the very end, a log viewer with a pager, where shrinking your terminal window is enough to turn "let me check the logs" into a root prompt. Nothing here is exotic. Every step is somebody trusting input, or trusting a default, or trusting that a convenience would stay private.
+Traverxec is a little story about directions. The man at the desk points down the hall. His feet are facing the other way.
 
 ```
         T R A V E R X E C

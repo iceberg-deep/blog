@@ -8,7 +8,7 @@ image: /assets/og/the-firewall-that-trusted-a-pipe.png
 tags: [hackthebox, writeup]
 ---
 
-Sense is a firewall, and the joke writes itself. The whole point of a firewall is to be the careful one, the device that reads everything coming through and decides what is allowed. This one leaves its own front-door credentials sitting in a text file you can read without logging in, and then, once you are inside, it runs whatever command you slip into the address of a status graph. Two ports, two mistakes, and a straight line to root. There is no kernel exploit here, no clever chain, no memory corruption. There is a guard who taped his password to the wall and a back office that treats a web request like a to-do list.
+Sense stands between the house and a very unfriendly neighborhood. I’d like to meet the plumber who signed off on the installation.
 
 ```
         S E N S E   ( pfSense )

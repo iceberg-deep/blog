@@ -8,7 +8,7 @@ image: /assets/og/mount-the-world.png
 tags: [hackthebox, tomcat, lxd, linux, privesc, writeup]
 ---
 
-Tabby is an easy box that ends on an idea bigger than its rating. The front half is honest work — a file-include bug that leaks a password, a Tomcat manager that takes a malicious app, a zip you crack on the way through. Standard. Then the last move turns the whole concept of "root" inside out: you don't break into root's house. You're handed a group membership that lets you *build a new house, mount the old one inside it as a closet,* and stroll out through the door you just framed. The container is the exploit. The host never gets attacked at all.
+The interesting question at Tabby is one of scale. When did this little room acquire a view of the whole estate?
 
 ```
         T A B B Y

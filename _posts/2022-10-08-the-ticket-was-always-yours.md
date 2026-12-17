@@ -8,7 +8,7 @@ image: /assets/og/the-ticket-was-always-yours.png
 tags: [hackthebox, writeup]
 ---
 
-Scrambled is a box that locked one door so hard it forgot the other one was a hallway. The admins read about NTLM relay attacks, got scared, and turned NTLM off across the whole domain. A reasonable, even admirable move. It also means every authentication on the machine now runs through Kerberos, and Kerberos is a system of tickets you can sometimes forge. So the path is a single straight line down the pipe they left open. A help desk that resets your password to your own username. A service account whose ticket cracks to a real password. A silver ticket minted from that password that walks you into the database. Credentials in a table that get you a file share. And in that share, a homegrown .NET app with a developer backdoor and a deserialization bug that hands you SYSTEM. Nobody picks a lock on Scrambled. They print the keys.
+Scrambled spent a fortune on the front door. I’d like a word with the fellow at the ticket window.
 
 ```
         S C R A M B L E D

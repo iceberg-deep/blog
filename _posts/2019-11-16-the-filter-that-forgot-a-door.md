@@ -8,7 +8,7 @@ image: /assets/og/the-filter-that-forgot-a-door.png
 tags: [hackthebox, writeup]
 ---
 
-Jarvis is a hotel that lets a guest write on the walls. The front desk is a booking site, and one of its pages takes a room number straight off the URL and pastes it into a database query without ever asking whether that room number is really a number. From there the box is a study in things that almost held. A web application firewall that stops the lazy scan but not a patient one. A blacklist that bans every dangerous character except the one shape that mattered. A privileged binary that was supposed to manage services and will gladly manage the one you forge in memory. Nobody overpowered this machine. Three filters each forgot a single door, and three doors is all it takes.
+Jarvis is a hotel with a conscientious doorman and a bewildering number of entrances.
 
 ```
         S T A R K   H O T E L

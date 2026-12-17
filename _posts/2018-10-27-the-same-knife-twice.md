@@ -8,7 +8,7 @@ image: /assets/og/the-same-knife-twice.png
 tags: [hackthebox, writeup]
 ---
 
-TartarSauce is a box that hands you the same weapon three times and dares you to notice. The first cut is a guestbook plugin that will fetch and run any file you name, even one sitting on your own machine. The second is a sudo rule that lets a web account run `tar` as another user, and `tar` is one of those tools that politely runs commands for you if you ask in the right tone. The third is a backup robot named backuperer that runs as root every few minutes, unpacks an archive you control, and never once asks where it came from. Three doors, and behind two of them is the exact same blade: the humble archive utility, doing precisely what it was told, for someone who was never supposed to be holding it.
+The first time the knife appears in TartarSauce, make a mental note of the handle. You’ll recognize it later.
 
 ```
         T A R T A R S A U C E

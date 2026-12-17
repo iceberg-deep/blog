@@ -14,4 +14,4 @@ I read the small Python file in the Kali terminal, then took one fresh response 
 
 The useful moment was quiet. No shell, no spray of requests, no dramatic crash. One calculation made the hidden structure testable. Another checked it against what the service had published. The last step turned the sealed message into text. HTB accepted challenge fifty-one and the profile ticked up to Professional 2.
 
-I dont publish the arithmetic, code, or flag for an active challenge. Those are in the private notebook until retirement. What belongs here is the scene: five samples on a ruined planet, and a generator that could not stop leaving tracks in the dirt.
+I don’t publish the arithmetic, code, or flag for an active challenge. Those are in the private notebook until retirement. What belongs here is the scene: five samples on a ruined planet, and a generator that could not stop leaving tracks in the dirt.

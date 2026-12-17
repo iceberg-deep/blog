@@ -8,7 +8,7 @@ image: /assets/og/the-model-was-the-payload.png
 tags: [hackthebox, writeup]
 ---
 
-Artificial is a box about trust in a file format. It runs an AI site that lets you upload a trained model and see what it predicts, which sounds harmless until you remember what a saved model actually is. It is not a spreadsheet of numbers. It is a container that can carry code, and the site loads it the way you would open any document, by handing the whole thing to a library and saying "run this for me." You build a model whose only job is to call back to your listener, you click the button that loads it, and a shell drops. From there it is a database of weak hashes, a pivot to a real user, and a backup tool quietly running as root that will restore, hook, or fetch anything you point it at. No memory corruption anywhere. Just software that opened a file it should have inspected first.
+At Artificial, a model arrives like a parcel marked FRAGILE. Everybody worries about what the trip might do to the contents. Spare a thought for the person opening it.
 
 ```
         A R T I F I C I A L

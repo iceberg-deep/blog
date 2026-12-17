@@ -8,7 +8,7 @@ image: /assets/og/the-word-document-knew-everyones-name.png
 tags: [hackthebox, writeup]
 ---
 
-Acute has one port open and not a single exploit in the whole machine. That is the joke, and it takes hours to get it. There is no overflow here, no CVE to copy off a shelf, no kernel that forgot to grow up. There is a healthcare-training company that put a new-employee onboarding checklist on its website, and that checklist quietly lists the staff directory, the naming convention for usernames, the default password everyone gets on day one, and the address of the remote-admin console where you log in with all of it. From there the box is a relay race. You are never really attacking a service. You are picking up one person's identity, using it to reach the next person, and setting it down again, six times, until the last identity you are holding can quietly edit a folder that a privileged account checks every five minutes.
+The staff directory at Acute has an unlikely understudy. One Word document seems to know everybody in the building.
 
 ```
         A C U T E   H E A L T H

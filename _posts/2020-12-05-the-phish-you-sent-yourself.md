@@ -8,7 +8,7 @@ image: /assets/og/the-phish-you-sent-yourself.png
 tags: [hackthebox, writeup]
 ---
 
-SneakyMailer is a box about a company that taught its people to click. The whole machine is a mail room, and you win by becoming the thing the security training was supposed to stop. You scrape a staff directory off the website, blast the whole roster a phishing email, and one tired employee dutifully posts their password to the link you put in it. That credential opens a mailbox, the mailbox holds a help-desk reset for a second account, that account can write files into a website, and the website runs whatever you write. From there it is a private package server that trusts uploads and a sudo rule that trusts pip. Nothing here is a memory-corruption magic trick. Every single step is somebody trusting a message that came from outside the building.
+SneakyMailer runs a remarkably efficient post office. Even the staff seem a little hazy on which side of the counter they’re standing.
 
 ```
         S N E A K Y M A I L E R

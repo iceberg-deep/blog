@@ -8,7 +8,7 @@ image: /assets/og/all-the-way-down.png
 tags: [hackthebox, pwn, browser-exploitation, kernel, writeup]
 ---
 
-RopeTwo is rated Insane, and for once the rating is honest about the whole climb instead of one clever trick. It is not a box with a hard step. It is three different exploits stacked on top of each other, and each one is the kind of thing people write a month-long blog series about. You break a web browser's engine to get on the box, you corrupt a normal program's memory to become a real user, and then you break the operating system's own core to become root. Every floor goes deeper, and the box is named for how far down it makes you go.
+RopeTwo earns its difficulty rating the way a well earns its depth. You keep waiting to hear the bucket hit water.
 
 ```
         R O P E   T W O

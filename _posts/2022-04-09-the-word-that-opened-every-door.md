@@ -8,7 +8,7 @@ image: /assets/og/the-word-that-opened-every-door.png
 tags: [hackthebox, writeup]
 ---
 
-A shibboleth is a word you say to prove you belong. Get it right and the gate opens. Get it wrong and the guard knows you are a stranger. This box is named for exactly that, because the whole climb is one password said over and over until every door agrees you are family. It starts with a chip almost nobody remembers is listening, a baseboard management controller that will hand you an administrator's password hash before you have logged into anything at all. You crack the hash into a single word. Then you watch that word open a monitoring console, become a second user by simple reuse, and finally turn a database server into a root shell. No memory corruption, no clever overflow. Just a secret that was supposed to be said once and got said everywhere.
+A shibboleth is a word you say to prove you belong. At Shibboleth, I started wondering how many people had heard the rehearsal.
 
 ```
         S H I B B O L E T H

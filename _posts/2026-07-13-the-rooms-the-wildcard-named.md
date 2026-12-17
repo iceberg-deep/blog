@@ -8,7 +8,7 @@ image: /assets/og/kobold.png
 tags: [hackthebox, writeup]
 ---
 
-Kobold hands you the map before you ask for it. The certificate on the front door is a wildcard, and a wildcard is a name badge printed for a whole family, so it quietly admits the building has more rooms than the one you are standing in. You go find the relatives, and every one of them trusts something it should not. A developer inspector runs any command you hand it. A paste site executes a file anyone can overwrite. A password cut for a database also fits the door to the machine that runs the machines. And when the box cuts its own phone line, you stop asking it to speak and start pinning your answer to a name tag it was already willing to show you.
+The front door of Kobold comes with a map. What bothers me is how many rooms the architect left off the tour.
 
 ```
         k o b o l d            (easy · linux)

@@ -8,7 +8,7 @@ image: /assets/og/the-database-wore-a-crown.png
 tags: [hackthebox, writeup]
 ---
 
-Silo is a box about a service that was given too much power and then handed its keys to the first person who knew the password from a textbook. There is no memory corruption here, no CVE to cite, no clever race. There is an Oracle database listening on the network, you guess its name, you log in with a username and password that have been the same default since the Carter administration, and because the database runs as SYSTEM you simply ask it to write a file into the web folder for you. The file is a shell. After that the box hands you root twice, once through the privileges Oracle was already carrying, and once through a crash dump somebody parked in a Dropbox and wrote the password to on a sticky note. Nothing is forced. Everything is given away.
+In the little kingdom of Silo, the bookkeeper wears the crown. How did the succession get that far out of hand?
 
 ```
         S I L O

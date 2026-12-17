@@ -8,7 +8,7 @@ image: /assets/og/the-driver-wore-a-games-name.png
 tags: [hackthebox, writeup]
 ---
 
-Fighter is named after a game, and the punchline is that the game came with a kernel driver. Street Fighter V once shipped a signed Windows driver that let anyone with a handle to it run code in ring zero, and this box mounts that fiasco like a trophy at the end of a long hallway. To reach the hallway you start at a login page that does not check your password so much as paste your typing into a database query, climb that into command execution despite a word filter and an application allow-list both trying to stop you, hijack a scheduled batch file someone left world-writable, and only then meet the famous driver. It is rated Insane, and it earns it not with one impossible move but with four or five fiddly ones stacked back to back, each one a small lesson in a line of defense that looked solid and was not.
+Fighter borrows its name from a game. Somebody gave a supporting character a startling amount of influence over the outcome.
 
 ```
         S T R E E T   F I G H T E R   C L U B

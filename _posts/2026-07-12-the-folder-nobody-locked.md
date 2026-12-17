@@ -8,7 +8,7 @@ image: /assets/og/enigma.png
 tags: [hackthebox, writeup]
 ---
 
-Enigma opens with more doors than most, and one of them is not a door at all, just a hallway with the lights left on. A world-readable share hands you a new hire's onboarding packet, and the password inside is loyal to nobody, opening mail for two people and, later, the machine itself. From there the box turns quiet on you. You get code execution early and it does you almost no good, because the firewall has cut the outbound line and every error is swallowed whole. The whole middle of this box is learning to hear a machine that refuses to speak, by making it leave notes in a room you already hold a key to. The end is a tool built to make commands safe, running as root, running anything you like.
+Enigma has the air of a building where everybody wears a badge and nobody bothers to ask who owns the coat on the spare chair.
 
 ```
         e n i g m a            (easy · linux)

@@ -8,7 +8,7 @@ image: /assets/og/devhub.png
 tags: [hackthebox, writeup]
 ---
 
-DevHub looks like a place that ships developer tooling, and that is exactly how it dies. The front page is a painted door with nothing behind it, and the real machine is a stack of MCP services wired nose to tail, each one running as the next user up the ladder and each one leaking the precise secret that opens the door above it. It starts with a debugging console left facing the internet with no password, a tool built to trust whoever holds it, now held by you. The box is blind and it will not phone home, so the whole middle of the game is making a silent machine hold its answers up to a window you were always allowed to look through. Nothing here is memory corruption. Every lock is somebody trusting a config field, a process list, or a hardcoded key to be exactly the harmless thing it claimed to be.
+Who inspects the inspector? At DevHub, the answer appears to be whoever filled out the slip.
 
 ```
         d e v h u b            (medium · linux)

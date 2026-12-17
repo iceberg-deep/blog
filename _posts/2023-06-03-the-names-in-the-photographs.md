@@ -8,7 +8,7 @@ image: /assets/og/the-names-in-the-photographs.png
 tags: [hackthebox, writeup]
 ---
 
-Absolute is a domain that does not trust the front door, the back door, or the handshake you have used your whole career. It opens with a website full of smiling stock-photo people, and the first move is to notice that those people have names, and the names are baked into the image files where the photographer left them. From six faces you build six usernames. From the usernames you Kerberos-roast a password out of thin air. And then the box does the thing that makes it Insane: it turns off NTLM for every human account, so every tool you reach for that whispers a hash instead of a ticket bounces off a wall marked ACCOUNT_RESTRICTION. You do not break Absolute by finding one clever bug. You break it by learning to speak Kerberos all the way down, and then by relaying a ticket the machine account never meant to hand you.
+Imagine a family album with the names rubbed off. At Absolute, the photographs still have plenty to say about who belongs here.
 
 ```
         A B S O L U T E

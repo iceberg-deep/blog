@@ -8,7 +8,7 @@ image: /assets/og/the-backdoor-someone-else-left.png
 tags: [hackthebox, writeup]
 ---
 
-Irked is a box about trust you never gave on purpose. The chat server running on it was poisoned at the factory, years before this machine ever booted, by someone who slipped a backdoor into the source code that thousands of people downloaded and trusted. You do not break that server. You knock with a secret handshake a stranger built into it in 2010, and it runs your command before it even asks your name. The rest of the box is two more echoes of the same theme. A password hidden inside a photo for anyone who knows the magic word, and a program owned by root that reaches for a file in a place anyone can write, and trusts whatever it finds there. Nothing here is forced. Every door was propped open by misplaced trust, and you just walk through them in order.
+Somebody did me a favor at Irked long before I arrived. I’d like to register a complaint on behalf of the owner.
 
 ```
         I R K E D

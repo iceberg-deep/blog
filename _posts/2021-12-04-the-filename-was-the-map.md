@@ -8,7 +8,7 @@ image: /assets/og/the-filename-was-the-map.png
 tags: [hackthebox, writeup]
 ---
 
-Intelligence is a paper trail. The box leaves two PDFs on its front page, and the only thing that matters about them is their names, because the names are dates and dates count. You guess the next date, and the next, and the server hands you a hundred documents nobody meant to publish. One of those documents tells every new hire the password they all start with. From there it is pure Active Directory, the quiet kind, where nothing explodes and every step is just a permission someone granted to the wrong account. You spray a password, you plant a DNS record so a scheduled task phones your machine instead of its own, you catch the hash it brings, and you finish on a service account that was allowed to pretend to be anyone. No memory corruption anywhere. Just a directory full of accounts trusting each other a little too much.
+The records office at Intelligence could black out every page and I’d still want to see the labels on the drawers.
 
 ```
         I N T E L L I G E N C E

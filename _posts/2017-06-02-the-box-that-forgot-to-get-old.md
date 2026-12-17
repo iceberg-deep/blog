@@ -8,7 +8,7 @@ image: /assets/og/the-box-that-forgot-to-get-old.png
 tags: [hackthebox, writeup]
 ---
 
-Legacy is a machine that stopped aging in 2008 and never noticed the world moved on. Two open SMB ports, a Windows XP banner that should have been embarrassing even when the box was new, and not one but two of the most infamous remote holes ever written into Windows. MS08-067, the bug the Conficker worm rode to infect millions of machines. MS17-010, the bug the Shadow Brokers leaked and WannaCry weaponized into a global ransomware event. Either one hands you a shell running as the most powerful account on the system. The whole box is a single unpatched server, frozen in time, with a worm-shaped door left standing open. We are going to walk through it without Metasploit, by hand, because the lesson lands harder when you can see every gear turn.
+Legacy stopped aging in 2008. The rest of the world kept careful notes.
 
 ```
         L E G A C Y

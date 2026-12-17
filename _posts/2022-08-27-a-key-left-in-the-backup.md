@@ -8,7 +8,7 @@ image: /assets/og/a-key-left-in-the-backup.png
 tags: [hackthebox, writeup]
 ---
 
-Timelapse is a domain controller that never cleaned up after itself. Nobody forces a door here. You walk onto an open share, find a backup zip somebody left lying around, and inside it is a certificate that is its own login. No password to guess, just a key to unwrap. From there the box keeps handing you secrets that should have been shredded years ago. A service account password typed straight into a shell's memory. A group membership that lets you ask Active Directory, politely, for the local administrator password and have it answer. Every step is a leftover. The box is named for what it is, a slow exposure built up frame by frame, each careless minute developed into something an attacker can read.
+Time passes. People leave. At Timelapse, the backup stays exactly the age it was when somebody put it away.
 
 ```
         T I M E L A P S E

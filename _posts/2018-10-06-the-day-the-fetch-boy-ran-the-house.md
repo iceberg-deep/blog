@@ -8,7 +8,7 @@ image: /assets/og/the-day-the-fetch-boy-ran-the-house.png
 tags: [hackthebox, writeup]
 ---
 
-Sunday is a Solaris machine from a decade nobody misses, and it loses the box one small kindness at a time. First a daemon that exists only to be polite tells you who lives here. Then a tenant whose password is just the day of the week lets you in through a side door at a port nobody scans. Then a forgotten backup of the shadow file, left lying in a folder anyone can read, hands you a second name. And at the end a download tool, blessed with root's signature, is pointed not at the internet but at the one file root has promised to run. Nothing here is forced. Every lock on this box was either propped open or never installed, and the whole climb is a tour of small mercies that add up to a master key.
+It’s Sunday, the household staff have the day off, and the fellow who runs errands appears to be in charge of the estate.
 
 ```
         S U N D A Y   (SunOS)

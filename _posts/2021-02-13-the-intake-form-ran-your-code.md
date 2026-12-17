@@ -8,7 +8,7 @@ image: /assets/og/the-intake-form-ran-your-code.png
 tags: [hackthebox, writeup]
 ---
 
-Doctor is a clinic, and a clinic runs on forms. You fill one out, hand it to the desk, and trust that somebody files it away as words. Doctor does not file your words away. It reads them back as instructions. The whole box is three rooms of that same mistake. A message board that renders your post title as a live template instead of as text. A log file that wrote down a password because nobody told it not to. And a Splunk daemon running as root that will install and run any little app you mail it, no questions asked. Nothing here is a memory-corruption magic trick. Every door is a piece of software that could not tell the difference between a thing to display and a thing to do.
+Doctor hands you a clipboard before you get anywhere near the examination room. I’d like to know who reads the form next.
 
 ```
         D O C T O R   C L I N I C

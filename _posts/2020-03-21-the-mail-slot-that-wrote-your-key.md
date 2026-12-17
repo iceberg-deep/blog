@@ -8,7 +8,7 @@ image: /assets/og/the-mail-slot-that-wrote-your-key.png
 tags: [hackthebox, writeup]
 ---
 
-Postman is a sorting office that left the mail slot unlocked, and the whole box runs on things that were never supposed to write to disk doing exactly that. An open Redis instance, meant to hold cache in memory, gets talked into printing a file of your choosing into a folder SSH trusts. A leftover private key, world-readable in a place nobody cleaned up, gives up its passphrase to a wordlist. That passphrase turns out to be a man's login password, which turns out to be his Webmin password, which turns out to be a key that fits a panel running as root. Nobody forces a single door here. Every step is a service or a person handing you a privilege they meant to keep, because they trusted an address, a habit, or a costume.
+Postman has a charming old brass mail slot. From the street it looks much too small to admit a guest.
 
 ```
         P O S T M A N

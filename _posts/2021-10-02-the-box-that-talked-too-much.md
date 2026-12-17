@@ -8,7 +8,7 @@ image: /assets/og/the-box-that-talked-too-much.png
 tags: [hackthebox, writeup]
 ---
 
-Pit is a box that cannot keep a secret, and then a box that follows instructions a little too eagerly. The whole machine turns on one chatty service running quietly on a UDP port most people forget to scan. Ask it nicely and it reads you its own diary out loud, including the exact path to a web app nobody linked from the front page. That app has an upload form that runs whatever you feed it, so you get a foothold the moment you know where to look. SELinux then slaps your reverse shell out of the air, which is the most interesting thing on the box, because it forces you to win without the usual trick. And the way back up to root is the same loose-lipped daemon from the start, now wearing a second hat, running a script you wrote because somebody told it to and never told it to stop.
+Drop a stone into Pit and listen. That’s an awfully elaborate answer for an echo.
 
 ```
         P I T

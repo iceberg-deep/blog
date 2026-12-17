@@ -8,7 +8,7 @@ image: /assets/og/the-help-desk-had-a-master-key.png
 tags: [hackthebox, writeup]
 ---
 
-Support is a box about the people whose whole job is having the keys. The help desk holds passwords so it can help, and that helpfulness leaks twice. First a little IT tool sitting on an open file share carries a hidden password it scrambles just badly enough to feel safe, and unscrambling it is an afternoon's curiosity. Then that password reads the directory and finds a second one written in plain sight, parked in a comment field on a shared account because someone needed somewhere convenient to keep it. And the account that second password opens belongs to a help desk that, on this domain, was handed quiet authority over the domain controller itself. Nobody breaks anything here. You just keep picking up keys that were left on the counter, and the last key on the counter mints a brand-new computer that the domain trusts enough to hand you Administrator.
+Support has the thankless job of helping people who’ve locked themselves out. Somebody had to decide how many keys the help desk should carry.
 
 ```
         S U P P O R T   I T   D E S K

@@ -8,7 +8,7 @@ image: /assets/og/two-for-the-price-of-one.png
 tags: [hackthebox, writeup]
 ---
 
-Jerry is a box you can finish before your coffee cools. One port answers, and behind it sits a Tomcat manager that never had its locks changed since the day it left the factory. The username is tomcat. The password is s3cret. Both of them are printed in the manual, and the manual is on the internet. Once you are inside the manager, Tomcat will happily let you upload a web application and run it, and on this Windows host the service runs as SYSTEM. So you build one small malicious application, click deploy, visit a URL, and the prompt that lands in your listener is already the most powerful account on the machine. There is no privilege escalation here because there is nothing left to escalate to. The front door and the throne room are the same room.
+Jerry takes less time than a cup of coffee. The front door opens straight into the throne room. Who signed off on that floor plan?
 
 ```
         J E R R Y   /  T O M C A T

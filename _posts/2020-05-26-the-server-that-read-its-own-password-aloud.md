@@ -8,7 +8,7 @@ image: /assets/og/the-server-that-read-its-own-password-aloud.png
 tags: [hackthebox, writeup]
 ---
 
-Arctic is a machine that stands very still and takes a long time to answer, and both of those things are the box telling you the truth about itself. The pages load slow because the Java engine underneath is ancient and tired. The version is ancient too, ColdFusion 8, old enough that its admin login will read its own password file back to you if you ask in the right broken way. So you ask. A null byte walks the server back up its own directory tree to the file where the admin hash lives, the internet cracks the hash in about a second, and you log in as the administrator of the thing. From there it is a short walk to a shell, and then the operating system underneath, a Windows Server 2008 with zero patches on it, falls over to a kernel bug from the same decade. Nothing here is clever. Arctic is a museum where none of the exhibits are behind glass.
+Arctic takes its time answering. By the end of the conversation I wished it had taken a moment longer to think.
 
 ```
         A R C T I C

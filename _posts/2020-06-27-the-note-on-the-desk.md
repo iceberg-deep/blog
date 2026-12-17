@@ -8,7 +8,7 @@ image: /assets/og/the-note-on-the-desk.png
 tags: [hackthebox, writeup]
 ---
 
-ServMon is a box about the things people write down and forget. An anonymous FTP server hands you two office notes, one from Nadine to Nathan and one Nathan wrote to himself, and between them they confess that a file called Passwords.txt is sitting on a desktop. A camera-viewer web app on port 80 has a directory traversal bug that turns "go fetch a file" into "go fetch any file," so you walk to that desktop and read the note. One of the passwords logs you in over SSH. From there a monitoring tool named NSClient++, running quietly as SYSTEM, keeps its own admin password in a plaintext config file, and its whole job is to run scripts on a schedule. You hand it a script. It runs your script as SYSTEM, because that is precisely what it was built to do. Nothing here is forced. Every step is a note someone left on a desk.
+You can spend a lot of money on surveillance equipment. At ServMon I kept coming back to the little note on the desk.
 
 ```
         S E R V M O N

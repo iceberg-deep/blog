@@ -8,7 +8,7 @@ image: /assets/og/the-door-that-was-never-locked.png
 tags: [hackthebox, writeup]
 ---
 
-Blue is the box people point to when they want to explain why your aunt's old laptop is a liability. There is no clever chain here, no foothold that earns a second foothold, no user you climb off of to reach root. There is one service that should have been patched the spring it came out, and when you push on it the machine does not give you a user account. It gives you the kernel. You knock on the file-sharing port, the file-sharing port gets confused about how big your packet is, and the confusion is severe enough that you end up running code as the most powerful account on the system. Both flags fall in the same minute, because there was never a wall between them. The whole box is a single unlocked door wearing a fresh coat of paint.
+There are two ways to tell the story of Blue. One takes a history book. The other takes a walk to the door and a turn of the handle.
 
 ```
         B L U E

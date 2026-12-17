@@ -8,7 +8,7 @@ image: /assets/og/the-page-that-forgot-to-stop.png
 tags: [hackthebox, writeup]
 ---
 
-Previse is a box about the difference between telling someone to leave and actually making them leave. The site checks whether you are logged in, decides you are not, and politely sends you a redirect toward the login page. Then it builds the whole protected page anyway and ships it to you in the same breath. The redirect was a suggestion. The page was the prize. From there it is a short walk: a backup zip hands you the source, the source confesses a command injection, the database hands you a hash, the hash cracks, and a sudo script trusts whatever program named gzip it happens to bump into first. Nobody overpowers anything here. Every door was unlocked by someone who thought saying "go away" was the same as closing it.
+Previse has a perfectly serviceable sign that says STOP. Somebody should tell the rest of the page.
 
 ```
         P R E V I S E

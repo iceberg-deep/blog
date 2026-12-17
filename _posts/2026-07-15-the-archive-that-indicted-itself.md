@@ -8,7 +8,7 @@ image: /assets/og/paperwork.png
 tags: [hackthebox, writeup]
 ---
 
-Paperwork is a box that keeps handing you things it should have kept. First it hands you the source code of the service you are about to break, zipped up behind a friendly download link. Then a print spooler hands your job name to a shell and calls it a log line. A localhost printer hands you files from one floor above its sandbox because nobody taught it that two dots mean up. And at the very end a root daemon hands you its own open file, the handle already past the lock, across a socket it never should have opened to you. The whole climb is a lesson in how a boundary dies. Not with a crash, but with someone deciding it was inconvenient and moving it an inch.
+There’s a moment in Paperwork when a small administrative convenience starts to look like evidence. Somebody should have called the shredder repairman.
 
 ```
         p a p e r w o r k        (hard · linux)

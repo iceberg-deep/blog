@@ -8,7 +8,7 @@ image: /assets/og/the-password-in-the-filing-cabinet.png
 tags: [hackthebox, writeup]
 ---
 
-Active is a domain controller that filed two secrets in places anyone could read. The first is a service account password, sealed inside an old group policy file with a lock Microsoft itself printed the key to, sitting in a share that needs no login. You pick the lock with a one-liner. The second secret is worse, because it is not a leak at all. It is a feature. Once you hold any valid domain account, Kerberos will cheerfully hand you a ticket encrypted with the Administrator's password, and you carry that ticket home and grind it open offline at your leisure. No exploit binary fires on this box. You read a file the domain left out, then you ask the authentication server a polite question it was built to answer.
+At Active, the filing clerk did exactly what the job required. That’s the part that should keep management awake.
 
 ```
         A C T I V E   D O M A I N

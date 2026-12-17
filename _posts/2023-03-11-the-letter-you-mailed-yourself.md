@@ -8,7 +8,7 @@ image: /assets/og/the-letter-you-mailed-yourself.png
 tags: [hackthebox, writeup]
 ---
 
-Forgot is a box about forms that trust the wrong thing. Three times in a row a piece of software believes a stranger about something it should have known on its own. The password-reset page believes you when you tell it your own address. The cache believes a URL when it claims to be a harmless static file. And the security script, the one whose entire job is to catch malicious text, believes that text enough to run it. None of these is a buffer overflow or a leaked key. Each one is a clerk taking dictation from a customer who is lying, and writing the lie into the record as if it were fact. You never break the lock. You just keep handing the building instructions it was built to obey.
+Forgot offers a small kindness to people with bad memories. A letter arrives. The unsettling part is figuring out who wrote it.
 
 ```
         F O R G O T   ( password recovery )

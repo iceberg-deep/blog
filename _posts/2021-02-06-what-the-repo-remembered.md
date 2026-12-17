@@ -8,7 +8,7 @@ image: /assets/og/what-the-repo-remembered.png
 tags: [hackthebox, writeup]
 ---
 
-Worker is a factory, and the whole box is the assembly line. You start by reading the factory's own paperwork, an old Subversion repository that someone migrated away from but never burned, and inside its history sits a password the author typed, thought better of, and deleted in the very next commit. Version control does not forget. From there you walk into an Azure DevOps install, learn that the thing standing between you and code execution is your own willingness to commit a file, and finish by handing the build robot a recipe. The robot reads the recipe, builds it, and because the robot wears a SYSTEM badge while it works, the box is over. Nothing here is a memory-corruption trick. It is three machines doing exactly the job they were built to do, for the wrong person.
+At Worker, the factory floor gets swept every night. The company archives are another matter.
 
 ```
         W O R K E R   &   C O.

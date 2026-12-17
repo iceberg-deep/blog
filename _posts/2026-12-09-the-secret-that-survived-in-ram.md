@@ -14,4 +14,4 @@ The first clue was a file name that survived in RAM. Following it led to a backu
 
 The recovered source was small and ugly in the way hurried malware often is. It listened for a connection, passed commands across, and kept transcripts behind a little encryption. The logs held more than the operator probably meant to leave behind. One session had the line I needed, and HTB accepted challenge forty-nine.
 
-I recieved the answer from evidence, not from running the captured code. The full commands, keys, and flag stay in my private notebook while TrueSecrets remains active. For now the public record is this: the machine was switched off, but its memory had already told the story.
+I received the answer from evidence, not from running the captured code. The full commands, keys, and flag stay in my private notebook while TrueSecrets remains active. For now the public record is this: the machine was switched off, but its memory had already told the story.

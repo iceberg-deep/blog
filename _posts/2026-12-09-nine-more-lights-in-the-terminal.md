@@ -24,4 +24,6 @@ The screen had that old phosphor look by midnight, even though it was just anoth
 
 The shorter stories are paired in the private writeup queue: the two OSINT challenges, the two Crypto challenges, and the two Reversing challenges. The Quantum challenges each need their own page. The larger investigations have their own drafts too. That makes twelve planned challenge posts for these sixteen flags, with room to split one if the final edit needs air.
 
-All sixteen challenges are still active. Their methods and flags stay out of the public blog until Hack The Box retires them. The notes above are proof of progress, not a shortcut through someone else's live board. When retirement comes, each full piece will move from the private notebook to this site.
+At the time of writing, all sixteen challenges were active. The full notes and flags stay private until each challenge retires.
+
+Nine more lights on the board. The screen had no business looking that warm at midnight.

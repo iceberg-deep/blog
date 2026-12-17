@@ -8,7 +8,7 @@ image: /assets/og/the-picture-was-the-payload.png
 tags: [hackthebox, writeup]
 ---
 
-Meta is a box about pictures, and the whole thing turns on a lie every picture tells. A picture says "I am just an image, look at me, I cannot do anything." That is false on three separate occasions here, and each time it is a different program that believes it. A metadata reader believes it and runs the caption. A cron job that resizes uploads believes it and runs the caption. And at the very top, a system info tool running as root believes a config file that is really a set of orders. Nobody overpowers anything on Meta. You just keep handing programs a file that swears it is data, and they keep reading part of it as a command. Same confession, three rooms deep, until the prompt comes back wearing root's coat.
+The photograph at Meta has two audiences. You and I get the picture. The machinery in the darkroom gets a rather different impression.
 
 ```
         M E T A

@@ -8,7 +8,7 @@ image: /assets/og/the-host-behind-the-curtain.png
 tags: [hackthebox, writeup]
 ---
 
-Conceal is a box that refuses to be seen. You scan all sixty-five thousand TCP ports and not one of them answers, which feels like a dead machine until you remember to knock on the other door. The UDP side is awake, and it is chatty in the worst possible way. One service leaks the host's own VPN password inside a note the admin wrote about themselves. You take that key, build an IPSEC tunnel by hand, and the moment the tunnel comes up the whole TCP face of the machine appears like a stage set rolled out from the wings. Behind the curtain there is anonymous FTP writing straight into the web root, a one-line shell, and a SYSTEM token waiting for anyone who already knows how to ask. The box is named for what it does. It hides everything in plain sight and then hands you the hiding place.
+Conceal is determined to give the impression that nobody’s home. The curtain just moved.
 
 ```
         C O N C E A L

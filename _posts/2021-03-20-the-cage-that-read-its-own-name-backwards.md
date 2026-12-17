@@ -8,7 +8,7 @@ image: /assets/og/the-cage-that-read-its-own-name-backwards.png
 tags: [hackthebox, writeup]
 ---
 
-Reel2 never gets exotic, and that is the unsettling part. Nobody overflows a buffer or smuggles shellcode past a guard. Every door opens because somebody trusted the wrong small thing. A staffer posts about loving summer, and the season becomes a password. You send the whole office a friendly link, and one of them mails you their hash without meaning to. You land inside a cage built to let you run eight harmless commands, and one punctuation mark walks you out of it. Then, at the very end, a custom helper meant to read only two safe folders gets handed a path that starts safe and ends anywhere. Four cages, four people who built them, four people who only checked the front of the lock.
+Reel2 has a cage with a lovely polished brass plaque. The longer I looked at the inscription, the less I trusted the bars.
 
 ```
         R E E L 2

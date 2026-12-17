@@ -8,7 +8,7 @@ image: /assets/og/a-bait-file-and-a-borrowed-crown.png
 tags: [hackthebox, writeup]
 ---
 
-Sizzle is the long con of the Windows world. Nobody breaks a window here. You drop a single file into a folder the domain was kind enough to leave open, name it so Windows tries to fetch an icon from your machine, and the moment a user wanders past, the domain leans over and whispers a password hash into your ear. From that one whisper you talk a certificate authority into stamping you a fake ID, you walk through a remote-management door using the ID instead of a password, you find a service account begging to be cracked, and that account turns out to hold the one permission that lets you copy every secret in the domain straight off the controller. Five moves, no exploits in the memory-corruption sense, just trust handed out like candy at every desk. This is an Insane box, and it earns the label not with one hard trick but with a chain where every link is a different flavor of the same mistake: somebody trusted something they should have checked.
+Sizzle is a long con. The crown makes an appearance early enough that you ought to be suspicious of the jeweler.
 
 ```
         S I Z Z L E   ·   HTB.LOCAL

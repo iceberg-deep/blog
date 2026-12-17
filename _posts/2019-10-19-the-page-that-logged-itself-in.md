@@ -8,7 +8,7 @@ image: /assets/og/the-page-that-logged-itself-in.png
 tags: [hackthebox, writeup]
 ---
 
-Writeup is a box about a page that was never supposed to be read. There is a draft directory the owner forgot to hide, and inside it a content management system old enough to spill its own admin password one careful question at a time. You ask the database a yes-or-no riddle a few thousand times, watch how long it takes to answer, and out of those pauses a hash assembles itself. Crack it, walk in over SSH, and you are a normal user on a tidy Debian box. The climb to root is quieter still. You are wearing a group badge that lets you write into a folder the system trusts, and root, every single time someone knocks on the SSH door, reaches into that folder and runs whatever it finds. So you leave it something. The box does not get broken into so much as politely talked into handing over its own keys, twice.
+Writeup is a story about a reader. For once, the most interesting visitor to the page was somebody other than me.
 
 ```
         W R I T E U P

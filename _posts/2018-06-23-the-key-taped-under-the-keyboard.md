@@ -8,7 +8,7 @@ image: /assets/og/the-key-taped-under-the-keyboard.png
 tags: [hackthebox, writeup]
 ---
 
-Chatterbox is a box that says almost nothing and gives away everything. The firewall slams every port shut except two strange high ones, and behind them sits a chat program nobody should still be running, a piece of freeware from a decade ago with a stack so fragile that a long enough message walks straight off the end of it and into the place where return addresses live. You feed it a message that is really a payload, the program forgets where it was supposed to come back to, and a shell drops into your lap as a user named Alfred. Then you go looking for the way up and find there is no climb at all. The password to the whole machine is sitting in the registry in plain text, parked there by the autologon feature, because someone wanted the box to log itself in without typing. Same password the Administrator uses. You do not escalate. You just read the answer off the wall.
+Chatterbox says almost nothing. After a while you start to notice the little things people have left lying around the office.
 
 ```
         C H A T T E R B O X

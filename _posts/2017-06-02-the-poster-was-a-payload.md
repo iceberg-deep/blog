@@ -8,7 +8,7 @@ image: /assets/og/the-poster-was-a-payload.png
 tags: [hackthebox, writeup]
 ---
 
-Popcorn is a movie pirate's clubhouse, and the whole box runs on the same mistake people make at a costume party. It judges a file by what it wears, not by what it is. There is a torrent-hosting site that lets anyone register and upload a poster for their movie, a little thumbnail to dress up the listing. You hand it a thumbnail that is secretly a PHP shell wearing an image's name tag, the site checks the costume, waves you through, and now your shell is sitting on the server answering to a web request. From there you are www-data, a nobody, until a login routine that touches files in your home folder follows a symlink you planted and quietly changes who owns /etc/passwd. You add yourself a root account by hand. No memory corruption anywhere. Just a server that trusted a label and a login that trusted a path.
+Popcorn is a movie pirate’s clubhouse. The feature presentation can wait. Something’s happening to the poster in the lobby.
 
 ```
         P O P C O R N

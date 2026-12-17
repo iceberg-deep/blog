@@ -8,7 +8,7 @@ image: /assets/og/the-snake-that-reads-your-mind.png
 tags: [hackthebox, writeup]
 ---
 
-Ophiuchi is a box about parsers that do too much. You hand a YAML field a string, and instead of storing it, the parser reads it as a blueprint and constructs the Java object you described, including one that reaches across the internet to load your code. From there it is a config file leaking a password that did two jobs, and a root deploy script gated by a single number returned from a WebAssembly module you get to write yourself. Nothing here is forced. Every door is a feature that trusted its input one notch too far, and the whole climb is three small acts of taking a program at its word.
+Ophiuchi takes its name from the serpent bearer. In this little sideshow, the snake gets to interpret the instructions.
 
 ```
         O P H I U C H I

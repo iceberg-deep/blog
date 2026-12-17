@@ -8,7 +8,7 @@ image: /assets/og/the-word-was-friends.png
 tags: [hackthebox, writeup]
 ---
 
-Hawk is a box that keeps handing you the next key before you have finished turning the last one. You log into FTP as nobody in particular, find a file someone tried to hide behind encryption, and crack it with a password that turns out to be the word "friends." Inside is a note with a Drupal admin password written out in full. You walk into the admin panel, flip on a module that exists specifically to run PHP, and the site dutifully runs yours. From there a config file leaks a database password that a sleepy user reused as their own login, and at the very top of the box a database engine running as root will compile and execute whatever Java you paste into its web console. Nothing here is forced. Every door was left open by someone trying to be convenient.
+Hawk wants a word with you. By the time I heard it, we were apparently on very friendly terms.
 
 ```
         H A W K

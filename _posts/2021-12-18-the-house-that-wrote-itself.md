@@ -8,7 +8,7 @@ image: /assets/og/the-house-that-wrote-itself.png
 tags: [hackthebox, writeup]
 ---
 
-Writer is a publishing house, and it never stops handing you a pen. You ask the login form a leading question and it answers with the whole truth, first by letting you in, then by reading its own source code aloud when you press a little harder. The source confesses a second sin: it renames uploaded images by pasting a filename straight into a shell, so you name your file like a command and the server runs it. From there the box is a relay race of borrowed identities. A Django database hands you one user, a mail-signing script run by another user hands you a second, and a config directory one group can write hands the whole machine to root. Nothing here is a memory-corruption miracle. Every single step is a program treating something a stranger typed as an instruction instead of as text, over and over, in five different costumes.
+A publishing house lives by its corrections. At Writer, the interesting question is who gets to make the last edit before the presses roll.
 
 ```
         W R I T E R   &   C O.

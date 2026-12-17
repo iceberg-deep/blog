@@ -8,7 +8,7 @@ image: /assets/og/the-heist-needs-its-own-key.png
 tags: [hackthebox, writeup]
 ---
 
-LaCasaDePapel is a heist box, and it plays like one. You climb in through a 2011 backdoor that should have been welded shut years ago, except it does not drop you into a normal shell. It drops you into a cage, a PHP console with the dangerous tools snapped off, so you can read but not run. Then the box does the most heist thing imaginable. It leaves the master key in the vault, the key that signs the badges, and once you have it you stop trying to break the lock and simply print yourself a guard's ID. From inside the private gallery a sloppy download link lets you walk out with a man's SSH key, and the last door is a root job idling in an office whose nameplate has your name on it. Nothing here is forced. Every lock on this box is opened with a key the box itself handed you.
+LaCasaDePapel has all the trappings of a decent heist. The snag is that the crew still has to get into its own hideout.
 
 ```
         L A   C A S A   D E   P A P E L

@@ -14,4 +14,6 @@ The challenge gives you an output for every character. That is alot of evidence 
 
 There is a satisfying kind of silence after a solve like this. No burst of network traffic, no shell prompt on a distant host. Just a local calculation and a line of text that was hidden behind a name too grand for the lock it described.
 
-The full derivation, script, and flag remain in my private notebook while Quantum-Safe is active. The public record keeps the mood and the lesson: a futuristic label cannot strengthen a secret by itself.
+The full derivation, script, and flag remain in my private notebook while Quantum-Safe is active.
+
+I turned the sleeve over. All that talk about the future, and the promise was still only ink on paper.

@@ -8,7 +8,7 @@ image: /assets/og/a-secret-read-aloud-down-a-hallway.png
 tags: [hackthebox, writeup]
 ---
 
-Search is a directory that cannot stop talking. There is no buffer overflow here, no memory-corruption magic trick, no single clever exploit you can point to and call the box. There is a corporate website with a password written on one of its photos, and once you whisper that password back to Active Directory, the directory starts telling you everything. It tells you who the users are. It tells you which account left its name lying in a place it shouldn't. Each person you reach is holding a key to the next person, and the next person is holding a key to the one after that, until you arrive at a service account that Windows itself manages, and that account, when you ask it nicely, reads you its own password and then hands you the entire domain. The whole box is a hallway of unlocked drawers, and the only skill it really tests is your willingness to keep opening them.
+Try whispering a secret down a tiled hospital corridor. That’s roughly the level of discretion I came to expect from Search.
 
 ```
         S E A R C H   ( . htb )

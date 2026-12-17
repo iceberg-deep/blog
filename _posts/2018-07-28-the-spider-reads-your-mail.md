@@ -8,7 +8,7 @@ image: /assets/og/the-spider-reads-your-mail.png
 tags: [hackthebox, writeup]
 ---
 
-Aragog is named for the spider in the cupboard, and it plays like one. It sits very still in a web of its own making and waits for something to walk in. The first thread is an XML form that politely fetches any file you name, including the private key to somebody's front door. The second thread is the cleverest trap on the box, except the trap is set for you. A root process rebuilds a WordPress site every few minutes, and an admin logs into that site like clockwork, so you poison the page, wait for the admin to type their password into your version of it, and watch the spider hand you the web. Nothing here is forced. Two services oversharing, one human on a schedule, and patience.
+Aragog has spun an impressive web. I’m more interested in the correspondence piling up underneath it.
 
 ```
         A R A G O G

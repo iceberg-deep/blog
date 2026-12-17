@@ -8,7 +8,7 @@ image: /assets/og/a-web-server-that-forgot-to-grow-up.png
 tags: [hackthebox, writeup]
 ---
 
-Grandpa is exactly as old as the name promises. One port answers, port 80, and behind it sits IIS 6.0 running on Windows Server 2003, a stack so old it was already a museum piece when this box went live. You do not need a clever chain or a leaked secret. You send the server a single web request with one header stretched far past anything it was built to hold, and that header runs off the end of a buffer and straight into code execution. You land as a low account, notice the box still hands its service processes a powerful old privilege, and you borrow a passing system token to walk up to root. Two moves. The first is a fossil of a buffer overflow. The second is a fossil of a Windows design decision. The box is a tour of what happens when nobody ever made the software grow up.
+Grandpa is exactly as old as the name promises. Imagine inheriting a house where keeping the lights on was the entire maintenance plan.
 
 ```
         G R A N D P A

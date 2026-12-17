@@ -8,7 +8,7 @@ image: /assets/og/the-cipher-kept-the-key.png
 tags: [hackthebox, writeup]
 ---
 
-Brainfuck is a box that locks every door with a different cipher and then hides each key inside the door before it. There is no single clever exploit here. There is a chain, and the chain is the lesson. A WordPress plugin lets you become admin without a password, and admin can read the mail settings, and the mail settings hand you a mailbox. The mailbox hands you a login to a secret forum. The forum is written in a cipher, but the person who built the cipher reused his pad until it bled, so the cipher gives up a URL. The URL is an encrypted SSH key, and the key's passphrase is in a wordlist everyone owns. And once you are on the box, the user you became is in a group that can mount the whole disk inside a container he controls. Four locks. Every key was sitting inside the lock that came before it.
+Brainfuck wants you to admire the cipher. I kept wondering who was looking after the key while we were all busy admiring it.
 
 ```
         B R A I N F U C K

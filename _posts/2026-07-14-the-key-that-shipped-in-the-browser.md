@@ -8,7 +8,7 @@ image: /assets/og/makesense.png
 tags: [hackthebox, writeup]
 ---
 
-MakeSense hands you its own key on the way in. The site encrypts your messages with real crypto and then ships the key to every browser that loads the page, which is the same as shipping no key at all. From there the box becomes a relay of borrowed hands. A bot lends you its admin session, a browser lends you its account, and a service that reads pictures out loud lends you root. The machine talks to no one on the outside, so every answer has to come back through a door it left open by design. You stop expecting it to call, and you start reading the notes it leaves in rooms you can walk into.
+MakeSense welcomes you with a little ceremony about privacy. Keep an eye on the party favors.
 
 ```
         m a k e s e n s e            (medium · linux)

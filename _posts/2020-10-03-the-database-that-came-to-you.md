@@ -8,7 +8,7 @@ image: /assets/og/the-database-that-came-to-you.png
 tags: [hackthebox, writeup]
 ---
 
-Admirer is a box about who is connecting to whom. You find a database login page and your instinct is to guess credentials, to break into its database, to be the client knocking on the server's door. The box flips that around. You stand up your own MySQL server, and you let the box log into yours. The moment it does, you ask it, very politely, to read its own files and send them over. It complies, because it thinks it is the customer and you are the shop. Then the climb to root is one word in an environment variable, a backup script that imports a library, and a library you got to write first. Nothing here is forced. Every door is held open by something that looked like a convenience.
+I was expecting to make a house call at Admirer. Imagine my surprise when the patient came to see me.
 
 ```
         A D M I R E R

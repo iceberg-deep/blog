@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing Hack The Box Shiny
 tags: [hackthebox, field-notes, misc, rng]
 ---
 
-The cartridge showed its little machine address on the boot screen. The professor kept talking. Behind every scene, a clock was moving toward a choice the game had already made.
+Somewhere in that cartridge a clock was doing more than keeping time. The boot screen showed a little machine address. The professor kept talking. Behind every scene, a clock was moving toward a choice the game had already made.
 
 **ShinyHunter** took longer than the other easy puzzles on this board. I read the supplied game code, built a model of its random draws, and checked that model against the stats the game printed. One target closed before the choice. I started a fresh instance, watched the timing, and sent a name at the second the model wanted. The rare starter appeared. HTB accepted challenge thirty-seven.
 

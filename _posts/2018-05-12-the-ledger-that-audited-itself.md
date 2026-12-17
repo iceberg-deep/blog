@@ -8,7 +8,7 @@ image: /assets/og/the-ledger-that-audited-itself.png
 tags: [hackthebox, writeup]
 ---
 
-Tally is an accounting server, and it keeps books the way a bad accountant keeps books. Every secret is real, every secret is written down, and every secret is filed one drawer deeper than the last. You do not break into Tally. You audit it. A SharePoint document library hands you an FTP password. The FTP hands you a locked KeePass vault. The vault hands you a share password. The share hides a compiled binary with a database connection string baked into it. The database lets you run commands, and that drops you onto the box as a user named sarah. Then a scheduled task that anyone can edit, running every hour as Administrator, hands you the building. There is no single clever exploit here. There is a chain of receipts, each one pointing at the next, and the whole box is the discipline to keep following the trail when it goes quiet.
+Tally keeps beautiful books. Just before closing time the ledger develops an unhealthy interest in auditing itself.
 
 ```
         T A L L Y   &   C O .   L E D G E R

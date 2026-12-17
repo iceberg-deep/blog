@@ -14,4 +14,6 @@ My first pass produced nonsense. I had copied two characters of the nonce in the
 
 Then it handed me a fake flag. A useful little trap. The real test was the live service, where the same recovered password opened the actual answer. HTB accepted challenge fifty-seven.
 
-The full byte trail and service result stay in my private notes while RAuth is active. For now this is the part I want to keep: a local success message can be another layer of the puzzle. Read what the program compares, then check what the real target gives you.
+The full byte trail and service result stay in my private notes while RAuth is active.
+
+The vault clerk smiled and said I’d got it right. I’d have felt better if I’d heard the bolt slide.

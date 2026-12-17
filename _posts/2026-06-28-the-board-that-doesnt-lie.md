@@ -93,7 +93,7 @@ Tracked still isn't the same as good. But untracked is so much worse, and we bot
 
 So hold both ideas at once. The board can't make you honest. All it can do is make lying take effort, and leave fingerprints when you try. Most days, that's enough.
 
-It's free and open, MIT licensed. Take it, fork it, delete the ASCII art if you want. Just keep the honesty part, because that was always the whole point. → github.com/iceberg-deep/pmms
+It's free and open, MIT licensed. Take it, fork it, delete the ASCII art if you want. Just keep the honesty part, because that was always the whole point. → [PMMS source and license](https://github.com/iceberg-deep/pmms)
 
 ## 0x07 · outro
 

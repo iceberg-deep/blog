@@ -8,7 +8,7 @@ image: /assets/og/the-long-confession.png
 tags: [hackthebox, writeup]
 ---
 
-PivotAPI is one long confession. Nothing on it is forced. Every layer was handed a secret to keep, and every layer leaked it to the next person who asked politely. It starts with a name accidentally stamped into a PDF, and that name is enough to ask the domain controller for a ticket no password should buy. From there it is a relay race of leaks. A roasted hash becomes a login, a login becomes a download, a download becomes a debugger session that bleeds a database password out of an obfuscated binary, the database becomes a tunnel, the tunnel reaches a password vault, the vault hands over an SSH key, and from inside the domain you reset one account after another until you are standing on the one group that can read the local administrator password straight out of the directory. No memory corruption. No zero-day. Just a dozen doors, each one held open from the inside, each one whispering the combination to the next.
+PivotAPI reads like a confession taken over several nights. Every time the pen goes down, somebody remembers one more detail.
 
 ```
         P I V O T A P I

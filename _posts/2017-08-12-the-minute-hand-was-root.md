@@ -8,7 +8,7 @@ image: /assets/og/the-minute-hand-was-root.png
 tags: [hackthebox, writeup]
 ---
 
-Cronos is named for time, and time is exactly the thing that betrays it. The box runs its own DNS server, and that server will read you its whole address book if you ask the right way, which is how you learn about a hidden admin panel that the front page never mentions. The login form behind that panel believes a sentence that is mostly punctuation. Past it sits a little network tool that pastes your input straight into a shell command, and one shell later you are www-data, standing in front of a wall. The wall has a clock on it. Every sixty seconds, on the minute, root walks up and runs a PHP file that you are allowed to edit. You do not break that last door. You write your name on a file and wait for the clock to read it aloud.
+The minute hand on the clock at Cronos has a better job than I do. Once a minute, the whole place answers to it.
 
 ```
         C R O N O S

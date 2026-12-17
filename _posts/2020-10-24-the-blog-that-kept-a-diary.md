@@ -8,7 +8,7 @@ image: /assets/og/the-blog-that-kept-a-diary.png
 tags: [hackthebox, writeup]
 ---
 
-Blunder is named after the kind of mistake nobody thinks they make. Not a zero-day, not a memory corruption magic trick, just a blog that wrote its own secrets into a public file and a server that never cleaned out the old version of itself before it shipped. Every step here is somebody being a little too honest, a little too lazy, or a little too clever. A to-do list tells you the username. A login page meant to stop guessing forgets which guesser it is talking to. A copy of the site nobody deleted hands over a reused password. And right at the end, a sudo rule built to keep you out of root has a hole shaped exactly like a minus sign. You do not force this box. You read it like a diary somebody left open on the table.
+There’s the version of events Blunder put on the blog. Then there’s the diary.
 
 ```
         B L U N D E R

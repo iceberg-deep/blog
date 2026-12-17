@@ -8,7 +8,7 @@ image: /assets/og/the-backup-that-forgot-to-lock-the-door.png
 tags: [hackthebox, writeup]
 ---
 
-Bastion is a box about a backup that trusted the wrong room. Somebody set up a network share to hold disk images of a workstation, the kind of routine, sensible chore that keeps a company alive after a crash. Then they left it readable to anyone who could reach the port. A backup of a Windows machine is not a file. It is the machine, frozen and packed into a single image, every secret it ever held still inside. So you copy the disk, open it like a tin of preserves, and read the password database straight out of it. That gets you a foothold. The climb to the top is even quieter, because the user kept a connection manager full of saved passwords, and the connection manager protected those passwords with a key that ships in the source code. No exploit fired on this box. Both doors were standing open the whole time.
+Bastion has taken admirable precautions against losing the family silver. I’m less convinced by the arrangements for storing the spare set.
 
 ```
         B A S T I O N

@@ -8,7 +8,7 @@ description: "Nine more active Hack The Box challenges completed from Kali, brin
 tags: [hackthebox, field-notes]
 ---
 
-The VMware window stayed open. The terminal changed names, the targets changed faces, and nine more answers came out of the dark. The ledger had [seven early lights](/2026/12/09/seven-lights-on-the-board.html), then [nine more](/2026/12/09/nine-more-lights-in-the-terminal.html). These are the next nine. All are still active on Hack The Box, so the full working notes wait in private drafts.
+Nine calls came in on the night shift. The window on the screen never changed. The terminal changed names, the targets changed faces, and nine more answers came out of the dark. The ledger had [seven early lights](/2026/12/09/seven-lights-on-the-board.html), then [nine more](/2026/12/09/nine-more-lights-in-the-terminal.html). These are the next nine. All are still active on Hack The Box, so the full working notes wait in private drafts.
 
 ## Two signals from the hardware bench
 
@@ -34,4 +34,6 @@ The VMware window stayed open. The terminal changed names, the targets changed f
 
 **TreaPortal** wore a clean migration story over an old data store. A new account, a careful look at the supplied source, and one disagreement about the shape of a request brought the confidential record into view. The precise request and response stay in a private walkthrough while the challenge is active. Twenty-five flags now, and the web server still hums like a late shift in an empty office.
 
-The full stories will come out as separate writeups, or as a close pair where the techniques belong together, when each challenge retires. For now this is the public ledger. Omniscient is still out there past the glow of the screen.
+The full stories will come out as separate writeups, or as a close pair where the techniques belong together, when each challenge retires.
+
+Twenty-five answers in the ledger. Out past the glow of the screen, Omniscient is still letting the phone ring.

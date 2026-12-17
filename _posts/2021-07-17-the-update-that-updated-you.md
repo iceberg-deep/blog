@@ -8,7 +8,7 @@ image: /assets/og/the-update-that-updated-you.png
 tags: [hackthebox, writeup]
 ---
 
-Atom is a box about the thing you were told was safe. A desktop app that updates itself, signed and checked, the responsible-engineering checkbox everyone ticks. Except the app fetches its updates from a folder that strangers can write to, and the signature check that was supposed to be the last line of defense has a flaw so small it fits inside a single apostrophe. You drop a poisoned update into the share, you give the file a name with a quote in it, and the verification routine trips over its own syntax and reports success instead of failure. The app downloads your code and runs it, proudly, as part of keeping itself current. Then privesc is a paper trail. A kanban app left its config lying around, the config points at a Redis instance, Redis is holding the admin password, and the password is locked with a key that ships inside a public exploit. Two doors, both held open by trust that was never earned.
+Atom brings good news. An update is available. I miss the few seconds when that sentence still sounded reassuring.
 
 ```
         A T O M   /   self-update

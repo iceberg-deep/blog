@@ -8,7 +8,7 @@ image: /assets/og/still-has-the-key.png
 tags: [hackthebox, reversing, pwn, use-after-free, writeup]
 ---
 
-LittleTommy is a small binary that manages bank accounts, and it has one fatal habit. It lets go of memory without forgetting where that memory was. You delete an account and the program keeps pointing at the empty slot as if your account were still living there. So you move new data into the slot, and the program happily reads your new data as if it were the account it deleted a moment ago. That bug has a name, use-after-free, and this is the cleanest place I know to actually understand it.
+LittleTommy works at a bank where the accounts can disappear faster than the bank’s memory of them.
 
 ```
         L I T T L E   T O M M Y

@@ -8,7 +8,7 @@ image: /assets/og/the-limit-was-a-suggestion.png
 tags: [hackthebox, writeup]
 ---
 
-Wall is named for the things that are supposed to keep you out, and every wall on the box has a door cut into it that nobody remembered to close. A login screen guards the page but only frisks people who knock with GET, so you knock with POST and walk straight past it. Behind it sits a monitoring console with a known command-injection bug, except a firewall stands in the hallway slapping down any request that contains a space, which feels like a real wall until you learn the magic word that means space without being one. Then a strong password sits hidden inside a compiled Python file, which is a vault made of frosted glass. And at the very end an old version of a screen-sharing tool runs as root and will quietly build you a backdoor if you ask it wrong. Four walls, four doors. The whole box is a lesson in how a barrier that only watches one direction is not a barrier at all.
+Wall has posted the house rules in large friendly letters. Enforcement appears to be a separate department.
 
 ```
         W A L L

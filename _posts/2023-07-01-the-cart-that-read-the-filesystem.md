@@ -8,7 +8,7 @@ image: /assets/og/the-cart-that-read-the-filesystem.png
 tags: [hackthebox, writeup]
 ---
 
-Stocker is an online stock-management shop, and the whole box runs on things that were supposed to be inert handing you a lever. The login does not check your password so much as ask the database a riddle, and you answer the riddle wrong on purpose. The checkout does not just total your cart, it renders the cart into a PDF using a real browser, and that browser will happily read files off the server's own disk if you ask it inside the right HTML tag. Source code falls out of the receipt, a reused password walks you in over SSH, and a sudo rule with one asterisk too many hands you root. Nothing here is a memory-corruption magic trick. Every step is something trusted treating attacker input as instructions.
+I’d like an itemized receipt from Stocker. There are things in this cart I’m fairly sure the shop never put on sale.
 
 ```
         S T O C K E R

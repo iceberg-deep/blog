@@ -8,7 +8,7 @@ image: /assets/og/a-shell-someone-left-in-the-front-window.png
 tags: [hackthebox, writeup]
 ---
 
-Bashed is a box about a tool someone built to make their own life easier and then forgot to take home. The whole site is a little blog bragging about a slick PHP webshell the author wrote called phpbash, and the punchline is that they left a live copy of it sitting in a folder called `/dev` on the very server you are attacking. You do not exploit anything to get your first foothold. You scroll the developer's own blog, follow the breadcrumb to their debugging tool, and start typing commands into a box they built for exactly that purpose. From there it is two short, lazy hops. A sudo rule that lets the web user become a second account with no password, and a root cron job that runs every Python file it finds in a folder you can write to. Nothing here is a memory-corruption magic trick. Every step is convenience left switched on after the work was done.
+There’s a tool in the front window at Bashed. I kept waiting for somebody to come back from lunch and put it away.
 
 ```
         B A S H E D

@@ -8,7 +8,7 @@ image: /assets/og/the-locked-city.png
 tags: [hackthebox, writeup]
 ---
 
-Nineveh is a walled city, and the box plays it straight. There are only two doors visible from the road, a plain HTTP gate and an HTTPS one, and neither of them lets you in. You earn the city by guessing one weak password, by tricking an admin panel into smuggling your code inside a database file, and by finding the page that will read that file out loud. Then the real fun starts. The keys to the inner city are not lying on a desk somewhere. They are hidden inside a picture, and even with the keys in hand the gate stays shut until you knock on three ports in the right order. Walk through, become a tenant of the city, and you find the last lever is a janitor that runs as root and reads a filename in the trash as if it were an order. None of it is a memory-corruption magic trick. Every step is something trusting a thing it should have checked.
+Nineveh is a walled city. Ask three people where the city limits are and you’ll get three very interesting maps.
 
 ```
         N I N E V E H

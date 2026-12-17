@@ -28,21 +28,23 @@ You cannot lock a door that has to stay open. That is the whole defensive proble
 
 ## 0x01 · you cannot lock the door
 
-Start by killing the fantasy where you just turn it off. The model is a product. It answers questions for a living. The extraction traffic is, request by request, indistinguishable from a power user who genuinely loves your software engineering benchmark. There is no single query that screams theft. The crime only exists in aggregate, in the shape of twenty five thousand accounts asking the same kind of expensive question for six weeks.
+A service that answers questions for a living has a problem. A customer and somebody collecting examples for a rival model can ask the very same question. Even a pattern across accounts needs interpretation. See [Anthropic’s February disclosure](https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks) for the provider’s view.
 
-So you do not defend the door. You defend the room behind it, on three fronts: see the attack, taint the loot, and raise the price of the heist.
+A pattern can justify a closer look. Proving who was behind it takes more work.
 
 ## 0x02 · see the shape, not the request
 
 Detection lives at the altitude where the pattern shows up. One account asking ten thousand coding questions trips an alarm. Ten thousand accounts asking one coding question each does not, unless you can see all ten thousand at once and notice they rhyme.
 
-That is what the vendor in the first piece actually had: the view from inside, where the whole sweep is one object instead of a crowd. From there you fingerprint it. Coverage that is too even, too methodical, sweeping the capability surface like a scanner instead of stumbling like a human. Account cohorts that were born the same week, share a billing fingerprint, and only ever ask about the expensive stuff. Timing that looks like a cron job wearing a person costume. None of it is one smoking gun. All of it together is a confession.
+That broad view is a privilege of the provider. Outside the building, the rest of us have to ask which ordinary customers could have made the same pattern.
 
 ## 0x03 · salt the well
 
 You probably cannot stop them copying. So make the copy carry evidence.
 
-This is the interesting front, and the most research stage, so hold it loosely. The idea is to watermark the outputs, to bias the model's word choices into a statistical pattern that is invisible to a reader but obvious to anyone holding the key. Seed canary responses, distinctive answers to rare prompts that no honest training set would ever contain. If a downstream model later reproduces your watermark or parrots your canary, you have a fingerprint that says this clone drank from my well. It does not prevent the theft. It converts theft into attribution, which is the whole distance between a rumor and a lawsuit.
+This is the interesting front, and the most research stage, so hold it loosely. The idea is to watermark the outputs, to bias the model's word choices into a statistical pattern that is invisible to a reader but obvious to anyone holding the key. Seed canary responses, distinctive answers to rare prompts that no honest training set would ever contain.
+
+If an unusual marker turns up in a second system, it gives you a lead. How often would it appear by chance? Could both systems have seen the same public document? I’d want those answers before putting a name on the file.
 
 The catch is that distillation is lossy by design, and a watermark can wash out in the same blur that smears the safety. So this is a probabilistic smell, not a serial number. Useful, not magic.
 
@@ -50,15 +52,15 @@ The catch is that distillation is lossy by design, and a watermark can wash out 
 
 If you cannot stop it and cannot always catch it, you make it expensive enough to hurt.
 
-Friction on the front door: real identity checks, payment verification that a thousand burner signups cannot fake cheaply, rate limits that throttle a sweep without strangling a power user. Price the expensive capabilities like they are expensive, so twenty nine million queries against your best reasoning costs the attacker real money instead of a rounding error. Geofence and enforce the terms, not because a determined adversary cannot tunnel under them, but because every layer turns a quiet scrape into a loud, costly, traceable operation.
+Every extra identity check, payment review or limit has a cost. A small research group and a large competitor may both want more capacity on deadline. Only one of them can casually pay for another week of paperwork.
 
-None of it is a wall. All of it is a tax. The goal is not zero theft. The goal is to make the cheapest path to a clone expensive enough that building your own starts to look reasonable.
+Ask who abandoned the service after the check. That number belongs next to the number of accounts it stopped.
 
 ## 0x05 · the honest caveat
 
 Here is the part the vendor pitch leaves out. Every one of these defenses is also a tax on the people you actually want. Identity checks annoy legitimate users. Rate limits throttle your biggest fans. Aggressive anomaly detection flags the harmless weirdo who really does ask ten thousand coding questions. Defense is a dial, not a switch, and cranking it hurts the business you are protecting.
 
-And a funded, patient adversary still walks off with a degraded copy. Defense does not buy you immunity. It buys you time, cost, and attribution, three things that turn an invisible bleed into a fight you can see and maybe litigate. That is the realistic win. Anyone selling you a model that cannot be copied is pushing the same snake oil as the people who swore it could never be stolen.
+Even an expensive review can miss misuse. Count the mistakes in both directions.
 
 Hold both. You cannot lock the keyhole. You can absolutely make whoever looks through it regret the bill.
 
@@ -69,12 +71,14 @@ you cannot close the keyhole. it has to answer the room.
 so you watch the shape, you salt the answers, you price the heist.
 not a wall. a tax, a tripwire, and a fingerprint.
 
-the thief still gets a copy. just not a clean one, and not a quiet one.
+the accountant would like to see both columns.
 
 watch your traffic. mark your outputs. wear black.
 
                                                             EOF
 ```
+
+*December 16 revision. I’ve separated provider allegations from my interpretation and clarified what account counts can establish.*
 
 ---
 

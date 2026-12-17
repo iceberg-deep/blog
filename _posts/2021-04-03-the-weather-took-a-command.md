@@ -8,7 +8,7 @@ image: /assets/og/the-weather-took-a-command.png
 tags: [hackthebox, writeup]
 ---
 
-Luanne is a NetBSD box, which is already a small joke at your expense, because it is the rare machine where your reflexes are wrong from the first second. It asks you for a city and gives you a weather forecast, and somewhere in the polite little exchange the server stops reading the city as a place and starts reading it as instructions. That is the entire opening move. From there the box is a chain of people leaving doors propped: a process manager with a factory password, a development web server quietly serving someone's private SSH key, and a backup file that, once you make the host decrypt it, simply tells you the root password out loud. Nothing here is a memory-corruption magic trick. Every link is a thing that was built to be helpful and never learned where help ends.
+Today’s forecast from Luanne calls for clear skies and a small administrative disaster before lunch.
 
 ```
         L U A N N E   W E A T H E R

@@ -8,7 +8,7 @@ image: /assets/og/the-ticket-that-talked-back.png
 tags: [hackthebox, writeup]
 ---
 
-Soccer is a box about things that answer when they should keep their mouth shut. A file manager left wearing its factory password lets you drop a file on disk and run it. A ticket validator that only ever says yes or no turns out to be reading straight from the database, and if you ask the right yes-or-no questions in the right order you can spell a password out of it one letter at a time. Then a humble system-stats tool, handed root by a sloppy permission rule, loads any Python file with the right name and runs it without a second thought. Nothing here is a memory-corruption magic trick. Every step is a thing that was built to be helpful, talking to a stranger as if it were a friend.
+The ticket office at Soccer has a peculiar idea of customer service. Ask a question and the ticket itself picks up the phone.
 
 ```
         S O C C E R   F C

@@ -8,7 +8,7 @@ image: /assets/og/the-reset-code-was-empty.png
 tags: [hackthebox, writeup]
 ---
 
-Horizontall is a box about software that answers questions it was never asked. A password reset that takes an empty token and resets the admin anyway. A plugin installer that treats the plugin name as a command. A debug screen, the friendly one that paints a pretty stack trace when something breaks, left switched on in production where it will read its own log file back to itself as a live object. None of it is a memory-corruption trick. Every move is a piece of software being too helpful with input it should have refused, and the box just walks you down the line, one oversharing service handing you off to the next.
+Horizontall sent me looking for a missing number. Eventually I had to entertain the much uglier possibility that the blank was intentional.
 
 ```
         H O R I Z O N T A L L

@@ -8,7 +8,7 @@ image: /assets/og/the-backup-that-talked.png
 tags: [hackthebox, writeup]
 ---
 
-Remote is a box about things that were supposed to stay private and didn't. A backup folder sits open to the whole network and hands you the admin's password hash like a receipt. An old content-management system has a feature that runs the code you paste into it, no questions asked, as long as you logged in first. And at the end a remote-control app keeps the Administrator password in a registry drawer, locked with a key that ships inside every copy of the program. Three secrets, none of them forced open. Each one was left where a stranger could reach it, scrambled with a lock everybody already owns, or built to do exactly what the attacker asked. You do not break Remote so much as walk through it picking up things people set down and forgot.
+Remote has a backup with a very good memory and absolutely no sense of professional discretion.
 
 ```
         R E M O T E

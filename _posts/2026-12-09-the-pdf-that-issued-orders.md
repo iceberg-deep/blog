@@ -8,7 +8,7 @@ image: /assets/og/bedside.png
 tags: [hackthebox, writeup]
 ---
 
-Bedside asks for medical images and research documents so it can train a model. Give it a PDF and the document parser treats a font map as a file it should load. Give its trainer a checkpoint and the trainer treats an object inside that file as work it should do. Between those two bad decisions sits a development server that is invisible from the outside and happy to read a key from the host. The box is a stack of instructions dressed as data. Each time someone opens the next file, the file gets to give an order.
+At Bedside, the paperwork has better bedside manners than the staff. It waits until somebody opens the chart before it starts giving orders.
 
 ```
         b e d s i d e               (medium · linux)

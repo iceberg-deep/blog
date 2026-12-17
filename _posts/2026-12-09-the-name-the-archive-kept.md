@@ -8,7 +8,7 @@ description: "A spoiler-free Iceberg field note on completing Hack The Box WebVa
 tags: [hackthebox, field-notes, osint]
 ---
 
-The present day review site looked clean. The copy promised independence, the product critiques sounded measured, and the contact page offered the usual ways to get in touch. The pattern across one company's products still felt too even. Every review leaned into the same shadow.
+The review site had scrubbed up beautifully. A little too beautifully. The copy promised independence, the product critiques sounded measured, and the contact page offered the usual ways to get in touch. The pattern across one company's products still felt too even. Every review leaned into the same shadow.
 
 WebVault kept four captures. We walked them backward. The newest page had polished language and a professional face. Older pages shed pieces of that costume. The earliest one still carried a biography that the later versions had learned to forget.
 
