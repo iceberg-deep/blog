@@ -59,7 +59,9 @@ http://school.flight.htb/index.php?view=C:/windows/system32/drivers/etc/hosts
 
 The hosts file comes back, so the page reads whatever path you give it. The reflex move is remote inclusion, pointing it at a file on your own machine. Plain HTTP is filtered, which feels like a wall until you remember Windows has a second way to say "go fetch a file," and that way is a UNC path to an SMB share. To Windows, `\\10.10.14.4\share\anything` is just another file path, no different from a local one.
 
-Here is the part that matters, and it is bigger than reading a file. When Windows reaches out to an SMB share, it does not knock anonymously. It authenticates first, automatically, with the account the web server runs under. Think of it like a courier who, before fetching any package from your address, hands the doorman a sealed envelope with his name and a stamped proof of who he is. You did not ask for the envelope. The protocol mails it on its own. So you stand up a listener that catches that envelope.
+Here is the part that matters, and it is bigger than reading a file. When Windows reaches out to an SMB share, it does not knock anonymously. It authenticates first, automatically, with the account the web server runs under.
+
+Think of it like a courier who, before fetching any package from your address, hands the doorman a sealed envelope with his name and a stamped proof of who he is. You did not ask for the envelope. The protocol mails it on its own. So you stand up a listener that catches that envelope.
 
 ```
 $ responder -I tun0
@@ -105,7 +107,9 @@ SMB  10.10.10.187  [+] flight.htb\S.Moon:S@Ss!K@*t13
 
 ## 0x04 · a note left where someone reads it
 
-`S.Moon` is still not special, but the account has write access to a share named `Shared`. A folder that other people browse is a folder where you can leave a note that reaches out the moment they look at it. This is NTLM theft by file drop, and it is wonderfully dumb. Certain Windows files carry a reference to an icon or a resource by path, and the path can be a UNC path to your machine. The instant Explorer renders the folder to draw an icon, it tries to fetch that resource, and fetching it means authenticating to you. The same automatic envelope from section two, except now a human triggers it just by opening a folder.
+`S.Moon` is still not special, but the account has write access to a share named `Shared`. A folder that other people browse is a folder where you can leave a note that reaches out the moment they look at it. This is NTLM theft by file drop, and it is wonderfully dumb.
+
+Certain Windows files carry a reference to an icon or a resource by path, and the path can be a UNC path to your machine. The instant Explorer renders the folder to draw an icon, it tries to fetch that resource, and fetching it means authenticating to you. The same automatic envelope from section two, except now a human triggers it just by opening a folder.
 
 Tools like `ntlm_theft` generate the whole spread, the `.url`, the `.lnk`, the `desktop.ini`, each pointing its hidden resource at your listener. You drop them in `Shared` and wait.
 
@@ -173,7 +177,9 @@ $ export KRB5CCNAME=g0.ccache
 
 ## 0x07 · the machine that can ask for everything
 
-A domain controller's computer account is not an ordinary user. It holds directory replication rights, the permission that lets one DC ask another for every account's password material so the domain stays in sync. That feature is called DRSUAPI, and abusing it on purpose is DCSync. You are not stealing a hash off disk. You are politely asking the directory to replicate its secrets to you, exactly as a sibling DC would, except you are a webshell wearing the machine's coat. Picture a bank where any branch can phone the vault and request a full copy of the master ledger, no questions asked between branches, because branches are trusted. You just became a branch.
+A domain controller's computer account is not an ordinary user. It holds directory replication rights, the permission that lets one DC ask another for every account's password material so the domain stays in sync. That feature is called DRSUAPI, and abusing it on purpose is DCSync. You are not stealing a hash off disk.
+
+You are politely asking the directory to replicate its secrets to you, exactly as a sibling DC would, except you are a webshell wearing the machine's coat. Picture a bank where any branch can phone the vault and request a full copy of the master ledger, no questions asked between branches, because branches are trusted. You just became a branch.
 
 ```
 $ secretsdump.py -k -no-pass g0.flight.htb -just-dc-user administrator
@@ -199,9 +205,13 @@ And the user flag, picked up along the way once you owned `C.Bum`.
 
 ## 0x08 · the honest caveat
 
-Flight is rated hard, and the length earns it, but notice that no step is exotic. There is no shellcode, no race, no zero-day. The entire box is one fact stated five different ways. Windows authentication is reflexive. It hands over a proof of identity whenever a process touches a remote resource, and it does this automatically, by design, for the sake of being convenient. The web parameter, the file drop, the virtual account, the DCSync, all four are the same reflex caught at a different altitude. A program reaches out, the protocol mails its credentials ahead of it, and an attacker with a listener turns each reach into a captured identity.
+Flight is rated hard, and the length earns it, but notice that no step is exotic. There is no shellcode, no race, no zero-day. The entire box is one fact stated five different ways. Windows authentication is reflexive. It hands over a proof of identity whenever a process touches a remote resource, and it does this automatically, by design, for the sake of being convenient.
 
-The piece I would lose sleep over is not the file inclusion, which is a bug you can patch. It is the virtual account quietly authenticating as the machine. Nothing was misconfigured there. That is documented, intended behavior, and on a domain controller it means a foothold in a web directory is a foothold in the directory itself, because the machine account is allowed to ask for everything. You cannot patch that away. You contain it by never letting a writable web root and a domain controller share the same body, by tiering admin, by treating any service identity on a DC as a near-admin and guarding it like one. The bugs gave the ammunition. The trust model aimed it, and the trust model ships green.
+The web parameter, the file drop, the virtual account, the DCSync, all four are the same reflex caught at a different altitude. A program reaches out, the protocol mails its credentials ahead of it, and an attacker with a listener turns each reach into a captured identity.
+
+The piece I would lose sleep over is not the file inclusion, which is a bug you can patch. It is the virtual account quietly authenticating as the machine. Nothing was misconfigured there. That is documented, intended behavior, and on a domain controller it means a foothold in a web directory is a foothold in the directory itself, because the machine account is allowed to ask for everything.
+
+You cannot patch that away. You contain it by never letting a writable web root and a domain controller share the same body, by tiering admin, by treating any service identity on a DC as a near-admin and guarding it like one. The bugs gave the ammunition. The trust model aimed it, and the trust model ships green.
 
 And the credential reuse running underneath it all is the quietest hinge of the five. One password shared between a service account and a real user turned a single cracked hash into two identities. The spray cost one guess per name. People are still the cheapest exploit on the network.
 

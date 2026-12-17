@@ -69,7 +69,9 @@ localhost
 
 A blunt instrument. It is case sensitive, and more importantly, it only inspects the address *you* typed. It cannot see where that address leads after the first hop. And that gap is the whole game.
 
-Here is the move. You do not point the server at the forbidden words. You point it at your own machine, which is allowed, and your machine answers with a redirect that sends it somewhere forbidden. The `requests` library that does the fetching follows redirects by default, like a courier who obeys a forwarding sticker without re-reading the rulebook. Think of it like writing a permitted address on the envelope, and inside the envelope a note that says actually deliver this to the address we both agreed not to mention. The mailroom checks the envelope, sees nothing wrong, and the courier follows the note.
+Here is the move. You do not point the server at the forbidden words. You point it at your own machine, which is allowed, and your machine answers with a redirect that sends it somewhere forbidden. The `requests` library that does the fetching follows redirects by default, like a courier who obeys a forwarding sticker without re-reading the rulebook.
+
+Think of it like writing a permitted address on the envelope, and inside the envelope a note that says actually deliver this to the address we both agreed not to mention. The mailroom checks the envelope, sees nothing wrong, and the courier follows the note.
 
 Stand up a tiny Flask server that does nothing but redirect.
 
@@ -175,9 +177,13 @@ root@forge:/home/user# cat /root/root.txt
 
 Forge is two confessions stacked into one box, and neither of them is a memory-corruption magic trick.
 
-The first is that a server's trust does not transfer to you, but it absolutely transfers to anything the server fetches on your behalf. The deny list was not stupid. It blocked the obvious words. What it could not do was reason about the *destination* of a request once a redirect entered the picture, because by then the dangerous part of the address lived somewhere the filter never looked. This is the trap at the heart of every SSRF. You are not the one knocking. You convinced a machine that is already inside to knock for you, and firewalls, allow lists, and loopback-only services all quietly assume that whoever is knocking from inside belongs there. Block a hostname and you have guarded one word. The platform has a dozen ways to reach the same room, and an attacker needs exactly one.
+The first is that a server's trust does not transfer to you, but it absolutely transfers to anything the server fetches on your behalf. The deny list was not stupid. It blocked the obvious words. What it could not do was reason about the *destination* of a request once a redirect entered the picture, because by then the dangerous part of the address lived somewhere the filter never looked.
 
-The second confession is gentler and somehow worse. The privesc was not an unpatched anything. It shipped green. A maintenance script caught an exception and, trying to be helpful, opened a debugger on the failure. Defensive code, written in good faith, that happened to be running as root and happened to treat a crash as an invitation. You cannot patch your way out of that with `apt upgrade`, because nothing is out of date. The lesson is that a debugger is a loaded weapon and `post_mortem` in production is the safety left off. Convenience for the engineer is a doorway for everyone else, and root makes every doorway the front one.
+This is the trap at the heart of every SSRF. You are not the one knocking. You convinced a machine that is already inside to knock for you, and firewalls, allow lists, and loopback-only services all quietly assume that whoever is knocking from inside belongs there. Block a hostname and you have guarded one word. The platform has a dozen ways to reach the same room, and an attacker needs exactly one.
+
+The second confession is gentler and somehow worse. The privesc was not an unpatched anything. It shipped green. A maintenance script caught an exception and, trying to be helpful, opened a debugger on the failure. Defensive code, written in good faith, that happened to be running as root and happened to treat a crash as an invitation.
+
+You cannot patch your way out of that with `apt upgrade`, because nothing is out of date. The lesson is that a debugger is a loaded weapon and `post_mortem` in production is the safety left off. Convenience for the engineer is a doorway for everyone else, and root makes every doorway the front one.
 
 ## 0x07 · outro
 

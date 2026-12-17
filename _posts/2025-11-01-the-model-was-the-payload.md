@@ -36,11 +36,15 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    nginx 1.18.0 (Ubuntu)
 ```
 
-Port 80 bounces you to `artificial.htb`, so that name goes in `/etc/hosts` and you go back. The site is a small Flask app with a login, a register page, and a dashboard. The pitch is friendly. Make an account, upload a trained AI model as a `.h5` file, and the server will load it and show you its predictions. The 404 page gives away the Flask backend, and the upload form only wants one thing, a Keras model in HDF5 format. That single accepted file type is the entire attack surface, and it is more than enough.
+Port 80 bounces you to `artificial.htb`, so that name goes in `/etc/hosts` and you go back. The site is a small Flask app with a login, a register page, and a dashboard. The pitch is friendly. Make an account, upload a trained AI model as a `.h5` file, and the server will load it and show you its predictions.
+
+The 404 page gives away the Flask backend, and the upload form only wants one thing, a Keras model in HDF5 format. That single accepted file type is the entire attack surface, and it is more than enough.
 
 ## 0x02 · a file that opens you back
 
-Here is the part worth slowing down for. When a data scientist trains a model in TensorFlow and calls `model.save()`, the result is not a passive list of numbers. A Keras model can contain a `Lambda` layer, which is just a slot where you stuff an arbitrary Python function, and that function gets baked into the saved file. When anyone later calls `load_model()` on that file, the framework rebuilds the model exactly as described, which means it pulls your function back out and stands it up, ready to run. The file does not just describe a calculation. It describes code, and loading it is the same as agreeing to run that code.
+Here is the part worth slowing down for. When a data scientist trains a model in TensorFlow and calls `model.save()`, the result is not a passive list of numbers. A Keras model can contain a `Lambda` layer, which is just a slot where you stuff an arbitrary Python function, and that function gets baked into the saved file.
+
+When anyone later calls `load_model()` on that file, the framework rebuilds the model exactly as described, which means it pulls your function back out and stands it up, ready to run. The file does not just describe a calculation. It describes code, and loading it is the same as agreeing to run that code.
 
 Think of it like a recipe card that is allowed to include the instruction "before you cook, go unlock the front door." A normal card lists flour and eggs. A poisoned card slips a chore into the steps, and a cook who just follows the card top to bottom never stops to ask whether that step belonged there. The site is that cook. It takes the model you uploaded and reads it aloud to TensorFlow, step by step, and one of the steps is yours.
 
@@ -83,7 +87,9 @@ gael|c99175974b6e192936d97224638a34f8
 mark|0f3d8c76530022670f1c6029eed09ccb
 ```
 
-Those passwords are thirty-two hex characters each, the unmistakable shape of raw MD5. Picture MD5 as a paper shredder that always cuts the same word into the same pattern of confetti. It feels one-way, but because the pattern never changes, anyone who has already shredded the whole dictionary can match your confetti against their pile and read the original right off the shelf. That pile exists. It is every cracking wordlist and every lookup site on the internet. Feeding `gael`'s hash to a lookup returns `mattp005numbertwo` instantly, because the word was common and the hash carried no salt to slow anyone down.
+Those passwords are thirty-two hex characters each, the unmistakable shape of raw MD5. Picture MD5 as a paper shredder that always cuts the same word into the same pattern of confetti. It feels one-way, but because the pattern never changes, anyone who has already shredded the whole dictionary can match your confetti against their pile and read the original right off the shelf.
+
+That pile exists. It is every cracking wordlist and every lookup site on the internet. Feeding `gael`'s hash to a lookup returns `mattp005numbertwo` instantly, because the word was common and the hash carried no salt to slow anyone down.
 
 `gael` is a real local user, so the password is worth trying at the front door.
 
@@ -145,13 +151,19 @@ root@artificial:~# cat /root/root.txt
 ████████████████████████████████
 ```
 
-The second door is the hook system. Backrest lets a plan run a command when a backup finishes, and that command runs as root. You drop a `[ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ]` into the hook, run the plan, and catch a root shell on your listener. The third door is subtler and my favorite. Restic takes a `--password-command` flag, meaning "run this command to fetch my repo password," and Backrest passes your arguments straight through. Feed it `check --password-command '[ reverse shell ]'` and restic dutifully executes your command as root while thinking it is just asking for a password. Three different features, one identity behind all of them, and that identity is root.
+The second door is the hook system. Backrest lets a plan run a command when a backup finishes, and that command runs as root. You drop a `[ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ]` into the hook, run the plan, and catch a root shell on your listener. The third door is subtler and my favorite.
+
+Restic takes a `--password-command` flag, meaning "run this command to fetch my repo password," and Backrest passes your arguments straight through. Feed it `check --password-command '[ reverse shell ]'` and restic dutifully executes your command as root while thinking it is just asking for a password. Three different features, one identity behind all of them, and that identity is root.
 
 ## 0x06 · the honest caveat
 
-The flashy half of Artificial is the model, and the lesson there is older than machine learning. Deserialization is the act of rebuilding a live object from a saved file, and any format rich enough to store behavior is rich enough to store an attack. Python pickles do it, Java's `readObject` did it for a decade of headlines, and now a Keras `.h5` does it because a `Lambda` layer is a place to keep code. The framework was not hacked. It did exactly what it promised, which was to faithfully reconstruct whatever the file described. The mistake was upstream, in a site that accepted a file capable of carrying code from a stranger and then loaded it as if it were inert data. If the thing you are opening can describe behavior, opening it is running it, and "but it is just a model file" is the same sentence as "but it is just a document" that has cost people everything for thirty years.
+The flashy half of Artificial is the model, and the lesson there is older than machine learning. Deserialization is the act of rebuilding a live object from a saved file, and any format rich enough to store behavior is rich enough to store an attack. Python pickles do it, Java's `readObject` did it for a decade of headlines, and now a Keras `.h5` does it because a `Lambda` layer is a place to keep code. The framework was not hacked.
 
-The quieter half is Backrest, and it is the half I would actually lose sleep over. Nothing there was a bug. A backup tool genuinely does need to read every file and genuinely does need to run as root to do its job. The failure was letting a low-value group reach an old archive that held the login, and letting that login sit behind a six-character keyboard mash. A tool that runs as root is a loaded tool by design, and the only thing standing between that power and an attacker is how well you guard the key to it. Here the key was in a readable backup, and the lock was the weakest password on the box.
+It did exactly what it promised, which was to faithfully reconstruct whatever the file described. The mistake was upstream, in a site that accepted a file capable of carrying code from a stranger and then loaded it as if it were inert data. If the thing you are opening can describe behavior, opening it is running it, and "but it is just a model file" is the same sentence as "but it is just a document" that has cost people everything for thirty years.
+
+The quieter half is Backrest, and it is the half I would actually lose sleep over. Nothing there was a bug. A backup tool genuinely does need to read every file and genuinely does need to run as root to do its job. The failure was letting a low-value group reach an old archive that held the login, and letting that login sit behind a six-character keyboard mash.
+
+A tool that runs as root is a loaded tool by design, and the only thing standing between that power and an attacker is how well you guard the key to it. Here the key was in a readable backup, and the lock was the weakest password on the box.
 
 ## 0x07 · outro
 

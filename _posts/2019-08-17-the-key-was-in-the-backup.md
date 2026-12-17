@@ -166,9 +166,13 @@ The CMSTP bypass gets you to the same place by a different sloppy program. Eithe
 
 ## 0x07 · the honest caveat
 
-It is easy to read Arkham as a string of unlucky accidents, but every link is the same mistake wearing a new face, and the mistake is trusting a secret to stay secret. The ViewState signature is real cryptography, done right, DES plus HMAC, and it would have held forever if the key had stayed put. It did not stay put, because someone put a backup of the server on a file share with no password and locked it with a word any fan could guess. The strongest seal in the world is worthless the moment the attacker is holding the stamp, and a backup is just your secrets with a head start.
+It is easy to read Arkham as a string of unlucky accidents, but every link is the same mistake wearing a new face, and the mistake is trusting a secret to stay secret. The ViewState signature is real cryptography, done right, DES plus HMAC, and it would have held forever if the key had stayed put.
 
-The UAC step is the one worth sitting with, because nothing there is a bug in the patch-it sense. Auto-elevating binaries that load DLLs from writable folders are documented behavior, and UAC was never marketed as a real security boundary in the first place. It is a speed bump that slows a careless click, not a wall that stops a determined account that already has the password. Treat an administrator password as game over the instant it leaks, because the only thing between that password and SYSTEM is a prompt nobody is around to refuse.
+It did not stay put, because someone put a backup of the server on a file share with no password and locked it with a word any fan could guess. The strongest seal in the world is worthless the moment the attacker is holding the stamp, and a backup is just your secrets with a head start.
+
+The UAC step is the one worth sitting with, because nothing there is a bug in the patch-it sense. Auto-elevating binaries that load DLLs from writable folders are documented behavior, and UAC was never marketed as a real security boundary in the first place.
+
+It is a speed bump that slows a careless click, not a wall that stops a determined account that already has the password. Treat an administrator password as game over the instant it leaks, because the only thing between that password and SYSTEM is a prompt nobody is around to refuse.
 
 And hold the coat-check picture, because it generalizes past this box. Any time a server hands the client a token and trusts it back, the entire safety of the thing lives in one question. Can the client forge the token. Sign it, encrypt it, HMAC it, do all three. None of it matters if the key is reachable. Secrecy of the key is not a detail of the design. It is the design.
 

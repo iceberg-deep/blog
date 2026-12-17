@@ -41,11 +41,15 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http Apache httpd 2.4.29 ((Ubuntu))
 ```
 
-Port 80 throws a 403 in your face, a locked front door with nothing to see. Port 443 serves a knockoff search page, a Google impersonator with most of its buttons painted on. The real tell is hiding in the TLS certificate. Read the cert details and a second hostname falls out, `staging-order.mango.htb`. A certificate is just an ID card the server hands you to prove who it is, and like a lot of ID cards it says more than the bearer meant it to. The name on the card was never supposed to be a map, but it is one. Drop `mango.htb` and `staging-order.mango.htb` into your hosts file, browse to the staging host, and the 403 melts into a real login form. The front door was locked. The staging door, the one the certificate quietly named, was not.
+Port 80 throws a 403 in your face, a locked front door with nothing to see. Port 443 serves a knockoff search page, a Google impersonator with most of its buttons painted on. The real tell is hiding in the TLS certificate. Read the cert details and a second hostname falls out, `staging-order.mango.htb`. A certificate is just an ID card the server hands you to prove who it is, and like a lot of ID cards it says more than the bearer meant it to.
+
+The name on the card was never supposed to be a map, but it is one. Drop `mango.htb` and `staging-order.mango.htb` into your hosts file, browse to the staging host, and the 403 melts into a real login form. The front door was locked. The staging door, the one the certificate quietly named, was not.
 
 ## 0x02 · the form that took a clause instead of a word
 
-The login form POSTs a username and a password, the most ordinary thing on the internet. The question is what catches them on the far side. This box runs MongoDB, a database that stores documents instead of rows and queries them with little objects full of operators. The danger is that PHP, when it reads form fields shaped like `username[$ne]=x`, does not hand the backend a string. It hands it a nested array. And if that array slides straight into a Mongo query, the operator inside it is now part of the question being asked.
+The login form POSTs a username and a password, the most ordinary thing on the internet. The question is what catches them on the far side. This box runs MongoDB, a database that stores documents instead of rows and queries them with little objects full of operators.
+
+The danger is that PHP, when it reads form fields shaped like `username[$ne]=x`, does not hand the backend a string. It hands it a nested array. And if that array slides straight into a Mongo query, the operator inside it is now part of the question being asked.
 
 Picture a bouncer with a clipboard who is told to check whether your name equals a name on the list. Normally you say "Dave," and he checks for Dave. But this bouncer reads whatever you write in the name box and copies it into his instructions literally. So you write "not equal to nobody." Now his instruction reads "let them in if their name is not equal to nobody," which is true for every human alive, and he waves you through without ever learning who you are.
 
@@ -108,7 +112,9 @@ admin@mango:~$ find / -perm -4000 2>/dev/null | grep jvm
 /usr/lib/jvm/java-11-openjdk-amd64/bin/jjs
 ```
 
-`jjs` is the JavaScript engine that shipped inside old Java, a little scratchpad for running JavaScript on top of the Java runtime. Here it is SUID and owned by root, which means any code it runs, runs as root. And because it is a full Java engine, "any code" includes opening files and writing files with the whole standard library at your back. Picture an intern handed the boss's keycard "just to test the door." The intern only wanted to run a tiny script, but the keycard does not check intentions. It opens every room the boss can enter.
+`jjs` is the JavaScript engine that shipped inside old Java, a little scratchpad for running JavaScript on top of the Java runtime. Here it is SUID and owned by root, which means any code it runs, runs as root.
+
+And because it is a full Java engine, "any code" includes opening files and writing files with the whole standard library at your back. Picture an intern handed the boss's keycard "just to test the door." The intern only wanted to run a tiny script, but the keycard does not check intentions. It opens every room the boss can enter.
 
 You do not even need a shell to win. Java can read a file straight off disk, so you ask `jjs` to read root's flag for you, line by line.
 
@@ -133,9 +139,13 @@ The badge opened every door because nobody told it to ask why.
 
 ## 0x06 · the honest caveat
 
-It is easy to file Mango under "NoSQL injection," tick the box, and move on. But the lesson underneath is older and meaner than the database it wears. Both halves of this box are the same confession told twice. The login form took something a stranger typed and let it change the *structure* of a question, not just its contents. That is injection, full stop, the exact disease as SQL injection and command injection, only the syntax is JSON-shaped instead of quote-shaped. The fix was never "use a different database." The fix is to make sure the thing the user typed lands in the *value* slot and can never reach the *operator* slot. Cast the input to a string before it touches the query, and "not equal to nobody" becomes a literal password nobody has, instead of a clause that rewrites the question.
+It is easy to file Mango under "NoSQL injection," tick the box, and move on. But the lesson underneath is older and meaner than the database it wears. Both halves of this box are the same confession told twice. The login form took something a stranger typed and let it change the *structure* of a question, not just its contents. That is injection, full stop, the exact disease as SQL injection and command injection, only the syntax is JSON-shaped instead of quote-shaped.
 
-The SUID `jjs` is the part that should keep an admin up at night, because nothing about it was a bug. No CVE, no missing patch, no exploit binary. Someone set a SUID bit on a general-purpose programming engine, probably to make some automation convenient, and a general-purpose programming engine running as root is just a root shell with extra steps. You cannot `apt upgrade` your way out of that. The patch for the login form is a line of code. The patch for the `jjs` bit is a human deciding that "convenient" and "owned by root" should almost never be the same sentence.
+The fix was never "use a different database." The fix is to make sure the thing the user typed lands in the *value* slot and can never reach the *operator* slot. Cast the input to a string before it touches the query, and "not equal to nobody" becomes a literal password nobody has, instead of a clause that rewrites the question.
+
+The SUID `jjs` is the part that should keep an admin up at night, because nothing about it was a bug. No CVE, no missing patch, no exploit binary. Someone set a SUID bit on a general-purpose programming engine, probably to make some automation convenient, and a general-purpose programming engine running as root is just a root shell with extra steps.
+
+You cannot `apt upgrade` your way out of that. The patch for the login form is a line of code. The patch for the `jjs` bit is a human deciding that "convenient" and "owned by root" should almost never be the same sentence.
 
 ## 0x07 · outro
 

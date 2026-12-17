@@ -56,7 +56,9 @@ Picture a hotel hallway where every door is unmarked except one, which has a sti
 
 The flaw is CVE-2019-9053, an unauthenticated blind SQL injection in the News module. Let me unpack each of those words, because together they describe a very specific kind of leak.
 
-A SQL injection is what happens when a website builds its database query by gluing your input directly into the command, so that text you typed stops being a value and starts being an instruction. The "blind" part means the page never shows you the answer. It does not print the data. It only behaves differently depending on whether your smuggled question was true or false. Here the difference is time. You append a clause that says, roughly, "if the next character of the admin password hash is an 'a', go to sleep for five seconds, otherwise reply instantly." Then you watch the clock. A slow reply means yes. A fast reply means no.
+A SQL injection is what happens when a website builds its database query by gluing your input directly into the command, so that text you typed stops being a value and starts being an instruction. The "blind" part means the page never shows you the answer. It does not print the data.
+
+It only behaves differently depending on whether your smuggled question was true or false. Here the difference is time. You append a clause that says, roughly, "if the next character of the admin password hash is an 'a', go to sleep for five seconds, otherwise reply instantly." Then you watch the clock. A slow reply means yes. A fast reply means no.
 
 Think of it like questioning someone through a closed door who is only allowed to either pause or answer immediately. You cannot make them tell you the password outright. But you can ask "does it start with A?" and learn everything from whether they hesitate. Ask enough yes-or-no questions and the secret spells itself out, one letter at a time, purely from the rhythm of the pauses.
 
@@ -92,7 +94,9 @@ One word, two locks. The same secret that ran a web panel now runs a shell. And 
 
 Most groups on a Linux box are decorative. The `staff` group is not, because of one specific, easy-to-miss privilege. On a Debian system, members of `staff` can write into `/usr/local/bin` and `/usr/local/sbin`. Those folders sound boring. They are anything but, because of where they sit in the system's search order.
 
-When any program asks the system to run a command by name, the system walks through a list of folders called the `PATH`, in order, and runs the first matching file it finds. On this box `/usr/local/bin` sits at the very front of that list, ahead of the normal system folders. So if you place a program there with the same name as a real system command, yours is the one that gets found first. You are not editing the real command. You are slipping a forgery onto the shelf the system checks before it ever reaches the genuine one.
+When any program asks the system to run a command by name, the system walks through a list of folders called the `PATH`, in order, and runs the first matching file it finds. On this box `/usr/local/bin` sits at the very front of that list, ahead of the normal system folders.
+
+So if you place a program there with the same name as a real system command, yours is the one that gets found first. You are not editing the real command. You are slipping a forgery onto the shelf the system checks before it ever reaches the genuine one.
 
 To know which name to forge, you watch what root does when nobody is looking. A small tool called `pspy` lists processes without needing root, by polling the process table fast enough to catch short-lived commands. Leave it running and trigger an event, and the secret routine shows itself.
 
@@ -117,7 +121,9 @@ EOF
 jkr@writeup:~$ chmod +x /usr/local/bin/run-parts
 ```
 
-The payload copies the shell to a new name and turns on the SUID bit, the flag that makes a program run with the powers of its owner rather than whoever launched it. Since root makes the copy, the copy is owned by root, and SUID means anyone who runs it gets root's authority for the length of that run. Now you simply ring the bell yourself by opening a second SSH session. Root answers the door, walks to the shelf, finds your forged `run-parts` before the real one, and runs it. A heartbeat later your root-owned shell is waiting.
+The payload copies the shell to a new name and turns on the SUID bit, the flag that makes a program run with the powers of its owner rather than whoever launched it. Since root makes the copy, the copy is owned by root, and SUID means anyone who runs it gets root's authority for the length of that run.
+
+Now you simply ring the bell yourself by opening a second SSH session. Root answers the door, walks to the shelf, finds your forged `run-parts` before the real one, and runs it. A heartbeat later your root-owned shell is waiting.
 
 ```
 jkr@writeup:~$ ls -la /bin/iceberg
@@ -135,7 +141,9 @@ The `-p` matters. Bash normally drops borrowed privileges on startup as a safety
 
 It is easy to read Writeup as two old bugs and move on, but only one of the two moves is actually a bug. The SQL injection is a real flaw with a real patch, and CMS Made Simple closed it years ago. Update past 2.2.10 and that door is welded shut. Fine.
 
-The privilege escalation is the part that should keep you up, because nothing on that side was unpatched, exploited, or broken. Every piece behaved exactly as documented. The `staff` group is supposed to be able to write to `/usr/local/bin`. That folder is supposed to come first in the `PATH` so local tools override system ones. Root running `run-parts` at login is a normal, intended courtesy. Each gear was healthy. The failure was in how they meshed: a user who could write to an early-`PATH` folder, plus a root process that resolved a command name through that `PATH` at a moment the user controlled. Nobody made a mistake you can point to in a changelog. They made an arrangement, and the arrangement handed out root.
+The privilege escalation is the part that should keep you up, because nothing on that side was unpatched, exploited, or broken. Every piece behaved exactly as documented. The `staff` group is supposed to be able to write to `/usr/local/bin`. That folder is supposed to come first in the `PATH` so local tools override system ones. Root running `run-parts` at login is a normal, intended courtesy.
+
+Each gear was healthy. The failure was in how they meshed: a user who could write to an early-`PATH` folder, plus a root process that resolved a command name through that `PATH` at a moment the user controlled. Nobody made a mistake you can point to in a changelog. They made an arrangement, and the arrangement handed out root.
 
 That is the lesson under the costume. Injection is the headline, but credential reuse is what turned a web hash into a shell, and a trusted-folder write is what turned a normal login into root. You cannot patch your way out of any of the three. You audit them. Who can write where the system looks first. Which password is doing more than one job. What a privileged process runs by name instead of by full path. Reachability and trust, not exotic exploits, are what actually carry this box.
 

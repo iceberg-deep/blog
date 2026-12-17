@@ -149,9 +149,13 @@ The `-p` matters. A SetUID bash normally drops its borrowed privileges on startu
 
 ## 0x07 · the honest caveat
 
-Nothing on Stocker is exotic, and that is exactly why it teaches well. Three times in a row, something that was supposed to be inert data got handed the keys to act. The login took a value and let it carry an operator, so a field meant to hold your name held a logic query instead. The cart took a product title and let it carry HTML, so a label meant to read "Blue Widget" told a browser to open a file. The sudo rule took a path and let it carry `../`, so a folder allowlist became the whole disk. Different layers, identical confession every time: nobody drew a hard line between what the input *says* and what the program *does* with it.
+Nothing on Stocker is exotic, and that is exactly why it teaches well. Three times in a row, something that was supposed to be inert data got handed the keys to act. The login took a value and let it carry an operator, so a field meant to hold your name held a logic query instead.
 
-The NoSQL bypass is the one to sit with, because it is everywhere now and nobody is scared of it yet. Everyone learned to fear SQL injection and learned to pass user input as parameters instead of pasting it into a query string. Then the industry moved to databases that take JSON, and the exact same mistake got a fresh coat of paint. The fix is identical and ancient. Decide that a username is a string, force it to be a string before it ever reaches the query, and the `$ne` trick dies on the doorstep. The asterisk in the sudo rule is the same lesson at the bottom of the stack. An allowlist that does not pin down every character is not really an allowlist, it is a suggestion.
+The cart took a product title and let it carry HTML, so a label meant to read "Blue Widget" told a browser to open a file. The sudo rule took a path and let it carry `../`, so a folder allowlist became the whole disk. Different layers, identical confession every time: nobody drew a hard line between what the input *says* and what the program *does* with it.
+
+The NoSQL bypass is the one to sit with, because it is everywhere now and nobody is scared of it yet. Everyone learned to fear SQL injection and learned to pass user input as parameters instead of pasting it into a query string. Then the industry moved to databases that take JSON, and the exact same mistake got a fresh coat of paint.
+
+The fix is identical and ancient. Decide that a username is a string, force it to be a string before it ever reaches the query, and the `$ne` trick dies on the doorstep. The asterisk in the sudo rule is the same lesson at the bottom of the stack. An allowlist that does not pin down every character is not really an allowlist, it is a suggestion.
 
 ## 0x08 · outro
 

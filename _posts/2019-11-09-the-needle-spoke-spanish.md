@@ -36,7 +36,9 @@ PORT     STATE SERVICE VERSION
 9200/tcp open  http    nginx 1.12.2
 ```
 
-Port 80 serves a single image, `needle.jpg`, and nothing else. No links, no forms, no source comments worth a second look. Just a needle, sitting in a field. The other oddity is port 9200, a second web server living up high. Anyone who has run a logging stack feels a small jolt of recognition there, because 9200 is the front door of Elasticsearch, a search engine that stores documents and answers questions about them over plain HTTP. Hold that thought. The box is showing you a search engine and a picture, and the picture is going to tell you what to search for.
+Port 80 serves a single image, `needle.jpg`, and nothing else. No links, no forms, no source comments worth a second look. Just a needle, sitting in a field. The other oddity is port 9200, a second web server living up high.
+
+Anyone who has run a logging stack feels a small jolt of recognition there, because 9200 is the front door of Elasticsearch, a search engine that stores documents and answers questions about them over plain HTTP. Hold that thought. The box is showing you a search engine and a picture, and the picture is going to tell you what to search for.
 
 Pull the picture apart with the bluntest tool there is. `strings` walks a file and prints every run of readable characters, the bits that look like words instead of binary noise.
 
@@ -102,7 +104,9 @@ $ ssh -L 5601:127.0.0.1:5601 security@10.10.10.115
 # now http://127.0.0.1:5601 on my machine is their kibana
 ```
 
-Find the version (it advertises it in the UI and the API) and it is old enough to carry CVE-2018-17246. This is a local file inclusion bug, and Kibana being a Node.js app makes it nastier than the usual flavor. A normal LFI tricks a program into reading a file it shouldn't. This one tricks Kibana into reading a JavaScript file and then *running* it, because Node will happily execute any `.js` you can convince it to load. Picture a theater where the script reader doesn't check which script you handed them. They just start performing whatever is on the pages, on stage, for real. The console API endpoint takes a path and walks it with `../` sequences straight out of the app directory to anywhere on disk you can name.
+Find the version (it advertises it in the UI and the API) and it is old enough to carry CVE-2018-17246. This is a local file inclusion bug, and Kibana being a Node.js app makes it nastier than the usual flavor. A normal LFI tricks a program into reading a file it shouldn't. This one tricks Kibana into reading a JavaScript file and then *running* it, because Node will happily execute any `.js` you can convince it to load.
+
+Picture a theater where the script reader doesn't check which script you handed them. They just start performing whatever is on the pages, on stage, for real. The console API endpoint takes a path and walks it with `../` sequences straight out of the app directory to anywhere on disk you can name.
 
 So you need a malicious `.js` somewhere readable, and `/dev/shm` (a world-writable scratch directory that lives in RAM) is the classic drop spot. Write a small Node script whose only job is to phone home.
 
@@ -143,7 +147,9 @@ exec { command => "%{comando} &" }
 
 Read those three together and your stomach should drop. Every ten seconds, Logstash reads any file in `/opt/kibana/` whose name starts with `logstash_`. For each line, the grok filter (grok is just named regex, a way to pull a labeled chunk out of a messy log line) looks for the Spanish phrase `Ejecutar comando :`, which means "Execute command :", and captures everything after it into a field called `comando`. Then the output stage takes that captured text and runs it on the shell. As root.
 
-This is not a vulnerability in any code. It is a feature. Somebody built a pipeline that was meant to read trusted, internal log lines and act on them, and never once imagined an attacker would be allowed to write into the very folder it watches. But we are the `kibana` user, and `/opt/kibana` is ours. Think of it like a butler with a standing order to do whatever today's to-do list says, who never checks who wrote the list. Slip a line onto the list and it gets done, in his uniform, with his keys.
+This is not a vulnerability in any code. It is a feature. Somebody built a pipeline that was meant to read trusted, internal log lines and act on them, and never once imagined an attacker would be allowed to write into the very folder it watches.
+
+But we are the `kibana` user, and `/opt/kibana` is ours. Think of it like a butler with a standing order to do whatever today's to-do list says, who never checks who wrote the list. Slip a line onto the list and it gets done, in his uniform, with his keys.
 
 So write the file in exactly the format the filter is hunting for, with a reverse shell as the command.
 
@@ -167,9 +173,13 @@ The needle spoke Spanish the whole time, and the last haystack just needed the p
 
 ## 0x05 · the honest caveat
 
-It is easy to read Haystack as a string of silly mistakes, an unauthenticated search engine, a password hidden in a photo, an old Kibana, a reckless log pipeline, and to assume your stack would never be this careless. But look at what actually links the four steps, because it is one idea wearing four costumes. Every stage trusted its input to stay inside the lines somebody imagined for it. Elasticsearch trusted that whoever queried it was allowed to. Kibana trusted that the path in a request pointed at a real plugin, not an attacker's script in RAM. Logstash trusted that the files in its watch folder were written by the system, not by a user who could reach that folder. None of these is a buffer overflow. Each is a service that drew its trust boundary one inch too generously and never checked the edge.
+It is easy to read Haystack as a string of silly mistakes, an unauthenticated search engine, a password hidden in a photo, an old Kibana, a reckless log pipeline, and to assume your stack would never be this careless. But look at what actually links the four steps, because it is one idea wearing four costumes. Every stage trusted its input to stay inside the lines somebody imagined for it.
 
-The Logstash step is the one worth losing sleep over, because nothing there is unpatched. There is no CVE to apply, no version to bump. A root process that reads files from a directory a lower user can write to, and executes what it finds, is doing precisely what its config tells it to. You cannot upgrade your way out of that. The fix is the unglamorous discipline of asking, for every automated thing that runs as root, where does its input come from, and who can touch that source. The CVE in the middle gets patched on a Tuesday. The trust boundary only gets fixed by someone drawing it on purpose.
+Elasticsearch trusted that whoever queried it was allowed to. Kibana trusted that the path in a request pointed at a real plugin, not an attacker's script in RAM. Logstash trusted that the files in its watch folder were written by the system, not by a user who could reach that folder. None of these is a buffer overflow. Each is a service that drew its trust boundary one inch too generously and never checked the edge.
+
+The Logstash step is the one worth losing sleep over, because nothing there is unpatched. There is no CVE to apply, no version to bump. A root process that reads files from a directory a lower user can write to, and executes what it finds, is doing precisely what its config tells it to.
+
+You cannot upgrade your way out of that. The fix is the unglamorous discipline of asking, for every automated thing that runs as root, where does its input come from, and who can touch that source. The CVE in the middle gets patched on a Tuesday. The trust boundary only gets fixed by someone drawing it on purpose.
 
 ## 0x06 · outro
 

@@ -65,7 +65,9 @@ Two doors, both unlocked. We only need one, but the box is generous, so we will 
 
 ## 0x02 · ms08-067, the worm's old key
 
-MS08-067 (CVE-2008-4250) is a flaw in how the SMB Server service handles file paths. When you ask Windows to make sense of a path like `\..\..\foo`, it has to canonicalize it, meaning it cleans up all the dots and slashes into one tidy answer. The code that does that cleanup trusted the path to be a sane length and copied it into a buffer that was too small. Feed it a crafted path and the overflow smears your own bytes across the program's memory, including the address it is about to jump to next.
+MS08-067 (CVE-2008-4250) is a flaw in how the SMB Server service handles file paths. When you ask Windows to make sense of a path like `\..\..\foo`, it has to canonicalize it, meaning it cleans up all the dots and slashes into one tidy answer.
+
+The code that does that cleanup trusted the path to be a sane length and copied it into a buffer that was too small. Feed it a crafted path and the overflow smears your own bytes across the program's memory, including the address it is about to jump to next.
 
 Think of it like a coat-check attendant with a clipboard exactly one line wide. You hand over a coat with a name tag the length of a phone book. The attendant dutifully writes the whole name down, runs off the edge of the clipboard, and starts scribbling on the wall behind it, including the note that tells him where to go next. Write the right address on that wall and he walks wherever you sent him, carrying your instructions.
 
@@ -100,7 +102,9 @@ No login. No user account. The very first shell is already SYSTEM, the account t
 
 ## 0x03 · ms17-010, eternalblue the long way
 
-The second door is newer and somehow more famous. MS17-010 (CVE-2017-0143 and friends), the bug the NSA hoarded under the name EternalBlue until it leaked, then watched WannaCry and NotPetya burn through the world with it. It is also an SMBv1 bug, but the mistake is different. SMBv1 has two commands for sending large data, one that expects a list of separate items and one that expects a single block. The server gets confused about which size to use when it allocates memory for the incoming packet, so it sets aside a chunk that is the wrong size for what actually arrives. The data spills past the edge of its allotment and corrupts the neighboring structures in the kernel's memory pool.
+The second door is newer and somehow more famous. MS17-010 (CVE-2017-0143 and friends), the bug the NSA hoarded under the name EternalBlue until it leaked, then watched WannaCry and NotPetya burn through the world with it. It is also an SMBv1 bug, but the mistake is different. SMBv1 has two commands for sending large data, one that expects a list of separate items and one that expects a single block.
+
+The server gets confused about which size to use when it allocates memory for the incoming packet, so it sets aside a chunk that is the wrong size for what actually arrives. The data spills past the edge of its allotment and corrupts the neighboring structures in the kernel's memory pool.
 
 Picture a mail clerk who reserves a box for a parcel by reading the label, but the label lies about the size. He reserves a small box, the parcel turns out huge, and it overflows into the boxes on either side, rewriting other people's mail. Do that on purpose with the right oversized parcel and you get to choose what lands in the neighbor's box, including a pointer the kernel will later follow.
 
@@ -149,9 +153,13 @@ The box has no real middle. It is a foothold that happens to also be the finish 
 
 It is easy to look at Legacy and call it a museum piece. Windows XP, patches that shipped in 2008 and 2017, a box you would never actually find on a real network in 2026. And the specific machine really is a fossil. But the shape of the failure is not.
 
-The lesson is not patch your Windows XP. Nobody runs Windows XP. The lesson is that an unpatched service exposed to the network is a worm-shaped hole whether the year is 2008 or now. MS08-067 and MS17-010 were not obscure. They were the headline bugs of their decade, the ones with names and logos and worms named after them, and the box was still running unpatched years after the fix shipped for free. Somewhere on a real network right now there is a forgotten box running something equally past its expiry, exposed to the internet, because nobody owns the patch calendar for the thing everyone forgot about. The technology is dated. The neglect is timeless.
+The lesson is not patch your Windows XP. Nobody runs Windows XP. The lesson is that an unpatched service exposed to the network is a worm-shaped hole whether the year is 2008 or now. MS08-067 and MS17-010 were not obscure. They were the headline bugs of their decade, the ones with names and logos and worms named after them, and the box was still running unpatched years after the fix shipped for free.
 
-And note what made both exploits so brutal. They needed no credentials, no user interaction, no foothold to build from. A packet on the wire became SYSTEM. That is the whole reason these two bugs scored a perfect ten and worms could spread without a single human clicking anything. Pre-authentication remote code execution in a service that ships listening by default is the worst category of bug there is, and the only durable defense is to not expose SMB to anyone you do not trust and to actually apply the update that already exists.
+Somewhere on a real network right now there is a forgotten box running something equally past its expiry, exposed to the internet, because nobody owns the patch calendar for the thing everyone forgot about. The technology is dated. The neglect is timeless.
+
+And note what made both exploits so brutal. They needed no credentials, no user interaction, no foothold to build from. A packet on the wire became SYSTEM. That is the whole reason these two bugs scored a perfect ten and worms could spread without a single human clicking anything.
+
+Pre-authentication remote code execution in a service that ships listening by default is the worst category of bug there is, and the only durable defense is to not expose SMB to anyone you do not trust and to actually apply the update that already exists.
 
 ## 0x06 · outro
 

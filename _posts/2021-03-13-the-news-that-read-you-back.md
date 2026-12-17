@@ -36,7 +36,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd 2.4.18 ((Ubuntu))
 ```
 
-`7.2p2` and Apache `2.4.18` both point at Ubuntu 16.04, a release that was already middle-aged when this box was live. SSH is not the way in here, it almost never is, but the version is a tell. Nothing on this host has been freshened in a long while. The website is the thing. It is a tidy little news portal, and the footer gives the game away. It runs CuteNews, a small PHP content manager, and a glance at the source pins the version at 2.1.2. Old software with a name and a version number is an invitation. You go looking for what is already written about it.
+`7.2p2` and Apache `2.4.18` both point at Ubuntu 16.04, a release that was already middle-aged when this box was live. SSH is not the way in here, it almost never is, but the version is a tell. Nothing on this host has been freshened in a long while. The website is the thing.
+
+It is a tidy little news portal, and the footer gives the game away. It runs CuteNews, a small PHP content manager, and a glance at the source pins the version at 2.1.2. Old software with a name and a version number is an invitation. You go looking for what is already written about it.
 
 ## 0x02 · the picture that ran
 
@@ -126,7 +128,9 @@ Nadav's session has a desktop stack running underneath it, and that is where the
 
 Here is the flaw, disclosed by Unit42 in 2019 and quietly patched that June. The service decided that if you belong to the `sudo` group, you must already be trusted, so it skips the password prompt that the rest of the system would demand. But it never checks where you are copying from or to. It will copy any file onto any other file, as root, no questions asked.
 
-Think of D-Bus as the intercom system inside an office building, the way the front desk, the mailroom, and security all call each other. USBCreator is a clerk listening on that intercom whose one job is "burn this image to a stick." Somebody wired that clerk to assume any call coming over the staff line is legitimate, and gave the clerk root's master key for moving files. So you call the clerk on the intercom and say, calmly, "copy this file I wrote over the building's master keyring." The clerk, hearing a staff-line call, does it.
+Think of D-Bus as the intercom system inside an office building, the way the front desk, the mailroom, and security all call each other. USBCreator is a clerk listening on that intercom whose one job is "burn this image to a stick." Somebody wired that clerk to assume any call coming over the staff line is legitimate, and gave the clerk root's master key for moving files.
+
+So you call the clerk on the intercom and say, calmly, "copy this file I wrote over the building's master keyring." The clerk, hearing a staff-line call, does it.
 
 The file that owns the keys to a Linux box is `/etc/passwd`, the list of accounts. You make a copy, append a brand-new root user whose password you choose, and ask the helper to lay your copy down on top of the real one.
 
@@ -159,9 +163,13 @@ root@passage:~# cat /root/root.txt
 
 It is tempting to read Passage as a museum of old mistakes. The CuteNews bug is patched, the USBCreator hole was closed in 2019, the box runs an Ubuntu that has aged out of support. All true, and all beside the point, because the shape underneath is not dated at all.
 
-Every turn on this box is the same confession told four ways: a thing that was supposed to be inert got treated as trusted. An avatar was supposed to be a picture and got run as code. A user database was supposed to be a secret and got stored in a costume anyone can take off. A private key was supposed to belong to one person and got copied to two. A desktop helper was supposed to write USB sticks and got asked to rewrite the account list, and it could not tell the difference because nobody told it there was one.
+Every turn on this box is the same confession told four ways: a thing that was supposed to be inert got treated as trusted. An avatar was supposed to be a picture and got run as code. A user database was supposed to be a secret and got stored in a costume anyone can take off.
 
-The privesc is the part worth losing sleep over. The CuteNews CVE is a date on a patch calendar, the kind of thing an update kills forever. The USBCreator bug is scarier because it shipped green, working exactly as written, and the bug was a decision: trust the `sudo` group so completely that you skip the very check `sudo` exists to enforce. You cannot patch your way out of a design that decided trust on the wrong evidence. That class of mistake gets re-shipped every year in new software, by people who reason that someone already inside the building must be allowed to do anything inside the building. The whole trade is learning to distrust that sentence.
+A private key was supposed to belong to one person and got copied to two. A desktop helper was supposed to write USB sticks and got asked to rewrite the account list, and it could not tell the difference because nobody told it there was one.
+
+The privesc is the part worth losing sleep over. The CuteNews CVE is a date on a patch calendar, the kind of thing an update kills forever. The USBCreator bug is scarier because it shipped green, working exactly as written, and the bug was a decision: trust the `sudo` group so completely that you skip the very check `sudo` exists to enforce.
+
+You cannot patch your way out of a design that decided trust on the wrong evidence. That class of mistake gets re-shipped every year in new software, by people who reason that someone already inside the building must be allowed to do anything inside the building. The whole trade is learning to distrust that sentence.
 
 ## 0x07 · outro
 

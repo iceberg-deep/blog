@@ -139,9 +139,13 @@ C:\Users\Administrator\Desktop> type root.txt
 
 It is easy to read Love as a string of small accidents, a forgotten certificate, a leftover demo, a setting nobody turned off. But there is one thread running through all three, and it is worth pulling on, because it is the part that survives long after these specific bugs are patched.
 
-Every step on this box is a system trusting a request because of *where it came from* instead of *who actually wanted it*. Port 5000 trusted the scanner because the scanner spoke from localhost, never asking who told the scanner to call. That is the entire SSRF family, and it is everywhere right now, because the move that breaks cloud servers wide open is the same one, an internal metadata service that trusts any request from inside the network and hands out credentials to whatever asks. The upload trusted the file because the form said it would be a photo, never opening the envelope. And `AlwaysInstallElevated` trusted the installer because an install was happening, never checking which human stood behind it.
+Every step on this box is a system trusting a request because of *where it came from* instead of *who actually wanted it*. Port 5000 trusted the scanner because the scanner spoke from localhost, never asking who told the scanner to call.
 
-That is the lesson with the longest shelf life. A wall that only faces outward is not a wall, it is a suggestion. The 403 on port 5000 was real and it was useless, because the thing standing right behind it would fetch the page for anyone who asked nicely. You cannot decide who to trust by reading a return address, on a packet or in a registry key, because the return address is the easiest thing in the world to borrow. The SSRF gets patched. The setting gets flipped back to zero. The habit of trusting the messenger instead of the message is the thing that keeps showing up wearing a new face.
+That is the entire SSRF family, and it is everywhere right now, because the move that breaks cloud servers wide open is the same one, an internal metadata service that trusts any request from inside the network and hands out credentials to whatever asks. The upload trusted the file because the form said it would be a photo, never opening the envelope. And `AlwaysInstallElevated` trusted the installer because an install was happening, never checking which human stood behind it.
+
+That is the lesson with the longest shelf life. A wall that only faces outward is not a wall, it is a suggestion. The 403 on port 5000 was real and it was useless, because the thing standing right behind it would fetch the page for anyone who asked nicely.
+
+You cannot decide who to trust by reading a return address, on a packet or in a registry key, because the return address is the easiest thing in the world to borrow. The SSRF gets patched. The setting gets flipped back to zero. The habit of trusting the messenger instead of the message is the thing that keeps showing up wearing a new face.
 
 ## 0x06 · outro
 

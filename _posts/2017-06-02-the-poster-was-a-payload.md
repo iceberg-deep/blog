@@ -107,7 +107,9 @@ www-data@popcorn:/$ cat /home/george/user.txt
 
 Now the climb. www-data is a nobody, and the box is old, which means there are two clean ways up. The interesting one is CVE-2010-0832, a flaw in the PAM module that handles the login message of the day.
 
-Here is the bug in plain terms. When you log in over SSH, a PAM helper wants to track whether you have already seen the legal banner, so it writes a little marker file inside your home directory, at `~/.cache/motd.legal-displayed`. The problem is that the helper runs as root during login, and on this version it follows whatever `~/.cache` points to and changes ownership of files along the way to match the user logging in. If you replace `~/.cache` with a symlink aimed at a file you do not own, the root-level login routine dutifully hands you ownership of that file.
+Here is the bug in plain terms. When you log in over SSH, a PAM helper wants to track whether you have already seen the legal banner, so it writes a little marker file inside your home directory, at `~/.cache/motd.legal-displayed`.
+
+The problem is that the helper runs as root during login, and on this version it follows whatever `~/.cache` points to and changes ownership of files along the way to match the user logging in. If you replace `~/.cache` with a symlink aimed at a file you do not own, the root-level login routine dutifully hands you ownership of that file.
 
 Think of it like a hotel housekeeper who, every time you check in, re-labels your room's mailbox with your name. Normally harmless. But if you can quietly re-point the mailbox slot at the hotel's master safe, the housekeeper relabels the safe with your name too, never noticing it was not yours to relabel. The login routine does the relabeling. The symlink is you re-pointing the slot.
 
@@ -160,9 +162,13 @@ Same root, different door. One was a habit baked into a login routine, the other
 
 It is easy to read Popcorn as a museum piece. Ubuntu 9.10, a kernel from 2009, a forgotten torrent app. The specific CVEs are long dead and nobody ships Karmic anymore. But the two mistakes that carry this box are not period costumes at all, they are exactly as alive in 2026 as they were then.
 
-The upload bug is the whole modern problem of trusting attacker-controlled metadata. The server asked "what does this file claim to be" instead of "what does this file actually do." Every framework still hands developers that loose thread, and people still pull it, validating an extension or a `Content-Type` header and calling it safe while the bytes underneath do whatever they like. The fix was never a better blocklist. The fix is to stop letting the uploader pick where the file lands and whether it can ever be executed. A poster should be served as a poster, from a place that cannot run code, full stop.
+The upload bug is the whole modern problem of trusting attacker-controlled metadata. The server asked "what does this file claim to be" instead of "what does this file actually do." Every framework still hands developers that loose thread, and people still pull it, validating an extension or a `Content-Type` header and calling it safe while the bytes underneath do whatever they like.
 
-The privesc is the scarier lesson, because it was not really a bug in code so much as a bug in trust. A root-level routine followed a path it did not own into a file it should never have touched. Symlink-following during a privileged operation is a flaw that gets reinvented constantly, in installers, in log rotators, in cleanup jobs, anywhere root reaches into a directory a lesser user controls. You cannot patch your way out of the pattern. You can only refuse to let privileged code follow paths that an unprivileged user can bend.
+The fix was never a better blocklist. The fix is to stop letting the uploader pick where the file lands and whether it can ever be executed. A poster should be served as a poster, from a place that cannot run code, full stop.
+
+The privesc is the scarier lesson, because it was not really a bug in code so much as a bug in trust. A root-level routine followed a path it did not own into a file it should never have touched.
+
+Symlink-following during a privileged operation is a flaw that gets reinvented constantly, in installers, in log rotators, in cleanup jobs, anywhere root reaches into a directory a lesser user controls. You cannot patch your way out of the pattern. You can only refuse to let privileged code follow paths that an unprivileged user can bend.
 
 ## 0x07 · outro
 

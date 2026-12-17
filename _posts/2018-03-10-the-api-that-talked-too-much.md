@@ -38,7 +38,9 @@ PORT     STATE SERVICE VERSION
 3000/tcp open  http    Node.js Express framework
 ```
 
-SSH you cannot do anything with yet. Port 3000 is the box. Loading it in a browser gives you a slick profile site for a fictional social network, but the page itself is hollow. It is a single-page application, which means the HTML you see is a shell and a pile of JavaScript that fetches everything else from an API after the page loads. Picture a restaurant with no menu on the wall, just a waiter who runs to the kitchen for every question. The interesting part is not the dining room. It is the orders the waiter is willing to carry. So you read the JavaScript the page ships, and the JS is a map of every endpoint it talks to.
+SSH you cannot do anything with yet. Port 3000 is the box. Loading it in a browser gives you a slick profile site for a fictional social network, but the page itself is hollow. It is a single-page application, which means the HTML you see is a shell and a pile of JavaScript that fetches everything else from an API after the page loads.
+
+Picture a restaurant with no menu on the wall, just a waiter who runs to the kitchen for every question. The interesting part is not the dining room. It is the orders the waiter is willing to carry. So you read the JavaScript the page ships, and the JS is a map of every endpoint it talks to.
 
 ## 0x02 · the endpoint with no manners
 
@@ -57,7 +59,9 @@ $ curl -s http://10.10.10.58:3000/api/users/latest | jq .
 
 Read what just happened. An unauthenticated GET request returned usernames, an `is_admin` flag, and a full password hash for each account. The endpoint was built to feed a "latest members" widget, and to do that it handed the entire user document to anyone who asks, hash column and all. The `/api/users/` route does the same for everyone, and it includes an account the front page never mentions, an administrator named `myP14ceAdm1nAcc0uNT`.
 
-This is the original sin of a lot of REST APIs. The backend has one user object, and it ships that whole object to the frontend, trusting the page to only display the polite fields. But the wire does not care what the page chooses to render. Think of it like a teacher who reads the entire class roster out loud, full grades and home addresses included, because she only meant to announce who was present. The information left the building the moment she opened her mouth. What the app draws on screen is cosmetics. What the API returns is the real disclosure.
+This is the original sin of a lot of REST APIs. The backend has one user object, and it ships that whole object to the frontend, trusting the page to only display the polite fields. But the wire does not care what the page chooses to render.
+
+Think of it like a teacher who reads the entire class roster out loud, full grades and home addresses included, because she only meant to announce who was present. The information left the building the moment she opened her mouth. What the app draws on screen is cosmetics. What the API returns is the real disclosure.
 
 The hashes are 64 hex characters, which is the fingerprint of SHA-256. No salt, no iteration count, just a raw digest. Unsalted SHA-256 over human passwords is barely a lock at all, because the same password always produces the same hash, so someone else has almost certainly cracked it already and written the answer down.
 
@@ -148,7 +152,9 @@ tom@node:~$ /usr/local/bin/backup -q <key> /roo?/
 [ base64 of a password-protected zip of /root ]
 ```
 
-The binary never saw the forbidden word `/root`. It saw `/roo?`, which is not on the list, and the shell quietly resolved that wildcard to the one matching directory on its way in. The same trick works through `*`, and a sibling path through `~` with a poisoned `HOME` does the same thing, because all of them are expansions the shell performs upstream of the filter. Pipe the base64 back through `base64 -d` into a file, unzip it with the same `magicword` the binary always uses, and `root.txt` and root's SSH key fall out the bottom.
+The binary never saw the forbidden word `/root`. It saw `/roo?`, which is not on the list, and the shell quietly resolved that wildcard to the one matching directory on its way in.
+
+The same trick works through `*`, and a sibling path through `~` with a poisoned `HOME` does the same thing, because all of them are expansions the shell performs upstream of the filter. Pipe the base64 back through `base64 -d` into a file, unzip it with the same `magicword` the binary always uses, and `root.txt` and root's SSH key fall out the bottom.
 
 ```
 tom@node:~$ /usr/local/bin/backup -q <key> /roo?/ | base64 -d > out.zip
@@ -163,9 +169,13 @@ There is a harder, more glamorous route here too, a genuine return-to-libc buffe
 
 ## 0x07 · the honest caveat
 
-Node never had a single dramatic vulnerability. It had a chain of small, reasonable decisions that each leaked one rung of a ladder. The API returned a whole user object because that was the easy way to build a widget. The backup endpoint shipped source code because backups are supposed to be complete. The connection string lived in source because it had to live somewhere, and nobody moved it. Mark reused one password across two services because remembering two is annoying. The scheduler trusted its task list because the task list was internal. The SUID binary trusted the path it was handed because filtering the obvious bad words felt like enough.
+Node never had a single dramatic vulnerability. It had a chain of small, reasonable decisions that each leaked one rung of a ladder. The API returned a whole user object because that was the easy way to build a widget. The backup endpoint shipped source code because backups are supposed to be complete.
 
-Pull the camera back and the whole machine is one mistake repeated in six costumes. Every step is a component that trusted the contents of something a stranger could influence. A field in a JSON response. A file in a zip. A row in a database. A glob on a command line. None of those are supposed to carry authority, and on Node every one of them quietly did. The wildcard bug is the sharpest version, and it is the one I would lose sleep over, because it ships green. Nothing about `/usr/local/bin/backup` is unpatched. It is a program doing exactly what it was written to do, defeated entirely by the fact that the shell rewrites an argument before the program's careful little blocklist ever gets to read it. You cannot `apt upgrade` your way out of a filter that checks the wrong copy of the string.
+The connection string lived in source because it had to live somewhere, and nobody moved it. Mark reused one password across two services because remembering two is annoying. The scheduler trusted its task list because the task list was internal. The SUID binary trusted the path it was handed because filtering the obvious bad words felt like enough.
+
+Pull the camera back and the whole machine is one mistake repeated in six costumes. Every step is a component that trusted the contents of something a stranger could influence. A field in a JSON response. A file in a zip. A row in a database. A glob on a command line. None of those are supposed to carry authority, and on Node every one of them quietly did.
+
+The wildcard bug is the sharpest version, and it is the one I would lose sleep over, because it ships green. Nothing about `/usr/local/bin/backup` is unpatched. It is a program doing exactly what it was written to do, defeated entirely by the fact that the shell rewrites an argument before the program's careful little blocklist ever gets to read it. You cannot `apt upgrade` your way out of a filter that checks the wrong copy of the string.
 
 The fix for all of it is the same unglamorous discipline. Decide what each piece is allowed to say, and say only that. An API returns the fields the caller is entitled to, never the whole record. A secret lives in a vault, not a config file in a backup. A SUID binary takes a fully resolved, canonical path and validates that, not the raw string the shell might still be holding in its hands.
 

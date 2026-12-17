@@ -113,7 +113,9 @@ charlie@extension:~$ cat user.txt
 
 Charlie can see the web app's internals now, and there is a signed request in there. The server signs a parameter by hashing a secret concatenated with your data, `MAC = hash(secret || data)`, and trusts any request whose tag matches. That construction looks sound and is quietly broken, because of how these hashes are built.
 
-A hash like MD5 or SHA-256 does not digest a message all at once. It chews it block by block, carrying its running state forward, and the final state *is* the signature it prints. Which means if you know the signature, you know exactly where the machine stopped, and you can sit down and keep typing from there. You append your own data, finish the hashing, and produce a valid signature for a message you were never supposed to be able to sign, all without ever learning the secret. This is a hash length extension attack, and the tool `hash-extender` does the bookkeeping.
+A hash like MD5 or SHA-256 does not digest a message all at once. It chews it block by block, carrying its running state forward, and the final state *is* the signature it prints. Which means if you know the signature, you know exactly where the machine stopped, and you can sit down and keep typing from there.
+
+You append your own data, finish the hashing, and produce a valid signature for a message you were never supposed to be able to sign, all without ever learning the secret. This is a hash length extension attack, and the tool `hash-extender` does the bookkeeping.
 
 ```
 $ hash-extender --data 'orig' --secret 32 \
@@ -149,9 +151,13 @@ Picture a hotel room with a phone on the nightstand that dials straight to the b
 
 ## 0x07 · the honest caveat
 
-Pull back and every link in this chain is the same confession told five ways: someone trusted the front of an input and never measured the rest of it. The dump endpoint trusted that whoever asked for the users table was allowed to. The reset token trusted that a name plus three digits was unguessable, and forgot you could stack five hundred right answers into the lock at once. The extension trusted that scrubbing the first tag scrubbed them all, and that lowercase was the only case. The signature trusted that knowing the tag did not let you keep typing past the secret. And the socket trusted that being inside a container meant being contained.
+Pull back and every link in this chain is the same confession told five ways: someone trusted the front of an input and never measured the rest of it. The dump endpoint trusted that whoever asked for the users table was allowed to. The reset token trusted that a name plus three digits was unguessable, and forgot you could stack five hundred right answers into the lock at once.
 
-The hash extension step is the one worth tattooing somewhere, because it is the least intuitive and the most permanent. `hash(secret || data)` *feels* like a signature. It looks like one in a code review. It passes tests. And it is fundamentally forgeable, because the family of hashes underneath it was built to be continued, not to be sealed. The fix is not a longer secret or a fancier hash. The fix is HMAC, a construction designed from the start so that knowing the output tells you nothing about how to extend it. The lesson is not "MD5 is old." The lesson is that you cannot bolt a seal onto a tool built for appending and call it security.
+The extension trusted that scrubbing the first tag scrubbed them all, and that lowercase was the only case. The signature trusted that knowing the tag did not let you keep typing past the secret. And the socket trusted that being inside a container meant being contained.
+
+The hash extension step is the one worth tattooing somewhere, because it is the least intuitive and the most permanent. `hash(secret || data)` *feels* like a signature. It looks like one in a code review. It passes tests. And it is fundamentally forgeable, because the family of hashes underneath it was built to be continued, not to be sealed.
+
+The fix is not a longer secret or a fancier hash. The fix is HMAC, a construction designed from the start so that knowing the output tells you nothing about how to extend it. The lesson is not "MD5 is old." The lesson is that you cannot bolt a seal onto a tool built for appending and call it security.
 
 And the docker socket is the privesc I would actually lose sleep over, because nothing was unpatched. No CVE, no exploit, no missing update. An engineer mounted the socket into a container for convenience, the way you would leave a useful tool within reach, and that convenience is a direct wire from any code in the container to root on the host. You cannot patch your way out of a design decision. Only a second look at the architecture fixes that one.
 

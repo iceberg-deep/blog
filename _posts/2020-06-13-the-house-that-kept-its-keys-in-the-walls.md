@@ -99,7 +99,9 @@ Crypto.IV          "464R5DFA5DL6LE28"
 Crypto.PBKDF2 iter 2
 ```
 
-This is the cleanest reversing lesson the box offers. You do not have to guess the cipher, the key derivation, the salt, or the IV. The author handed you all of it because the program needs all of it to run. Custom crypto in a shipped binary is never really secret. The machine has to be able to undo it, which means the instructions for undoing it are sitting in the machine. Picture a diary written in a code, then realize the decoder ring is glued to the inside of the back cover. You are not breaking the code. You are reading the manual that came with it.
+This is the cleanest reversing lesson the box offers. You do not have to guess the cipher, the key derivation, the salt, or the IV. The author handed you all of it because the program needs all of it to run. Custom crypto in a shipped binary is never really secret.
+
+The machine has to be able to undo it, which means the instructions for undoing it are sitting in the machine. Picture a diary written in a code, then realize the decoder ring is glued to the inside of the back cover. You are not breaking the code. You are reading the manual that came with it.
 
 Compile the project as-is with a `Console.WriteLine` dropped after the decrypt call, or paste the decrypt function into a throwaway .NET fiddle. Either way the password falls out.
 
@@ -151,7 +153,9 @@ This time the crypto is not handed to you in friendly source. It is compiled int
 ldapSearchSettings.Password = CR.DS(text.Substring(text.IndexOf('=') + 1));
 ```
 
-`CR.DS()` is the decrypt routine. It is a cousin of the RUScanner crypto, but with its own keys, and rather than reconstruct every constant by hand you let the program do the work for you. Set a breakpoint immediately after the `CR.DS()` call, run the binary under the debugger pointed at the captured config, and when execution pauses, the plaintext password is just sitting there in a local variable. Picture a safe whose combination you cannot read, so instead of cracking it you wait by the safe and watch the manager spin it open, then read the number over their shoulder. The binary decrypts its own secret. You only have to be present at the moment it does.
+`CR.DS()` is the decrypt routine. It is a cousin of the RUScanner crypto, but with its own keys, and rather than reconstruct every constant by hand you let the program do the work for you. Set a breakpoint immediately after the `CR.DS()` call, run the binary under the debugger pointed at the captured config, and when execution pauses, the plaintext password is just sitting there in a local variable.
+
+Picture a safe whose combination you cannot read, so instead of cracking it you wait by the safe and watch the manager spin it open, then read the number over their shoulder. The binary decrypts its own secret. You only have to be present at the moment it does.
 
 ```
 [breakpoint hit @ HqkLdap.Program]
@@ -179,9 +183,13 @@ C:\> type C:\Users\Administrator\Desktop\root.txt
 
 ## 0x08 · the honest caveat
 
-There is no CVE on Nest. That is the whole lesson, and it is a harder one to swallow than any single bug. Every step on this box is a piece of software doing precisely what it was built to do. The Notepad++ config remembered a path because remembering paths is its job. NTFS carried a hidden stream because alternate data streams are a documented, intended feature. The two custom apps decrypted their own configs because an app cannot use a secret it cannot read. PsExec ran as SYSTEM because that is what an administrator credential is for. Nothing here was unpatched. There is nothing to patch.
+There is no CVE on Nest. That is the whole lesson, and it is a harder one to swallow than any single bug. Every step on this box is a piece of software doing precisely what it was built to do. The Notepad++ config remembered a path because remembering paths is its job.
 
-What there is, instead, is a long line of secrets stored as if storage were the same thing as security. A password in a world-readable share. A credential reachable through an app's history file. Reversible crypto with the keys shipped beside the ciphertext. A debug password hidden in a place that feels clever but is just a feature in the manual. Every one of those is a decision someone made to obscure a secret rather than guard it, and obscuring is not guarding. The attacker who reads carefully always undoes obscurity, because the program standing next to the secret already knows how. The only secret that survives an attacker who reaches the box is one the box itself cannot reverse, and a config file the application has to read is never that.
+NTFS carried a hidden stream because alternate data streams are a documented, intended feature. The two custom apps decrypted their own configs because an app cannot use a secret it cannot read. PsExec ran as SYSTEM because that is what an administrator credential is for. Nothing here was unpatched. There is nothing to patch.
+
+What there is, instead, is a long line of secrets stored as if storage were the same thing as security. A password in a world-readable share. A credential reachable through an app's history file. Reversible crypto with the keys shipped beside the ciphertext. A debug password hidden in a place that feels clever but is just a feature in the manual.
+
+Every one of those is a decision someone made to obscure a secret rather than guard it, and obscuring is not guarding. The attacker who reads carefully always undoes obscurity, because the program standing next to the secret already knows how. The only secret that survives an attacker who reaches the box is one the box itself cannot reverse, and a config file the application has to read is never that.
 
 ## 0x09 · outro
 

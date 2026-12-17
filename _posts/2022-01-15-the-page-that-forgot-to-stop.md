@@ -54,7 +54,9 @@ if (!isset($_SESSION['user'])) {
 // the rest of the page renders right here, every time
 ```
 
-That missing `exit;` is the whole wound. `header('Location: ...')` only sets a response header. It does not stop the script. PHP keeps running, builds the protected HTML, and sends it after the redirect line. Your browser sees the 302, throws the body away, and skips to the login page like a good citizen. But the body was already sent over the wire. So you stop being a good citizen. Catch the response in a proxy, change the `302 Found` status line to `200 OK`, and let the browser keep the page it was told to discard.
+That missing `exit;` is the whole wound. `header('Location: ...')` only sets a response header. It does not stop the script. PHP keeps running, builds the protected HTML, and sends it after the redirect line. Your browser sees the 302, throws the body away, and skips to the login page like a good citizen.
+
+But the body was already sent over the wire. So you stop being a good citizen. Catch the response in a proxy, change the `302 Found` status line to `200 OK`, and let the browser keep the page it was told to discard.
 
 ```
 # in your intercepting proxy, edit the server response:
@@ -123,7 +125,9 @@ username   password
 m4lwhere   $1$🧂llol$DQpmdvnb7EeuO6UaqRItf.
 ```
 
-That `$1$` prefix is the tell. It is MD5-crypt, an old salted password format, and the salt is sitting right there in the string (yes, the developer used a salt-shaker emoji as part of the salt, which is the most 2021 thing about this whole box). A salted hash means you cannot use a precomputed rainbow table, but it does nothing to stop a plain guess-and-check against a wordlist. Picture a lock where you can try keys as fast as you want but each guess takes a full second to turn. Slow you down, sure. Stop you, no, not when the password is in everyone's favorite leaked list.
+That `$1$` prefix is the tell. It is MD5-crypt, an old salted password format, and the salt is sitting right there in the string (yes, the developer used a salt-shaker emoji as part of the salt, which is the most 2021 thing about this whole box).
+
+A salted hash means you cannot use a precomputed rainbow table, but it does nothing to stop a plain guess-and-check against a wordlist. Picture a lock where you can try keys as fast as you want but each guess takes a full second to turn. Slow you down, sure. Stop you, no, not when the password is in everyone's favorite leaked list.
 
 ```
 $ hashcat -m 500 m4lwhere.hash rockyou.txt
@@ -184,9 +188,13 @@ iceberg-5.4# cat /root/root.txt
 
 Previse is easy, but easy is not the same as unrealistic. Every link in this chain is a thing real applications do every day.
 
-The EAR bug is the one I would lose sleep over, because it ships green. Nothing is unpatched. No CVE has your name on it. A developer wrote an access check, saw it redirect in the browser, watched it bounce them to the login page, and called it done. The check looked like it worked because the browser was kind enough to hide the failure. That is the trap of testing security by clicking around in a browser. The browser obeys redirects. An attacker with a proxy simply does not. A redirect is a request to leave, and a request is not a wall. If the secret has already left the server, telling the browser to look away changes nothing.
+The EAR bug is the one I would lose sleep over, because it ships green. Nothing is unpatched. No CVE has your name on it. A developer wrote an access check, saw it redirect in the browser, watched it bounce them to the login page, and called it done. The check looked like it worked because the browser was kind enough to hide the failure.
 
-The rest stacks on the oldest mistakes there are. The backup zip is what happens when convenience outranks paranoia, one file that turns "guess the internals" into "read the internals." The command injection is the same data-becomes-instruction confusion that the whole industry keeps rebuilding in new costumes. The PATH hijack is a root program trusting its surroundings, asking for a tool by name and trusting the room to hand it the right one. Each fix is one line. Add the `exit;`. Delete the backup. Validate the delimiter. Pin the absolute path or set `secure_path`. None of it is hard. All of it got skipped because each gap, on its own, looked like nothing.
+That is the trap of testing security by clicking around in a browser. The browser obeys redirects. An attacker with a proxy simply does not. A redirect is a request to leave, and a request is not a wall. If the secret has already left the server, telling the browser to look away changes nothing.
+
+The rest stacks on the oldest mistakes there are. The backup zip is what happens when convenience outranks paranoia, one file that turns "guess the internals" into "read the internals." The command injection is the same data-becomes-instruction confusion that the whole industry keeps rebuilding in new costumes.
+
+The PATH hijack is a root program trusting its surroundings, asking for a tool by name and trusting the room to hand it the right one. Each fix is one line. Add the `exit;`. Delete the backup. Validate the delimiter. Pin the absolute path or set `secure_path`. None of it is hard. All of it got skipped because each gap, on its own, looked like nothing.
 
 ## 0x08 · outro
 

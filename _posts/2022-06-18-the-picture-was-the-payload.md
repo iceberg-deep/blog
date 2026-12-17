@@ -39,7 +39,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd
 ```
 
-Port 80 redirects to `artcorp.htb`, so the host is doing name-based virtual hosting. That is the tell to go hunting for siblings. A program serving more than one site off one IP decides which site to show you by reading the `Host:` header you send, like a building with one front desk and a dozen tenants where you say a name and the clerk points you to a floor. So you fuzz the name. `wfuzz` or `ffuf` against the `Host` header, filtering out the default response size, turns up a second tenant nobody linked to.
+Port 80 redirects to `artcorp.htb`, so the host is doing name-based virtual hosting. That is the tell to go hunting for siblings. A program serving more than one site off one IP decides which site to show you by reading the `Host:` header you send, like a building with one front desk and a dozen tenants where you say a name and the clerk points you to a floor.
+
+So you fuzz the name. `wfuzz` or `ffuf` against the `Host` header, filtering out the default response size, turns up a second tenant nobody linked to.
 
 ```
 $ ffuf -u http://10.10.11.140 -H "Host: FUZZ.artcorp.htb" \
@@ -51,7 +53,9 @@ Add `dev01.artcorp.htb` to `/etc/hosts` and browse it. Under `/metaview/` lives 
 
 ## 0x02 · the caption that was perl
 
-The metadata service runs a vulnerable `exiftool`, and the bug is CVE-2021-22204. Here is the whole shape of it in plain terms. Exiftool understands a huge zoo of file formats, and one of them is DjVu, an old document format whose metadata can carry an annotation field. To handle that field, exiftool passed the contents through a Perl `eval`. Picture a museum docent whose job is to read aloud whatever caption card is taped to a painting. Normally the card says "oil on canvas, 1887." But the docent does not check what is written there. If your card says "oil on canvas, then walk to the safe and open it," the docent reads the whole thing and obeys the second half, because reading and doing were never separated in their head.
+The metadata service runs a vulnerable `exiftool`, and the bug is CVE-2021-22204. Here is the whole shape of it in plain terms. Exiftool understands a huge zoo of file formats, and one of them is DjVu, an old document format whose metadata can carry an annotation field. To handle that field, exiftool passed the contents through a Perl `eval`.
+
+Picture a museum docent whose job is to read aloud whatever caption card is taped to a painting. Normally the card says "oil on canvas, 1887." But the docent does not check what is written there. If your card says "oil on canvas, then walk to the safe and open it," the docent reads the whole thing and obeys the second half, because reading and doing were never separated in their head.
 
 So the exploit is not really an exploit binary. It is a JPEG with a poisoned DjVu metadata block welded inside it, where the annotation is Perl. A public proof of concept for CVE-2021-22204 builds exactly that file for you. You hand it a command, it wraps a reverse shell in the metadata, and produces an image.
 
@@ -121,7 +125,9 @@ Defaults env_keep += "XDG_CONFIG_HOME"
 User thomas may run: (root) NOPASSWD: /usr/bin/neofetch ""
 ```
 
-`neofetch` is the toy that prints your distro logo in ASCII art with your specs next to it. Harmless. But it loads a config file every time it runs, and the config file is not data. It is shell. Neofetch sources its config, meaning the lines in that file get executed as commands. That alone would be fine if the file lived somewhere only root could write. The fatal detail is `env_keep += "XDG_CONFIG_HOME"`. Sudo normally scrubs your environment variables before running a root command, the way airport security empties your pockets before you board. That one `env_keep` line is a hole in the screening that lets you carry `XDG_CONFIG_HOME` straight through. And `XDG_CONFIG_HOME` is exactly the variable that tells neofetch where to look for its config.
+`neofetch` is the toy that prints your distro logo in ASCII art with your specs next to it. Harmless. But it loads a config file every time it runs, and the config file is not data. It is shell. Neofetch sources its config, meaning the lines in that file get executed as commands. That alone would be fine if the file lived somewhere only root could write.
+
+The fatal detail is `env_keep += "XDG_CONFIG_HOME"`. Sudo normally scrubs your environment variables before running a root command, the way airport security empties your pockets before you board. That one `env_keep` line is a hole in the screening that lets you carry `XDG_CONFIG_HOME` straight through. And `XDG_CONFIG_HOME` is exactly the variable that tells neofetch where to look for its config.
 
 So you point it at a config you own. Write a line into thomas's own config directory, set the variable, and run the sudo command.
 
@@ -139,9 +145,13 @@ Neofetch starts, looks up its config path from the variable you smuggled past su
 
 ## 0x05 · the honest caveat
 
-It is tempting to call Meta a parade of CVEs, patch the three versions, and move on. The versions are real and they are fixed, sure. But the through-line is older than any of them and it is the only thing worth carrying out of this box. Four times in a row, a program took a thing that was supposed to be inert, a photo, an upload, a settings file, and let part of that thing reach in and pull a lever. Exiftool ran a caption. ImageMagick ran an attribute. Neofetch ran a config. Each one is the same mistake injection always is, the failure to draw a hard wall between "this is content I display" and "this is a command I obey."
+It is tempting to call Meta a parade of CVEs, patch the three versions, and move on. The versions are real and they are fixed, sure. But the through-line is older than any of them and it is the only thing worth carrying out of this box.
 
-And notice the privesc that actually scares me here is the last one, because nothing was unpatched. Neofetch was doing precisely what it was documented to do. The whole root was built from two ordinary administrative choices stacked carelessly. Someone gave thomas a passwordless sudo entry to a cosmetic tool, and someone added one variable to the env_keep allowlist to make it convenient. Neither is a vulnerability you can `apt upgrade` away. They are configuration decisions, and configuration is where the calm, quiet roots live. A patch fixes the parser. Only paranoia fixes the policy. When you let a config file run as code and let the attacker choose which config file, you have rebuilt CVE-2021-22204 in a costume made of good intentions.
+Four times in a row, a program took a thing that was supposed to be inert, a photo, an upload, a settings file, and let part of that thing reach in and pull a lever. Exiftool ran a caption. ImageMagick ran an attribute. Neofetch ran a config. Each one is the same mistake injection always is, the failure to draw a hard wall between "this is content I display" and "this is a command I obey."
+
+And notice the privesc that actually scares me here is the last one, because nothing was unpatched. Neofetch was doing precisely what it was documented to do. The whole root was built from two ordinary administrative choices stacked carelessly. Someone gave thomas a passwordless sudo entry to a cosmetic tool, and someone added one variable to the env_keep allowlist to make it convenient.
+
+Neither is a vulnerability you can `apt upgrade` away. They are configuration decisions, and configuration is where the calm, quiet roots live. A patch fixes the parser. Only paranoia fixes the policy. When you let a config file run as code and let the attacker choose which config file, you have rebuilt CVE-2021-22204 in a costume made of good intentions.
 
 ## 0x06 · outro
 

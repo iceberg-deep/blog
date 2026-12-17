@@ -127,7 +127,9 @@ algorithm = AES-CBC
 ciphertext = base64-decode("BQO5l5Kj9MdErXx6Q6AGOw==")
 ```
 
-This is the TightVNC mistake again in a more expensive suit. Whoever wrote this rolled their own little crypto routine and then baked the key directly into the program they shipped. Picture a bank vault with a state-of-the-art door, and the combination engraved on a brass plate bolted to the front of it. The lock is genuinely strong. It does not matter, because the key is standing right next to the lock. Reimplement that `DecryptString` in a few lines of Python, or just feed it back through the program's own logic, and the password resolves.
+This is the TightVNC mistake again in a more expensive suit. Whoever wrote this rolled their own little crypto routine and then baked the key directly into the program they shipped. Picture a bank vault with a state-of-the-art door, and the combination engraved on a brass plate bolted to the front of it.
+
+The lock is genuinely strong. It does not matter, because the key is standing right next to the lock. Reimplement that `DecryptString` in a few lines of Python, or just feed it back through the program's own logic, and the password resolves.
 
 ```
 arksvc : w3lc0meFr31nd
@@ -175,9 +177,13 @@ The fourth and final domino. The password that was supposed to die with TempAdmi
 
 It is tempting to read Cascade as four separate bugs, but it is really one mistake committed four times by people who thought their hiding spot was good enough. A custom LDAP attribute, a registry export, a SQLite blob, a tombstoned object. Four different drawers, and every single one held a password that the owner believed was either hidden or gone. None of them were.
 
-The two that should keep an admin up at night are the homemade crypto and the Recycle Bin. The base64 and the TightVNC blob are old, dumb, and well known. But CascAudit.exe is the trap a competent shop falls into, because it looks responsible. Someone reached for AES, real encryption, the good stuff, and then undid all of it by shipping the key inside the program that anyone could download and decompile. A secret embedded in a binary you hand to other people is not a secret. It is a delay. Reversing is patient, and the key is not going anywhere.
+The two that should keep an admin up at night are the homemade crypto and the Recycle Bin. The base64 and the TightVNC blob are old, dumb, and well known. But CascAudit.exe is the trap a competent shop falls into, because it looks responsible.
 
-And the Recycle Bin is the deepest cut, because nothing there was unpatched or exploited. Active Directory did exactly what it was designed to do. It kept a recoverable copy of a deleted account, which is a feature, a lifesaver the day someone fat-fingers a deletion. The failure was upstream and human: a temporary account got the permanent administrator password, and "we'll delete it later" treated deletion like destruction. In AD, deletion is more like moving a box to the basement. If the secret in that box still works, you did not remove the risk. You filed it. Rotate the credential before you delete the account, never after, because the trash remembers longer than you do.
+Someone reached for AES, real encryption, the good stuff, and then undid all of it by shipping the key inside the program that anyone could download and decompile. A secret embedded in a binary you hand to other people is not a secret. It is a delay. Reversing is patient, and the key is not going anywhere.
+
+And the Recycle Bin is the deepest cut, because nothing there was unpatched or exploited. Active Directory did exactly what it was designed to do. It kept a recoverable copy of a deleted account, which is a feature, a lifesaver the day someone fat-fingers a deletion. The failure was upstream and human: a temporary account got the permanent administrator password, and "we'll delete it later" treated deletion like destruction.
+
+In AD, deletion is more like moving a box to the basement. If the secret in that box still works, you did not remove the risk. You filed it. Rotate the credential before you delete the account, never after, because the trash remembers longer than you do.
 
 ## 0x07 · outro
 

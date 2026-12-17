@@ -37,7 +37,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    nginx 1.14.2
 ```
 
-FTP, SSH, and a web server. Nothing here is a fossil and nothing here screams a CVE at you, which is the first hint that Pikaboo is going to make you work for every inch. The web root is a fan page for a Pokedex-style app, cute and mostly inert. The interesting thing is what the page headers and behavior quietly admit. nginx is out front, but it is a reverse proxy, passing certain requests back to an Apache instance hiding on localhost. Two servers stacked behind one address. Hold that thought, because the seam where two servers meet is exactly where this box splits open.
+FTP, SSH, and a web server. Nothing here is a fossil and nothing here screams a CVE at you, which is the first hint that Pikaboo is going to make you work for every inch. The web root is a fan page for a Pokedex-style app, cute and mostly inert.
+
+The interesting thing is what the page headers and behavior quietly admit. nginx is out front, but it is a reverse proxy, passing certain requests back to an Apache instance hiding on localhost. Two servers stacked behind one address. Hold that thought, because the seam where two servers meet is exactly where this box splits open.
 
 There is an `/admin` path, and it asks for a password you do not have. A normal day ends here. Pikaboo's whole first act is about the fact that the lock on that door is hanging on a frame with a gap in it.
 
@@ -47,7 +49,9 @@ When nginx proxies requests to a backend, the admin writes a rule that says wher
 
 So you request `/admin../admin_staging/`. nginx sees the prefix `/admin`, strips it, and pastes the leftover `../admin_staging/` onto the backend address. Apache receives a path with a `..` in it, dutifully normalizes the directory traversal away, and serves you `/admin_staging/` on port 81. A whole second admin panel that nobody bolted a lock to, because it was only ever supposed to be reachable from inside.
 
-Think of it like a hotel with a key-carded staff door. The front desk only checks the words on your room request, and it is told to reject anything that starts with "staff." So you ask for "staff and then back up one floor and over to the unmarked office." The desk sees your request starts with the approved prefix, waves you through, and the elevator quietly does the backing-up part on its own. You end up in a room the desk never meant to send you to, and nobody checked you a second time once you were past the lobby.
+Think of it like a hotel with a key-carded staff door. The front desk only checks the words on your room request, and it is told to reject anything that starts with "staff." So you ask for "staff and then back up one floor and over to the unmarked office." The desk sees your request starts with the approved prefix, waves you through, and the elevator quietly does the backing-up part on its own.
+
+You end up in a room the desk never meant to send you to, and nobody checked you a second time once you were past the lobby.
 
 ```
 # the locked door
@@ -86,7 +90,9 @@ http://10.10.10.249/admin../admin_staging/?page=/var/log/vsftpd.log&cmd=id
 uid=33(www-data) gid=33(www-data) groups=33(www-data)
 ```
 
-I am not printing the real webshell, and that restraint is the point, not prudishness. The literal string is a handful of characters and it is the textbook PHP backdoor. The moment that exact line touches disk, any antivirus alive flags the file as malware, which is the most honest possible review of how dangerous one short line can be. So picture it. Trade the webshell line for a proper callback, [ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ], poison the log with that, load the log, and a prompt drops into your listener as `www-data`.
+I am not printing the real webshell, and that restraint is the point, not prudishness. The literal string is a handful of characters and it is the textbook PHP backdoor. The moment that exact line touches disk, any antivirus alive flags the file as malware, which is the most honest possible review of how dangerous one short line can be.
+
+So picture it. Trade the webshell line for a proper callback, [ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ], poison the log with that, load the log, and a prompt drops into your listener as `www-data`.
 
 ```
 $ nc -lvnp 443
@@ -103,7 +109,9 @@ $ cat /etc/crontab
 * * * * * root /usr/local/bin/csvupdate_cron
 ```
 
-Every minute, as root, the box runs a wrapper that walks each folder under `/srv/ftp/` and feeds the CSV files inside to a Perl script, `/usr/local/bin/csvupdate`. Read that script and the heart of the matter is the diamond operator, Perl's `<>`, which reads through the filenames handed to it and opens each one. The catch is in how old Perl opens a file. The two-argument form of `open` has a piece of "magic" baked in. If a filename begins or ends with a pipe character, Perl does not open a file at all. It runs the rest of the name as a shell command.
+Every minute, as root, the box runs a wrapper that walks each folder under `/srv/ftp/` and feeds the CSV files inside to a Perl script, `/usr/local/bin/csvupdate`. Read that script and the heart of the matter is the diamond operator, Perl's `<>`, which reads through the filenames handed to it and opens each one.
+
+The catch is in how old Perl opens a file. The two-argument form of `open` has a piece of "magic" baked in. If a filename begins or ends with a pipe character, Perl does not open a file at all. It runs the rest of the name as a shell command.
 
 So the script never needed a bug in its logic. The bug is in the dialect. A file literally named `|command` is not data. To Perl's magic open, it is a request to execute `command`. And because the cron runs as root, that command runs as root.
 
@@ -155,9 +163,13 @@ www-data@pikaboo:/$ cat /home/pwnmeow/user.txt
 
 ## 0x05 · the honest caveat
 
-It is tempting to file Pikaboo under "too many steps, too niche, not real life." Every link in the chain feels like a lab puzzle. But look at what each link actually is, because the costumes are the only exotic part. The off-by-slash is one missing character in a config file, the most common kind of mistake there is, made by someone who was tired and copied a `location` block and never noticed the slash was gone. That single typo undid an authentication wall completely. No code was wrong. The lock was real. The frame had a gap.
+It is tempting to file Pikaboo under "too many steps, too niche, not real life." Every link in the chain feels like a lab puzzle. But look at what each link actually is, because the costumes are the only exotic part.
 
-The log poisoning is the same confession the whole industry keeps making: a value that was supposed to be a label, an FTP username, got somewhere it could be executed. The app trusted that a log file held only inert text. It held a command, because an attacker decided their name was a program. And the Perl magic open is the oldest lesson in this catalog wearing a 1990s sweater. A filename is data. The moment a program lets the contents of a filename reach into a shell and pull a lever, the filename is not data anymore, it is an instruction, and you have rebuilt command injection in yet another costume.
+The off-by-slash is one missing character in a config file, the most common kind of mistake there is, made by someone who was tired and copied a `location` block and never noticed the slash was gone. That single typo undid an authentication wall completely. No code was wrong. The lock was real. The frame had a gap.
+
+The log poisoning is the same confession the whole industry keeps making: a value that was supposed to be a label, an FTP username, got somewhere it could be executed. The app trusted that a log file held only inert text. It held a command, because an attacker decided their name was a program.
+
+And the Perl magic open is the oldest lesson in this catalog wearing a 1990s sweater. A filename is data. The moment a program lets the contents of a filename reach into a shell and pull a lever, the filename is not data anymore, it is an instruction, and you have rebuilt command injection in yet another costume.
 
 That is the thread running through every box worth doing. Somewhere, something drew no line between a thing that describes and a thing that commands. A path prefix that should only point became a way to traverse. A username that should only label became code. A filename that should only name became an order. None of these needed a zero-day. They needed someone, once, to forget that the envelope is not the letter, and that a stranger gets to write whatever they want on the outside.
 

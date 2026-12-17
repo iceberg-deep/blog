@@ -94,7 +94,9 @@ root@raspberrypi:~# id
 uid=0(root) gid=0(root) groups=0(root)
 ```
 
-This is the default on a fresh Raspberry Pi too, by the way. The factory `pi` account is meant to be a single-user owner of the device, so it gets passwordless `sudo` out of the box. On your own Pi behind your own router that is a convenience. Exposed to the internet with the default password still set, it means the first person to guess `raspberry` is instantly root. Think of it like a car where the ignition key and the key to the bank vault are the same key, and the car is parked unlocked. One turn does everything.
+This is the default on a fresh Raspberry Pi too, by the way. The factory `pi` account is meant to be a single-user owner of the device, so it gets passwordless `sudo` out of the box. On your own Pi behind your own router that is a convenience.
+
+Exposed to the internet with the default password still set, it means the first person to guess `raspberry` is instantly root. Think of it like a car where the ignition key and the key to the bank vault are the same key, and the car is parked unlocked. One turn does everything.
 
 ## 0x05 · the missing flag
 
@@ -113,7 +115,9 @@ Damnit! Sorry man I accidentally deleted your files off the USB stick.
 Do you know if there is any way to get them back?
 ```
 
-Deleted. This is the actual lesson of the box hiding under two breaths of trivial access, so it is worth getting right. When you delete a file on most filesystems, the bytes do not go anywhere. The system just crosses the file's name off an index and marks its space as available for reuse. The data sits there, an orphan with no label, until something else happens to write over it. Picture a library that loses a book not by burning it but by tearing the card out of the catalog. The book is still on the shelf. You just can no longer look it up by title. Until a new book gets shelved in that exact spot, the old one is sitting there in plain sight for anyone willing to walk the stacks.
+Deleted. This is the actual lesson of the box hiding under two breaths of trivial access, so it is worth getting right. When you delete a file on most filesystems, the bytes do not go anywhere. The system just crosses the file's name off an index and marks its space as available for reuse. The data sits there, an orphan with no label, until something else happens to write over it.
+
+Picture a library that loses a book not by burning it but by tearing the card out of the catalog. The book is still on the shelf. You just can no longer look it up by title. Until a new book gets shelved in that exact spot, the old one is sitting there in plain sight for anyone willing to walk the stacks.
 
 So you walk the stacks. The cleanest move is to not trust the live device at all and instead pull the raw bytes off it. You read `/dev/sdb` block by block, compress the stream so it travels faster, and catch it on your own machine.
 
@@ -142,9 +146,13 @@ Same flag, recovered properly, file and all. Either way the stick gave back exac
 
 It is easy to read Mirai as a museum piece. Default Raspberry Pi credentials got patched out years ago. Newer Pi images refuse to boot until you set a real password, exactly because of the botnet this box is named after. The specific hole is closed. But the shape of it is everywhere, and it has nothing to do with Raspberry Pis.
 
-The shape is this. A device ships with a known secret, the buyer is trusted to change it, and the buyer never does. That is your router. That is the camera over your front door, the printer in the office, the smart plug, the network video recorder, the industrial controller running a pump somewhere. Every one of them leaves a factory with a password a stranger can look up, and every one of them is one un-changed default away from belonging to whoever finds it first. Mirai the botnet did not break anything. It read the manual. The single most powerful tool in that whole attack was a list of default logins, and that list still works on more of the internet than anyone wants to admit.
+The shape is this. A device ships with a known secret, the buyer is trusted to change it, and the buyer never does. That is your router. That is the camera over your front door, the printer in the office, the smart plug, the network video recorder, the industrial controller running a pump somewhere.
 
-And keep the deleted flag in mind, because it carries its own warning aimed the other direction. Deleting a file is not erasing it. The note on the stick says the files are gone, and they were not gone at all, they were sitting one `grep` away. When you sell a laptop, hand off a phone, or toss a USB stick, "I deleted everything" means the catalog card is missing and the book is still on the shelf for the next person. The flag came back because deletion is a lie we tell ourselves about data. The data outlives the decision to be rid of it.
+Every one of them leaves a factory with a password a stranger can look up, and every one of them is one un-changed default away from belonging to whoever finds it first. Mirai the botnet did not break anything. It read the manual. The single most powerful tool in that whole attack was a list of default logins, and that list still works on more of the internet than anyone wants to admit.
+
+And keep the deleted flag in mind, because it carries its own warning aimed the other direction. Deleting a file is not erasing it. The note on the stick says the files are gone, and they were not gone at all, they were sitting one `grep` away.
+
+When you sell a laptop, hand off a phone, or toss a USB stick, "I deleted everything" means the catalog card is missing and the book is still on the shelf for the next person. The flag came back because deletion is a lie we tell ourselves about data. The data outlives the decision to be rid of it.
 
 ## 0x07 · outro
 

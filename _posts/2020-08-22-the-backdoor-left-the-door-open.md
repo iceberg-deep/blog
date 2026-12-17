@@ -35,7 +35,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd 2.4.29 ((Ubuntu))
 ```
 
-Stock Ubuntu 18.04, current for its day, nothing rotting in a closet. The version numbers are a dead end on purpose. The box wants you on port 80, where the homepage greets you with a defacement: "This site has been owned" and a line bragging that the attacker left a backdoor "for all the net." The actual clue is in the page source, an HTML comment that reads `Some of the best web shells that you might need ;)`. That winking little note is the whole intro. The previous attacker did not just leave a door, they left a hint about where they shop for doors.
+Stock Ubuntu 18.04, current for its day, nothing rotting in a closet. The version numbers are a dead end on purpose.
+
+The box wants you on port 80, where the homepage greets you with a defacement: "This site has been owned" and a line bragging that the attacker left a backdoor "for all the net." The actual clue is in the page source, an HTML comment that reads `Some of the best web shells that you might need ;)`. That winking little note is the whole intro. The previous attacker did not just leave a door, they left a hint about where they shop for doors.
 
 ## 0x02 · guessing the name of someone else's door
 
@@ -82,7 +84,9 @@ User webadmin may run the following commands on traceback:
 
 This is the hinge of the box. `luvit` is an interpreter, a program that runs Lua scripts, the way Node runs JavaScript. And the sudo rule says `webadmin` may run it as the user `sysadmin`, no password asked. The trap here is thinking of `luvit` as a single safe tool. It is not a tool. It is a tool that runs whatever code you feed it, and the code runs as someone else.
 
-Picture a hotel that lets you borrow a translator who only speaks for the manager. You are not allowed in the manager's office, but the translator is, and the translator says, word for word, whatever you tell him to say, in the manager's voice. So you do not ask to enter the office. You write a sentence for the translator to read aloud, and the sentence is an instruction. This is the whole idea behind the GTFOBins catalog: ordinary programs that, when handed to you through sudo, can be talked into running arbitrary commands as a more powerful user. Lua can open and write files, so the script is short. Have it append your SSH public key to `sysadmin`'s `authorized_keys`.
+Picture a hotel that lets you borrow a translator who only speaks for the manager. You are not allowed in the manager's office, but the translator is, and the translator says, word for word, whatever you tell him to say, in the manager's voice. So you do not ask to enter the office.
+
+You write a sentence for the translator to read aloud, and the sentence is an instruction. This is the whole idea behind the GTFOBins catalog: ordinary programs that, when handed to you through sudo, can be talked into running arbitrary commands as a more powerful user. Lua can open and write files, so the script is short. Have it append your SSH public key to `sysadmin`'s `authorized_keys`.
 
 ```
 $ cat > /dev/shm/iceberg.lua << 'EOF'
@@ -121,7 +125,9 @@ sysadmin@traceback:/etc/update-motd.d$ ls -l
 
 Owned by `root`, but group `sysadmin`, and the group has write permission. You are in that group. So you can edit a script that root will run, for you, automatically, the next time anyone logs in.
 
-Think of it like the doormat at the front entrance that the building owner personally reads aloud every time they walk in. You are not allowed to be the owner, but you are allowed to write on the mat. So you write an instruction on the mat, wait for the owner to come home, and they read your instruction out loud in their own authority. The catch is the thirty-second broom. That cron job sweeps the mat clean twice a minute, so you have a short window to write your line and then trigger a login before it gets wiped. Append a command to `00-header` that hands you root, then immediately open a new SSH session to fire it.
+Think of it like the doormat at the front entrance that the building owner personally reads aloud every time they walk in. You are not allowed to be the owner, but you are allowed to write on the mat. So you write an instruction on the mat, wait for the owner to come home, and they read your instruction out loud in their own authority.
+
+The catch is the thirty-second broom. That cron job sweeps the mat clean twice a minute, so you have a short window to write your line and then trigger a login before it gets wiped. Append a command to `00-header` that hands you root, then immediately open a new SSH session to fire it.
 
 ```
 sysadmin@traceback:/etc/update-motd.d$ echo 'cp /home/sysadmin/.ssh/authorized_keys /root/.ssh/' >> 00-header
@@ -146,7 +152,9 @@ Nothing on Traceback is a software vulnerability. There is no CVE to cite, no bu
 
 The webshell is the loudest lesson and the easiest to wave away as fiction. It is not. When a real machine is compromised, attackers leave webshells behind constantly, and they are sloppy, and they protect them with default passwords printed in the tool's own source. The previous intruder's backdoor became our front door because nobody cleaned up after the breach. Patching the box would not have helped. Only noticing the extra file would have.
 
-The Lua step is the one to carry to work. A sudo rule that looks like it grants one specific safe program almost never grants one specific safe program. If that program can run code, read a file, or spawn anything, then `NOPASSWD` on it is `NOPASSWD` on a shell as the target user. GTFOBins exists precisely to enumerate which everyday binaries quietly hand out that power, and the list is long. The fix is not to trust the binary's name. It is to assume any interpreter, pager, or editor handed to you through sudo is a shell wearing a costume.
+The Lua step is the one to carry to work. A sudo rule that looks like it grants one specific safe program almost never grants one specific safe program. If that program can run code, read a file, or spawn anything, then `NOPASSWD` on it is `NOPASSWD` on a shell as the target user.
+
+GTFOBins exists precisely to enumerate which everyday binaries quietly hand out that power, and the list is long. The fix is not to trust the binary's name. It is to assume any interpreter, pager, or editor handed to you through sudo is a shell wearing a costume.
 
 And the banner is the quiet one I would lose sleep over. A file that root executes on every login, left group-writable to a non-root user, is a root shell with a delay timer. It ships green, no exploit required, just a permission bit set one notch too loose and a habit of trusting the welcome mat. You cannot patch your way out of that. You can only audit who is allowed to write the things root runs on your behalf.
 

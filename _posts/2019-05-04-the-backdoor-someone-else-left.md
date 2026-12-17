@@ -41,7 +41,9 @@ PORT      STATE SERVICE  VERSION
 65534/tcp open  irc      UnrealIRCd
 ```
 
-The website is a single image and a note that the site is a work in progress. That is bait for later, so file it. The interesting part is the bottom three lines. The same IRC daemon, `UnrealIRCd`, answering on three ports including one parked way up at 65534, the very top of the range, like someone tried to hide it in the attic. IRC is ancient internet chat, the kind of thing that ran message boards before message boards. A chat server is rarely the front door of a modern box, which is exactly why it is worth a long look here.
+The website is a single image and a note that the site is a work in progress. That is bait for later, so file it. The interesting part is the bottom three lines. The same IRC daemon, `UnrealIRCd`, answering on three ports including one parked way up at 65534, the very top of the range, like someone tried to hide it in the attic.
+
+IRC is ancient internet chat, the kind of thing that ran message boards before message boards. A chat server is rarely the front door of a modern box, which is exactly why it is worth a long look here.
 
 Pin down the version and the whole box opens. Connecting with an IRC client and reading the server banner, or letting nmap's scripts do the talking, gives you `Unreal3.2.8.1`. That string is not just a version. It is a crime scene.
 
@@ -150,9 +152,13 @@ The program reached for its note, found yours, and ran it as root. Done.
 
 ## 0x05 · the honest caveat
 
-Irked is rated easy, and the steps are short, but the lessons under them are not small. The UnrealIRCd backdoor is the one that should keep you up at night, because there was no bug to find. The code did exactly what it was written to do. The problem was that the code itself had been tampered with, upstream, before it ever reached the people who ran it. Every defensive habit we teach assumes the software you installed is the software the author wrote. Supply-chain attacks break that assumption at the root, and they have only gotten more common since 2010. You cannot audit your way out of a poisoned download if you never check that the download is genuine. This is exactly why signatures and checksums exist, and exactly why so few people bother to verify them.
+Irked is rated easy, and the steps are short, but the lessons under them are not small. The UnrealIRCd backdoor is the one that should keep you up at night, because there was no bug to find. The code did exactly what it was written to do. The problem was that the code itself had been tampered with, upstream, before it ever reached the people who ran it.
 
-The `viewuser` step is the everyday version of the same disease. A program ran as root and trusted an input it did not control, in this case a file path sitting in a world-writable directory. The fix is boring and total. A privileged program must never reach for a resource that an unprivileged user can replace, and it must use absolute, locked-down paths it fully owns. The moment a root process trusts something from `/tmp`, or from your `PATH`, or from a filename a stranger can influence, it has handed its crown to whoever gets there first. The backdoor was a trust you never knew you extended. The binary was a trust extended to the wrong drawer. Same mistake, two costumes.
+Every defensive habit we teach assumes the software you installed is the software the author wrote. Supply-chain attacks break that assumption at the root, and they have only gotten more common since 2010. You cannot audit your way out of a poisoned download if you never check that the download is genuine. This is exactly why signatures and checksums exist, and exactly why so few people bother to verify them.
+
+The `viewuser` step is the everyday version of the same disease. A program ran as root and trusted an input it did not control, in this case a file path sitting in a world-writable directory. The fix is boring and total. A privileged program must never reach for a resource that an unprivileged user can replace, and it must use absolute, locked-down paths it fully owns.
+
+The moment a root process trusts something from `/tmp`, or from your `PATH`, or from a filename a stranger can influence, it has handed its crown to whoever gets there first. The backdoor was a trust you never knew you extended. The binary was a trust extended to the wrong drawer. Same mistake, two costumes.
 
 ## 0x06 · outro
 

@@ -50,7 +50,9 @@ Server: Apache/2.4.18
 Xdebug: 2.5.5
 ```
 
-`Xdebug` is a development tool. It lets a programmer pause their PHP code mid-run, inspect variables, and step through line by line, which is wonderful on the laptop where you write the code and a catastrophe on a server facing the internet. When Xdebug is in remote mode it does not wait for you to connect to it. It reaches out and connects to *you*, to whatever machine the code thinks is the developer, and then it cheerfully accepts commands. Think of it like a delivery driver who, instead of waiting at a depot for instructions, has been told to phone home to a number written on a sticky note. Whoever owns that number gets to direct the truck.
+`Xdebug` is a development tool. It lets a programmer pause their PHP code mid-run, inspect variables, and step through line by line, which is wonderful on the laptop where you write the code and a catastrophe on a server facing the internet. When Xdebug is in remote mode it does not wait for you to connect to it.
+
+It reaches out and connects to *you*, to whatever machine the code thinks is the developer, and then it cheerfully accepts commands. Think of it like a delivery driver who, instead of waiting at a depot for instructions, has been told to phone home to a number written on a sticky note. Whoever owns that number gets to direct the truck.
 
 ## 0x02 · making the truck phone home
 
@@ -100,7 +102,9 @@ www-data@crete:/home/zeus/airgeddon/captured$ ls
 captured.cap
 ```
 
-A `.cap` file from a wifi attack holds a handshake, the brief encrypted greeting a device and a router exchange when they connect. That handshake does not contain the password, but it contains enough math that you can sit offline and guess passwords until one fits, never touching the real network. Picture a sealed envelope that does not hold the key but does hold a lock you can test keys against, quietly, in your own basement, as many times as you like. That is offline cracking, and it is why a weak wifi password is fatal even when the attacker is nowhere near the building.
+A `.cap` file from a wifi attack holds a handshake, the brief encrypted greeting a device and a router exchange when they connect. That handshake does not contain the password, but it contains enough math that you can sit offline and guess passwords until one fits, never touching the real network.
+
+Picture a sealed envelope that does not hold the key but does hold a lock you can test keys against, quietly, in your own basement, as many times as you like. That is offline cracking, and it is why a weak wifi password is fatal even when the attacker is nowhere near the building.
 
 ```
 $ aircrack-ng -w /usr/share/wordlists/rockyou.txt captured.cap
@@ -120,7 +124,9 @@ icarus@olympia:~$ id
 uid=1000(icarus)
 ```
 
-You are deeper now, but `icarus` is a dead end on its own. The real prize is that from here the riddle from the DNS record finally has a lock to fit. Remember `filtered` SSH on port 22 from the very first scan. That is port knocking. The door is welded shut until you tap a precise sequence of other ports in order, and only then does the firewall briefly open 22. Think of it like a speakeasy with no handle, where the door only opens if you rap on three specific bricks in the wall in the right sequence. Get the order wrong and the wall just stays a wall.
+You are deeper now, but `icarus` is a dead end on its own. The real prize is that from here the riddle from the DNS record finally has a lock to fit. Remember `filtered` SSH on port 22 from the very first scan. That is port knocking.
+
+The door is welded shut until you tap a precise sequence of other ports in order, and only then does the firewall briefly open 22. Think of it like a speakeasy with no handle, where the door only opens if you rap on three specific bricks in the wall in the right sequence. Get the order wrong and the wall just stays a wall.
 
 ## 0x06 · knocking on a welded door
 
@@ -166,9 +172,13 @@ Think of it like a valet who is allowed to drive any car in the lot. You hand hi
 
 It is tempting to remember Olympus for its set pieces, the wifi crack and the port knock and the DNS riddle, and to file them as clever tricks. They are clever. But they are not the lesson. The lesson is the first port and the last group, the two boring bookends around all the mythology.
 
-The first port is the failure that should never have happened: a debugging tool, built for a trusted local machine, exposed to the entire internet. Xdebug was doing precisely what it was designed to do. It dialed home and accepted commands, because that is its job on a developer's laptop where home is the developer. Nobody attacked Xdebug. Someone simply ran a workshop tool in a public square. The same shape repeats everywhere: a database admin console, a metrics endpoint, a cloud metadata service, all perfectly safe in the room they were built for and lethal the moment that room has a window onto the street.
+The first port is the failure that should never have happened: a debugging tool, built for a trusted local machine, exposed to the entire internet. Xdebug was doing precisely what it was designed to do. It dialed home and accepted commands, because that is its job on a developer's laptop where home is the developer.
 
-The last group is the quieter sin. The docker group flattened every wall the box spent six sections building. All that pivoting, all those stolen secrets, and root came down to a single line in a group file that a tired administrator added one afternoon so they would not have to type a password. That convenience is indistinguishable from a backdoor. Containers feel like walls, and they are real walls, but a host that hands a low user the keys to the container engine has quietly drilled a tunnel under every one of them.
+Nobody attacked Xdebug. Someone simply ran a workshop tool in a public square. The same shape repeats everywhere: a database admin console, a metrics endpoint, a cloud metadata service, all perfectly safe in the room they were built for and lethal the moment that room has a window onto the street.
+
+The last group is the quieter sin. The docker group flattened every wall the box spent six sections building. All that pivoting, all those stolen secrets, and root came down to a single line in a group file that a tired administrator added one afternoon so they would not have to type a password.
+
+That convenience is indistinguishable from a backdoor. Containers feel like walls, and they are real walls, but a host that hands a low user the keys to the container engine has quietly drilled a tunnel under every one of them.
 
 ## 0x09 · outro
 

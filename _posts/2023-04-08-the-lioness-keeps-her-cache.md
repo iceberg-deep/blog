@@ -42,9 +42,13 @@ The web root is nothing, but a virtual-host fuzz with `ffuf` against the `windco
 
 ## 0x02 · the cookie that ran
 
-The app deserializes the session cookie with the old `node-serialize` library, and that library has a flaw that has gotten people killed for years. It will happily revive a function and then call it. The marker `_$$ND_FUNC$$_` tells the deserializer "what follows is a function," and a self-invoking function runs at the instant the object comes back to life. Picture handing a butler a sealed envelope labeled "guest list." He is supposed to read the names and check them. Instead, this butler unfolds the paper, sees it is shaped like an instruction, and carries it out before he has read a single name. Your cookie says `child_process.exec(...)`, and the server obeys.
+The app deserializes the session cookie with the old `node-serialize` library, and that library has a flaw that has gotten people killed for years. It will happily revive a function and then call it. The marker `_$$ND_FUNC$$_` tells the deserializer "what follows is a function," and a self-invoking function runs at the instant the object comes back to life.
 
-There is a guard in the hallway, though. ModSecurity sits in front with the OWASP Core Rule Set, and it knows what a `node-serialize` payload smells like. It blocks `function(){`, it blocks the `$$` marker, it blocks the obvious shapes. The bypass is to spell the dangerous characters in a costume the WAF does not recognize but the JavaScript engine does. Swap `$` for its unicode escape `$` and `{` for `{`. The firewall reads inert-looking text and waves it through. Node reads the same bytes, decodes the escapes, and sees the exact forbidden function. Think of it like smuggling a word past a censor who only bans the English spelling, by writing it in a different alphabet that the reader downstream silently translates back.
+Picture handing a butler a sealed envelope labeled "guest list." He is supposed to read the names and check them. Instead, this butler unfolds the paper, sees it is shaped like an instruction, and carries it out before he has read a single name. Your cookie says `child_process.exec(...)`, and the server obeys.
+
+There is a guard in the hallway, though. ModSecurity sits in front with the OWASP Core Rule Set, and it knows what a `node-serialize` payload smells like. It blocks `function(){`, it blocks the `$$` marker, it blocks the obvious shapes. The bypass is to spell the dangerous characters in a costume the WAF does not recognize but the JavaScript engine does.
+
+Swap `$` for its unicode escape `$` and `{` for `{`. The firewall reads inert-looking text and waves it through. Node reads the same bytes, decodes the escapes, and sees the exact forbidden function. Think of it like smuggling a word past a censor who only bans the English spelling, by writing it in a different alphabet that the reader downstream silently translates back.
 
 ```
 # the cookie payload, unicode-laundered past the WAF
@@ -58,7 +62,9 @@ Base64 that into the session cookie, fire one request, and a shell drops as `web
 
 In a home directory sits `backup.zip`, encrypted with the legacy ZipCrypto scheme. You do not have the password. What you do have is a listing of what is inside, and one of the files is a copy of `/etc/passwd`, a file you can read on the running system right now.
 
-That is the entire game. ZipCrypto's cipher is so weak that if you know the plaintext of even one file in the archive, you can recover the internal keystream and decrypt everything else. The tool is `bkcrack`, and the attack is called known-plaintext. Think of it like a diary written in a substitution cipher, where the diarist was careless enough to also tape in a printed page you already own. Line your known page up against its encrypted twin, and the substitution rules fall out letter by letter. Now you can read every other page.
+That is the entire game. ZipCrypto's cipher is so weak that if you know the plaintext of even one file in the archive, you can recover the internal keystream and decrypt everything else. The tool is `bkcrack`, and the attack is called known-plaintext.
+
+Think of it like a diary written in a substitution cipher, where the diarist was careless enough to also tape in a printed page you already own. Line your known page up against its encrypted twin, and the substitution rules fall out letter by letter. Now you can read every other page.
 
 ```
 # zip the known plaintext, then let bkcrack line it up against the encrypted copy
@@ -143,9 +149,13 @@ WINDCORP\Domain Admins
 
 ## 0x08 · the honest caveat
 
-Sekhmet looks like nine unrelated tricks, but it is one mistake retold in nine dialects. A cookie, a phone number, and a scheduled script all died the same death, the death where a field meant to carry data gets read as a command. That is injection, and it does not care whether the envelope is JSON, an LDAP attribute, or a filename. The lesson the box keeps screaming is that the boundary between "things people typed" and "things the machine does" has to be drawn in concrete, and most breaches are a place where someone drew it in chalk.
+Sekhmet looks like nine unrelated tricks, but it is one mistake retold in nine dialects. A cookie, a phone number, and a scheduled script all died the same death, the death where a field meant to carry data gets read as a command.
 
-The two steps that should actually keep a defender awake are the quiet ones. The zip fell not to a brute force but to a file that was sitting inside it, which means the encryption was sound and the packing was the crime. You can rotate every password on the network and that backup stays openable forever, because the weakness is the archive format, not a secret. And the browser is worse, because nothing there was broken at all. Edge stored a Domain Admin password exactly the way it was designed to, sealed to a user who could unseal it, and the whole privilege jump was just Windows doing its job for the person standing in Bob's shoes. You cannot patch your way out of a credential that was never supposed to be sitting in a browser. You have to make sure it was never there.
+That is injection, and it does not care whether the envelope is JSON, an LDAP attribute, or a filename. The lesson the box keeps screaming is that the boundary between "things people typed" and "things the machine does" has to be drawn in concrete, and most breaches are a place where someone drew it in chalk.
+
+The two steps that should actually keep a defender awake are the quiet ones. The zip fell not to a brute force but to a file that was sitting inside it, which means the encryption was sound and the packing was the crime. You can rotate every password on the network and that backup stays openable forever, because the weakness is the archive format, not a secret.
+
+And the browser is worse, because nothing there was broken at all. Edge stored a Domain Admin password exactly the way it was designed to, sealed to a user who could unseal it, and the whole privilege jump was just Windows doing its job for the person standing in Bob's shoes. You cannot patch your way out of a credential that was never supposed to be sitting in a browser. You have to make sure it was never there.
 
 ## 0x09 · outro
 

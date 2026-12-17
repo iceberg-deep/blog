@@ -125,13 +125,17 @@ uid=0(root) gid=0(root)
 
 Think of `nmap --interactive` like a vending machine with a maintenance hatch left unlocked. It is a network scanner, but the old version let you type `!` and run any command from inside it. Run that vending machine as root, and its maintenance hatch is a root shell. The tool was never meant to be a door. Someone just gave it root and forgot it had a hatch.
 
-There is also a Shellshock path (CVE-2014-6271) against the Webmin CGI, where a malformed `User-Agent` header smuggles a command into a bash environment variable, and an SMTP trick where you email a webshell to a local mailbox and then read that mailbox file through the same LFI. The webshell itself is a one-liner you would mail in, the PHP `system` call reading a request parameter, with the parameter named by spelling it as the letter `c`, then a dot, then `md`, concatenated so the two halves never sit next to each other for a lazy signature scanner to catch. Then you trigger it with a `[bracketed nc callback to 10.10.14.4]`. All of it works. None of it is necessary. The reused password already gave us root in section three.
+There is also a Shellshock path (CVE-2014-6271) against the Webmin CGI, where a malformed `User-Agent` header smuggles a command into a bash environment variable, and an SMTP trick where you email a webshell to a local mailbox and then read that mailbox file through the same LFI.
+
+The webshell itself is a one-liner you would mail in, the PHP `system` call reading a request parameter, with the parameter named by spelling it as the letter `c`, then a dot, then `md`, concatenated so the two halves never sit next to each other for a lazy signature scanner to catch. Then you trigger it with a `[bracketed nc callback to 10.10.14.4]`. All of it works. None of it is necessary. The reused password already gave us root in section three.
 
 ## 0x06 · the honest caveat
 
 It is tempting to file Beep under ancient history and move on. CentOS 5, OpenSSH 4.3, a CVE from 2012. Surely nobody runs this anymore. And the specific software is indeed gone. But the shape of the failure is not a 2017 problem, it is a forever problem, and it is sitting in a production network somewhere right now wearing newer clothes.
 
-The bug that mattered was not the LFI. The LFI only read one file. What made that file lethal was the decision, made quietly and probably to save somebody five minutes, to use one password for the database and the admin panel and the system root account all at once. The traversal bug was the bullet. The reused credential was the reason a single bullet could hit six targets. Patch the vTiger LFI and Beep still falls the moment any one of those services leaks, because they are all the same secret in different costumes.
+The bug that mattered was not the LFI. The LFI only read one file. What made that file lethal was the decision, made quietly and probably to save somebody five minutes, to use one password for the database and the admin panel and the system root account all at once.
+
+The traversal bug was the bullet. The reused credential was the reason a single bullet could hit six targets. Patch the vTiger LFI and Beep still falls the moment any one of those services leaks, because they are all the same secret in different costumes.
 
 That is the part worth carrying out of here. A scanner will flag the old Apache and the unpatched CVE, and you will dutifully fix them. No scanner flags the human habit underneath, the tired shortcut of reusing one key everywhere because remembering ten is a pain. You cannot patch that on a Tuesday. You fix it by never letting the front-door key and the safe key be cut the same, no matter how much easier it would be.
 

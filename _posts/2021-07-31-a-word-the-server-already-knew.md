@@ -49,7 +49,9 @@ Picture a bank whose front door has a little brass plaque reading "lock model 7.
 
 ## 0x02 · the form that ran the letter
 
-The bug is Drupalgeddon2, CVE-2018-7600, and it lives in the last place a defender thinks to look, the forgot-password form. Here is the plain version of what went wrong. Drupal's form system lets fields carry little instructions about how to render themselves, properties whose names start with `#`. The render engine trusts those instructions completely. The flaw is that an unauthenticated request to `/?q=user/password` could smuggle one of those `#` properties into a field, and one of them, `#post_render`, names a function to call when the field is drawn. Name a dangerous function, hand it your arguments, and Drupal calls it for you while it builds the page.
+The bug is Drupalgeddon2, CVE-2018-7600, and it lives in the last place a defender thinks to look, the forgot-password form. Here is the plain version of what went wrong. Drupal's form system lets fields carry little instructions about how to render themselves, properties whose names start with `#`. The render engine trusts those instructions completely.
+
+The flaw is that an unauthenticated request to `/?q=user/password` could smuggle one of those `#` properties into a field, and one of them, `#post_render`, names a function to call when the field is drawn. Name a dangerous function, hand it your arguments, and Drupal calls it for you while it builds the page.
 
 Think of it like a printer that accepts a document, but the document is allowed to include margin notes, and one valid margin note is "before you print this, go run the errand written here." The printer was built to format pages. It will just as happily run the errand, because nobody told it the difference between a page and an order. You never authenticate. You never even have an account. You POST a form, and the form is the payload.
 
@@ -161,9 +163,13 @@ $ ssh -i iceberg_key root@10.10.10.233
 
 ## 0x05 · the honest caveat
 
-Nothing on Armageddon was forced. Every step was a thing that worked precisely as built, just past the point where it should have stopped. The Drupal bug is the only line item you could honestly call a vulnerability, and even it is a trust failure at heart, a form engine that could not tell a field's label from a field's orders. The rest of the box is worse than a vulnerability, because there is nothing to patch. A cleartext database password in `settings.php` is mandatory, not a mistake, because the app must read it. The fix is never letting an attacker reach the file. A hash that cracks to `booboo` is not a software flaw, it is a person choosing a soft word and then, fatally, choosing it twice. You can enforce length. You cannot enforce imagination, and you certainly cannot stop someone reusing the one password they can remember.
+Nothing on Armageddon was forced. Every step was a thing that worked precisely as built, just past the point where it should have stopped. The Drupal bug is the only line item you could honestly call a vulnerability, and even it is a trust failure at heart, a form engine that could not tell a field's label from a field's orders. The rest of the box is worse than a vulnerability, because there is nothing to patch.
 
-The sudo rule is the part that should keep an admin up at night, because it shipped green. Nothing was unpatched. No exploit ran. Somebody decided this user needed to install snap packages, wrote a rule with a wildcard, and went home. The wildcard is the whole disaster. `snap install *` does not mean "install approved software," it means "run any setup script I bring you, as root." A permission scoped to convenience became a permission scoped to anything. That is the quiet lesson under all three steps. Trust is not a setting you turn on once. It is a blast radius, and every wildcard, every reused word, every secret stored where it can be read is just the radius getting wider while everyone insists the door is locked.
+A cleartext database password in `settings.php` is mandatory, not a mistake, because the app must read it. The fix is never letting an attacker reach the file. A hash that cracks to `booboo` is not a software flaw, it is a person choosing a soft word and then, fatally, choosing it twice. You can enforce length. You cannot enforce imagination, and you certainly cannot stop someone reusing the one password they can remember.
+
+The sudo rule is the part that should keep an admin up at night, because it shipped green. Nothing was unpatched. No exploit ran. Somebody decided this user needed to install snap packages, wrote a rule with a wildcard, and went home. The wildcard is the whole disaster.
+
+`snap install *` does not mean "install approved software," it means "run any setup script I bring you, as root." A permission scoped to convenience became a permission scoped to anything. That is the quiet lesson under all three steps. Trust is not a setting you turn on once. It is a blast radius, and every wildcard, every reused word, every secret stored where it can be read is just the radius getting wider while everyone insists the door is locked.
 
 ## 0x06 · outro
 

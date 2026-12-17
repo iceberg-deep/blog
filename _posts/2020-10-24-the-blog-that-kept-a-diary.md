@@ -155,7 +155,9 @@ hugo@blunder:~$ sudo --version
 Sudo version 1.8.25p1
 ```
 
-That sudo carries **CVE-2019-14287**. When you ask to run a command as a user by numeric ID, sudo converts the number to a user. The fence checks the *name* you asked for, but the conversion of the ID **-1** comes back as **0**, and user 0 is root. So you never name root, you name minus one, and sudo cheerfully resolves your way past its own fence. Picture a guest list that bans one specific name, but the doorman lets in anyone holding a numbered ticket and never notices that ticket number minus-one prints out as the owner's own badge. You did not break the rule. You stepped through a gap the rule could not see.
+That sudo carries **CVE-2019-14287**. When you ask to run a command as a user by numeric ID, sudo converts the number to a user. The fence checks the *name* you asked for, but the conversion of the ID **-1** comes back as **0**, and user 0 is root. So you never name root, you name minus one, and sudo cheerfully resolves your way past its own fence.
+
+Picture a guest list that bans one specific name, but the doorman lets in anyone holding a numbered ticket and never notices that ticket number minus-one prints out as the owner's own badge. You did not break the rule. You stepped through a gap the rule could not see.
 
 ```
 hugo@blunder:~$ sudo -u#-1 /bin/bash
@@ -169,9 +171,13 @@ A fence that bans root by name, defeated by never saying the name.
 
 ## 0x07 · the honest caveat
 
-Nothing on Blunder is exotic, and that is the entire point of the box. Four ordinary mistakes, stacked, and each one looked harmless alone. The to-do file was meant for the team and faced the wrong way. The lockout was real protection that trusted the attacker to honestly report their own identity, which is no protection at all. The upload check ran a half-second too late and left the rejected file lying in a folder you could reach. And the old copy of the CMS was just clutter nobody bothered to sweep out, except clutter on a web server is not clutter, it is a second front door with the original key still in it.
+Nothing on Blunder is exotic, and that is the entire point of the box. Four ordinary mistakes, stacked, and each one looked harmless alone. The to-do file was meant for the team and faced the wrong way. The lockout was real protection that trusted the attacker to honestly report their own identity, which is no protection at all.
 
-The two I would actually lose sleep over are the leftover install and the password reuse, because neither one is a bug you can patch. No `apt upgrade` deletes a folder you forgot you copied. No security advisory fixes a person who uses the same password for a throwaway blog account and their system login. You can patch sudo, and you should, but the chain that got us to hugo was pure housekeeping and pure human habit. The CVE at the end is a date on a calendar. The blunders in the middle are a mindset, and a mindset does not have a patch Tuesday. Sweep the basement. Never type the same secret twice. Trust nothing the client gets to write, including the client's own name.
+The upload check ran a half-second too late and left the rejected file lying in a folder you could reach. And the old copy of the CMS was just clutter nobody bothered to sweep out, except clutter on a web server is not clutter, it is a second front door with the original key still in it.
+
+The two I would actually lose sleep over are the leftover install and the password reuse, because neither one is a bug you can patch. No `apt upgrade` deletes a folder you forgot you copied. No security advisory fixes a person who uses the same password for a throwaway blog account and their system login.
+
+You can patch sudo, and you should, but the chain that got us to hugo was pure housekeeping and pure human habit. The CVE at the end is a date on a calendar. The blunders in the middle are a mindset, and a mindset does not have a patch Tuesday. Sweep the basement. Never type the same secret twice. Trust nothing the client gets to write, including the client's own name.
 
 ## 0x08 · outro
 

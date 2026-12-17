@@ -54,7 +54,9 @@ The landing page is a picture of a merlin and not much else. The interesting thi
 
 The form is picky. Try to upload a webshell with an honest `.aspx` name and it refuses. Rename it, try `.asp`, `.aspx;.jpg`, `.config.aspx`, every cute trick in the bag, and it keeps swatting you down. The form is running an extension blocklist, a bouncer with a clipboard of banned names, and ASP-flavored extensions are all on the list.
 
-Here is the hinge of the entire box. On IIS, the file `web.config` is not content. It is the configuration that tells the server how to treat a folder, including which file types map to which handlers and what is allowed to execute. Picture a nightclub where the bouncer turns away anyone on his banned list, but the banned list itself is a sheet of paper sitting on a stool by the door, and nobody is watching the stool. Walk up, slip a new line onto the list, and walk in under a name you just wrote. `web.config` is that sheet of paper. It was never on the blocklist, because the blocklist is made of it.
+Here is the hinge of the entire box. On IIS, the file `web.config` is not content. It is the configuration that tells the server how to treat a folder, including which file types map to which handlers and what is allowed to execute.
+
+Picture a nightclub where the bouncer turns away anyone on his banned list, but the banned list itself is a sheet of paper sitting on a stool by the door, and nobody is watching the stool. Walk up, slip a new line onto the list, and walk in under a name you just wrote. `web.config` is that sheet of paper. It was never on the blocklist, because the blocklist is made of it.
 
 So you craft a `web.config` that does two jobs at once. The top half is a real, valid configuration block that registers a handler telling IIS to run `.config` files through the classic ASP engine (`asp.dll`). The bottom half, tucked under the XML, is the classic ASP payload itself. IIS reads the config, learns from your own instructions that `.config` files are now executable script, and then executes the script you parked right there in the same file.
 
@@ -119,9 +121,13 @@ Privilege Name                Description                               State
 SeImpersonatePrivilege        Impersonate a client after authentication Enabled
 ```
 
-There it is. `SeImpersonatePrivilege` lets a process pretend to be any client that connects to it, which sounds reasonable and was meant for things like a web server doing work on behalf of a logged-in user. Think of it like a hotel valet. His whole job is to drive other people's cars, so the rules let him hold any guest's keys for a moment. That is fine until you can trick the most important guest in the building, the manager, into tossing him the master keys. Then the valet, briefly and legally, is the manager.
+There it is. `SeImpersonatePrivilege` lets a process pretend to be any client that connects to it, which sounds reasonable and was meant for things like a web server doing work on behalf of a logged-in user. Think of it like a hotel valet.
 
-That trick has a name in this era: the potato family, JuicyPotato being the canonical tool. The move is to make a high-privilege Windows component connect back to you and authenticate. You spin up a COM object that the SYSTEM account will instantiate (BITS and a small roster of other DCOM CLSIDs work for exactly this), point its authentication at a local listener you control on `127.0.0.1`, and when SYSTEM dials in to identify itself, `SeImpersonatePrivilege` lets you grab and wear its token. The valet caught the master keys mid-air. A quick `systeminfo` shows why nothing softer is even needed here, the box is Windows Server 2008 R2 build 7600 with `Hotfix(s): N/A`, an unpatched relic that says yes to everything.
+His whole job is to drive other people's cars, so the rules let him hold any guest's keys for a moment. That is fine until you can trick the most important guest in the building, the manager, into tossing him the master keys. Then the valet, briefly and legally, is the manager.
+
+That trick has a name in this era: the potato family, JuicyPotato being the canonical tool. The move is to make a high-privilege Windows component connect back to you and authenticate. You spin up a COM object that the SYSTEM account will instantiate (BITS and a small roster of other DCOM CLSIDs work for exactly this), point its authentication at a local listener you control on `127.0.0.1`, and when SYSTEM dials in to identify itself, `SeImpersonatePrivilege` lets you grab and wear its token.
+
+The valet caught the master keys mid-air. A quick `systeminfo` shows why nothing softer is even needed here, the box is Windows Server 2008 R2 build 7600 with `Hotfix(s): N/A`, an unpatched relic that says yes to everything.
 
 ```
 PS> .\iceberg-jp.exe -t * -p C:\Users\merlin\AppData\Local\Temp\iceberg.bat ^
@@ -145,9 +151,13 @@ That is the box. A config file that rewrote the rules, and a privilege that hand
 
 ## 0x05 · the honest caveat
 
-It is easy to read Bounty as a quaint old IIS quirk and move on, and the specific `web.config` ASP trick really is patched and well understood now. But the shape of the mistake is forever. The upload form blocked a list of dangerous file types, which feels like security, and it is the same comforting half-measure people still ship today. A blocklist is a guess about every bad thing in the world, and the world keeps inventing new bad things. The form banned every extension that looked like a script and never once considered that the file controlling the rules was itself an uploadable file. You cannot enumerate your way to safety. The only durable fix is the opposite stance, an allowlist that names the handful of things that are permitted and treats everything else, `web.config` very much included, as hostile until proven otherwise.
+It is easy to read Bounty as a quaint old IIS quirk and move on, and the specific `web.config` ASP trick really is patched and well understood now. But the shape of the mistake is forever. The upload form blocked a list of dangerous file types, which feels like security, and it is the same comforting half-measure people still ship today. A blocklist is a guess about every bad thing in the world, and the world keeps inventing new bad things.
 
-And the privilege escalation is the part that should keep you up later than the upload bug. Nothing about `SeImpersonatePrivilege` is a vulnerability. It is a designed, documented, intended capability that web service accounts carry by default, and it has been a clean path from low-priv to SYSTEM for the better part of a decade through one renamed potato after another. You do not patch your way out of that with a Tuesday update. You fix it by not running internet-facing services under accounts that hold god-tier impersonation rights, and by remembering that every privilege a process holds is a privilege an attacker inherits the second they land in it.
+The form banned every extension that looked like a script and never once considered that the file controlling the rules was itself an uploadable file. You cannot enumerate your way to safety. The only durable fix is the opposite stance, an allowlist that names the handful of things that are permitted and treats everything else, `web.config` very much included, as hostile until proven otherwise.
+
+And the privilege escalation is the part that should keep you up later than the upload bug. Nothing about `SeImpersonatePrivilege` is a vulnerability. It is a designed, documented, intended capability that web service accounts carry by default, and it has been a clean path from low-priv to SYSTEM for the better part of a decade through one renamed potato after another.
+
+You do not patch your way out of that with a Tuesday update. You fix it by not running internet-facing services under accounts that hold god-tier impersonation rights, and by remembering that every privilege a process holds is a privilege an attacker inherits the second they land in it.
 
 ## 0x06 · outro
 

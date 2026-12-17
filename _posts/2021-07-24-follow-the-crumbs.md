@@ -182,7 +182,9 @@ administrator@BREADCRUMBS C:\Users\Administrator> type Desktop\root.txt
 
 Every door on BreadCrumbs was a feature shipped before it was finished, and the shape of the whole box is one idea wearing five costumes. A secret is only a secret while it stays in exactly one place that the attacker cannot reach. The traversal bug broke that by handing out the source. The cookie algorithm broke it again by being computable from a name. The JSON file, the Sticky Note, and the database each broke it the laziest way possible, by writing a secret down somewhere a foothold could read it.
 
-People file SQL injection and directory traversal under "old bugs, surely solved." The injection here is a 1998 mistake still breathing in 2021, sure, and a prepared statement kills it in one line. But the part I would lose sleep over is not the injection. It is the habit underneath every step, the instinct to keep a key next to the lock it opens. A password in the web root. A signing secret in the source it signs. An AES key in the same database row as the ciphertext. You cannot patch your way out of that, because nothing here was unpatched. Someone simply decided, five separate times, that the secret would be safe right next to the thing it was guarding. The trail of crumbs was never the box's design. It was the sum of five people being human in the same direction.
+People file SQL injection and directory traversal under "old bugs, surely solved." The injection here is a 1998 mistake still breathing in 2021, sure, and a prepared statement kills it in one line. But the part I would lose sleep over is not the injection. It is the habit underneath every step, the instinct to keep a key next to the lock it opens. A password in the web root.
+
+A signing secret in the source it signs. An AES key in the same database row as the ciphertext. You cannot patch your way out of that, because nothing here was unpatched. Someone simply decided, five separate times, that the secret would be safe right next to the thing it was guarding. The trail of crumbs was never the box's design. It was the sum of five people being human in the same direction.
 
 ## 0x0a · outro
 

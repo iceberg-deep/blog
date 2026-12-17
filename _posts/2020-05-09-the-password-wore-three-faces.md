@@ -45,7 +45,9 @@ SSH and a web server, nothing exotic. The default Apache landing page sits on 80
 
 `/ona/` is OpenNetAdmin, a web tool for tracking IP addresses and network gear, and it cheerfully prints its own version on the dashboard. Version 18.1.1. That number is the tell, because 18.1.1 carries a remote code execution bug that needs no login at all.
 
-Here is what went wrong, in plain terms. One of the panel's internal handlers takes a value you send it and pastes it straight into a shell command on the server. Picture a hotel concierge who writes down your room-service order and reads it word for word into the kitchen intercom without looking at it. Order a sandwich and you get a sandwich. Order "a sandwich; also unlock every door" and the kitchen hears two perfectly good instructions and starts on both. The panel never drew a line between "a value to look up" and "a command to run."
+Here is what went wrong, in plain terms. One of the panel's internal handlers takes a value you send it and pastes it straight into a shell command on the server. Picture a hotel concierge who writes down your room-service order and reads it word for word into the kitchen intercom without looking at it.
+
+Order a sandwich and you get a sandwich. Order "a sandwich; also unlock every door" and the kitchen hears two perfectly good instructions and starts on both. The panel never drew a line between "a value to look up" and "a command to run."
 
 The public exploit for this is a one-line `curl`. You hit the panel's `dcm.php` handler with a crafted set of arguments, and the part after the semicolon runs on the server as whatever account Apache uses, which here is `www-data`.
 
@@ -175,9 +177,13 @@ Read that `id`. Not a buffer overflow, not a kernel exploit. An editor was hande
 
 ## 0x07 · the honest caveat
 
-It is tempting to read OpenAdmin as four separate problems, but it is really one problem wearing four costumes. Almost every step is a secret that escaped the spot it was meant to live in. The database password was supposed to stay between the panel and its database, and it became a man's login. The internal login was supposed to be a gate, and the combination was carved into the gate. The SSH key was supposed to be protected by a passphrase, and the passphrase was a word in a list everyone has downloaded. The same human reflex runs underneath all of it. People reuse, hardcode, and under-protect secrets because the safe version is more work and the lazy version feels fine right up until it isn't.
+It is tempting to read OpenAdmin as four separate problems, but it is really one problem wearing four costumes. Almost every step is a secret that escaped the spot it was meant to live in. The database password was supposed to stay between the panel and its database, and it became a man's login. The internal login was supposed to be a gate, and the combination was carved into the gate.
 
-And the root step is the one I would lose the most sleep over, because nothing there was unpatched. `sudo` did exactly what it was configured to do. The trap was a perfectly reasonable-sounding rule, "let joanna edit this one file as root," written by someone who thought of `nano` as a thing that edits text rather than a thing that runs programs. You cannot `apt upgrade` your way out of a `sudoers` line that trusts a Swiss Army knife to only ever be a screwdriver. The fix is not a patch. It is the discipline to ask, every single time, what else can this tool do when I hand it root, and to assume the answer is everything.
+The SSH key was supposed to be protected by a passphrase, and the passphrase was a word in a list everyone has downloaded. The same human reflex runs underneath all of it. People reuse, hardcode, and under-protect secrets because the safe version is more work and the lazy version feels fine right up until it isn't.
+
+And the root step is the one I would lose the most sleep over, because nothing there was unpatched. `sudo` did exactly what it was configured to do. The trap was a perfectly reasonable-sounding rule, "let joanna edit this one file as root," written by someone who thought of `nano` as a thing that edits text rather than a thing that runs programs.
+
+You cannot `apt upgrade` your way out of a `sudoers` line that trusts a Swiss Army knife to only ever be a screwdriver. The fix is not a patch. It is the discipline to ask, every single time, what else can this tool do when I hand it root, and to assume the answer is everything.
 
 ## 0x08 · outro
 

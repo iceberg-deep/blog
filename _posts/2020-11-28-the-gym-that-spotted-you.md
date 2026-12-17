@@ -41,7 +41,9 @@ PORT     STATE SERVICE    VERSION
 
 That `Win64` and `PHP/7.4.6` tell you the whole shape of the thing. This is a Windows box running an Apache and PHP stack of the kind people drop on a server because a tutorial told them to, not because they hardened anything. Port 7680 is Windows Delivery Optimization, the peer-to-peer update gossip service, and it is noise. The website on 8080 is the target.
 
-Browse it and you get a gym. Class schedules, a contact page, the usual stock photos of people lifting things. The page worth reading slowly is the footer and the contact form, because they name the software out loud. This is **Gym Management System 1.0**, a free PHP app, and a `README.md` sitting at the web root confirms it without you even having to ask. The moment a box hands you the exact name and version of an off-the-shelf app, your next move is not to think harder. It is to go look up what is already broken about it.
+Browse it and you get a gym. Class schedules, a contact page, the usual stock photos of people lifting things. The page worth reading slowly is the footer and the contact form, because they name the software out loud.
+
+This is **Gym Management System 1.0**, a free PHP app, and a `README.md` sitting at the web root confirms it without you even having to ask. The moment a box hands you the exact name and version of an off-the-shelf app, your next move is not to think harder. It is to go look up what is already broken about it.
 
 ## 0x02 · the photo that was a shell
 
@@ -167,9 +169,13 @@ C:\> type C:\Users\Administrator\Desktop\root.txt
 
 ## 0x06 · the honest caveat
 
-It is easy to read Buff as two unrelated tricks, a sloppy web app and a buggy download. They are the same trust failure twice. The upload form trusted the file to honestly describe itself, and a file will lie about every single thing it is asked, because the person sending it controls every byte. The CloudMe service trusted that nobody on its own host would ever be hostile, which is why it felt safe binding to loopback and skipping the length check. Both bets assumed the attacker would politely stay outside. The whole box is what happens when the attacker is already in the building.
+It is easy to read Buff as two unrelated tricks, a sloppy web app and a buggy download. They are the same trust failure twice. The upload form trusted the file to honestly describe itself, and a file will lie about every single thing it is asked, because the person sending it controls every byte.
 
-The loopback assumption is the one I would lose sleep over. People treat "it only listens on 127.0.0.1" like a lock, and it is not a lock, it is a hope. The second anyone lands even the lowest-privilege shell on that host, every loopback-only service becomes a front door, because to loopback the attacker is now a local friend. Buff stacks those two layers exactly. The web bug gets you a body inside the house, and the privesc is just that body walking to a window the service believed only insiders could ever reach. A buffer overflow gets patched on a Tuesday. The instinct that says "internal-only means safe" is the part that needs to die, and it does not ship in a patch.
+The CloudMe service trusted that nobody on its own host would ever be hostile, which is why it felt safe binding to loopback and skipping the length check. Both bets assumed the attacker would politely stay outside. The whole box is what happens when the attacker is already in the building.
+
+The loopback assumption is the one I would lose sleep over. People treat "it only listens on 127.0.0.1" like a lock, and it is not a lock, it is a hope. The second anyone lands even the lowest-privilege shell on that host, every loopback-only service becomes a front door, because to loopback the attacker is now a local friend.
+
+Buff stacks those two layers exactly. The web bug gets you a body inside the house, and the privesc is just that body walking to a window the service believed only insiders could ever reach. A buffer overflow gets patched on a Tuesday. The instinct that says "internal-only means safe" is the part that needs to die, and it does not ship in a patch.
 
 ## 0x07 · outro
 

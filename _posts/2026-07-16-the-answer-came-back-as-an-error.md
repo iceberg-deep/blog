@@ -54,7 +54,9 @@ The way in is a bug in React itself, not in anything the app author wrote. It is
 
 Modern React can render components on the server and stream them to your browser in a wire format called the Flight protocol. Server Actions ride that same channel. You trigger one by sending a POST to `/` with a `next-action` header, and the server deserializes whatever you send into the arguments of a server function. That deserializer is the whole game.
 
-Think of it like a mailroom that accepts flat-pack furniture and assembles it before handing it over. You are supposed to ship it legs, a seat, and a back, and it builds a chair. The Flight parser here can be tricked into shipping instructions instead of parts. A crafted multipart body walks the deserializer up the prototype chain until a lookup that should return a helper function resolves to JavaScript's `Function` constructor instead, and a string you control becomes the body of a brand-new function the server runs on the spot. You did not describe a chair. You handed the mailroom a note that says build whatever the next line says, and the next line was a command.
+Think of it like a mailroom that accepts flat-pack furniture and assembles it before handing it over. You are supposed to ship it legs, a seat, and a back, and it builds a chair. The Flight parser here can be tricked into shipping instructions instead of parts.
+
+A crafted multipart body walks the deserializer up the prototype chain until a lookup that should return a helper function resolves to JavaScript's `Function` constructor instead, and a string you control becomes the body of a brand-new function the server runs on the spot. You did not describe a chair. You handed the mailroom a note that says build whatever the next line says, and the next line was a command.
 
 ```
 POST /  (header  next-action: x)
@@ -146,7 +148,9 @@ Reactor spends a lot of your time on doors that look open and are not, so here i
 
 The version numbers pull you toward CVE-2025-29927, the Next.js middleware-bypass everyone remembers, because 15.0.3 sits right in its range. It is a dead end on this box. The app has no middleware-gated route to bypass, so every variant of the `x-middleware-subrequest` header changes exactly nothing. The right bug was never the famous one. It was the deserializer.
 
-The client bundle also carries a little routing bloom filter, a compact yes-or-no membership structure the router uses to guess whether a path exists before asking the server. It is tempting to reverse its hash and brute the route list offline. You can, and it tells you the app knows about precisely two paths, `/` and the not-found page. A bloom filter is a bouncer with a rough memory who can only ever tell you probably not on the list or maybe, and here the maybe pile had two names in it and neither helped. Interesting, useless.
+The client bundle also carries a little routing bloom filter, a compact yes-or-no membership structure the router uses to guess whether a path exists before asking the server. It is tempting to reverse its hash and brute the route list offline.
+
+You can, and it tells you the app knows about precisely two paths, `/` and the not-found page. A bloom filter is a bouncer with a rough memory who can only ever tell you probably not on the list or maybe, and here the maybe pile had two names in it and neither helped. Interesting, useless.
 
 The operational note that actually matters. A full template-scanner blast knocked this box offline hard enough to need a respawn. Whatever the worker process is doing, it does not survive being hammered. Enumerate it like it is fragile, because it is.
 
@@ -160,7 +164,9 @@ Reactor is four failures of trust stacked neatly, and only the first one is a re
 
 The React2Shell bug is the genuine article, a deserializer that let a stranger's data cross the line from description into code. That is command injection wearing a modern framework's clothes, and the lesson is the oldest one there is. A parser that builds objects from untrusted input must never be able to build a function from it. React shipped the patch. The box is a museum piece for a window that is already closing in the real world, which is exactly why it is sealed here until it retires.
 
-The error-based exfil is worth sitting with, because it is the same trick the truly silent boxes teach, arrived at from the other side. There, the box refuses to speak and you make it write notes you can walk up and read. Here, the box speaks only when it fails, so you make failure carry your message. A defender who blocks outbound traffic to kill reverse shells has done real work and still loses this one, because the answer never left through a shell. It left through an error page the app was always going to return.
+The error-based exfil is worth sitting with, because it is the same trick the truly silent boxes teach, arrived at from the other side. There, the box refuses to speak and you make it write notes you can walk up and read.
+
+Here, the box speaks only when it fails, so you make failure carry your message. A defender who blocks outbound traffic to kill reverse shells has done real work and still loses this one, because the answer never left through a shell. It left through an error page the app was always going to return.
 
 The last two are not exploits at all. They are the quiet organizational failures that own more machines than any CVE. A password stored as unsalted MD5 in a file sitting next to the web root, then reused as a real login. A debugger flag left burning in production, handing root to anyone already on the box. Neither needed a vulnerability. Both needed someone to have decided this is fine and moved on.
 

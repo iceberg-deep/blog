@@ -36,7 +36,9 @@ PORT     STATE SERVICE  VERSION
 
 Port 9001 serves Quick, an ISP that sells you internet and a support ticket system. Buried in the page is a link to `https://portal.quick.htb`, and that is where the box trips most people. You browse to it and nothing happens. You scan TCP 443 and it is closed. The site advertises HTTPS, the standard HTTPS port is dead, and the natural conclusion, "broken link, dead end," is exactly the wrong one.
 
-The detail that saves you is in Quick's own marketing copy. It brags about low latency and the latest protocols. Read that as a tell, not a slogan. The newest protocol on the web in 2020 is HTTP/3, and HTTP/3 does not ride TCP. It rides QUIC, which lives on UDP. Your TCP scan was knocking on a door that the building does not have. Think of it like showing up to a house and ringing every doorbell on the front porch, when the only working entrance is around the back and opens to a knock instead of a bell. The door is there. You were just speaking the wrong language at the wrong wall.
+The detail that saves you is in Quick's own marketing copy. It brags about low latency and the latest protocols. Read that as a tell, not a slogan. The newest protocol on the web in 2020 is HTTP/3, and HTTP/3 does not ride TCP. It rides QUIC, which lives on UDP.
+
+Your TCP scan was knocking on a door that the building does not have. Think of it like showing up to a house and ringing every doorbell on the front porch, when the only working entrance is around the back and opens to a knock instead of a bell. The door is there. You were just speaking the wrong language at the wrong wall.
 
 ## 0x02 · learning the new language
 
@@ -180,9 +182,13 @@ root@quick:~# cat /root/root.txt
 
 ## 0x06 · the honest caveat
 
-It is tempting to remember Quick as the QUIC box, the gimmick where you compiled curl to win, and to file the rest under filler. That gets the lesson backwards. The HTTP/3 wall was never a security control. It only worked as one by accident, because the tooling of the day could not speak the protocol yet. Obscurity bought the box a few minutes of your confusion and not one ounce of real safety, and the instant your client learned the language the door was just a door. Anything you are protecting by being hard to reach is protected only until someone bothers to reach you, and someone always bothers.
+It is tempting to remember Quick as the QUIC box, the gimmick where you compiled curl to win, and to file the rest under filler. That gets the lesson backwards. The HTTP/3 wall was never a security control. It only worked as one by accident, because the tooling of the day could not speak the protocol yet.
 
-The real failures on Quick are the boring, eternal kind. A secret was written into a document and the document was left where anyone could fetch it. An edge cache trusted user input enough to run it as instructions, which is injection wearing an HTTP-acceleration costume. A program checked a file at one instant and used it at another and never noticed the file changed in between. And a password was stored in a config under a coat of encoding thin enough to see through, then reused on the one account that mattered most. None of those need a new protocol to happen. They happen on TCP, on UDP, on paper. Quick just dressed the oldest mistakes in the newest clothes and dared you to be impressed by the outfit instead of the body underneath.
+Obscurity bought the box a few minutes of your confusion and not one ounce of real safety, and the instant your client learned the language the door was just a door. Anything you are protecting by being hard to reach is protected only until someone bothers to reach you, and someone always bothers.
+
+The real failures on Quick are the boring, eternal kind. A secret was written into a document and the document was left where anyone could fetch it. An edge cache trusted user input enough to run it as instructions, which is injection wearing an HTTP-acceleration costume. A program checked a file at one instant and used it at another and never noticed the file changed in between.
+
+And a password was stored in a config under a coat of encoding thin enough to see through, then reused on the one account that mattered most. None of those need a new protocol to happen. They happen on TCP, on UDP, on paper. Quick just dressed the oldest mistakes in the newest clothes and dared you to be impressed by the outfit instead of the body underneath.
 
 ## 0x07 · outro
 

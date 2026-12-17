@@ -40,7 +40,9 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http nginx 1.10.0 (Ubuntu)
 ```
 
-The mail ports matter later, so hold them. The first real clue is in the TLS certificate, because a certificate has to list every name it is valid for. This one names three rooms in the house: `brainfuck.htb`, `www.brainfuck.htb`, and `sup3rs3cr3t.brainfuck.htb`. Think of a TLS certificate like the directory board in an office lobby. It exists to prove the building is who it says, but it cannot help also listing every tenant by name, including the one whose door has no sign in the hallway. Add all three to your hosts file and you suddenly know about a "super secret" subdomain the box never linked to anywhere. The cert told on it.
+The mail ports matter later, so hold them. The first real clue is in the TLS certificate, because a certificate has to list every name it is valid for. This one names three rooms in the house: `brainfuck.htb`, `www.brainfuck.htb`, and `sup3rs3cr3t.brainfuck.htb`. Think of a TLS certificate like the directory board in an office lobby.
+
+It exists to prove the building is who it says, but it cannot help also listing every tenant by name, including the one whose door has no sign in the hallway. Add all three to your hosts file and you suddenly know about a "super secret" subdomain the box never linked to anywhere. The cert told on it.
 
 ## 0x02 · the plugin that forgot to ask
 
@@ -74,9 +76,13 @@ Inside are two messages. One is WordPress noise. The other is the real gift: an 
 
 The secret forum runs on the same login from the email, and inside is a thread that has been encrypted. Every post is a wall of garbled letters, but the *structure* is intact. Each message ends with a signature line, and you can see, post after post, the same encrypted signature in the same place.
 
-That is the crack. The cipher here is a Vigenere, which is just a Caesar shift where the shift changes per letter according to a repeating keyword. Used correctly with a key as long as the message, a one-time pad is genuinely unbreakable. Used incorrectly, with a key that repeats or a fragment of known plaintext, it falls apart. And we have known plaintext. Orestis signs every post `Orestis - Hacking for fun and profit`. Line up that known signature against its encrypted form and the math runs backward to give you the key.
+That is the crack. The cipher here is a Vigenere, which is just a Caesar shift where the shift changes per letter according to a repeating keyword. Used correctly with a key as long as the message, a one-time pad is genuinely unbreakable.
 
-Picture two strips of paper, the plaintext on one and the ciphertext on the other, sliding past each other. If you already know what a stretch of the plaintext says, you can read off exactly how far each letter was pushed, and *that distance is the key itself*. The key recovers to something like `fuckmybrain`. Feed that key back through the rest of the thread and the conversation decrypts into clear English. The decisive line is Orestis being handed a URL to his own SSH key, with the admin adding, "I hope you remember your key password because I dont."
+Used incorrectly, with a key that repeats or a fragment of known plaintext, it falls apart. And we have known plaintext. Orestis signs every post `Orestis - Hacking for fun and profit`. Line up that known signature against its encrypted form and the math runs backward to give you the key.
+
+Picture two strips of paper, the plaintext on one and the ciphertext on the other, sliding past each other. If you already know what a stretch of the plaintext says, you can read off exactly how far each letter was pushed, and *that distance is the key itself*.
+
+The key recovers to something like `fuckmybrain`. Feed that key back through the rest of the thread and the conversation decrypts into clear English. The decisive line is Orestis being handed a URL to his own SSH key, with the admin adding, "I hope you remember your key password because I dont."
 
 ```
 https://10.10.10.17/8ba5aa10e915218697d1c658cdee0bb8/orestis/id_rsa
@@ -141,13 +147,19 @@ Inside the container you are root, and `/mnt/r` is the real host disk. From here
 ████████████████████████████████
 ```
 
-There is a second, prettier root path the box leaves open for the cryptographers. A `debug.txt` in root's home gives you the RSA primes `p` and `q` and the public exponent `e` alongside a ciphertext. With both primes in hand the whole of RSA unravels: compute the modulus `n = p*q`, compute `phi = (p-1)*(q-1)`, invert `e` modulo `phi` to get the private exponent `d`, and the ciphertext decrypts to the flag. RSA's entire safety is the bet that nobody can factor `n` back into `p` and `q`. Hand someone the factors directly and you have handed them the private key. Same root, reached with a few lines of Python instead of a container. The box does not mind which you pick.
+There is a second, prettier root path the box leaves open for the cryptographers. A `debug.txt` in root's home gives you the RSA primes `p` and `q` and the public exponent `e` alongside a ciphertext. With both primes in hand the whole of RSA unravels: compute the modulus `n = p*q`, compute `phi = (p-1)*(q-1)`, invert `e` modulo `phi` to get the private exponent `d`, and the ciphertext decrypts to the flag.
+
+RSA's entire safety is the bet that nobody can factor `n` back into `p` and `q`. Hand someone the factors directly and you have handed them the private key. Same root, reached with a few lines of Python instead of a container. The box does not mind which you pick.
 
 ## 0x07 · the honest caveat
 
-It is tempting to read Brainfuck as a crypto box, and the crypto is the fun part, but the crypto is not where it fails. Every cipher on this machine was, in principle, sound. A one-time pad is unbreakable. RSA is unbreakable. They broke here because of how they were *used*, not what they were. The pad got reused against known plaintext until it leaked its own key. The RSA primes got left in a debug file next to the thing they protected. Strong math wrapped around a careless hand protects nothing, and that is the lesson that outlives the specific tricks.
+It is tempting to read Brainfuck as a crypto box, and the crypto is the fun part, but the crypto is not where it fails. Every cipher on this machine was, in principle, sound. A one-time pad is unbreakable. RSA is unbreakable. They broke here because of how they were *used*, not what they were.
 
-The deeper thread is that not one link in this chain was a memory-corruption exploit or a zero-day. A plugin minted a session before checking who you were. A password sat in plain text in a settings page. A secret URL was "hidden" behind a folder name that a decoded forum post simply read aloud. A passphrase lived in rockyou. A user sat in a group that quietly equals root. Each one was a default, a convenience, or a shortcut that looked harmless in isolation. The attack is just standing at the end of the hallway and noticing that every door was holding the key to the next. Defenders win this box not by inventing better cryptography but by refusing to leave keys lying next to their locks.
+The pad got reused against known plaintext until it leaked its own key. The RSA primes got left in a debug file next to the thing they protected. Strong math wrapped around a careless hand protects nothing, and that is the lesson that outlives the specific tricks.
+
+The deeper thread is that not one link in this chain was a memory-corruption exploit or a zero-day. A plugin minted a session before checking who you were. A password sat in plain text in a settings page. A secret URL was "hidden" behind a folder name that a decoded forum post simply read aloud. A passphrase lived in rockyou.
+
+A user sat in a group that quietly equals root. Each one was a default, a convenience, or a shortcut that looked harmless in isolation. The attack is just standing at the end of the hallway and noticing that every door was holding the key to the next. Defenders win this box not by inventing better cryptography but by refusing to leave keys lying next to their locks.
 
 ## 0x08 · outro
 

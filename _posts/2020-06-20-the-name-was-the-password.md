@@ -58,7 +58,9 @@ rpcclient $> querydispinfo
   ... Account: svc-ata ...
 ```
 
-Picture walking into an office lobby and the receptionist, before you have shown a single piece of ID, cheerfully reads you the entire phone directory. Names, departments, everyone. That is null-session RPC enumeration. It is not a bug exactly, it is a default that was reasonable in 1999 and is a gift to an attacker now. Scrape the names into a file. Two of them are interesting on sight. `AAD_987d7f2f57d2` is the account Azure AD Connect creates for itself, which is a flare that says cloud sync lives on this box. And `SABatchJobs` reads like a service account, the kind nobody logs into as a human and nobody picks a careful password for.
+Picture walking into an office lobby and the receptionist, before you have shown a single piece of ID, cheerfully reads you the entire phone directory. Names, departments, everyone. That is null-session RPC enumeration. It is not a bug exactly, it is a default that was reasonable in 1999 and is a gift to an attacker now.
+
+Scrape the names into a file. Two of them are interesting on sight. `AAD_987d7f2f57d2` is the account Azure AD Connect creates for itself, which is a flare that says cloud sync lives on this box. And `SABatchJobs` reads like a service account, the kind nobody logs into as a human and nobody picks a careful password for.
 
 ## 0x03 · the name that was the key
 
@@ -129,7 +131,9 @@ MEGABANK\Azure Admins
 
 Azure AD Connect is the bridge that keeps your on-prem Active Directory and your cloud Azure tenant in lockstep. To do that job, it has to log into both sides automatically, over and over, forever, with no human typing a password. Which means it has to store those passwords somewhere it can reach them itself. And the account it stores is a privileged one, because syncing identities requires reaching deep into the directory.
 
-Here is the uncomfortable truth at the center of Monteverde. Encryption protects a secret from people who do not have the key. But the sync service must be able to decrypt its own stored credentials on its own, with no human present, or it cannot do its job at 3am. So the key has to live right next to the lock. Think of it like a house that needs to let itself in every night, so it keeps the front-door key under a flowerpot on the porch. The lock is real. The key is right there. Anyone who learns where to look, and who is allowed on the porch, is already inside.
+Here is the uncomfortable truth at the center of Monteverde. Encryption protects a secret from people who do not have the key. But the sync service must be able to decrypt its own stored credentials on its own, with no human present, or it cannot do its job at 3am. So the key has to live right next to the lock.
+
+Think of it like a house that needs to let itself in every night, so it keeps the front-door key under a flowerpot on the porch. The lock is real. The key is right there. Anyone who learns where to look, and who is allowed on the porch, is already inside.
 
 The credentials live in a local database, an `ADSync` instance reachable on `127.0.0.1`. With a shell as a member of `Azure Admins`, you can query it. A short PowerShell routine, the kind published openly as proof of concept, does three things. It pulls the keyset and entropy that seed the decryption. It reads the encrypted configuration blob. And it borrows the sync service's own decryption library to undo the encryption, because the machine ships with everything required to decrypt its own drawer.
 
@@ -168,7 +172,11 @@ No exploit fired across the whole chain. Every step was a thing the box was desi
 
 It is easy to read Monteverde as a string of careless humans, and there is some of that. A service account named after its password, a credential file left in a share. Those are mistakes, they get fixed by a policy and a delete key, and they are the loud part of the box. But they are not the part that should keep an architect awake.
 
-The part that should is the last one, because nothing there was a mistake at all. Azure AD Connect is doing exactly what it was built to do. It synchronizes two directories, so it must authenticate to both unattended, so it must store privileged credentials in a form it can recover without a human. That is not a bug you patch. It is the shape of the feature. The moment you build a service that logs in as a privileged account with no person in the loop, you have built a box that keeps a high-value key under its own flowerpot, and anyone who reaches the porch can lift it. The defense is not to encrypt harder, it is to assume that account is as exposed as the service that holds it, and to tier your privileges so the synced account cannot reach the crown. The directory trusted its own plumbing more than it should have. Plumbing that can let itself in can be talked into letting you in.
+The part that should is the last one, because nothing there was a mistake at all. Azure AD Connect is doing exactly what it was built to do. It synchronizes two directories, so it must authenticate to both unattended, so it must store privileged credentials in a form it can recover without a human. That is not a bug you patch. It is the shape of the feature.
+
+The moment you build a service that logs in as a privileged account with no person in the loop, you have built a box that keeps a high-value key under its own flowerpot, and anyone who reaches the porch can lift it.
+
+The defense is not to encrypt harder, it is to assume that account is as exposed as the service that holds it, and to tier your privileges so the synced account cannot reach the crown. The directory trusted its own plumbing more than it should have. Plumbing that can let itself in can be talked into letting you in.
 
 ## 0x09 · outro
 

@@ -51,13 +51,17 @@ PASS anything
 # then connect to 6200 and you should land a root shell...
 ```
 
-Except on Lame you connect to 6200 and nothing answers. The backdoor fires, the shell tries to open, and a firewall rule sitting between you and that high port drops the connection on the floor. Picture a vending machine that takes your coin, drops the candy bar behind a sheet of glued-shut glass, and shrugs. The mechanism works perfectly. The payout is walled off. This is the box's first real lesson, and it costs you twenty minutes to learn it: a vulnerable version number is a rumor, not a guarantee. The thing has to actually be reachable to be a way in.
+Except on Lame you connect to 6200 and nothing answers. The backdoor fires, the shell tries to open, and a firewall rule sitting between you and that high port drops the connection on the floor. Picture a vending machine that takes your coin, drops the candy bar behind a sheet of glued-shut glass, and shrugs.
+
+The mechanism works perfectly. The payout is walled off. This is the box's first real lesson, and it costs you twenty minutes to learn it: a vulnerable version number is a rumor, not a guarantee. The thing has to actually be reachable to be a way in.
 
 ## 0x03 · the backslash that became a shell
 
 Now the real door. Samba 3.0.20 carries CVE-2007-2447, known forever as the username map script bug, and it is the kind of flaw that should be framed and hung in a museum because it is so pure.
 
-Here is what went wrong, in plain terms. Samba had a feature where an admin could map incoming usernames through a helper script, basically a little rule that says "when someone logs in as X, treat them as Y." To run that script, Samba took the username you typed and pasted it straight into a shell command. And it did this *before* checking your password. Think of it like a bouncer who, before even looking at your ID, reads your name out loud to the kitchen over the intercom. If your name is "Bob," fine. If your name is "Bob; burn down the building," the kitchen hears a perfectly good instruction and gets to work. The bouncer never even checked whether you were on the list.
+Here is what went wrong, in plain terms. Samba had a feature where an admin could map incoming usernames through a helper script, basically a little rule that says "when someone logs in as X, treat them as Y." To run that script, Samba took the username you typed and pasted it straight into a shell command. And it did this *before* checking your password.
+
+Think of it like a bouncer who, before even looking at your ID, reads your name out loud to the kitchen over the intercom. If your name is "Bob," fine. If your name is "Bob; burn down the building," the kitchen hears a perfectly good instruction and gets to work. The bouncer never even checked whether you were on the list.
 
 So the attack is just a username built like a command. You feed Samba a name shaped like ``/=`...` ``, and everything inside the backticks runs on the server as whatever account smbd uses, which on this box is root. No exploit binary, no memory corruption, no shellcode. The payload is the login field.
 
@@ -108,13 +112,19 @@ nmap> !sh
 uid=0(root) ...
 ```
 
-A program that runs as root and lets you spawn a shell from inside it is a program that hands out its own crown. Think of it like a security guard's master key left in a photocopier that anyone can operate. The copier was supposed to copy paper. It will just as happily copy the key. There is a second route too, the root account's `authorized_keys` containing one of the Debian weak SSH keys (CVE-2008-0166), where a broken random number generator in 2008 meant the entire universe of "secret" keys fit in a list you can download. Either way you arrive at the same uid=0, having actually had to think for a minute, which is the version of Lame worth doing.
+A program that runs as root and lets you spawn a shell from inside it is a program that hands out its own crown. Think of it like a security guard's master key left in a photocopier that anyone can operate. The copier was supposed to copy paper. It will just as happily copy the key.
+
+There is a second route too, the root account's `authorized_keys` containing one of the Debian weak SSH keys (CVE-2008-0166), where a broken random number generator in 2008 meant the entire universe of "secret" keys fit in a list you can download. Either way you arrive at the same uid=0, having actually had to think for a minute, which is the version of Lame worth doing.
 
 ## 0x05 · the honest caveat
 
-It is tempting to file Lame under "ancient, irrelevant, fixed years ago," and the specific CVEs absolutely are fixed. Nobody is shipping Samba 3.0.20 in 2026. But the bug class on display is not a fossil at all. CVE-2007-2447 is an injection bug, the same family that powers SQL injection, command injection, and the log-parsing disaster the whole industry lost a December to. Every one of them is the identical confession: somewhere, a program took something a stranger typed and treated part of it as an instruction instead of as inert data. The username was supposed to be a label. It became a command because nobody drew a hard line between the two.
+It is tempting to file Lame under "ancient, irrelevant, fixed years ago," and the specific CVEs absolutely are fixed. Nobody is shipping Samba 3.0.20 in 2026. But the bug class on display is not a fossil at all. CVE-2007-2447 is an injection bug, the same family that powers SQL injection, command injection, and the log-parsing disaster the whole industry lost a December to.
 
-That line is the entire job. A login field, a search box, a filename, a URL parameter, a log message, these are all just envelopes that are supposed to hold text and nothing more. The moment your code lets the contents of the envelope reach into the machinery and pull a lever, you have rebuilt CVE-2007-2447 in a new costume. Lame is easy not because the lesson is small but because the lesson is so old and so total that the box does not need to dress it up. It just opens the login window and shows you the oldest mistake there is, still working.
+Every one of them is the identical confession: somewhere, a program took something a stranger typed and treated part of it as an instruction instead of as inert data. The username was supposed to be a label. It became a command because nobody drew a hard line between the two.
+
+That line is the entire job. A login field, a search box, a filename, a URL parameter, a log message, these are all just envelopes that are supposed to hold text and nothing more. The moment your code lets the contents of the envelope reach into the machinery and pull a lever, you have rebuilt CVE-2007-2447 in a new costume.
+
+Lame is easy not because the lesson is small but because the lesson is so old and so total that the box does not need to dress it up. It just opens the login window and shows you the oldest mistake there is, still working.
 
 And keep the smiley in mind too. The vsftpd backdoor was *present* and still got you nowhere, because a firewall stood between the trigger and the prize. Vulnerable is not the same as exploitable. Reachability is half the battle, and it cuts both ways: it saves the careless defender sometimes, and it humbles the attacker who trusts a version number over a connection test.
 

@@ -58,7 +58,9 @@ SNMPv2-MIB::sysContact.0 = STRING: "IKE VPN password PSK -
 SNMPv2-MIB::sysName.0    = STRING: Conceal
 ```
 
-Read the contact field twice. An administrator wrote the VPN's pre-shared key into the field meant for "who do I call when this breaks," and SNMP hands it to anyone who says `public`. Think of it like a landlord taping the spare key to the mailbox and then writing "spare key is on the mailbox" on the mailbox. The value is not even the password itself. It is a hash, `9C8B1A372B1878851BE2C097031B6E43`, the kind of thing that looks scary until you drop it into a public lookup of already-cracked hashes and it falls out in one second.
+Read the contact field twice. An administrator wrote the VPN's pre-shared key into the field meant for "who do I call when this breaks," and SNMP hands it to anyone who says `public`. Think of it like a landlord taping the spare key to the mailbox and then writing "spare key is on the mailbox" on the mailbox.
+
+The value is not even the password itself. It is a hash, `9C8B1A372B1878851BE2C097031B6E43`, the kind of thing that looks scary until you drop it into a public lookup of already-cracked hashes and it falls out in one second.
 
 ```
 9C8B1A372B1878851BE2C097031B6E43  →  Dudecake1!
@@ -182,7 +184,9 @@ PS C:\> whoami /priv
 SeImpersonatePrivilege   Enabled
 ```
 
-That single enabled privilege is a skeleton key on Windows, and it has been for years. SeImpersonate lets a process pretend to be another identity that connects to it. The classic abuse, named JuicyPotato, tricks a high-privilege Windows service into authenticating to a tiny server you control, then catches that incoming identity and wears it. Think of it like a coat-check counter. A very important person hands you their ticket, and instead of fetching their coat you simply put on the coat yourself and walk out as them. The important person here is a SYSTEM-level Windows component, and the coat is the SYSTEM token.
+That single enabled privilege is a skeleton key on Windows, and it has been for years. SeImpersonate lets a process pretend to be another identity that connects to it. The classic abuse, named JuicyPotato, tricks a high-privilege Windows service into authenticating to a tiny server you control, then catches that incoming identity and wears it.
+
+Think of it like a coat-check counter. A very important person hands you their ticket, and instead of fetching their coat you simply put on the coat yourself and walk out as them. The important person here is a SYSTEM-level Windows component, and the coat is the SYSTEM token.
 
 The tool needs a CLSID, which is just the unique serial number of the specific Windows service it tricks into connecting. You pick one that runs as SYSTEM on this exact build of Windows, point the tool at a batch file that fires your second shell, and let it swap coats.
 
@@ -207,9 +211,13 @@ No exploit binary against the kernel, no memory corruption. The account simply h
 
 ## 0x06 · the honest caveat
 
-Conceal looks like a box about IPSEC, and the tunnel is the fun part, but the tunnel is not the lesson. The lesson is that the machine defeated its own concealment. Filtering every TCP port behind a VPN is genuinely good defense in depth. An attacker who cannot see a port cannot attack it, and that wall held perfectly. It held right up until the same machine read the VPN password aloud over a protocol with a default password of `public`. A lock is only as strong as the place you keep the key, and SNMP is the worst possible place, because SNMP exists specifically to tell strangers about the device. Putting a secret in `sysContact` is putting it on a billboard that points at the safe.
+Conceal looks like a box about IPSEC, and the tunnel is the fun part, but the tunnel is not the lesson. The lesson is that the machine defeated its own concealment. Filtering every TCP port behind a VPN is genuinely good defense in depth. An attacker who cannot see a port cannot attack it, and that wall held perfectly.
 
-The rest of the box is the same shape in smaller costumes. Anonymous FTP is fine until its folder is also the web root, at which point "anyone can drop a file" quietly becomes "anyone can run code." SeImpersonate is a normal privilege for a service account until you realize it is one well-known tool away from SYSTEM. None of these is a zero-day. Each is a default left in place, a convenience that nobody walked back, a curtain with the cord hanging out where anyone can reach it. The strongest wall on the box was undone not by force but by the machine's own habit of describing itself. Real systems leak the same way. The config that documents the secret, the share that doubles as a server, the token that was always a little too powerful. Concealment fails the moment the thing you hid starts talking about where it is hidden.
+It held right up until the same machine read the VPN password aloud over a protocol with a default password of `public`. A lock is only as strong as the place you keep the key, and SNMP is the worst possible place, because SNMP exists specifically to tell strangers about the device. Putting a secret in `sysContact` is putting it on a billboard that points at the safe.
+
+The rest of the box is the same shape in smaller costumes. Anonymous FTP is fine until its folder is also the web root, at which point "anyone can drop a file" quietly becomes "anyone can run code." SeImpersonate is a normal privilege for a service account until you realize it is one well-known tool away from SYSTEM. None of these is a zero-day.
+
+Each is a default left in place, a convenience that nobody walked back, a curtain with the cord hanging out where anyone can reach it. The strongest wall on the box was undone not by force but by the machine's own habit of describing itself. Real systems leak the same way. The config that documents the secret, the share that doubles as a server, the token that was always a little too powerful. Concealment fails the moment the thing you hid starts talking about where it is hidden.
 
 ## 0x07 · outro
 

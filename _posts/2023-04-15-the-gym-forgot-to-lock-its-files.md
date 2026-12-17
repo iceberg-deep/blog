@@ -37,7 +37,9 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http Apache httpd 2.4.54
 ```
 
-The certificate names the host `broscience.htb`, so that goes in `/etc/hosts` and you browse to a fitness community site. It is a PHP application with articles at `/exercise.php?id=`, a registration flow that demands email activation, and comments locked behind a login. The detail that should make you lean in sits in the page source. Every image on the site loads through a middleman, `./includes/img.php?path=`, instead of pointing straight at a file. Any time an app reads a file based on a string you control, you have found the soft spot. The page is not showing you that path. It is opening it.
+The certificate names the host `broscience.htb`, so that goes in `/etc/hosts` and you browse to a fitness community site. It is a PHP application with articles at `/exercise.php?id=`, a registration flow that demands email activation, and comments locked behind a login. The detail that should make you lean in sits in the page source.
+
+Every image on the site loads through a middleman, `./includes/img.php?path=`, instead of pointing straight at a file. Any time an app reads a file based on a string you control, you have found the soft spot. The page is not showing you that path. It is opening it.
 
 ## 0x02 · the loader that reads anything
 
@@ -47,7 +49,9 @@ The obvious move is path traversal. Walk up the directory tree out of the image 
 GET /includes/img.php?path=../../../../etc/passwd
 ```
 
-It refuses. There is a filter that strips `../` before the path is used, so a plain traversal gets eaten. But the filter only looks once, and it only knows the literal shape `../`. Here is the trick that beats it. Instead of a slash, you hand over the percent-encoding of a percent-encoding. `..%252f` is what you send. The web server decodes it once on the way in and it becomes `..%2f`. The filter inspects that, sees no literal `../`, and waves it through. Then PHP decodes it a second time when it touches the filesystem, and `%2f` finally turns back into a slash. The traversal reassembles itself on the far side of the guard.
+It refuses. There is a filter that strips `../` before the path is used, so a plain traversal gets eaten. But the filter only looks once, and it only knows the literal shape `../`. Here is the trick that beats it. Instead of a slash, you hand over the percent-encoding of a percent-encoding. `..%252f` is what you send.
+
+The web server decodes it once on the way in and it becomes `..%2f`. The filter inspects that, sees no literal `../`, and waves it through. Then PHP decodes it a second time when it touches the filesystem, and `%2f` finally turns back into a slash. The traversal reassembles itself on the far side of the guard.
 
 Think of it like smuggling a note past a teacher who only checks for English. You write the message in a code the teacher cannot read, she shrugs and passes it down the row, and the kid at the end has a decoder ring. The message was always there. It just stayed disguised until it was past the one person looking.
 
@@ -71,7 +75,9 @@ function generate_activation_code() {
 }
 ```
 
-The trouble is `srand(time())`. A random number generator is not actually random. It is a long sequence that looks random, and the *seed* is just the place you start reading from. Whoever knows the seed gets the identical sequence, every time. Seeding it with `time()` means the seed is the current second on the server clock, a number you can read straight off the HTTP `Date` header in any response. Picture a combination lock whose combination is set to whatever time it is when you buy it. If the shop tells you the time on the receipt, the lock has no secret left.
+The trouble is `srand(time())`. A random number generator is not actually random. It is a long sequence that looks random, and the *seed* is just the place you start reading from. Whoever knows the seed gets the identical sequence, every time.
+
+Seeding it with `time()` means the seed is the current second on the server clock, a number you can read straight off the HTTP `Date` header in any response. Picture a combination lock whose combination is set to whatever time it is when you buy it. If the shop tells you the time on the receipt, the lock has no secret left.
 
 So you register a ghost account, grab the server's `Date` header from the response, convert it to a Unix timestamp, and reseed an identical generator for that second and the few on either side of it to absorb any clock skew. Each seed gives you one candidate 32-character code. You spray the small list of candidates at the activation endpoint with `wfuzz` and one of them lands.
 
@@ -90,7 +96,9 @@ With a real session you reach the part of the source that ends the web phase. Th
 $prefs = unserialize(base64_decode($_COOKIE['user-prefs']));
 ```
 
-`unserialize` in PHP is not a parser that returns plain data. It rebuilds live objects from a text description, and when an object wakes up, PHP politely runs its `__wakeup()` method. So if you can describe an object in that cookie, you can summon that object inside the server and make its wake-up routine fire. The source hands you a class worth summoning. `AvatarInterface::__wakeup()` builds an `Avatar` and calls `save()`, and `save()` does exactly the dangerous thing. It runs `file_get_contents` on a path you set, and writes the bytes to a second path you also set.
+`unserialize` in PHP is not a parser that returns plain data. It rebuilds live objects from a text description, and when an object wakes up, PHP politely runs its `__wakeup()` method. So if you can describe an object in that cookie, you can summon that object inside the server and make its wake-up routine fire.
+
+The source hands you a class worth summoning. `AvatarInterface::__wakeup()` builds an `Avatar` and calls `save()`, and `save()` does exactly the dangerous thing. It runs `file_get_contents` on a path you set, and writes the bytes to a second path you also set.
 
 Think of the cookie as a furniture order written in shorthand. The clerk does not just file your order. He reads the shorthand and *assembles* the furniture exactly as described, including a model whose assembly instructions say "go to this address, pick up whatever is there, and nail it to the wall in the lobby." You did not break in. You filled out the order form, and the trusting clerk did the rest.
 
@@ -196,9 +204,13 @@ The `-p` matters. It tells bash to keep the elevated identity instead of droppin
 
 ## 0x07 · the honest caveat
 
-There is not a single CVE on BroScience. Nothing here was an unpatched library or a clever overflow. Every step was a developer trusting input that arrived from a stranger, and the whole box is one sentence said five different ways. The path filter trusted that `../` was the only shape a traversal could take. The token trusted a clock to be a secret. The cookie trusted that whatever it unwrapped was friendly. The salt trusted that being present was the same as being unique. The cron trusted that a name in a certificate was only ever a name. Each of those is the same confession at a different altitude, the line where data quietly turns into instructions because nobody stood guard at the border.
+There is not a single CVE on BroScience. Nothing here was an unpatched library or a clever overflow. Every step was a developer trusting input that arrived from a stranger, and the whole box is one sentence said five different ways. The path filter trusted that `../` was the only shape a traversal could take. The token trusted a clock to be a secret.
 
-The two I would lose sleep over are the deserialization and the certificate. The traversal and the weak token are bugs you fix once and forget, a better filter and a real random source and they are dead. But `unserialize` on attacker-controlled bytes is a feature behaving exactly as designed, rebuilding any object you describe, and you cannot patch it away with a flag. You have to stop feeding it strangers entirely. The cron is worse, because it ships green. Nothing was out of date. An admin wrote a helpful little renewal script and pasted a field straight into a shell, and the permissions did precisely what they were told. You cannot `apt upgrade` your way out of a quote you forgot to add.
+The cookie trusted that whatever it unwrapped was friendly. The salt trusted that being present was the same as being unique. The cron trusted that a name in a certificate was only ever a name. Each of those is the same confession at a different altitude, the line where data quietly turns into instructions because nobody stood guard at the border.
+
+The two I would lose sleep over are the deserialization and the certificate. The traversal and the weak token are bugs you fix once and forget, a better filter and a real random source and they are dead. But `unserialize` on attacker-controlled bytes is a feature behaving exactly as designed, rebuilding any object you describe, and you cannot patch it away with a flag.
+
+You have to stop feeding it strangers entirely. The cron is worse, because it ships green. Nothing was out of date. An admin wrote a helpful little renewal script and pasted a field straight into a shell, and the permissions did precisely what they were told. You cannot `apt upgrade` your way out of a quote you forgot to add.
 
 ## 0x08 · outro
 

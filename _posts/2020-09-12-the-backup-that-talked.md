@@ -87,7 +87,9 @@ b8be16afba8c314ad33d812f22a04991b90e2aaa:baconandcheese
 
 Browse to `/umbraco` and the login page accepts `admin@htb.local` / `baconandcheese`. Now the version number matters. This is Umbraco 7.12.4, and that exact build carries a documented authenticated remote-code-execution bug (Exploit-DB 46153). The word authenticated is why the backup mattered so much. The door was never going to open for a stranger, but we stopped being strangers two sections ago.
 
-The hole lives in an old developer feature for building XSLT templates. XSLT is a little language for reshaping XML into HTML, and the .NET version of it allows a stylesheet to embed a block of C# in a `<msxsl:script>` tag and run it while the page renders. That is a feature, not a bug, right up until a website lets a logged-in user submit arbitrary stylesheets and then runs them on the server. Think of it like a print shop that offers to run any macro you write into your document, then prints the result. Hand them a document whose "formatting macro" is really start a program, and the press happily presses go.
+The hole lives in an old developer feature for building XSLT templates. XSLT is a little language for reshaping XML into HTML, and the .NET version of it allows a stylesheet to embed a block of C# in a `<msxsl:script>` tag and run it while the page renders.
+
+That is a feature, not a bug, right up until a website lets a logged-in user submit arbitrary stylesheets and then runs them on the server. Think of it like a print shop that offers to run any macro you write into your document, then prints the result. Hand them a document whose "formatting macro" is really start a program, and the press happily presses go.
 
 The public exploit logs in to grab a valid session cookie, then posts a stylesheet whose C# block reaches out to your machine and runs a PowerShell one-liner. Prove it with something boring first.
 
@@ -128,7 +130,9 @@ PS> reg query "HKLM\SOFTWARE\WOW6432Node\TeamViewer\Version7"
     SecurityPasswordAES    REG_BINARY    FF9B1C73...
 ```
 
-Encrypted sounds safe. It is not, and the reason is the whole lesson of the box compressed into one mistake. TeamViewer locked that value with AES, which is a genuinely strong lock, but it used the same key and the same starting value for every single installation on Earth, and that key is sitting in the source of Metasploit's `teamviewer_passwords` module for anyone to read. Picture a hotel that buys a thousand strong deadbolts and then keys every room to the identical master, then prints the master in the brochure. The bolt is excellent. The secret is that there is no secret.
+Encrypted sounds safe. It is not, and the reason is the whole lesson of the box compressed into one mistake. TeamViewer locked that value with AES, which is a genuinely strong lock, but it used the same key and the same starting value for every single installation on Earth, and that key is sitting in the source of Metasploit's `teamviewer_passwords` module for anyone to read.
+
+Picture a hotel that buys a thousand strong deadbolts and then keys every room to the identical master, then prints the master in the brochure. The bolt is excellent. The secret is that there is no secret.
 
 So you pull the bytes out of the registry, and decrypt them with the key and IV everyone already has.
 
@@ -155,9 +159,13 @@ remote\administrator
 
 It is easy to read Remote as a museum of old software. Umbraco 7.12.4 is patched, TeamViewer fixed its key handling years ago, and nobody should be exporting an unencrypted CMS database to the lobby. All true, and all beside the point, because every step on this box is a habit, not a version number.
 
-The backup is the one that should keep people up at night. There was no vulnerability in the share. NFS did exactly what it was told, which was let everyone read a folder, and someone told it that on purpose and forgot. You cannot patch your way out of a permission you set yourself. The same goes for the password hash, which was technically encrypted in the sense that nobody could read it directly, and totally useless as protection because it was unsalted and short and already living in a wordlist. A lock is only as good as the part of it that is actually a secret.
+The backup is the one that should keep people up at night. There was no vulnerability in the share. NFS did exactly what it was told, which was let everyone read a folder, and someone told it that on purpose and forgot. You cannot patch your way out of a permission you set yourself.
 
-And TeamViewer is the cleanest sermon of all. The encryption was real, the algorithm was strong, the engineering was fine, and it protected nothing because the key was shared with the entire world. That is the trap people fall into. Encrypted feels like a finish line, but the only thing that ever made a cipher safe is the part you keep to yourself. The moment the key ships in the box, you have a very expensive way of storing a password in plain sight. Remote is four secrets that were each handled like they were safe, and not one of them was, because safe is about who can reach the key, never about how strong the lock looks.
+The same goes for the password hash, which was technically encrypted in the sense that nobody could read it directly, and totally useless as protection because it was unsalted and short and already living in a wordlist. A lock is only as good as the part of it that is actually a secret.
+
+And TeamViewer is the cleanest sermon of all. The encryption was real, the algorithm was strong, the engineering was fine, and it protected nothing because the key was shared with the entire world. That is the trap people fall into. Encrypted feels like a finish line, but the only thing that ever made a cipher safe is the part you keep to yourself.
+
+The moment the key ships in the box, you have a very expensive way of storing a password in plain sight. Remote is four secrets that were each handled like they were safe, and not one of them was, because safe is about who can reach the key, never about how strong the lock looks.
 
 ## 0x06 · outro
 

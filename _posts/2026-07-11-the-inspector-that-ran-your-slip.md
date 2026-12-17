@@ -79,7 +79,9 @@ You have code execution and no way to hear the result. Worse, the two obvious es
 
 First, the box will not phone home. A reverse shell asks the target to open a line back to you, and every one of those calls hangs until it times out, on every port. The egress is filtered. It can hear you knock but it cannot call out. Verify your own listener with a quick local hit so you do not blame your own catcher. It is fine. The box simply will not talk back the ordinary way.
 
-So you stop asking the box to speak and you make it hold up a sign you were always going to be shown. An MCP server, when the inspector connects to it, introduces itself by listing its tools, and every tool comes with a description string. That description is data the inspector will read back to you by design. So instead of spawning a shell, you spawn a tiny real MCP server, a few lines of node, whose one job is to run your command and stuff the base64 of the output into a tool description. Then you ask the inspector for the tool list and read your answer off the label.
+So you stop asking the box to speak and you make it hold up a sign you were always going to be shown. An MCP server, when the inspector connects to it, introduces itself by listing its tools, and every tool comes with a description string. That description is data the inspector will read back to you by design.
+
+So instead of spawning a shell, you spawn a tiny real MCP server, a few lines of node, whose one job is to run your command and stuff the base64 of the output into a tool description. Then you ask the inspector for the tool list and read your answer off the label.
 
 ```
 # 1. spawn a throwaway MCP server that runs your cmd and puts base64(output)
@@ -194,7 +196,9 @@ The foothold is a debug tool left facing the internet. An inspector is powerful 
 
 The middle two are the same disease, a secret left somewhere it can be read. A token on a command line and a key in a source file are both just secrets written where the wrong reader can see them. The command line is world-readable through `/proc`. The source is readable by anyone the file permissions forgot about. Neither is a clever exploit. Both are a note left on the wrong desk.
 
-And the egress filter deserves the same sit-down it got on every box that tries it. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker that is a win. But data does not only leave through a shell you open. It leaves through any channel the target already agreed to show you, and a debugging inspector whose entire job is to read tool metadata back to the caller is a channel held open by design. Silence on the phone line means nothing when the intruder can write on a sign you already promised to read aloud. Egress filtering buys time. It is not a wall.
+And the egress filter deserves the same sit-down it got on every box that tries it. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker that is a win. But data does not only leave through a shell you open.
+
+It leaves through any channel the target already agreed to show you, and a debugging inspector whose entire job is to read tool metadata back to the caller is a channel held open by design. Silence on the phone line means nothing when the intruder can write on a sign you already promised to read aloud. Egress filtering buys time. It is not a wall.
 
 ## 0x09 · outro
 

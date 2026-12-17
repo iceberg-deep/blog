@@ -39,7 +39,9 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http Microsoft HTTPAPI httpd 2.0
 ```
 
-No 80, no SMB, no RPC, no anything. Just HTTPS served by the raw Windows HTTP stack, which usually means an application is bound straight to the kernel listener and not a full IIS install. The one gift here is the TLS certificate. Read it and the common name is `atsserver.acute.local`, with a subject-alternative name of plain `atsserver`. That is the box telling you its real hostname, its domain, and the fact that there is more than one machine in play. A certificate is a name tag the server wears whether it wants to or not. Drop those names into your hosts file and the site resolves.
+No 80, no SMB, no RPC, no anything. Just HTTPS served by the raw Windows HTTP stack, which usually means an application is bound straight to the kernel listener and not a full IIS install. The one gift here is the TLS certificate. Read it and the common name is `atsserver.acute.local`, with a subject-alternative name of plain `atsserver`.
+
+That is the box telling you its real hostname, its domain, and the fact that there is more than one machine in play. A certificate is a name tag the server wears whether it wants to or not. Drop those names into your hosts file and the site resolves.
 
 ## 0x02 · the handbook that overshared
 
@@ -136,7 +138,9 @@ $ secretsdump.py -sam iceberg-sam.bak -system iceberg-sys.bak LOCAL
 Administrator:500:...:a29f7623fd11550def0192de9246f46b:::
 ```
 
-Crack the local Administrator hash and it falls out as `Password@123`. That password is for the *local* admin of the workstation, which by itself buys nothing new. But people reuse passwords across accounts the way they reuse one umbrella for the whole household, and that same string is the password for the domain user `awallace`. Same key, different lock, and now you are a domain account you have never touched before. This is the quiet hinge the whole box turns on. A secret that should have stayed inside one machine walked across the network because one person typed it twice.
+Crack the local Administrator hash and it falls out as `Password@123`. That password is for the *local* admin of the workstation, which by itself buys nothing new. But people reuse passwords across accounts the way they reuse one umbrella for the whole household, and that same string is the password for the domain user `awallace`.
+
+Same key, different lock, and now you are a domain account you have never touched before. This is the quiet hinge the whole box turns on. A secret that should have stayed inside one machine walked across the network because one person typed it twice.
 
 ## 0x08 · the folder that ran itself every five minutes
 
@@ -155,7 +159,9 @@ There is a `Site_Admin` domain group on this network, documented as the break-gl
 PS> Set-Content '\Program Files\keepmeon\iceberg.bat' -Value 'net group site_admin awallace /add /domain'
 ```
 
-Five minutes later, Lois's task finds your file and runs `net group site_admin awallace /add /domain` with her privileges, and `awallace` is now in the group that owns the domain. Think of it like a mailroom with a standing order: every five minutes, take any envelope in this tray and carry out the instructions inside, signed by the manager. You do not need to be the manager. You just need to reach the tray. From `Site_Admin`, the constrained `dc_manage` cage no longer binds you, and a full unrestricted session on the domain controller reads the last flag.
+Five minutes later, Lois's task finds your file and runs `net group site_admin awallace /add /domain` with her privileges, and `awallace` is now in the group that owns the domain. Think of it like a mailroom with a standing order: every five minutes, take any envelope in this tray and carry out the instructions inside, signed by the manager.
+
+You do not need to be the manager. You just need to reach the tray. From `Site_Admin`, the constrained `dc_manage` cage no longer binds you, and a full unrestricted session on the domain controller reads the last flag.
 
 ```
 PS> Invoke-Command -ComputerName ATSSERVER -Credential $awallace -ScriptBlock { whoami /priv; type C:\users\administrator\desktop\root.txt }
@@ -165,9 +171,13 @@ SeDebugPrivilege  SeBackupPrivilege  SeImpersonatePrivilege  ...
 
 ## 0x09 · the honest caveat
 
-Nothing on Acute is a vulnerability in the way a scanner means the word. There is no version to patch, no exploit to retire, no CVE to assign blame to. Every single step is a feature behaving exactly as documented, used by the wrong person. The onboarding doc was supposed to help new hires. The default password was supposed to be convenient. PowerShell Web Access was supposed to let admins work remotely. The constrained endpoint was supposed to *limit* damage. The stored credential was supposed to let a maintenance script run unattended. The five-minute task was supposed to save Lois some clicking. Each one was a kindness, and the chain is built entirely out of those kindnesses pointed the wrong way.
+Nothing on Acute is a vulnerability in the way a scanner means the word. There is no version to patch, no exploit to retire, no CVE to assign blame to. Every single step is a feature behaving exactly as documented, used by the wrong person. The onboarding doc was supposed to help new hires. The default password was supposed to be convenient.
 
-That is the lesson worth keeping. The scary boxes are not the ones running ancient software. They are the ones where everything is patched, everything is current, and the whole estate is still owned end to end because the design assumed the people inside it were the only ones who would ever read the handbook, type the password, watch the screen, or drop a file in the folder. You cannot `apt upgrade` your way out of a process that trusts whatever lands in a directory. You fix that with a hard question asked early: who is allowed to write here, and what runs what they write, and on whose behalf. Acute is a long box because trust is laid down in a long thin line, one borrowed identity at a time, and the defender has to hold every link while the attacker only has to find the one that was set down carelessly.
+PowerShell Web Access was supposed to let admins work remotely. The constrained endpoint was supposed to *limit* damage. The stored credential was supposed to let a maintenance script run unattended. The five-minute task was supposed to save Lois some clicking. Each one was a kindness, and the chain is built entirely out of those kindnesses pointed the wrong way.
+
+That is the lesson worth keeping. The scary boxes are not the ones running ancient software. They are the ones where everything is patched, everything is current, and the whole estate is still owned end to end because the design assumed the people inside it were the only ones who would ever read the handbook, type the password, watch the screen, or drop a file in the folder.
+
+You cannot `apt upgrade` your way out of a process that trusts whatever lands in a directory. You fix that with a hard question asked early: who is allowed to write here, and what runs what they write, and on whose behalf. Acute is a long box because trust is laid down in a long thin line, one borrowed identity at a time, and the defender has to hold every link while the attacker only has to find the one that was set down carelessly.
 
 ## 0x0A · outro
 

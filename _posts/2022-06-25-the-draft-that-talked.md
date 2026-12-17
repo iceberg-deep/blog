@@ -39,13 +39,17 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http Apache httpd 2.4.37
 ```
 
-The HTTP response carries a tell most people scroll right past. Apache hands back a default CentOS test page, but tucked in the headers is `X-Backend-Server: office.paper`. The server is quietly naming a coworker. Picture a receptionist who answers "this isn't the right desk" and then, unprompted, mutters the name of the department you actually wanted. Add `office.paper` to your hosts file, point your browser at it, and the real site loves out of hiding. A WordPress blog, themed off characters from The Office, with a few posts and a comment thread where one employee scolds another about leaving secrets lying around. That comment is the entire box telling you what it is, and most of us read right over it the first time.
+The HTTP response carries a tell most people scroll right past. Apache hands back a default CentOS test page, but tucked in the headers is `X-Backend-Server: office.paper`. The server is quietly naming a coworker. Picture a receptionist who answers "this isn't the right desk" and then, unprompted, mutters the name of the department you actually wanted.
+
+Add `office.paper` to your hosts file, point your browser at it, and the real site loves out of hiding. A WordPress blog, themed off characters from The Office, with a few posts and a comment thread where one employee scolds another about leaving secrets lying around. That comment is the entire box telling you what it is, and most of us read right over it the first time.
 
 ## 0x02 · the draft nobody published
 
 The site runs WordPress 5.2.3, which you can read straight off the RSS generator tag. That version sits inside the window for CVE-2019-17671, and the bug is almost too simple to call an exploit.
 
-Here is the whole thing. WordPress lets a post be a draft, private, unpublished, a scratch note only the author should see. The access check that enforces that privacy lived in the normal page-rendering path. But there was a second path, an older query mode triggered by a `static` parameter, that pulled posts from the database and never asked whether you were allowed to see them. Think of it like a diary with a lock on the front cover, where the back cover was never sewn shut. The lock works perfectly. You just flip the book over.
+Here is the whole thing. WordPress lets a post be a draft, private, unpublished, a scratch note only the author should see. The access check that enforces that privacy lived in the normal page-rendering path.
+
+But there was a second path, an older query mode triggered by a `static` parameter, that pulled posts from the database and never asked whether you were allowed to see them. Think of it like a diary with a lock on the front cover, where the back cover was never sewn shut. The lock works perfectly. You just flip the book over.
 
 ```
 http://office.paper/?static=1
@@ -88,7 +92,9 @@ recyclops file ../../../../etc/passwd
 > ...
 ```
 
-That `../` is the entire trick, repeated until you reach the root of the filesystem and then walking back down to whatever you want. Picture a mailroom clerk told to fetch any folder from filing cabinet B. You write "the folder three cabinets to the left of B, in the manager's locked office" on your request slip, and the clerk, who only ever checks that you wrote *a* folder name, walks right past cabinet B and fetches it. The clerk is doing its job. Nobody told it the manager's office was off limits, because everyone assumed the request slip would only ever name cabinet B.
+That `../` is the entire trick, repeated until you reach the root of the filesystem and then walking back down to whatever you want. Picture a mailroom clerk told to fetch any folder from filing cabinet B. You write "the folder three cabinets to the left of B, in the manager's locked office" on your request slip, and the clerk, who only ever checks that you wrote *a* folder name, walks right past cabinet B and fetches it.
+
+The clerk is doing its job. Nobody told it the manager's office was off limits, because everyone assumed the request slip would only ever name cabinet B.
 
 The bot is a Hubot, and Hubots keep their secrets in a `.env` file one directory up from where the bot's brain lives. So you climb to it.
 
@@ -111,7 +117,9 @@ dwight@10.10.11.143's password: Queenofblad3s!23
 
 Dwight is an ordinary user on a CentOS box, and CentOS in this era ships a version of polkit carrying CVE-2021-3560, found by Kevin Backhouse. This one is beautiful and a little absurd, and it is worth slowing down for because the bug is a timing accident, not a corrupted byte.
 
-Polkit is the doorman that decides whether a normal user is allowed to do an administrator-only thing, like creating a new account. When a request comes in over the D-Bus message system, polkit pauses and asks the bus daemon a simple question. Who actually sent this. It uses the answer to decide yes or no. The flaw is in what happens if the sender vanishes mid-conversation. If you fire off the request to create a privileged user and then kill your own process at exactly the right instant, polkit asks "who sent this" about a process that no longer exists, fumbles the error, and fills in the blank with user ID zero. Root. It now believes root personally asked for the new admin account, so it cheerfully obliges.
+Polkit is the doorman that decides whether a normal user is allowed to do an administrator-only thing, like creating a new account. When a request comes in over the D-Bus message system, polkit pauses and asks the bus daemon a simple question. Who actually sent this. It uses the answer to decide yes or no. The flaw is in what happens if the sender vanishes mid-conversation.
+
+If you fire off the request to create a privileged user and then kill your own process at exactly the right instant, polkit asks "who sent this" about a process that no longer exists, fumbles the error, and fills in the blank with user ID zero. Root. It now believes root personally asked for the new admin account, so it cheerfully obliges.
 
 Think of it like asking a bouncer to let your friend in, then ducking out of sight the half-second before he turns to check your wristband. He spins around, sees nobody where the request came from, and rather than say no he assumes the request must have come from the owner of the club. So he waves your friend straight past the rope.
 
@@ -140,7 +148,9 @@ A few seconds of losing a coin-flip, then one win, and the doorman invents permi
 
 The thread running through every floor of this box is the same quiet wrong assumption, that something which is hard to find is therefore safe. The draft was unpublished, so surely no outsider could read it. The chat link was a long random string, so surely only invited staff had it. The password lived in a hidden config file, so surely that counted as locked away. Every one of those was an author confusing obscurity with a wall, and an attacker who simply declined to play along.
 
-That is the lesson worth taping to the monitor. Hidden is not the same as protected. A secret URL is a password you accidentally printed on the door. A draft post is private only until something forgets to check, and on a long enough timeline something always forgets to check. The path traversal in the bot is the same disease wearing a different coat, a program that trusted its input to stay inside the lines because the happy path always did. And the polkit race is the scariest of the lot, because nobody fat-fingered a permission. The code was logically wrong about what an error means, and you cannot grep your config files for that. The fix is a patch and a habit of never deciding "they'll never find it" is a security control. They find it. They are reading your drafts right now.
+That is the lesson worth taping to the monitor. Hidden is not the same as protected. A secret URL is a password you accidentally printed on the door. A draft post is private only until something forgets to check, and on a long enough timeline something always forgets to check. The path traversal in the bot is the same disease wearing a different coat, a program that trusted its input to stay inside the lines because the happy path always did.
+
+And the polkit race is the scariest of the lot, because nobody fat-fingered a permission. The code was logically wrong about what an error means, and you cannot grep your config files for that. The fix is a patch and a habit of never deciding "they'll never find it" is a security control. They find it. They are reading your drafts right now.
 
 ## 0x07 · outro
 

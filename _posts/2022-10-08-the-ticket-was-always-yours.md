@@ -44,7 +44,9 @@ PORT     STATE SERVICE       VERSION
 5985/tcp open  http          WinRM
 ```
 
-Kerberos on 88, LDAP on 389, SMB on 445, MSSQL on 1433, and a custom service on 4411 calling itself `SCRAMBLECORP_ORDERS`. Hold that last one, it pays out at the very end. The website on 80 is a corporate IT page for Scramble Corp, and it does something most boxes are too shy to do. It tells you the rules. There is a notice that NTLM authentication has been disabled, specifically to stop relay attacks, and a support page explaining the password reset policy. Leave a message with your username, the page says, and we will reset your password to match your username. Then a support screenshot leaks a real one, `ksimpson`.
+Kerberos on 88, LDAP on 389, SMB on 445, MSSQL on 1433, and a custom service on 4411 calling itself `SCRAMBLECORP_ORDERS`. Hold that last one, it pays out at the very end. The website on 80 is a corporate IT page for Scramble Corp, and it does something most boxes are too shy to do.
+
+It tells you the rules. There is a notice that NTLM authentication has been disabled, specifically to stop relay attacks, and a support page explaining the password reset policy. Leave a message with your username, the page says, and we will reset your password to match your username. Then a support screenshot leaks a real one, `ksimpson`.
 
 Three facts on one page, and they stack into a key. The username is `ksimpson`. The reset policy says the password equals the username. So the password is probably `ksimpson` too.
 
@@ -68,7 +70,9 @@ The guess holds. The reset policy was real, and `ksimpson:ksimpson` is a live ac
 
 ## 0x03 · the ticket that cracks
 
-A domain account, even a weak one, is a flashlight you can shine into Active Directory. The move here is Kerberoasting, and it leans on a quiet feature of Kerberos that has aged badly. Any authenticated user is allowed to request a service ticket for any service account, and part of that ticket is encrypted with the service account's password. The KDC will hand it over without checking whether you have any business using that service. So you ask for the ticket, take it home, and grind it offline until the password falls out.
+A domain account, even a weak one, is a flashlight you can shine into Active Directory. The move here is Kerberoasting, and it leans on a quiet feature of Kerberos that has aged badly.
+
+Any authenticated user is allowed to request a service ticket for any service account, and part of that ticket is encrypted with the service account's password. The KDC will hand it over without checking whether you have any business using that service. So you ask for the ticket, take it home, and grind it offline until the password falls out.
 
 Picture a coat check that gives anyone a claim stub for any coat in the room, and the stub is stamped with a wax seal made from the owner's signature. You cannot wear the coat yet. But you can sit at home with the stub and guess at the signature for as long as you like, and nobody at the coat check ever knows you are trying.
 
@@ -148,9 +152,13 @@ Not a user. Not the SQL service. SYSTEM, because the order-processing service ra
 
 ## 0x06 · the honest caveat
 
-It would be easy to read Scrambled as a Kerberos box, file it under "go learn silver tickets," and move on. That misses the actual confession the machine is making. The defenders did something genuinely smart, they disabled NTLM to kill relay attacks, and relay attacks are a real and nasty problem. The lesson is not that they were wrong. The lesson is that turning off one protocol does not reduce your attack surface, it relocates it. Everything that used to flow through NTLM now flows through Kerberos, and Kerberos has its own soft spots. Kerberoastable service accounts with guessable passwords. Silver tickets for any service whose account key you can recover. You did not get around their decision. You walked single file down the exact path their decision created.
+It would be easy to read Scrambled as a Kerberos box, file it under "go learn silver tickets," and move on. That misses the actual confession the machine is making. The defenders did something genuinely smart, they disabled NTLM to kill relay attacks, and relay attacks are a real and nasty problem. The lesson is not that they were wrong.
 
-And every link in that chain is a person, not a zero-day. The help desk policy that sets your password to your own name. The service account with `Pegasus60` in `rockyou`. The credentials parked in plaintext in an HR table. The developer backdoor left in shipping code, and the long-deprecated `BinaryFormatter` still trusted to rebuild objects from a stranger. Microsoft has been warning against `BinaryFormatter` for years, and it processes untrusted input here anyway because it was easy and it worked in testing. None of these is exotic. They are the ordinary debts a real network carries, and Scrambled just lines them up so you can see how a chain is only as strong as its most convenient shortcut.
+The lesson is that turning off one protocol does not reduce your attack surface, it relocates it. Everything that used to flow through NTLM now flows through Kerberos, and Kerberos has its own soft spots. Kerberoastable service accounts with guessable passwords. Silver tickets for any service whose account key you can recover. You did not get around their decision. You walked single file down the exact path their decision created.
+
+And every link in that chain is a person, not a zero-day. The help desk policy that sets your password to your own name. The service account with `Pegasus60` in `rockyou`. The credentials parked in plaintext in an HR table. The developer backdoor left in shipping code, and the long-deprecated `BinaryFormatter` still trusted to rebuild objects from a stranger.
+
+Microsoft has been warning against `BinaryFormatter` for years, and it processes untrusted input here anyway because it was easy and it worked in testing. None of these is exotic. They are the ordinary debts a real network carries, and Scrambled just lines them up so you can see how a chain is only as strong as its most convenient shortcut.
 
 ## 0x07 · outro
 

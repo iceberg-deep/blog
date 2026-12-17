@@ -181,7 +181,9 @@ Current: ... cap_dac_read_search ...
 
 `CAP_DAC_READ_SEARCH` is a Linux superpower that means "ignore file-read permissions." A normal program asks the kernel for a file and the kernel checks whether you are allowed. This capability tells the kernel to skip the check. It cannot edit files, only read any of them, but in a container that is enough, because the host's files are sitting right under your feet.
 
-The classic tool here is shocker. It abuses a syscall, `open_by_handle_at`, that opens a file by a numeric handle instead of a path. Picture a hotel where every room also has a hidden trapdoor to the floor below, and you have a master skeleton key that opens any door you can find a number for. You do not know the room numbers, so you try them in order, one after another, until a door swings open into the host's filesystem. From there you walk to `/etc/passwd`, the file that lists every account, and read it. With write tricks layered on, you slip a brand-new root user into it.
+The classic tool here is shocker. It abuses a syscall, `open_by_handle_at`, that opens a file by a numeric handle instead of a path. Picture a hotel where every room also has a hidden trapdoor to the floor below, and you have a master skeleton key that opens any door you can find a number for.
+
+You do not know the room numbers, so you try them in order, one after another, until a door swings open into the host's filesystem. From there you walk to `/etc/passwd`, the file that lists every account, and read it. With write tricks layered on, you slip a brand-new root user into it.
 
 ```
 iceberg:[hash]:0:0:pwned:/root:/bin/bash
@@ -198,7 +200,9 @@ SSH back in as that account and you are standing on the actual host as root, fiv
 
 There is no zero-day on Talkative. There is barely a CVE. Every step is a feature working exactly as designed, used by someone the designer never imagined. The statistics app runs code because running code is the product. The CMS edits templates because editing templates is the product. The webhook runs JavaScript because that is what a webhook is for. None of these is a bug. Each one is a trust, extended generously and never fenced in.
 
-The thread running through all five rooms is the one most worth keeping. A capability you grant and forget is a capability an attacker inherits in full. The Mongo with no password, the SSH account that shared a password with a web login, the container holding a permission it had no reason to hold, the saved file that quietly carried every secret out of the secure room and into the first place anyone would look. Defenders patch CVEs because CVEs come with a date and a number. Nobody schedules a maintenance window to revoke a permission that has not caused a problem yet. So it sits, green and quiet, until the day it is the whole chain. The way out of Talkative is not a faster exploit. It is the discipline to ask, of every key you hand out, who still holds it and whether they should.
+The thread running through all five rooms is the one most worth keeping. A capability you grant and forget is a capability an attacker inherits in full. The Mongo with no password, the SSH account that shared a password with a web login, the container holding a permission it had no reason to hold, the saved file that quietly carried every secret out of the secure room and into the first place anyone would look.
+
+Defenders patch CVEs because CVEs come with a date and a number. Nobody schedules a maintenance window to revoke a permission that has not caused a problem yet. So it sits, green and quiet, until the day it is the whole chain. The way out of Talkative is not a faster exploit. It is the discipline to ask, of every key you hand out, who still holds it and whether they should.
 
 ## 0x0a · outro
 

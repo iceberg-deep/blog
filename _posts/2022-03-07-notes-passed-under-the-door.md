@@ -85,7 +85,9 @@ It is a relay race where the baton is a password reset. Each runner can only han
 
 Object only has one actual software trick, the workspace dead drop, and even that is a feature used creatively rather than a bug. Everything after it is misplaced trust, which is what makes it a good teacher. The firewall did its job perfectly and still lost, because blocking outbound traffic does not block an attacker who never needed to leave, it only forces a quieter method. Defenders lean on egress filtering like a wall, when it is really just a tax that pushes attackers toward dead drops and DNS and other patient channels.
 
-The bigger lesson is the permission chain. No single grant on Object looks alarming on its own. Letting one helpdesk-flavored account reset another's password seems fine. Letting a manager own a subordinate's object seems fine. The danger is never the single edge, it is the path, and humans are terrible at seeing paths in a graph of thousands of permissions. That is exactly why attackers run BloodHound and most defenders do not. The fix is to look at your own domain the way an attacker does, as a map of who can become whom, and then cut the edges that chain into a ladder.
+The bigger lesson is the permission chain. No single grant on Object looks alarming on its own. Letting one helpdesk-flavored account reset another's password seems fine. Letting a manager own a subordinate's object seems fine. The danger is never the single edge, it is the path, and humans are terrible at seeing paths in a graph of thousands of permissions.
+
+That is exactly why attackers run BloodHound and most defenders do not. The fix is to look at your own domain the way an attacker does, as a map of who can become whom, and then cut the edges that chain into a ladder.
 
 ## 0x07 · outro
 

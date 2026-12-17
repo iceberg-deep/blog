@@ -101,9 +101,13 @@ One digit. The box was deployed across a year boundary, the password aged forwar
 
 ## 0x04 · the watcher that runs anything
 
-Now you are logged into PRTG as the administrator, and PRTG is the kind of software that was always going to be dangerous once you held its admin cookie. Monitoring tools watch your infrastructure, and to be useful they can react. When a sensor trips, PRTG can fire a notification, and one flavor of notification is "Execute Program," where it launches a script on the host and lets you pass parameters to it. That parameter field is CVE-2018-9276, an authenticated command injection that lives in every PRTG before 18.2.39, and Netmon runs an older build than that.
+Now you are logged into PRTG as the administrator, and PRTG is the kind of software that was always going to be dangerous once you held its admin cookie. Monitoring tools watch your infrastructure, and to be useful they can react.
 
-The bug is the same bone-deep mistake injection always is. PRTG takes the parameter string you type and hands it to a Windows PowerShell context to run, and it does not scrub the characters that mean "and now run this next command too." A lot of punctuation gets filtered, but the semicolon survives, and in PowerShell a semicolon ends one statement and starts another. Think of it like a waiter who reads your order to the kitchen exactly as written. Order "a salad; also set the building on fire" and a careful waiter stops at the semicolon. This waiter reads the whole line aloud, and the kitchen, hearing two complete instructions, does both.
+When a sensor trips, PRTG can fire a notification, and one flavor of notification is "Execute Program," where it launches a script on the host and lets you pass parameters to it. That parameter field is CVE-2018-9276, an authenticated command injection that lives in every PRTG before 18.2.39, and Netmon runs an older build than that.
+
+The bug is the same bone-deep mistake injection always is. PRTG takes the parameter string you type and hands it to a Windows PowerShell context to run, and it does not scrub the characters that mean "and now run this next command too." A lot of punctuation gets filtered, but the semicolon survives, and in PowerShell a semicolon ends one statement and starts another.
+
+Think of it like a waiter who reads your order to the kitchen exactly as written. Order "a salad; also set the building on fire" and a careful waiter stops at the semicolon. This waiter reads the whole line aloud, and the kitchen, hearing two complete instructions, does both.
 
 So you build a notification whose parameter is a harmless-looking filename followed by a semicolon and the commands you actually want. The cleanest payload does not even need a reverse shell. It just creates a brand-new local administrator out of thin air.
 
@@ -140,9 +144,13 @@ C:\Windows\system32> type C:\Users\Administrator\Desktop\root.txt
 
 It is easy to read Netmon as a comedy of misconfiguration and move on, and the FTP half really is that. Anonymous login pointed at the C: drive is a checkbox somebody never should have ticked, and it is the sort of thing a config review catches in thirty seconds. Tighten that one toggle and the user flag vanishes from reach. Fine.
 
-The part that should keep you up is the password, because no patch in the world fixes it. `PrTg@dmin2018` becoming `PrTg@dmin2019` is not a bug in any vendor's code. It is a bug in how human beings rotate secrets when the policy says "change your password" and the human hears "increment something small." The leaked backup only mattered because the new secret was a trivial function of the old one. If that rotation had produced anything unrelated to last year's value, the stale `.old.bak` would have been a dead end and the box would have stalled cold. Predictability is the whole vulnerability. An attacker who holds one version of your password and knows you change it lazily does not need to crack the next one. They just need to count.
+The part that should keep you up is the password, because no patch in the world fixes it. `PrTg@dmin2018` becoming `PrTg@dmin2019` is not a bug in any vendor's code. It is a bug in how human beings rotate secrets when the policy says "change your password" and the human hears "increment something small." The leaked backup only mattered because the new secret was a trivial function of the old one.
 
-And the CVE underneath is the same confession every injection makes, the one Lame made with a Samba username and the one a billion web forms make with a search box. A program took a string a person typed and could not tell where the data stopped and the instructions began. PRTG meant that field to be a filename. The semicolon turned it into a sentence with two verbs, and the second verb ran as SYSTEM. The fix is never "filter harder," because there is always one more character. The fix is to stop letting typed text reach the part of the machine that pulls levers.
+If that rotation had produced anything unrelated to last year's value, the stale `.old.bak` would have been a dead end and the box would have stalled cold. Predictability is the whole vulnerability. An attacker who holds one version of your password and knows you change it lazily does not need to crack the next one. They just need to count.
+
+And the CVE underneath is the same confession every injection makes, the one Lame made with a Samba username and the one a billion web forms make with a search box. A program took a string a person typed and could not tell where the data stopped and the instructions began.
+
+PRTG meant that field to be a filename. The semicolon turned it into a sentence with two verbs, and the second verb ran as SYSTEM. The fix is never "filter harder," because there is always one more character. The fix is to stop letting typed text reach the part of the machine that pulls levers.
 
 ## 0x07 · outro
 

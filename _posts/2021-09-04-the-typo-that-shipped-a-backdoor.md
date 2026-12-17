@@ -50,7 +50,9 @@ X-Powered-By: PHP/8.1.0-dev
 
 ## 0x02 · the poisoned build
 
-Here is what happened, and it is one of the better real-world cautionary tales the platform has ever baked into a box. In late March 2021, someone pushed two commits to PHP's own git server, signed with the names of two core maintainers, dressed up as tiny typo fixes. They were not typo fixes. Buried in the change was a line that watched every incoming request for a header named `User-Agentt`, with a deliberate extra `t`, and if its value began with the string `zerodium`, the build would take the rest of the line and run it as PHP code through `zend_eval_string`.
+Here is what happened, and it is one of the better real-world cautionary tales the platform has ever baked into a box. In late March 2021, someone pushed two commits to PHP's own git server, signed with the names of two core maintainers, dressed up as tiny typo fixes.
+
+They were not typo fixes. Buried in the change was a line that watched every incoming request for a header named `User-Agentt`, with a deliberate extra `t`, and if its value began with the string `zerodium`, the build would take the rest of the line and run it as PHP code through `zend_eval_string`.
 
 Picture a printing press where a rogue worker carves a single secret instruction into a plate. Every page that rolls off looks normal. But if a reader underlines a particular phrase in a particular margin, the press stops obeying the editor and starts obeying the reader. The poison is not in any one page. It is in the machine that prints them all.
 
@@ -119,9 +121,13 @@ No exploit, no payload, no memory trick. You asked a root-owned program to pleas
 
 ## 0x05 · the honest caveat
 
-It is easy to file the first half of Knife under "freak accident, already patched," and the specific poisoned build absolutely was caught and reverted within days. Nobody is shipping `PHP/8.1.0-dev` on purpose. But the bug class is the scariest one in modern software, and it is not going anywhere. This was a supply chain attack. The code you trusted was compromised before you ever ran it, by someone who got into the place it was built rather than the place it runs. You did everything right, kept your server patched, used a respected language, and still inherited a backdoor because you trusted what came down the pipe. That is the part you cannot fix with a firewall, because the threat arrived signed and certified, wearing the maintainers' own names.
+It is easy to file the first half of Knife under "freak accident, already patched," and the specific poisoned build absolutely was caught and reverted within days. Nobody is shipping `PHP/8.1.0-dev` on purpose. But the bug class is the scariest one in modern software, and it is not going anywhere. This was a supply chain attack.
 
-The privesc is the quieter lesson and the more common one. `sudo` access to a single tool feels surgical and safe, the responsible thing, far better than handing over the whole account. But it is only as safe as that tool is narrow, and most powerful tools are not narrow at all. Anything that can run scripts, spawn editors, read arbitrary files, or shell out is a full root grant wearing a small costume. The question is never "do I trust this person with this one command." It is "does this one command contain a door to everything else." With `knife`, with `vim`, with `find`, with `tar`, the answer is yes, and the door is one flag deep.
+The code you trusted was compromised before you ever ran it, by someone who got into the place it was built rather than the place it runs. You did everything right, kept your server patched, used a respected language, and still inherited a backdoor because you trusted what came down the pipe. That is the part you cannot fix with a firewall, because the threat arrived signed and certified, wearing the maintainers' own names.
+
+The privesc is the quieter lesson and the more common one. `sudo` access to a single tool feels surgical and safe, the responsible thing, far better than handing over the whole account. But it is only as safe as that tool is narrow, and most powerful tools are not narrow at all.
+
+Anything that can run scripts, spawn editors, read arbitrary files, or shell out is a full root grant wearing a small costume. The question is never "do I trust this person with this one command." It is "does this one command contain a door to everything else." With `knife`, with `vim`, with `find`, with `tar`, the answer is yes, and the door is one flag deep.
 
 ## 0x06 · outro
 

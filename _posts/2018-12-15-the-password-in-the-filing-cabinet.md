@@ -79,7 +79,9 @@ Pull everything out of that drawer with a recursive `smbclient` grab. Buried dee
 </Groups>
 ```
 
-Here is the joke at the heart of it. That password is encrypted with AES, which sounds strong, except in 2012 Microsoft published the encryption key on its own developer site (CVE-2012-1897). Picture a company that sells you a heavy steel padlock and then prints the master key on the side of the box, in every box, for every customer. The lock is real. The key is public. Once the key is public the lock is decoration. A tiny tool called `gpp-decrypt` already has that key baked in, so the whole break is one line.
+Here is the joke at the heart of it. That password is encrypted with AES, which sounds strong, except in 2012 Microsoft published the encryption key on its own developer site (CVE-2012-1897). Picture a company that sells you a heavy steel padlock and then prints the master key on the side of the box, in every box, for every customer.
+
+The lock is real. The key is public. Once the key is public the lock is decoration. A tiny tool called `gpp-decrypt` already has that key baked in, so the whole break is one line.
 
 ```
 # gpp-decrypt "edBSH...Vmq"
@@ -101,7 +103,9 @@ smb: \> get SVC_TGS\Desktop\user.txt
 
 `SVC_TGS` is a nobody. It can read its own files and not much else. But on a Windows domain, being a nobody with a valid password is enough to play a much bigger game, because of how Kerberos works.
 
-Here is the shape of it without the jargon. Kerberos is the domain's ticket booth. When you want to use a service, you ask the booth for a ticket, and the booth hands you one that is sealed with the password of whatever account runs that service. You are meant to carry the sealed ticket to the service, which can open it because it knows its own password. The catch is that the booth does not care why you are asking. Any account in good standing can request a ticket for any service. And once that sealed ticket is in your hands, nothing stops you from walking off and trying to grind the seal open at home, guessing the service password offline for as long as you like. That grind is Kerberoasting.
+Here is the shape of it without the jargon. Kerberos is the domain's ticket booth. When you want to use a service, you ask the booth for a ticket, and the booth hands you one that is sealed with the password of whatever account runs that service. You are meant to carry the sealed ticket to the service, which can open it because it knows its own password.
+
+The catch is that the booth does not care why you are asking. Any account in good standing can request a ticket for any service. And once that sealed ticket is in your hands, nothing stops you from walking off and trying to grind the seal open at home, guessing the service password offline for as long as you like. That grind is Kerberoasting.
 
 Picture the ticket booth at a train station. You ask for a ticket to a private executive car, and the clerk, not paid to ask questions, prints one and locks it with the executive's personal combination. You were never going to ride that car. You just wanted the locked ticket so you could sit at home and try combinations against it until it pops, with nobody watching and no alarm to trip.
 
@@ -153,7 +157,9 @@ C:\> type C:\Users\Administrator\Desktop\root.txt
 
 It is easy to read Active as a museum piece. GPP cpassword was killed by a patch in 2014, and any admin who left a `Groups.xml` like this on a live domain in 2026 would be committing malpractice. Fair. But notice that only the first half of this box is a patchable bug. The second half is not broken at all.
 
-Kerberoasting is not a vulnerability. It is Kerberos doing precisely what Kerberos was designed to do, handing out service tickets to authenticated users. There is no patch for it because there is nothing to fix in the code. The only defense is on the human side of the keyboard, and it is brutally simple. Service accounts get long random passwords, the kind no wordlist will ever hold, so that even when an attacker walks off with the sealed ticket the offline grind never ends. The whole domain on this box fell not because Kerberos failed but because `Ticketmaster1968` was a password a person could remember and a cracker could guess. The bug bought the first credential. A bad password choice handed over the crown.
+Kerberoasting is not a vulnerability. It is Kerberos doing precisely what Kerberos was designed to do, handing out service tickets to authenticated users. There is no patch for it because there is nothing to fix in the code. The only defense is on the human side of the keyboard, and it is brutally simple.
+
+Service accounts get long random passwords, the kind no wordlist will ever hold, so that even when an attacker walks off with the sealed ticket the offline grind never ends. The whole domain on this box fell not because Kerberos failed but because `Ticketmaster1968` was a password a person could remember and a cracker could guess. The bug bought the first credential. A bad password choice handed over the crown.
 
 And sit with the first share for a second too. The entire chain only started because one drawer was readable without a login. Null-session access to a domain controller share is not exotic, it is a checkbox someone forgot, and it is the single most reliable opening move against a Windows network. The most dangerous door in any building is the one nobody remembered to lock, because nobody remembers to check it either.
 

@@ -136,7 +136,9 @@ The name `rop` is not subtle. Run it and it just echoes your argument back, whic
 
 Think of a function call like a coat check. When you walk in, the program writes down on a little ticket where you came from so it can send you back there afterward. A buffer overflow lets you rub out that ticket and write a different address. When the function ends, the program reads your forged ticket and walks wherever you told it to.
 
-The binary has the no-execute protection on, so we cannot just write shellcode into the buffer and jump to it. The stack is off limits as a launch pad. That is what return-to-libc is for. Instead of supplying new code, you point the forged return address at code that is already loaded, the C library that every program drags along, and specifically at its `system()` function. You hand `system()` the string `/bin/sh`, which also already exists inside libc, and you let the program's own toolbox open a shell for you. Picture breaking into a kitchen that has locked away all the knives you brought, then realizing the kitchen is already full of knives.
+The binary has the no-execute protection on, so we cannot just write shellcode into the buffer and jump to it. The stack is off limits as a launch pad. That is what return-to-libc is for. Instead of supplying new code, you point the forged return address at code that is already loaded, the C library that every program drags along, and specifically at its `system()` function.
+
+You hand `system()` the string `/bin/sh`, which also already exists inside libc, and you let the program's own toolbox open a shell for you. Picture breaking into a kitchen that has locked away all the knives you brought, then realizing the kitchen is already full of knives.
 
 First find the offset to the return address. Hammer the binary with a cyclic pattern in `gdb` and watch where it crashes.
 
@@ -175,9 +177,13 @@ uid=0(root) gid=33(www-data) groups=33(www-data)
 
 ## 0x07 · the honest caveat
 
-Frolic looks like two different boxes glued together, and in a sense it is, but they rhyme. The whole front half is one mistake repeated in costume after costume. A secret that has to reach the user is not a secret. The login check ran in the browser, so the password was already in the reader's hands. The clues were encoded, never encrypted, and encoding is not a lock. It is a language you have not learned yet. Ook!, base64, hex, a zip with a `rockyou` password, every layer felt like security and not one of them kept anyone out for longer than it took to recognize the format. Obfuscation buys you the seconds it takes the attacker to say "oh, that is just base64."
+Frolic looks like two different boxes glued together, and in a sense it is, but they rhyme. The whole front half is one mistake repeated in costume after costume. A secret that has to reach the user is not a secret. The login check ran in the browser, so the password was already in the reader's hands.
 
-The back half is the part worth losing sleep over, and it is not the exploit technique. Ret2libc is decades old and the mitigations that defang it, full ASLR and a hardened libc, are switches you flip once. The real wound is a setuid root binary that takes attacker input and copies it without measuring it. That program was trusted with the crown because someone wanted a quick way to do a privileged task, and it handed the crown to anyone who could type a long enough string. You can patch the kernel and pin every library and still lose to one program that was given root and never taught to count. The lock on the front door does not matter when the safe inside trusts whatever you whisper to it.
+The clues were encoded, never encrypted, and encoding is not a lock. It is a language you have not learned yet. Ook!, base64, hex, a zip with a `rockyou` password, every layer felt like security and not one of them kept anyone out for longer than it took to recognize the format. Obfuscation buys you the seconds it takes the attacker to say "oh, that is just base64."
+
+The back half is the part worth losing sleep over, and it is not the exploit technique. Ret2libc is decades old and the mitigations that defang it, full ASLR and a hardened libc, are switches you flip once. The real wound is a setuid root binary that takes attacker input and copies it without measuring it.
+
+That program was trusted with the crown because someone wanted a quick way to do a privileged task, and it handed the crown to anyone who could type a long enough string. You can patch the kernel and pin every library and still lose to one program that was given root and never taught to count. The lock on the front door does not matter when the safe inside trusts whatever you whisper to it.
 
 ## 0x08 · outro
 

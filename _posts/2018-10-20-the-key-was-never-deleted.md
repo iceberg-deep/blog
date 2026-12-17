@@ -37,13 +37,17 @@ PORT     STATE SERVICE VERSION
 5000/tcp open  http    Gunicorn 19.7.1
 ```
 
-Port 5000 served by Gunicorn is a tell on its own. Gunicorn is the workhorse that runs Python web apps in production, and the default port 5000 is what Flask hands you the first time you start a project. So before touching the site you already know the shape of it. Somebody wrote a Python web application, probably as a side project, and left it running. That matters, because a hand-rolled app from a single developer tends to carry single-developer mistakes, the kind that never survive a code review because there was never a reviewer.
+Port 5000 served by Gunicorn is a tell on its own. Gunicorn is the workhorse that runs Python web apps in production, and the default port 5000 is what Flask hands you the first time you start a project. So before touching the site you already know the shape of it.
+
+Somebody wrote a Python web application, probably as a side project, and left it running. That matters, because a hand-rolled app from a single developer tends to carry single-developer mistakes, the kind that never survive a code review because there was never a reviewer.
 
 A quick `gobuster` against the site finds the two endpoints that matter. There is `/feed`, which just hands back an image, and there is `/upload`, which presents a small test API that wants XML. The page is even polite enough to tell you the fields it expects: an Author, a Subject, and some Content. It is asking you to send it structured text and promising to read that text back to you. Hold onto that promise. It is the entire front door.
 
 ## 0x02 · the parser that reads anything aloud
 
-When a web app accepts XML and reflects the parsed values back at you, the first thing to try is XXE, which stands for XML External Entity injection. To understand why it works you have to know one strange thing about XML. The format lets a document define its own shorthand abbreviations, called entities, at the top of the file. Normally an entity is harmless, just "wherever I write `&company;`, substitute the words Acme Corporation." But the XML standard also lets an entity point at a file on disk with the `SYSTEM` keyword, and a naive parser will dutifully go read that file and paste its contents in wherever the shorthand appears.
+When a web app accepts XML and reflects the parsed values back at you, the first thing to try is XXE, which stands for XML External Entity injection. To understand why it works you have to know one strange thing about XML. The format lets a document define its own shorthand abbreviations, called entities, at the top of the file.
+
+Normally an entity is harmless, just "wherever I write `&company;`, substitute the words Acme Corporation." But the XML standard also lets an entity point at a file on disk with the `SYSTEM` keyword, and a naive parser will dutifully go read that file and paste its contents in wherever the shorthand appears.
 
 Think of it like a printed form that lets you define your own custom stamps in the margin. You write "stamp number one means my home address," and everywhere you ink stamp number one, the clerk writes your address. Harmless. But the form also lets you define "stamp number one means: go to the filing cabinet, pull employee Roosa's private folder, and copy whatever is inside here." A careful clerk refuses. This clerk shrugs and starts copying, because nobody ever told it that some instructions are off limits.
 
@@ -61,7 +65,9 @@ So you declare an entity that points at a file you want, and you reference it in
 </item>
 ```
 
-The response comes back with the contents of `/etc/passwd` sitting where the author name should be. The form read the file out loud. From `passwd` you learn the box has a user named `roosa`, and a private SSH key is the obvious next ask. You point the same entity at `file:///home/roosa/.ssh/id_rsa` and the parser reads that out loud too, the whole `-----BEGIN RSA PRIVATE KEY-----` block, line by line, into the Author field. This step gets tedious by hand because of XML quirks around newlines and special characters, so most people wrap it in a few lines of Python that fire the request and carve the file out of the response.
+The response comes back with the contents of `/etc/passwd` sitting where the author name should be. The form read the file out loud. From `passwd` you learn the box has a user named `roosa`, and a private SSH key is the obvious next ask.
+
+You point the same entity at `file:///home/roosa/.ssh/id_rsa` and the parser reads that out loud too, the whole `-----BEGIN RSA PRIVATE KEY-----` block, line by line, into the Author field. This step gets tedious by hand because of XML quirks around newlines and special characters, so most people wrap it in a few lines of Python that fire the request and carve the file out of the response.
 
 A key with no password sitting in front of it is just a door key. Save it, fix the permissions so SSH stops complaining, and walk in.
 
@@ -78,7 +84,9 @@ roosa@devoops:~$ cat user.txt
 
 The XXE is the clean way in, but it is worth knowing the box left a second, louder door unlocked, because it teaches a different sin. Reading the app's own source through the same file-read primitive turns up `feed.py`, and inside it there is an endpoint that the website never links to and never mentions, a POST handler at `/newpost`. It takes a blob of base64, decodes it, and feeds the result straight into Python's `pickle` module.
 
-Pickle is Python's way of freezing a live object to a string of bytes and thawing it back later. The catastrophe is that thawing is not passive. A pickle can carry instructions for how to rebuild itself, and one of those instructions is "call this function with these arguments," which the loader obeys the instant it unpacks the data. Picture a flat-pack furniture box. You expect the assembly card inside to say "attach panel A to panel B." Pickle lets the card instead say "before you build anything, run to the kitchen and pour bleach in the coffee," and the worker, trusting the card completely, does exactly that the moment the box is opened. Handing untrusted pickle to `loads()` is handing a stranger the assembly card.
+Pickle is Python's way of freezing a live object to a string of bytes and thawing it back later. The catastrophe is that thawing is not passive. A pickle can carry instructions for how to rebuild itself, and one of those instructions is "call this function with these arguments," which the loader obeys the instant it unpacks the data. Picture a flat-pack furniture box.
+
+You expect the assembly card inside to say "attach panel A to panel B." Pickle lets the card instead say "before you build anything, run to the kitchen and pour bleach in the coffee," and the worker, trusting the card completely, does exactly that the moment the box is opened. Handing untrusted pickle to `loads()` is handing a stranger the assembly card.
 
 You build a tiny class whose magic `__reduce__` method names a command to run, freeze it, and POST it.
 
@@ -104,7 +112,9 @@ d387abf add key for feed integration from tnerprise backend
 ...
 ```
 
-Read those two lines slowly, newest on top. Someone added a key, then immediately reverted it. From the working tree the key is gone, deleted, nowhere on disk. A developer scanning the current files would swear it was handled. But a revert in git does not erase the original change. It stacks a second change on top that undoes the first, and both changes stay in the log forever. The key is still alive inside commit `d387abf`, exactly as it was the moment it was committed. Think of it like a whiteboard where instead of erasing, you photograph the board after every edit. You can wipe the marker off, but the photo from before the wipe is still in the stack, and anyone who flips back through the stack sees what you wrote.
+Read those two lines slowly, newest on top. Someone added a key, then immediately reverted it. From the working tree the key is gone, deleted, nowhere on disk. A developer scanning the current files would swear it was handled. But a revert in git does not erase the original change. It stacks a second change on top that undoes the first, and both changes stay in the log forever.
+
+The key is still alive inside commit `d387abf`, exactly as it was the moment it was committed. Think of it like a whiteboard where instead of erasing, you photograph the board after every edit. You can wipe the marker off, but the photo from before the wipe is still in the stack, and anyone who flips back through the stack sees what you wrote.
 
 So you flip back one commit and pull the file out.
 
@@ -132,9 +142,15 @@ No exploit. No payload. Just a secret that was deleted from the present and left
 
 ## 0x05 · the honest caveat
 
-The XXE here is a real flaw with a real fix. You tell the XML parser to refuse external entities, one configuration line, and the file-read door slams shut. The pickle endpoint is worse only because the fix is "never do this," since pickle on untrusted input has no safe configuration, only safe avoidance. Both are the same old confession the whole industry keeps signing. Somewhere a program took something a stranger sent and treated part of it as an instruction instead of as inert data. An entity reference, a serialized object, a username with a backtick in it. Different costumes, identical bug. The parser and the loader both forgot that input from outside is supposed to be cargo, never the steering wheel.
+The XXE here is a real flaw with a real fix. You tell the XML parser to refuse external entities, one configuration line, and the file-read door slams shut. The pickle endpoint is worse only because the fix is "never do this," since pickle on untrusted input has no safe configuration, only safe avoidance. Both are the same old confession the whole industry keeps signing.
 
-But the part of this box that should keep a real engineer awake is the last move, because nothing about it is a vulnerability in any scanner's sense. There was no unpatched library, no CVE, no clever payload. A person typed a secret into a file, committed it, felt the cold drop in their stomach, deleted it, and committed again, genuinely believing the problem was solved. The tooling did exactly what it promised. Git's entire purpose is to never lose a change, and it kept that promise perfectly, including the change the developer most wanted lost. You cannot patch your way out of this. A secret that has ever touched a repository is compromised the moment it lands, and the only real fix is to rotate it, to make the leaked thing worthless, because deleting it from the working tree just moves it one commit out of sight and leaves it fully alive for anyone who runs a command every developer knows. Hiding is not removing. The history is the part you have to clean, and almost nobody does.
+Somewhere a program took something a stranger sent and treated part of it as an instruction instead of as inert data. An entity reference, a serialized object, a username with a backtick in it. Different costumes, identical bug. The parser and the loader both forgot that input from outside is supposed to be cargo, never the steering wheel.
+
+But the part of this box that should keep a real engineer awake is the last move, because nothing about it is a vulnerability in any scanner's sense. There was no unpatched library, no CVE, no clever payload.
+
+A person typed a secret into a file, committed it, felt the cold drop in their stomach, deleted it, and committed again, genuinely believing the problem was solved. The tooling did exactly what it promised. Git's entire purpose is to never lose a change, and it kept that promise perfectly, including the change the developer most wanted lost.
+
+You cannot patch your way out of this. A secret that has ever touched a repository is compromised the moment it lands, and the only real fix is to rotate it, to make the leaked thing worthless, because deleting it from the working tree just moves it one commit out of sight and leaves it fully alive for anyone who runs a command every developer knows. Hiding is not removing. The history is the part you have to clean, and almost nobody does.
 
 ## 0x06 · outro
 

@@ -43,7 +43,9 @@ PORT      STATE SERVICE       VERSION
 47001/tcp open  http          Microsoft HTTPAPI
 ```
 
-The web server is a default IIS splash page, which is a polite way of saying it has nothing for you. The interesting light on the board is 1521, an Oracle TNS listener. Most people never touch Oracle, and the box knows it, because the entire front half of Silo is just "go learn how to talk to a database you have never spoken to." The TNS listener is the receptionist for an Oracle install. It will not tell you anything useful until you can name the specific database instance you want, and that name is a secret called the SID.
+The web server is a default IIS splash page, which is a polite way of saying it has nothing for you. The interesting light on the board is 1521, an Oracle TNS listener.
+
+Most people never touch Oracle, and the box knows it, because the entire front half of Silo is just "go learn how to talk to a database you have never spoken to." The TNS listener is the receptionist for an Oracle install. It will not tell you anything useful until you can name the specific database instance you want, and that name is a secret called the SID.
 
 ## 0x02 · guessing the database's name
 
@@ -122,7 +124,9 @@ iis apppool\defaultapppool
 
 The app-pool identity is low, but remember who actually wrote your file. Oracle is SYSTEM, and a SYSTEM-level database is a hand you can pull twice.
 
-The blunt route is to skip the web folder entirely. Instead of writing a shell, have `odat` write a payload straight onto the Administrator's Desktop and run it, all as SYSTEM, because that is who Oracle is. The Oracle process is already holding the `SeImpersonate` privilege that service accounts get, which is the same lever that the Potato family of exploits (`RottenPotato`, `JuicyPotato`, the `ms16_075_reflection_juicy` variant) uses to trade a service token for a SYSTEM token. On Silo you barely need it, because Oracle is not a service you have to escalate from, it is SYSTEM already. Ask the database to run your code and the code runs as the crown.
+The blunt route is to skip the web folder entirely. Instead of writing a shell, have `odat` write a payload straight onto the Administrator's Desktop and run it, all as SYSTEM, because that is who Oracle is.
+
+The Oracle process is already holding the `SeImpersonate` privilege that service accounts get, which is the same lever that the Potato family of exploits (`RottenPotato`, `JuicyPotato`, the `ms16_075_reflection_juicy` variant) uses to trade a service token for a SYSTEM token. On Silo you barely need it, because Oracle is not a service you have to escalate from, it is SYSTEM already. Ask the database to run your code and the code runs as the crown.
 
 But the elegant route, the one the box is actually teaching, is sitting in plain sight in a file on Phineas's desktop.
 
@@ -143,7 +147,9 @@ $ volatility -f SILO-20180105-221806.dmp --profile Win2012R2x64 hashdump
 Administrator:500:aad3b435b51404eeaad3b435b51404ee:9e730375b7cbcebf74ae46481e07b0c7:::
 ```
 
-That trailing block is the Administrator's NTLM hash. And on Windows you do not always need to crack a hash back into a password, because for a lot of authentication the hash *is* the password. The protocol proves you know the secret by doing math on the hash, never on the plaintext, so possessing the hash is possessing the account. This is pass-the-hash, and it is less a hack than a design consequence. Picture a club that checks your membership by matching a wax seal instead of your face. Steal a perfect copy of the seal and you do not need to be the member. The door cannot tell.
+That trailing block is the Administrator's NTLM hash. And on Windows you do not always need to crack a hash back into a password, because for a lot of authentication the hash *is* the password. The protocol proves you know the secret by doing math on the hash, never on the plaintext, so possessing the hash is possessing the account.
+
+This is pass-the-hash, and it is less a hack than a design consequence. Picture a club that checks your membership by matching a wax seal instead of your face. Steal a perfect copy of the seal and you do not need to be the member. The door cannot tell.
 
 Impacket's `psexec` takes the hash directly and hands you a shell as Administrator.
 
@@ -169,9 +175,13 @@ C:\Windows\system32> type C:\Users\Administrator\Desktop\root.txt
 
 It is easy to read Silo as a relic, an old Oracle install with a 1977 password, the kind of thing nobody runs today. The specific credential is a fossil. The shape of the mistake is not, and that is the part to keep.
 
-Two things went wrong here, and both of them ship green, with no missing patch anywhere. The first is a powerful service running as the most privileged account on the box. Databases, print spoolers, agents, backup tools, they get installed as SYSTEM because it is easy and it always works, and every one of them becomes a way for a low user to act as the whole machine the moment one default credential survives. Oracle did not get exploited on Silo. It did exactly what a database is supposed to do, write a file where it was told, except it was wearing a crown nobody remembered to take off. The fix is not a patch. It is running services as the smallest account that can do the job, so that owning the service does not mean owning the host.
+Two things went wrong here, and both of them ship green, with no missing patch anywhere. The first is a powerful service running as the most privileged account on the box. Databases, print spoolers, agents, backup tools, they get installed as SYSTEM because it is easy and it always works, and every one of them becomes a way for a low user to act as the whole machine the moment one default credential survives.
 
-The second is the crash dump, and it is the one I would actually lose sleep over. Nothing was vulnerable about that file. It was a perfectly normal diagnostic, the kind support engineers ask for every day. But a full memory dump is a photograph of every secret the machine was holding, and the moment it leaves the building, every one of those secrets has left with it. The password was even written down next to the link. You cannot patch that. You can only treat a memory dump like the bundle of live credentials it actually is, and never let it walk out the door in cleartext. The exploit was a habit, and habits do not show up in a scan.
+Oracle did not get exploited on Silo. It did exactly what a database is supposed to do, write a file where it was told, except it was wearing a crown nobody remembered to take off. The fix is not a patch. It is running services as the smallest account that can do the job, so that owning the service does not mean owning the host.
+
+The second is the crash dump, and it is the one I would actually lose sleep over. Nothing was vulnerable about that file. It was a perfectly normal diagnostic, the kind support engineers ask for every day. But a full memory dump is a photograph of every secret the machine was holding, and the moment it leaves the building, every one of those secrets has left with it.
+
+The password was even written down next to the link. You cannot patch that. You can only treat a memory dump like the bundle of live credentials it actually is, and never let it walk out the door in cleartext. The exploit was a habit, and habits do not show up in a scan.
 
 ## 0x07 · outro
 

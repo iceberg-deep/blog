@@ -76,7 +76,9 @@ ZD3YxfnSjezg67JZ
 u*Z14ru0p#ttj83zS6
 ```
 
-A draft post is not magic. The author thought it was private because it was never published, but "unpublished" and "secret" are different words. The injection reads the drafts table the same as any other, so the lock was never there. The Joomla database in that same dump gives up two more users, `geordi.la.forge` and `Guinan`, their passwords hashed with bcrypt this time. Hashes you would have to crack, except you do not have to, because the plaintext list above almost certainly contains the matching passwords already. People reuse passwords like they reuse a favorite mug, and this crew is no exception.
+A draft post is not magic. The author thought it was private because it was never published, but "unpublished" and "secret" are different words. The injection reads the drafts table the same as any other, so the lock was never there.
+
+The Joomla database in that same dump gives up two more users, `geordi.la.forge` and `Guinan`, their passwords hashed with bcrypt this time. Hashes you would have to crack, except you do not have to, because the plaintext list above almost certainly contains the matching passwords already. People reuse passwords like they reuse a favorite mug, and this crew is no exception.
 
 Log into `/wp-admin` as `william.riker` with `u*Z14ru0p#ttj83zS6` and you are an administrator of the WordPress site.
 
@@ -157,13 +159,17 @@ $ ltrace /bin/lcars
 strcmp("whatever\n", "picarda1")
 ```
 
-Past the gate, one of the menu options reads input into a fixed buffer with `scanf("%s", ...)` and never checks the length. `%s` keeps reading until it hits whitespace, but the seat it reads into is only 204 bytes wide. Picture a valet who keeps stuffing coats into a coat-check cubby long after it is full, spilling them down the hallway and out the fire exit. The extra coats land somewhere important. Here, the spill lands on the saved return address, the note the program left itself saying "go back here when this function finishes." Overwrite that note and you choose where the program goes next.
+Past the gate, one of the menu options reads input into a fixed buffer with `scanf("%s", ...)` and never checks the length. `%s` keeps reading until it hits whitespace, but the seat it reads into is only 204 bytes wide.
+
+Picture a valet who keeps stuffing coats into a coat-check cubby long after it is full, spilling them down the hallway and out the fire exit. The extra coats land somewhere important. Here, the spill lands on the saved return address, the note the program left itself saying "go back here when this function finishes." Overwrite that note and you choose where the program goes next.
 
 ## 0x08 · return to the captain's chair
 
 `checksec` says the box has thoughtfully removed every guardrail. No stack canary to catch the overflow, and address randomization is switched off, which means libc sits at the same address every run. A pattern of bytes finds the return address at offset 212. That is eight bytes past the end of the 204-byte buffer, the exact amount of overspill it takes to reach the note.
 
-With randomization off, you do not need to inject any code. You just point the return at functions that already live in the C library, a technique called return-to-libc. Think of it like a ransom note assembled from magazine cutouts. You are not writing new words, you are pointing at words that already exist in the book, in this order: the address of `system`, then where to go when it finishes, then a pointer to the string `"sh"` already sitting in memory. The program returns into `system("sh")` and hands you a shell as the user it runs as, which is root.
+With randomization off, you do not need to inject any code. You just point the return at functions that already live in the C library, a technique called return-to-libc. Think of it like a ransom note assembled from magazine cutouts.
+
+You are not writing new words, you are pointing at words that already exist in the book, in this order: the address of `system`, then where to go when it finishes, then a pointer to the string `"sh"` already sitting in memory. The program returns into `system("sh")` and hands you a shell as the user it runs as, which is root.
 
 ```python
 payload  = b"A" * 212
@@ -190,7 +196,9 @@ Every door on Enterprise was held open from the inside, and the lesson is which 
 
 The SQL injection and the overflow are the patchable kind. Quote your inputs, or better, use a parameterized query that keeps the data and the command in separate lanes so a book title can never become an instruction. Compile the bridge console with a stack canary and leave randomization on, and the overflow turns from a five-minute exercise into a research project. Those are real fixes a developer can ship on a Tuesday.
 
-The other failures do not patch so cleanly, and those are the ones I would lose sleep over. A draft post is not a vault, so plaintext passwords in a database are plaintext passwords to anyone who reads the database, published or not. Password reuse meant one leaked string opened three different services, because the crew treated four passwords like one. And the container that shared a writable folder with its host quietly erased the entire reason containers exist. None of that shows up in a vulnerability scan. It is architecture and habit, and you fix it by drawing hard lines on purpose, not by waiting for an update.
+The other failures do not patch so cleanly, and those are the ones I would lose sleep over. A draft post is not a vault, so plaintext passwords in a database are plaintext passwords to anyone who reads the database, published or not. Password reuse meant one leaked string opened three different services, because the crew treated four passwords like one.
+
+And the container that shared a writable folder with its host quietly erased the entire reason containers exist. None of that shows up in a vulnerability scan. It is architecture and habit, and you fix it by drawing hard lines on purpose, not by waiting for an update.
 
 The pattern under the paint is always the same. Something trusted a stranger's input to stay in its lane. The plugin trusted your query to be a number. The console trusted your answer to fit the seat. The host trusted the container to stay in its box. Strip the Star Trek off and Enterprise is just trust, extended a few inches too far in four different places.
 

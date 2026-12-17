@@ -41,11 +41,15 @@ PORT      STATE SERVICE  VERSION
 29820/tcp open  unknown
 ```
 
-The 135 and 5985 pair say Windows. The 8080 service is the tell that this is not a normal Windows at all. Browse to it and you get a login box reading `Windows Device Portal`, the little web console that ships on Windows IoT Core so you can manage a headless gadget from a laptop. And then those three orphans in the 29000s, the ports with no name nmap can attach. Picture walking up to what looks like an ordinary office PC and noticing it has a row of unlabeled industrial sockets on the back, the kind you only see on equipment that was meant to be programmed on an assembly line. That cluster is Sirep, and it is the reason this box is easy.
+The 135 and 5985 pair say Windows. The 8080 service is the tell that this is not a normal Windows at all. Browse to it and you get a login box reading `Windows Device Portal`, the little web console that ships on Windows IoT Core so you can manage a headless gadget from a laptop.
+
+And then those three orphans in the 29000s, the ports with no name nmap can attach. Picture walking up to what looks like an ordinary office PC and noticing it has a row of unlabeled industrial sockets on the back, the kind you only see on equipment that was meant to be programmed on an assembly line. That cluster is Sirep, and it is the reason this box is easy.
 
 ## 0x02 · the workbench cable nobody unplugged
 
-Windows IoT Core was built to be developed on. The way Microsoft lets a developer deploy and debug code onto a sealed little device is a protocol called Sirep, riding on TCP 29819, and its job is to take instructions from the build machine and carry them out on the device. The catastrophe is that it carries them out for anyone. There is no authentication on the wire at all. SafeBreach Labs documented this and shipped a tool called SirepRAT that speaks the protocol for you, and it turns the debug channel into unauthenticated remote code execution as SYSTEM.
+Windows IoT Core was built to be developed on. The way Microsoft lets a developer deploy and debug code onto a sealed little device is a protocol called Sirep, riding on TCP 29819, and its job is to take instructions from the build machine and carry them out on the device.
+
+The catastrophe is that it carries them out for anyone. There is no authentication on the wire at all. SafeBreach Labs documented this and shipped a tool called SirepRAT that speaks the protocol for you, and it turns the debug channel into unauthenticated remote code execution as SYSTEM.
 
 Think of it like a brand-new car that still has the factory diagnostic cable dangling out of the dashboard. On the assembly line that cable is how the robots load the firmware, totally trusted, no key required, because the only thing that can reach it is the line itself. Then the car ships to a customer with the cable still hanging there, and it still trusts whatever plugs in. Sirep is that cable, and Omni shipped with it live.
 
@@ -148,9 +152,13 @@ Right hand again. Same safe, different fingerprint. Done.
 
 ## 0x06 · the honest caveat
 
-It is tempting to read Omni as a museum piece, a weird little Raspberry Pi build that nobody runs in anger. That misses the part that should keep you up. The Sirep door is not a coding bug or a missing patch. It is a development convenience that was supposed to live only on a closed workbench and instead got carried, fully trusting and fully unauthenticated, all the way to a device a stranger can route to. That pattern is everywhere now. Debug ports, factory provisioning channels, manufacturer backdoors for support, JTAG headers, an MQTT broker with no password. Every smart thing in a house is a small computer that was once on a workbench, and the workbench trusts everyone. The question is never whether the convenience exists. It is whether anyone remembered to cut the cable before the thing shipped.
+It is tempting to read Omni as a museum piece, a weird little Raspberry Pi build that nobody runs in anger. That misses the part that should keep you up. The Sirep door is not a coding bug or a missing patch. It is a development convenience that was supposed to live only on a closed workbench and instead got carried, fully trusting and fully unauthenticated, all the way to a device a stranger can route to.
 
-The flags hold a second, quieter lesson that runs the opposite direction. DPAPI did its job perfectly. Being SYSTEM, the literal king of the machine, was not enough to read a secret that a normal user had sealed, because the encryption was tied to a person and not to a privilege level. That is genuinely good security, and it is worth holding both thoughts at once. The same operating system that left its factory cable dangling also bound its secrets so tightly that raw power could not crack them. Strength in one place is not strength everywhere. A device can be impossible to decrypt and trivial to own, and Omni is exactly that contradiction wearing a Windows badge.
+That pattern is everywhere now. Debug ports, factory provisioning channels, manufacturer backdoors for support, JTAG headers, an MQTT broker with no password. Every smart thing in a house is a small computer that was once on a workbench, and the workbench trusts everyone. The question is never whether the convenience exists. It is whether anyone remembered to cut the cable before the thing shipped.
+
+The flags hold a second, quieter lesson that runs the opposite direction. DPAPI did its job perfectly. Being SYSTEM, the literal king of the machine, was not enough to read a secret that a normal user had sealed, because the encryption was tied to a person and not to a privilege level.
+
+That is genuinely good security, and it is worth holding both thoughts at once. The same operating system that left its factory cable dangling also bound its secrets so tightly that raw power could not crack them. Strength in one place is not strength everywhere. A device can be impossible to decrypt and trivial to own, and Omni is exactly that contradiction wearing a Windows badge.
 
 ## 0x07 · outro
 

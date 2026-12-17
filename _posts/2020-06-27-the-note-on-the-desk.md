@@ -59,7 +59,9 @@ ftp> ls Users/Nathan/
 Notes to do.txt
 ```
 
-Two notes, written by two coworkers who trusted each other and the network. Nadine's `Confidential.txt` is a message to Nathan that says, in plain office English, that she left his `Passwords.txt` file on his desktop and would he please delete it once he has copied what he needs. Nathan's `Notes to do.txt` is a chore list to himself, the kind everyone keeps, with line items about changing the NVMS password and locking down NSClient access. Neither file is a password. Both files are a treasure map. One tells you the prize exists and names the room it is in. The other tells you which two services to go bother. Think of it like finding a Post-it that reads "spare key under the mat" stuck to someone's front door. You still have to walk to the mat, but the hard part, knowing the key is there at all, is already done.
+Two notes, written by two coworkers who trusted each other and the network. Nadine's `Confidential.txt` is a message to Nathan that says, in plain office English, that she left his `Passwords.txt` file on his desktop and would he please delete it once he has copied what he needs. Nathan's `Notes to do.txt` is a chore list to himself, the kind everyone keeps, with line items about changing the NVMS password and locking down NSClient access.
+
+Neither file is a password. Both files are a treasure map. One tells you the prize exists and names the room it is in. The other tells you which two services to go bother. Think of it like finding a Post-it that reads "spare key under the mat" stuck to someone's front door. You still have to walk to the mat, but the hard part, knowing the key is there at all, is already done.
 
 ## 0x03 · the camera app reads anything
 
@@ -171,9 +173,13 @@ C:\Program Files\NSClient++> type C:\Users\Administrator\Desktop\root.txt
 
 The temptation is to call ServMon a CVE box, two named bugs stapled together, patch them and move on. The traversal in NVMS-1000 is a real CVE and it is fixed. But look at what actually carried you the whole way, and almost none of it is a vulnerability in the bug-tracker sense.
 
-A coworker left a note describing where a password file lived, and never deleted the file. A password list sat in a flat text file on a desktop. A monitoring agent recited its own admin password to anyone at the console, kept that password in plaintext, and offered a built-in feature to run arbitrary scripts as SYSTEM on a timer. The localhost restriction was the one real attempt at a lock, and a single SSH flag walked around it. The traversal bug only mattered because there was something juicy to traverse to, and the thing it reached was put there by a person, not a programmer.
+A coworker left a note describing where a password file lived, and never deleted the file. A password list sat in a flat text file on a desktop. A monitoring agent recited its own admin password to anyone at the console, kept that password in plaintext, and offered a built-in feature to run arbitrary scripts as SYSTEM on a timer.
 
-That is the uncomfortable shape of most easy Windows boxes, and a lot of real networks. The flashy CVE gets the headline and the patch. The actual breach rides on a chain of small, human, unpatched decisions. A note not deleted. A password reused across a ring with no labels. An agent trusted to run as SYSTEM because watching a server requires power, and power handed to a tool is power handed to whoever logs into the tool. You can patch NVMS-1000 tomorrow and rebuild this entire path from the leftovers, because the leftovers were the box.
+The localhost restriction was the one real attempt at a lock, and a single SSH flag walked around it. The traversal bug only mattered because there was something juicy to traverse to, and the thing it reached was put there by a person, not a programmer.
+
+That is the uncomfortable shape of most easy Windows boxes, and a lot of real networks. The flashy CVE gets the headline and the patch. The actual breach rides on a chain of small, human, unpatched decisions. A note not deleted. A password reused across a ring with no labels.
+
+An agent trusted to run as SYSTEM because watching a server requires power, and power handed to a tool is power handed to whoever logs into the tool. You can patch NVMS-1000 tomorrow and rebuild this entire path from the leftovers, because the leftovers were the box.
 
 The piece I would actually lose sleep over is NSClient++. Nothing it did was a bug. It ran your script as SYSTEM because running scripts as SYSTEM is the whole product, and the only thing standing between a low user and a system shell was an admin password the tool would read aloud on request. You cannot apt-upgrade your way out of "this monitoring agent is, by design, a remote code execution service for whoever holds its password." You can only guard the password like it is root, because it is.
 

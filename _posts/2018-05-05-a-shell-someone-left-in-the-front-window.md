@@ -36,7 +36,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd 2.4.18 ((Ubuntu))
 ```
 
-A single web server and nothing else. No SSH to brute, no database hanging out, no second service to pivot through. When a box gives you exactly one door, the entire game is on the other side of that door, so the web app is not a sideshow here. It is the whole show. The landing page is a developer blog, and the top post is the author cheerfully announcing a project of theirs, a PHP webshell named phpbash, complete with a screenshot of it running. Read that twice. The site is not describing a vulnerability. It is advertising the exact tool you are about to use against it.
+A single web server and nothing else. No SSH to brute, no database hanging out, no second service to pivot through. When a box gives you exactly one door, the entire game is on the other side of that door, so the web app is not a sideshow here. It is the whole show.
+
+The landing page is a developer blog, and the top post is the author cheerfully announcing a project of theirs, a PHP webshell named phpbash, complete with a screenshot of it running. Read that twice. The site is not describing a vulnerability. It is advertising the exact tool you are about to use against it.
 
 ## 0x02 · the breadcrumb in /dev
 
@@ -65,7 +67,9 @@ www-data@bashed:/var/www/html/dev$ cat /home/arrexel/user.txt
 ████████████████████████████████
 ```
 
-This is the part worth sitting with. A webshell is normally the *prize* at the end of an exploit chain. You find an upload bug or an injection, you sneak a file onto the box, and the reward is a prompt like this one. Bashed skips the entire heist and leaves the prize sitting in the lobby. The developer wrote phpbash to debug their own server, used it, and never deleted it. Picture a locksmith who builds a master key to test the building's locks, then tapes it to the inside of the front window so it is handy next time. Convenient for them, and convenient for the next person who walks past and looks in. The user flag is already yours, read straight out of `arrexel`'s home directory.
+This is the part worth sitting with. A webshell is normally the *prize* at the end of an exploit chain. You find an upload bug or an injection, you sneak a file onto the box, and the reward is a prompt like this one. Bashed skips the entire heist and leaves the prize sitting in the lobby.
+
+The developer wrote phpbash to debug their own server, used it, and never deleted it. Picture a locksmith who builds a master key to test the building's locks, then tapes it to the inside of the front window so it is handy next time. Convenient for them, and convenient for the next person who walks past and looks in. The user flag is already yours, read straight out of `arrexel`'s home directory.
 
 The browser shell is clumsy for real work, though. It has no job control, no real interactivity, and it forgets who you are between requests. So trade up to a proper reverse shell, where the box reaches back out to a listener you control and hands you a normal terminal.
 
@@ -138,9 +142,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 It is easy to file Bashed under "too easy to count," a box you root in fifteen minutes and never think about again. But the two real lessons here are not easy at all in the wild, because neither one is a bug. They are habits.
 
-The foothold is a debugging tool left in production. phpbash was not malware sneaked onto the box. It was a legitimate thing the developer built for themselves, used during development, and forgot to remove before going live. Every codebase has these. A test endpoint that skips auth, a `/debug` route that dumps environment variables, an admin panel that was supposed to be deleted, a verbose error page that prints the database password. None of them are vulnerabilities in the textbook sense. All of them are doors someone meant to close and didn't, and an attacker reading your own blog will find them faster than your own team will.
+The foothold is a debugging tool left in production. phpbash was not malware sneaked onto the box. It was a legitimate thing the developer built for themselves, used during development, and forgot to remove before going live. Every codebase has these.
 
-The privesc is the same disease in a different organ. The root cron job trusts a folder it does not own. It runs whatever Python it finds there, and the folder is writable by a lower account, so "run my scheduled task" quietly became "run anything anyone drops here, as root." Automation that executes files from a location it does not strictly control is one of the most common privilege-escalation paths there is, precisely because it looks so harmless on the day it is written. The supervisor was only ever supposed to read the developer's own notes. Nobody decided he should read a stranger's. The permissions decided it for him, and permissions do not have judgment. They just do what they were told, forever, at one in the morning when nobody is watching.
+A test endpoint that skips auth, a `/debug` route that dumps environment variables, an admin panel that was supposed to be deleted, a verbose error page that prints the database password. None of them are vulnerabilities in the textbook sense. All of them are doors someone meant to close and didn't, and an attacker reading your own blog will find them faster than your own team will.
+
+The privesc is the same disease in a different organ. The root cron job trusts a folder it does not own. It runs whatever Python it finds there, and the folder is writable by a lower account, so "run my scheduled task" quietly became "run anything anyone drops here, as root." Automation that executes files from a location it does not strictly control is one of the most common privilege-escalation paths there is, precisely because it looks so harmless on the day it is written.
+
+The supervisor was only ever supposed to read the developer's own notes. Nobody decided he should read a stranger's. The permissions decided it for him, and permissions do not have judgment. They just do what they were told, forever, at one in the morning when nobody is watching.
 
 ## 0x07 · outro
 

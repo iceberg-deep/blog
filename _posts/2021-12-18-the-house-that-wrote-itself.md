@@ -54,7 +54,9 @@ uname=admin' or 1=1 limit 1;-- -
 password=anything
 ```
 
-Think of the login query as a sentence the server reads to its database. It means to say *find the user whose name is admin and whose password matches*. By closing the quote yourself and adding `or 1=1`, you rewrite the sentence mid-air into *find the user whose name is admin, or just find anybody at all*. The database, which cannot tell your words from its own, shrugs and returns the first row. You are admin. Picture a guard reading a name card through the intercom, except you wrote the card, and you wrote two extra lines under the name that the guard reads out just as obediently.
+Think of the login query as a sentence the server reads to its database. It means to say *find the user whose name is admin and whose password matches*. By closing the quote yourself and adding `or 1=1`, you rewrite the sentence mid-air into *find the user whose name is admin, or just find anybody at all*.
+
+The database, which cannot tell your words from its own, shrugs and returns the first row. You are admin. Picture a guard reading a name card through the intercom, except you wrote the card, and you wrote two extra lines under the name that the guard reads out just as obediently.
 
 Logging in is nice. Reading the server's mind is better. The same injection point is a UNION injection, and the database account carries the `FILE` privilege, which is the keys to the filesystem. You line up the right number of columns and ask it to read files off disk with `LOAD_FILE`.
 
@@ -72,7 +74,9 @@ The source shows how uploaded story images get handled. The app downloads whatev
 os.system("mv {} {}.jpg".format(filename, filename))
 ```
 
-`os.system` does not run a tidy `mv`. It spawns a shell and hands it that whole string, and a shell treats a semicolon as *and now do this next thing*. So the filename is not a label here. It is the first half of a command line, and you get to write the second half. Think of it like a printer that names every document by reading the title bar out loud to a butler who carries out anything he hears. Name your document `photo; burn the kitchen` and the butler files the photo and then walks to the kitchen.
+`os.system` does not run a tidy `mv`. It spawns a shell and hands it that whole string, and a shell treats a semicolon as *and now do this next thing*. So the filename is not a label here. It is the first half of a command line, and you get to write the second half.
+
+Think of it like a printer that names every document by reading the title bar out loud to a butler who carries out anything he hears. Name your document `photo; burn the kitchen` and the butler files the photo and then walks to the kitchen.
 
 You hand the app a `file://` URL pointing at a filename you control, and you stuff that filename with metacharacters. The base64 keeps the quotes and pipes from getting mangled on the way through the form.
 
@@ -125,7 +129,9 @@ $ grep disclaimer /etc/postfix/master.cf
 ... user=john argv=/etc/postfix/disclaimer -f ${sender} -- ${recipient}
 ```
 
-Read that `user=john` and feel the floor tilt. Every time mail flows through, the box runs that script *as john*, and `kyle` is allowed to rewrite the script. So you do not need john's password. You need john's hands for one second, and the mail server lends them to you. Picture an office where every letter passes through a stamping machine that stamps in the boss's name. You are the janitor, but you are allowed to change what the stamp says. So you change the stamp to *copy my house key into the boss's pocket*, then drop one letter in the slot.
+Read that `user=john` and feel the floor tilt. Every time mail flows through, the box runs that script *as john*, and `kyle` is allowed to rewrite the script. So you do not need john's password. You need john's hands for one second, and the mail server lends them to you.
+
+Picture an office where every letter passes through a stamping machine that stamps in the boss's name. You are the janitor, but you are allowed to change what the stamp says. So you change the stamp to *copy my house key into the boss's pocket*, then drop one letter in the slot.
 
 Append a line to the disclaimer that writes your own key into john's account, then send a single local email to trip it.
 
@@ -174,9 +180,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ## 0x07 · the honest caveat
 
-Writer never gets exotic, and that is the point worth taking home. Five times in a row a program could not tell the difference between something a person typed and something the program was supposed to do. The login form read your `or 1=1` as logic. The image renamer read your filename as a command. The mail stamper read a script kyle was allowed to edit, but ran it with john's authority. The apt updater read a hook john was allowed to write, but ran it as root. Different services, different languages, one identical failure, the line between data and instruction left undrawn.
+Writer never gets exotic, and that is the point worth taking home. Five times in a row a program could not tell the difference between something a person typed and something the program was supposed to do. The login form read your `or 1=1` as logic. The image renamer read your filename as a command.
 
-The two privilege steps are the ones I would lose sleep over, because there is no CVE to patch on either. The postfix disclaimer ships green. Nothing is unpatched. An admin simply granted a group write access to a script that another, more powerful account executes, and that gap is a privilege escalation hiding inside an org chart. The apt hook is the same shape wearing different clothes, a trusted directory that the wrong people could write into, read by a process that runs as root. You cannot `apt upgrade` your way out of either one. You fix them by asking, for every file a privileged process trusts, exactly who is allowed to write it. Usually the honest answer is fewer people than the permissions admit.
+The mail stamper read a script kyle was allowed to edit, but ran it with john's authority. The apt updater read a hook john was allowed to write, but ran it as root. Different services, different languages, one identical failure, the line between data and instruction left undrawn.
+
+The two privilege steps are the ones I would lose sleep over, because there is no CVE to patch on either. The postfix disclaimer ships green. Nothing is unpatched. An admin simply granted a group write access to a script that another, more powerful account executes, and that gap is a privilege escalation hiding inside an org chart.
+
+The apt hook is the same shape wearing different clothes, a trusted directory that the wrong people could write into, read by a process that runs as root. You cannot `apt upgrade` your way out of either one. You fix them by asking, for every file a privileged process trusts, exactly who is allowed to write it. Usually the honest answer is fewer people than the permissions admit.
 
 ## 0x08 · outro
 

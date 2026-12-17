@@ -44,7 +44,9 @@ Point `wpscan` at it. Most of the site is dead weight, but it surfaces an active
 
 Gwolle Guestbook carries a remote file inclusion bug, and RFI is the purest betrayal a web app can commit. There is a script in the plugin that takes a parameter called `abspath` and uses it to decide where to load a supporting file from. It does not check that the path points anywhere on the local disk. Hand it a URL and it will reach across the internet, grab whatever lives there, and run it as PHP.
 
-Think of it like a mail clerk who has been told to go fetch the company handbook before answering your question. Normally the handbook is in the office. But the clerk never checks the address, so if you write down *your* home address instead, he drives to your house, picks up whatever envelope you left on the step, and reads it aloud to the whole office as if it were policy. The plugin specifically tries to load a file named `wp-load.php` from the path you give it, so you just make sure your house has a file by that name.
+Think of it like a mail clerk who has been told to go fetch the company handbook before answering your question. Normally the handbook is in the office. But the clerk never checks the address, so if you write down *your* home address instead, he drives to your house, picks up whatever envelope you left on the step, and reads it aloud to the whole office as if it were policy.
+
+The plugin specifically tries to load a file named `wp-load.php` from the path you give it, so you just make sure your house has a file by that name.
 
 Stand up a web server and prove the inclusion fires.
 
@@ -112,7 +114,9 @@ In plain steps, backuperer does this, all as root:
 5. if they differ, write the difference into an error log
 ```
 
-That sleep is the door, propped open for thirty whole seconds. The archive is written, the script naps, and during the nap that file sits on disk owned by you, fully writable, before root ever reads it back. Picture an armored truck that loads your sealed bag, then parks at the curb for half a minute with the back door open while the driver gets coffee. The bag is still yours during that pause. You can swap it for a different bag, and when the driver returns he loads whatever is now sitting there, no questions asked.
+That sleep is the door, propped open for thirty whole seconds. The archive is written, the script naps, and during the nap that file sits on disk owned by you, fully writable, before root ever reads it back.
+
+Picture an armored truck that loads your sealed bag, then parks at the curb for half a minute with the back door open while the driver gets coffee. The bag is still yours during that pause. You can swap it for a different bag, and when the driver returns he loads whatever is now sitting there, no questions asked.
 
 The cleanest version of this gets root in one motion. The key fact is that **step 3 extracts the archive as root, and tar preserves ownership and permission bits when root unpacks.** So if your archive contains a program that is owned by root and carries the SUID bit, root will lay it down on disk still owned by root and still SUID. A SUID-root program is one that runs with root's powers no matter who launches it. Build one, wrap it, and let the robot place it for you.
 
@@ -166,7 +170,9 @@ It is easy to file TartarSauce under "old plugin, patched years ago," and the Gw
 
 That is the part that does not patch. A sudo rule that lets one account run a single trusted binary as another user feels tight and minimal, until you remember that "a single trusted binary" can mean a thing that runs arbitrary commands as a side effect. `tar`, `find`, `vi`, `awk`, half the toolbox, every one of them can spawn a shell if you know the incantation. The list of which ones is public and old. Granting `tar` is granting a shell with extra steps.
 
-And backuperer is the one I would lose sleep over, because nothing in it is broken. A root process that unpacks an archive a lower user can touch is not running an exploit. It is trusting a file it did not write. The fix is not a patch on a Tuesday. It is the discipline to treat anything an attacker can write to as already hostile, to extract untrusted archives without preserving ownership, to never let a privileged job sleep on top of a file someone else can swap. You cannot `apt upgrade` your way out of a robot that believes whatever it finds in the bag.
+And backuperer is the one I would lose sleep over, because nothing in it is broken. A root process that unpacks an archive a lower user can touch is not running an exploit. It is trusting a file it did not write. The fix is not a patch on a Tuesday.
+
+It is the discipline to treat anything an attacker can write to as already hostile, to extract untrusted archives without preserving ownership, to never let a privileged job sleep on top of a file someone else can swap. You cannot `apt upgrade` your way out of a robot that believes whatever it finds in the bag.
 
 ## 0x06 · outro
 

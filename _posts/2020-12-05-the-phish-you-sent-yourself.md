@@ -153,7 +153,9 @@ $ hashcat -m 1600 hash rockyou.txt
 $apr1$RV5c5YVs$...:soufianeelhaoui
 ```
 
-`hashcat` mode 1600 chews the apache-md5 hash in seconds: the password is `soufianeelhaoui`. Now you can upload packages, and uploading a Python package is far more dangerous than it sounds. A package carries a `setup.py`, an install script, and that script runs as code on whatever account installs the package. Think of it like a vending machine that lets you submit your own snacks, and the snack's wrapper contains instructions the machine follows while stocking it. A scheduled job on the box, running as the user `low`, periodically installs the newest packages to test them. So you write a package whose `setup.py` is a trap, point a `~/.pypirc` at the local server with the cracked credential, and publish it.
+`hashcat` mode 1600 chews the apache-md5 hash in seconds: the password is `soufianeelhaoui`. Now you can upload packages, and uploading a Python package is far more dangerous than it sounds. A package carries a `setup.py`, an install script, and that script runs as code on whatever account installs the package.
+
+Think of it like a vending machine that lets you submit your own snacks, and the snack's wrapper contains instructions the machine follows while stocking it. A scheduled job on the box, running as the user `low`, periodically installs the newest packages to test them. So you write a package whose `setup.py` is a trap, point a `~/.pypirc` at the local server with the cracked credential, and publish it.
 
 ```
 $ cat ~/.pypirc
@@ -204,9 +206,13 @@ This is the GTFOBins move in its purest form. A package manager's entire job is 
 
 ## 0x08 · the honest caveat
 
-There is no CVE on SneakyMailer. Not one. Every door was a feature working exactly as designed, trusting a message from somewhere it shouldn't have. The team page trusted the public with a target list. The mail server trusted that a link in an email was benign, and a human trusted it harder by typing a password into it. The Sent folder trusted that mail, once sent, stays private. FTP trusted that the person writing files to a web root was friendly. The package index trusted that an upload was safe to run, and sudo trusted that pip only ever does boring, safe things.
+There is no CVE on SneakyMailer. Not one. Every door was a feature working exactly as designed, trusting a message from somewhere it shouldn't have. The team page trusted the public with a target list. The mail server trusted that a link in an email was benign, and a human trusted it harder by typing a password into it.
 
-That is the spine of nearly every breach that matters, and it is not a patch you can apply. You cannot `apt upgrade` your way out of an employee who clicks a link, or a help-desk reset emailed in plain text, or a sudo rule written by someone who did not stop to think that `pip install` means `run this stranger's code`. The phishing email at the top of this box and the pip rule at the bottom are the same flaw in two costumes. Both are a system that cannot tell the difference between a message it asked for and a message an attacker sent. Drawing that line, deciding what gets to give orders and what is merely allowed to speak, is the entire job, and no scanner draws it for you.
+The Sent folder trusted that mail, once sent, stays private. FTP trusted that the person writing files to a web root was friendly. The package index trusted that an upload was safe to run, and sudo trusted that pip only ever does boring, safe things.
+
+That is the spine of nearly every breach that matters, and it is not a patch you can apply. You cannot `apt upgrade` your way out of an employee who clicks a link, or a help-desk reset emailed in plain text, or a sudo rule written by someone who did not stop to think that `pip install` means `run this stranger's code`.
+
+The phishing email at the top of this box and the pip rule at the bottom are the same flaw in two costumes. Both are a system that cannot tell the difference between a message it asked for and a message an attacker sent. Drawing that line, deciding what gets to give orders and what is merely allowed to speak, is the entire job, and no scanner draws it for you.
 
 ## 0x09 · outro
 

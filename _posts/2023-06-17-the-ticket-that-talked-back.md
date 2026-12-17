@@ -87,7 +87,9 @@ server {
 }
 ```
 
-There is a whole second site you never saw, `soc-player.soccer.htb`, hidden behind a name your browser was never told. A virtual host is a single server pretending to be several websites, deciding which one to show you based on the name you ask for. Picture a stadium with one entrance but two completely separate arenas inside, and the usher sends you left or right purely by which arena you say out loud. Ask for the wrong name and you never even learn the other one exists. Add the name to your hosts file and the second arena opens.
+There is a whole second site you never saw, `soc-player.soccer.htb`, hidden behind a name your browser was never told. A virtual host is a single server pretending to be several websites, deciding which one to show you based on the name you ask for.
+
+Picture a stadium with one entrance but two completely separate arenas inside, and the usher sends you left or right purely by which arena you say out loud. Ask for the wrong name and you never even learn the other one exists. Add the name to your hosts file and the second arena opens.
 
 ```
 $ echo '10.10.11.194 soccer.htb soc-player.soccer.htb' | sudo tee -a /etc/hosts
@@ -136,7 +138,9 @@ player@soccer:~$ cat /usr/local/etc/doas.conf
 permit nopass player as root cmd /usr/bin/dstat
 ```
 
-One line. `player` may run `dstat` as root, no password asked. `dstat` is a friendly little tool that prints system stats, CPU and disk and network, the kind of thing you stare at while something compiles. Harmless on its own. The catch is how it grows new features. It loads plugins, and a plugin is just a Python file named `dstat_something.py` sitting in a folder `dstat` happens to check. When you run it, it imports that file and executes whatever is inside, all with the privileges of whoever launched it. Which here is root.
+One line. `player` may run `dstat` as root, no password asked. `dstat` is a friendly little tool that prints system stats, CPU and disk and network, the kind of thing you stare at while something compiles. Harmless on its own. The catch is how it grows new features.
+
+It loads plugins, and a plugin is just a Python file named `dstat_something.py` sitting in a folder `dstat` happens to check. When you run it, it imports that file and executes whatever is inside, all with the privileges of whoever launched it. Which here is root.
 
 One of the folders it checks, `/usr/local/share/dstat/`, is writable by you. That is the whole game. You write a plugin, `dstat` runs it as root, you walk out wearing the crown.
 
@@ -159,9 +163,13 @@ The `--iceberg` flag tells `dstat` to load the plugin named `iceberg`, and the p
 
 ## 0x06 · the honest caveat
 
-Soccer is easy, and it is easy on purpose, because all three of its doors are the same mistake in three outfits. Each one is a piece of software trusting an input it had no business trusting. The file manager trusted that whoever knew the factory password belonged there. The ticket gate trusted that the `id` you sent was a number and not a sentence. The stats tool trusted that any Python file in its plugin folder was put there by someone allowed to. None of those is a bug in the clever sense. They are all the same confession, repeated. *We assumed the input was friendly.*
+Soccer is easy, and it is easy on purpose, because all three of its doors are the same mistake in three outfits. Each one is a piece of software trusting an input it had no business trusting. The file manager trusted that whoever knew the factory password belonged there.
 
-The two I would actually lose sleep over are the bookends. Default credentials sound like a beginner gag until you remember they are still, year after year, one of the most common ways real networks fall. Nobody changed the password because the thing worked fine with the old one, and "it works" is the sentence that gets companies breached. And the `doas`-to-`dstat` chain is the scary one precisely because nothing was unpatched. Every program was current. The hole was a config file that handed root to a tool that loads code from a writable folder, a decision a tired admin made in ten seconds to make their monitoring easier. You cannot patch your way out of that. You can only stop trusting inputs that came from somewhere a stranger can reach.
+The ticket gate trusted that the `id` you sent was a number and not a sentence. The stats tool trusted that any Python file in its plugin folder was put there by someone allowed to. None of those is a bug in the clever sense. They are all the same confession, repeated. *We assumed the input was friendly.*
+
+The two I would actually lose sleep over are the bookends. Default credentials sound like a beginner gag until you remember they are still, year after year, one of the most common ways real networks fall. Nobody changed the password because the thing worked fine with the old one, and "it works" is the sentence that gets companies breached.
+
+And the `doas`-to-`dstat` chain is the scary one precisely because nothing was unpatched. Every program was current. The hole was a config file that handed root to a tool that loads code from a writable folder, a decision a tired admin made in ten seconds to make their monitoring easier. You cannot patch your way out of that. You can only stop trusting inputs that came from somewhere a stranger can reach.
 
 The blind injection deserves a last word too, because it is the one that feels safe and is not. A gate that only nods or shakes its head looks like it gives nothing away. It gives away everything, slowly, because the answer is computed from the secret. Any door whose yes-or-no depends on data you want is a door that leaks that data one bit at a time. Silence is not the same as secrecy.
 

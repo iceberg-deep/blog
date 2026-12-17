@@ -51,7 +51,9 @@ Not stripped means the function names are still attached, which is the box being
 
 Open `myapp` in any disassembler and the heart of it is three instructions of trouble. It prints the uptime, then calls `gets()` on a buffer that lives on the stack. `gets()` is the function every C textbook tells you to never use, because it reads a line from the user with no idea how long the line is and no way to stop. The buffer has room for a polite amount of text. `gets()` will happily accept a novel.
 
-Think of it like a bouncer with a clipboard who writes down your name in a box on the form, except the box only fits twelve letters and the bouncer keeps writing no matter how long your name is, straight off the edge of the paper and onto the desk, the wall, the floor. The form has other important fields printed below that box. One of those fields, further down the page, is the instruction the program reads when it finishes: "now go back to here and continue." That instruction is the return address. Write a name long enough and you are no longer filling in your name. You are rewriting where the program goes next.
+Think of it like a bouncer with a clipboard who writes down your name in a box on the form, except the box only fits twelve letters and the bouncer keeps writing no matter how long your name is, straight off the edge of the paper and onto the desk, the wall, the floor.
+
+The form has other important fields printed below that box. One of those fields, further down the page, is the instruction the program reads when it finishes: "now go back to here and continue." That instruction is the return address. Write a name long enough and you are no longer filling in your name. You are rewriting where the program goes next.
 
 A few cycles in a debugger nails the geometry. It takes exactly 120 bytes of your input to walk off the end of the buffer and reach the bytes that hold the return address. Byte 121 onward is the steering wheel.
 
@@ -71,7 +73,9 @@ Here is the gift. The binary contains a function named `test()` that is never ca
 0x401159 <test+7>:   jmp r13
 ```
 
-`jmp r13` means "go to whatever address is currently sitting in the r13 register, and keep running from there." It is a steering wheel that points wherever one CPU register happens to point. If you control the return address (you do, after 120 bytes) and you can control r13, you can send the program absolutely anywhere. This is return-oriented programming in its gentlest form. Instead of injecting code, you stitch together scraps of code the program already owns. Picture a ransom note built from magazine cutouts. You are not writing new letters, you are scavenging the ones already printed and gluing them into a sentence the magazine never meant to say.
+`jmp r13` means "go to whatever address is currently sitting in the r13 register, and keep running from there." It is a steering wheel that points wherever one CPU register happens to point. If you control the return address (you do, after 120 bytes) and you can control r13, you can send the program absolutely anywhere.
+
+This is return-oriented programming in its gentlest form. Instead of injecting code, you stitch together scraps of code the program already owns. Picture a ransom note built from magazine cutouts. You are not writing new letters, you are scavenging the ones already printed and gluing them into a sentence the magazine never meant to say.
 
 You need one more scrap to load r13 with a value of your choosing. A scan with `ropper` or `ROPgadget` finds a `pop r13; pop r14; pop r15; ret` sequence in the binary at a fixed address. "Pop" means "take the next value off the stack and drop it into this register," and the stack at that moment is your overflowed buffer, which you control completely.
 
@@ -107,7 +111,9 @@ No code was injected. No library address was guessed. The whole exploit is the p
 
 `user` is a normal account, so you go looking for the climb. In `user`'s home directory sits a real KeePass database, `MyPasswords.kdbx`, and beside it, six holiday photographs named `IMG_0545.JPG` through `IMG_0553.JPG`.
 
-KeePass is genuinely good. It encrypts the whole vault, and this one is locked two ways at once. It needs a master password, and it needs a key file, an arbitrary file whose exact bytes act as a second secret. The idea is sound: even if someone guesses your password, they still need the file. But the owner used one of their own photos as that key file, and then stored all six photos in the same folder as the vault. The second secret is in the same drawer as the lock it protects.
+KeePass is genuinely good. It encrypts the whole vault, and this one is locked two ways at once. It needs a master password, and it needs a key file, an arbitrary file whose exact bytes act as a second secret.
+
+The idea is sound: even if someone guesses your password, they still need the file. But the owner used one of their own photos as that key file, and then stored all six photos in the same folder as the vault. The second secret is in the same drawer as the lock it protects.
 
 You do not have to know which photo. You let the cracker try all of them. `keepass2john` reads the vault and turns it into a hash John the Ripper can chew on, and it accepts a candidate key file, so you generate one hash per photo.
 
@@ -146,9 +152,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 It is tempting to read Safe as two unrelated tricks, a binary-exploitation warm-up bolted to a password-manager gimmick. Look closer and they are the same confession told twice. Both halves are about a secret stored right next to the thing it was supposed to protect.
 
-The buffer overflow is that story in silicon. A return address is a secret instruction the program keeps for itself, and `gets()` lets the user's input run straight into the field that holds it. There is no wall between "the text you typed" and "the program's private notes about where to go next." They share a desk, so the long name spills onto the instruction. Modern defenses like NX and ASLR exist precisely to rebuild that wall, and they work, right up until the program ships a fixed-address `jmp r13` and a spare `system()` call as housewarming gifts. The defenses guard against code you bring. They are silent about the code already in the room.
+The buffer overflow is that story in silicon. A return address is a secret instruction the program keeps for itself, and `gets()` lets the user's input run straight into the field that holds it. There is no wall between "the text you typed" and "the program's private notes about where to go next." They share a desk, so the long name spills onto the instruction.
 
-The KeePass half is the human version, and it is the one that should sting, because nothing was unpatched. KeePass did its job perfectly. The owner did everything the tutorial said, two factors, a key file separate from the password, real encryption, and then undid all of it by keeping the key file in the same folder as the vault and choosing a password that lives near the top of rockyou. A second secret stored next to the first is not a second secret. It is decoration. You cannot crack a vault you do not have the key to, so the only winning move the owner had was to put the key somewhere the vault was not.
+Modern defenses like NX and ASLR exist precisely to rebuild that wall, and they work, right up until the program ships a fixed-address `jmp r13` and a spare `system()` call as housewarming gifts. The defenses guard against code you bring. They are silent about the code already in the room.
+
+The KeePass half is the human version, and it is the one that should sting, because nothing was unpatched. KeePass did its job perfectly. The owner did everything the tutorial said, two factors, a key file separate from the password, real encryption, and then undid all of it by keeping the key file in the same folder as the vault and choosing a password that lives near the top of rockyou.
+
+A second secret stored next to the first is not a second secret. It is decoration. You cannot crack a vault you do not have the key to, so the only winning move the owner had was to put the key somewhere the vault was not.
 
 That is the whole lesson, and it scales far past this box. The strength of a secret is not in the algorithm guarding it. It is in the distance between the secret and the thing it locks. Close that distance and the best cryptography on earth becomes a sticky note on a very expensive door.
 

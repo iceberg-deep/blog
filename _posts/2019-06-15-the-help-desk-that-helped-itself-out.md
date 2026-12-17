@@ -66,15 +66,21 @@ $ curl -s http://10.10.10.121:3000/graphql \
 }
 ```
 
-That password field is a 32-character hex string, which is the unmistakable shape of an MD5 hash. MD5 is a one-way function, the digital equivalent of a meat grinder. You cannot un-grind it. But you can grind a billion guesses and watch for one that comes out the same shape, which is exactly what a lookup site like crackstation does against a giant precomputed table. Paste it in and `5d3c93182bb20f07b994a7f617e99cff` falls out as `godhelpmeplz`. You now have a login for the help desk on port 80, handed to you by a different service entirely that nobody told to keep quiet.
+That password field is a 32-character hex string, which is the unmistakable shape of an MD5 hash. MD5 is a one-way function, the digital equivalent of a meat grinder. You cannot un-grind it. But you can grind a billion guesses and watch for one that comes out the same shape, which is exactly what a lookup site like crackstation does against a giant precomputed table.
+
+Paste it in and `5d3c93182bb20f07b994a7f617e99cff` falls out as `godhelpmeplz`. You now have a login for the help desk on port 80, handed to you by a different service entirely that nobody told to keep quiet.
 
 ## 0x03 · the upload it swore it rejected
 
 There are two ways forward from here, and they branch on whether you log in at all. The clean way uses those credentials against HelpDeskZ and a blind SQL injection. The faster way ignores the credentials completely and abuses how the upload form handles files it dislikes. We will take the upload, because it is the more instructive mistake.
 
-HelpDeskZ 1.0.2 lets anyone open a support ticket and attach a file. There is a filter that is supposed to reject dangerous file types, `.php` among them, so an attacker cannot just upload a script and run it. The catch is the order of operations. The code moves your uploaded file into its permanent home first, then checks the extension, and if the check fails it prints a refusal. What it never does is delete the file it already moved. The bouncer turns you away at the door after you have already walked in and sat down, and then never actually makes you leave.
+HelpDeskZ 1.0.2 lets anyone open a support ticket and attach a file. There is a filter that is supposed to reject dangerous file types, `.php` among them, so an attacker cannot just upload a script and run it. The catch is the order of operations.
 
-Picture a coat check that takes your bag, hangs it on the rack, then inspects it, decides bags are not allowed, and tells you so. Your bag is still on the rack. You just need the ticket number to go get it. Here that ticket number is the filename, and the filename is not random. HelpDeskZ renames every upload to `md5(original_filename + upload_timestamp)`. You control the original filename, and the timestamp is just the server's clock at the moment of upload, which the HTTP response header tells you. So the "secret" name is fully computable.
+The code moves your uploaded file into its permanent home first, then checks the extension, and if the check fails it prints a refusal. What it never does is delete the file it already moved. The bouncer turns you away at the door after you have already walked in and sat down, and then never actually makes you leave.
+
+Picture a coat check that takes your bag, hangs it on the rack, then inspects it, decides bags are not allowed, and tells you so. Your bag is still on the rack. You just need the ticket number to go get it.
+
+Here that ticket number is the filename, and the filename is not random. HelpDeskZ renames every upload to `md5(original_filename + upload_timestamp)`. You control the original filename, and the timestamp is just the server's clock at the moment of upload, which the HTTP response header tells you. So the "secret" name is fully computable.
 
 ```
 $ ls -la
@@ -132,7 +138,9 @@ Linux help 4.4.0-116-generic #140-Ubuntu x86_64 GNU/Linux
 
 Kernel `4.4.0-116` was built in early 2018, and when this box was live that made it roughly a year stale. A kernel that old on an internet-facing machine is a gift, because the kernel is the one program on the box that runs with total authority, and a bug in it is a bug in the floor everything else stands on. This particular vintage is vulnerable to CVE-2017-16995, a flaw in the eBPF verifier.
 
-eBPF lets user programs hand small bytecode programs to the kernel to run, and a verifier is supposed to check that bytecode for safety before it runs with kernel privileges, the way airport security is supposed to inspect a bag before it reaches the plane. The bug is a sign-handling mistake in that inspection: the verifier miscalculates the range of certain values, so a program it believes is safe can actually read and write kernel memory at will. Picture a security checkpoint that mixes up positive and negative numbers, so a bag it has logged as empty is in fact the most dangerous one in the line. Once you can write arbitrary kernel memory, you simply rewrite your own process to be root.
+eBPF lets user programs hand small bytecode programs to the kernel to run, and a verifier is supposed to check that bytecode for safety before it runs with kernel privileges, the way airport security is supposed to inspect a bag before it reaches the plane.
+
+The bug is a sign-handling mistake in that inspection: the verifier miscalculates the range of certain values, so a program it believes is safe can actually read and write kernel memory at will. Picture a security checkpoint that mixes up positive and negative numbers, so a bag it has logged as empty is in fact the most dangerous one in the line. Once you can write arbitrary kernel memory, you simply rewrite your own process to be root.
 
 The public exploit is Exploit-DB 44298. Pull it onto the box, compile it with the on-box `gcc`, and run it.
 
@@ -150,9 +158,13 @@ No race to lose, no thousand attempts, no crash. One compile, one run, and the p
 
 ## 0x06 · the honest caveat
 
-It is easy to read Help as three unrelated bugs in a row, but they rhyme, and the rhyme is the lesson. Every door on this box was a system answering a question more completely than it should have. GraphQL introspection answered "what can I ask you" with a full schema and a real password, because introspection ships on by default and nobody turned it off in production. The upload filter answered "is this file allowed" with a no, but only after already storing the file and never cleaning it up, because the check ran in the wrong order. The kernel answered "is this bytecode safe" with a yes, because its verifier did the arithmetic wrong.
+It is easy to read Help as three unrelated bugs in a row, but they rhyme, and the rhyme is the lesson. Every door on this box was a system answering a question more completely than it should have. GraphQL introspection answered "what can I ask you" with a full schema and a real password, because introspection ships on by default and nobody turned it off in production.
 
-Two of those three are configuration and logic, not exotic memory corruption, and that is the part worth keeping. The kernel CVE is the one that gets fixed on a Tuesday by `apt upgrade`, and it is genuinely the least interesting failure here. The introspection leak and the reject-but-keep upload are the ones that would survive every patch cycle untouched, because nothing about them is unpatched. They are decisions. An API configured to describe itself to strangers, a validator that validates after it commits, a password good enough for the database that someone also typed into a login prompt. You cannot patch a default left on or a check written in the wrong order. You can only notice it before someone else asks the question first.
+The upload filter answered "is this file allowed" with a no, but only after already storing the file and never cleaning it up, because the check ran in the wrong order. The kernel answered "is this bytecode safe" with a yes, because its verifier did the arithmetic wrong.
+
+Two of those three are configuration and logic, not exotic memory corruption, and that is the part worth keeping. The kernel CVE is the one that gets fixed on a Tuesday by `apt upgrade`, and it is genuinely the least interesting failure here. The introspection leak and the reject-but-keep upload are the ones that would survive every patch cycle untouched, because nothing about them is unpatched.
+
+They are decisions. An API configured to describe itself to strangers, a validator that validates after it commits, a password good enough for the database that someone also typed into a login prompt. You cannot patch a default left on or a check written in the wrong order. You can only notice it before someone else asks the question first.
 
 ## 0x07 · outro
 

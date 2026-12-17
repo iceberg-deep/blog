@@ -43,7 +43,9 @@ The site is an inventory storefront, and the interesting link is a login to `/ad
 
 ## 0x02 · a header you write yourself
 
-Web apps love to ask a proxy "where did this request really come from," and the proxy answers in a header like `X-Forwarded-For`. The problem is that the header is just text in your request, and you control your own request. The bouncer is asking the guest to fill out the form that decides whether the guest gets in. Picture a club that lets you skip the line if you can prove you live in the building, and the proof it accepts is you writing your own address on a slip of paper. So you write the address from the sticky note.
+Web apps love to ask a proxy "where did this request really come from," and the proxy answers in a header like `X-Forwarded-For`. The problem is that the header is just text in your request, and you control your own request. The bouncer is asking the guest to fill out the form that decides whether the guest gets in.
+
+Picture a club that lets you skip the line if you can prove you live in the building, and the proof it accepts is you writing your own address on a slip of paper. So you write the address from the sticky note.
 
 You can fuzz which header the app actually reads, since there are several it might trust, by throwing the candidate names at the endpoint and watching for a response that changes size.
 
@@ -152,7 +154,9 @@ A small note on the costume. People reach for SeImpersonate and a potato on Wind
 
 Every step of Control is the same failure wearing a different uniform: trust placed in something the attacker controls. The admin gate trusted a header you typed. The search box trusted that your input was a product name and not a command. The pivot trusted that a database password and a login password would stay different, and they were the same. And the finale trusted an access control entry that quietly handed a non-admin write access to the registry keys that define `SYSTEM` services.
 
-That last one is the one worth losing sleep over, because nothing on the box was unpatched. There is no CVE here, no exploit binary, no missing update. A permission was set too wide, on a key powerful enough that "too wide" means "game over." You cannot patch your way out of a bad ACL. An access control list is a sentence the system reads literally, and the only question it ever answers is who gets to say yes. Control fails because too many things were allowed to answer that question on their own behalf. The header spoke for the proxy. The database spoke for the filesystem. And one ordinary user was quietly allowed to speak for the entire machine.
+That last one is the one worth losing sleep over, because nothing on the box was unpatched. There is no CVE here, no exploit binary, no missing update. A permission was set too wide, on a key powerful enough that "too wide" means "game over." You cannot patch your way out of a bad ACL.
+
+An access control list is a sentence the system reads literally, and the only question it ever answers is who gets to say yes. Control fails because too many things were allowed to answer that question on their own behalf. The header spoke for the proxy. The database spoke for the filesystem. And one ordinary user was quietly allowed to speak for the entire machine.
 
 ## 0x07 · outro
 

@@ -114,7 +114,9 @@ yaml_data = YAML.load(File.read("dependencies.yml"))
 
 Two things collide here. First, the script reads `dependencies.yml` from the *current directory*, not from a fixed path, so whatever folder you run it from is the folder it trusts. Second, it calls `YAML.load`, the unsafe version, instead of `YAML.safe_load`.
 
-That distinction is the whole privesc. `safe_load` reads YAML as plain data, just strings and numbers and lists. `load` reads it as a blueprint for building Ruby objects, and it will build any object the file describes, calling methods along the way. Think of it like the difference between a shopping list and a set of assembly instructions. A shopping list can only name things. Assembly instructions can tell you to pick up a tool, attach this to that, and turn it on. Hand `load` a file describing the right sequence of objects and you have handed it instructions, not a list. It builds the machine and pulls the trigger.
+That distinction is the whole privesc. `safe_load` reads YAML as plain data, just strings and numbers and lists. `load` reads it as a blueprint for building Ruby objects, and it will build any object the file describes, calling methods along the way. Think of it like the difference between a shopping list and a set of assembly instructions.
+
+A shopping list can only name things. Assembly instructions can tell you to pick up a tool, attach this to that, and turn it on. Hand `load` a file describing the right sequence of objects and you have handed it instructions, not a list. It builds the machine and pulls the trigger.
 
 ## 0x05 · the weapon you describe
 

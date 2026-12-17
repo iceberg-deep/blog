@@ -63,9 +63,13 @@ Drupal 7.54. One release behind 7.58. That single missing version is the whole g
 
 ## 0x02 · the field name that was a command
 
-Drupalgeddon2 is CVE-2018-7600, and it is the kind of bug that makes you respect how dangerous a "convenience" can be. Drupal builds its pages out of nested arrays it calls render arrays. A render array is a little tree that describes what a chunk of the page should be, and any key in that tree starting with a `#` is not data, it is a directive. `#type`, `#markup`, and the dangerous one, `#post_render`, which names a function to call once the element has been built. The function named there gets run, with the arguments you provide, as part of drawing the page.
+Drupalgeddon2 is CVE-2018-7600, and it is the kind of bug that makes you respect how dangerous a "convenience" can be. Drupal builds its pages out of nested arrays it calls render arrays. A render array is a little tree that describes what a chunk of the page should be, and any key in that tree starting with a `#` is not data, it is a directive.
 
-Here is the failure. On the user registration form, Drupal would take the field names you submitted and fold them straight into the render array without scrubbing out the `#` keys. So you do not submit a normal account field. You submit a field whose name is itself a tiny render instruction, something shaped like `account][#post_render][]`, and you pair it with a value that names a function to call and a command to feed it. Drupal reads the form, sees what it thinks is an internal directive, and obediently runs your function with your argument while it renders the response.
+`#type`, `#markup`, and the dangerous one, `#post_render`, which names a function to call once the element has been built. The function named there gets run, with the arguments you provide, as part of drawing the page.
+
+Here is the failure. On the user registration form, Drupal would take the field names you submitted and fold them straight into the render array without scrubbing out the `#` keys. So you do not submit a normal account field.
+
+You submit a field whose name is itself a tiny render instruction, something shaped like `account][#post_render][]`, and you pair it with a value that names a function to call and a command to feed it. Drupal reads the form, sees what it thinks is an internal directive, and obediently runs your function with your argument while it renders the response.
 
 Think of it like a form at the bank where, instead of writing your name in the name box, you write the name box itself a new label, and the label says "manager, please open the vault." A normal teller treats the name box as a place for a name. Drupal treated the name of the box as an instruction it was allowed to follow. The data and the structure were never kept apart, so naming a field became programming the server.
 
@@ -146,9 +150,13 @@ No memory-corruption artistry on your end. The artistry was in the original expl
 
 It is easy to file Bastard under "old box, two old CVEs, both fixed years ago," and the specific bugs absolutely are fixed. Nobody patient is shipping Drupal 7.54 or a hotfix-free 2008 R2 in 2026. But the two halves of this box are not really about Drupal or about Windows. They are about two failures that outlive every version number.
 
-The first half is the failure of trusting structure you did not create. Drupalgeddon2 happened because a form let the names of its fields reach into the machinery and pull levers. That is the same disease as SQL injection, command injection, template injection, and every server-side request forgery, the identical confession every time. Somewhere a program took something a stranger supplied and treated part of it as an instruction instead of as inert data. The cure is not a single patch. It is the discipline of keeping the envelope and the contents of the envelope forever separate, so that no value a user submits can ever be promoted into code.
+The first half is the failure of trusting structure you did not create. Drupalgeddon2 happened because a form let the names of its fields reach into the machinery and pull levers. That is the same disease as SQL injection, command injection, template injection, and every server-side request forgery, the identical confession every time.
 
-The second half is quieter and, honestly, scarier, because there is no clever bug in it at all. The privesc worked because the machine had never once been patched. A kernel exploit is a calendar problem. A `wsus` sync or a `do-release-upgrade` closes it forever, and any server with a patch policy that runs more than never would have shrugged the whole thing off. The exploit did not defeat the defenses. It found that the defenses were never installed. You cannot out-clever an unpatched box, and you do not have to, which is exactly why an unpatched box is the most common open door there is.
+Somewhere a program took something a stranger supplied and treated part of it as an instruction instead of as inert data. The cure is not a single patch. It is the discipline of keeping the envelope and the contents of the envelope forever separate, so that no value a user submits can ever be promoted into code.
+
+The second half is quieter and, honestly, scarier, because there is no clever bug in it at all. The privesc worked because the machine had never once been patched. A kernel exploit is a calendar problem. A `wsus` sync or a `do-release-upgrade` closes it forever, and any server with a patch policy that runs more than never would have shrugged the whole thing off.
+
+The exploit did not defeat the defenses. It found that the defenses were never installed. You cannot out-clever an unpatched box, and you do not have to, which is exactly why an unpatched box is the most common open door there is.
 
 ## 0x05 · outro
 

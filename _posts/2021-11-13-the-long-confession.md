@@ -155,11 +155,17 @@ $ evil-winrm -i 10.10.10.240 -u administrador -p 7BzS0y089bE250p625Bb
 
 ## 0x07 · the honest caveat
 
-It is easy to look at PivotAPI, count the dozen steps, and file it under "insane, contrived, nothing like real life." That is the wrong read. Real compromises look exactly like this. They are almost never one spectacular exploit. They are a long quiet chain of small leaks, each one individually defensible, each one handing the attacker just enough to ask the next question. A name in a PDF. A Kerberos account with one checkbox flipped. A service binary that has to know a password and stores it in a way it can decrypt, which means anyone watching it run can decrypt it too. A password reused with the year bumped. A vault with a weak master key.
+It is easy to look at PivotAPI, count the dozen steps, and file it under "insane, contrived, nothing like real life." That is the wrong read. Real compromises look exactly like this. They are almost never one spectacular exploit. They are a long quiet chain of small leaks, each one individually defensible, each one handing the attacker just enough to ask the next question.
 
-The single most important lesson is buried in the binaries. A program that needs a secret at runtime cannot truly hide that secret from someone who controls the machine it runs on. Obfuscation, encryption, base64 wrapped around base64, all of it only raises the cost of watching. Set a breakpoint after the decrypt and the plaintext is right there, because the program itself must eventually hold the cleartext to use it. Anything your code can decrypt, an attacker on that box can decrypt by simply letting your code do the work and reading over its shoulder.
+A name in a PDF. A Kerberos account with one checkbox flipped. A service binary that has to know a password and stores it in a way it can decrypt, which means anyone watching it run can decrypt it too. A password reused with the year bumped. A vault with a weak master key.
 
-And LAPS is the part worth sitting with, because nothing about it was broken. It is the modern, correct answer to a real problem, and it shipped doing exactly what the manual says. The whole final escalation was just an attacker arriving at a group membership they were never supposed to reach, by walking a path of password resets the directory permitted at every step. You cannot patch your way out of that. The bug is not in LAPS. The bug is the map of who can promote whom, and that map is something only paranoia and a BloodHound run will ever show you.
+The single most important lesson is buried in the binaries. A program that needs a secret at runtime cannot truly hide that secret from someone who controls the machine it runs on. Obfuscation, encryption, base64 wrapped around base64, all of it only raises the cost of watching.
+
+Set a breakpoint after the decrypt and the plaintext is right there, because the program itself must eventually hold the cleartext to use it. Anything your code can decrypt, an attacker on that box can decrypt by simply letting your code do the work and reading over its shoulder.
+
+And LAPS is the part worth sitting with, because nothing about it was broken. It is the modern, correct answer to a real problem, and it shipped doing exactly what the manual says. The whole final escalation was just an attacker arriving at a group membership they were never supposed to reach, by walking a path of password resets the directory permitted at every step.
+
+You cannot patch your way out of that. The bug is not in LAPS. The bug is the map of who can promote whom, and that map is something only paranoia and a BloodHound run will ever show you.
 
 ## 0x08 · outro
 

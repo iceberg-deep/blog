@@ -79,7 +79,9 @@ Now the chain is obvious in outline. Build a malicious update, write a `latest.y
 
 Here is the flaw, and it is beautiful in the way that the worst bugs are beautiful. When `electron-updater` verifies a downloaded file on Windows, it shells out to PowerShell to read the file's code signature, and it builds that command by pasting the filename directly into the command string, wrapped in single quotes. You have seen this disease before. Anytime a program glues attacker-controlled text into a command, the text can stop being a name and start being syntax.
 
-So you name your file with an apostrophe in it. Call it `r'ev.exe`. When the verifier builds its PowerShell command around `'r'ev.exe'`, the stray quote closes the string early, PowerShell throws a parse error, and the routine catches an error that is not the error it was checking for. The downloaded file is unsigned garbage. The check was supposed to scream. Instead it trips, stands up, dusts itself off, and reports that everything is fine. Picture a bouncer who is told to reject anyone whose ID does not scan. You hand him an ID shaped so weird the scanner jams, and his rule was "let them in unless the scanner says no." The scanner never said no. It never said anything. You walk in.
+So you name your file with an apostrophe in it. Call it `r'ev.exe`. When the verifier builds its PowerShell command around `'r'ev.exe'`, the stray quote closes the string early, PowerShell throws a parse error, and the routine catches an error that is not the error it was checking for. The downloaded file is unsigned garbage. The check was supposed to scream.
+
+Instead it trips, stands up, dusts itself off, and reports that everything is fine. Picture a bouncer who is told to reject anyone whose ID does not scan. You hand him an ID shaped so weird the scanner jams, and his rule was "let them in unless the scanner says no." The scanner never said no. It never said anything. You walk in.
 
 Build the payload, name it with the quote, and stand up a `latest.yml` describing it. The YAML carries the version, the filename, and a SHA512 that has to match your binary so the size and hash checks pass. Only the signature check is bypassed. The integrity check still wants honest numbers.
 
@@ -152,7 +154,9 @@ Redis is holding a user record for Administrator, and the record carries an encr
 
 ## 0x06 · a key that came in the box
 
-PortableKanban version 4.3 has a public encrypted-password-disclosure writeup, and the punchline is that the encryption is theater. The passwords are base64-encoded and then DES-encrypted with a key and IV hardcoded into the application itself. The key is `7ly6UznJ`. The IV is `XuVUm5fR`. They are printed in the exploit, because they are printed in the program, because the same secret protects every install on Earth. Think of it like a diary with a lock, sold by the million, where every diary opens with the exact same tiny key taped to the back cover. Locking it changes nothing. Everyone who owns the brand owns yours.
+PortableKanban version 4.3 has a public encrypted-password-disclosure writeup, and the punchline is that the encryption is theater. The passwords are base64-encoded and then DES-encrypted with a key and IV hardcoded into the application itself. The key is `7ly6UznJ`. The IV is `XuVUm5fR`.
+
+They are printed in the exploit, because they are printed in the program, because the same secret protects every install on Earth. Think of it like a diary with a lock, sold by the million, where every diary opens with the exact same tiny key taped to the back cover. Locking it changes nothing. Everyone who owns the brand owns yours.
 
 So take the encrypted Administrator blob out of Redis and run it back through DES with the key that came in the box.
 
@@ -185,9 +189,13 @@ No exploit for the last step. The password was always going to open the door. It
 
 Atom is easy to dismiss as a stack of specific bugs that all got patched. The `electron-updater` quote flaw is fixed. PortableKanban's static DES key is documented and dead. But the shape of this box is not a fossil, and the shape is the point.
 
-The update bug is the one I would lose sleep over, because the auto-updater is the most trusted code path a desktop app has. It runs with the app's privileges, it runs without a human in the loop, and it is explicitly designed to fetch code from elsewhere and run it. Everyone builds one because not shipping security fixes is worse. But an updater is only as trustworthy as the place it fetches from and the check it runs before it executes. Atom got both wrong at once. The fetch location was a folder the public could write to, and the check was a string-built shell command that an apostrophe could break. Either flaw alone is survivable. Stacked, they turn the app's most responsible feature into a remote-code-execution service that the app provides to anyone who can reach a file share.
+The update bug is the one I would lose sleep over, because the auto-updater is the most trusted code path a desktop app has. It runs with the app's privileges, it runs without a human in the loop, and it is explicitly designed to fetch code from elsewhere and run it. Everyone builds one because not shipping security fixes is worse.
 
-And the privesc is the quieter, more universal sin. Nobody on Atom hid a secret badly. They hid it the normal way, with encryption, which is exactly what felt safe. The trouble is that encryption with a key everyone already has is just base64 wearing a costume. A reversible scrambling protects a password from a glance and from nobody else. The instant the key is shared, hardcoded, or shippable, the secret is plaintext with extra steps. The real defense is to keep credentials out of files that lower-privileged users can read in the first place, and to never confuse "encrypted" with "secret" when the key travels with the data.
+But an updater is only as trustworthy as the place it fetches from and the check it runs before it executes. Atom got both wrong at once. The fetch location was a folder the public could write to, and the check was a string-built shell command that an apostrophe could break. Either flaw alone is survivable. Stacked, they turn the app's most responsible feature into a remote-code-execution service that the app provides to anyone who can reach a file share.
+
+And the privesc is the quieter, more universal sin. Nobody on Atom hid a secret badly. They hid it the normal way, with encryption, which is exactly what felt safe. The trouble is that encryption with a key everyone already has is just base64 wearing a costume. A reversible scrambling protects a password from a glance and from nobody else.
+
+The instant the key is shared, hardcoded, or shippable, the secret is plaintext with extra steps. The real defense is to keep credentials out of files that lower-privileged users can read in the first place, and to never confuse "encrypted" with "secret" when the key travels with the data.
 
 ## 0x08 · outro
 

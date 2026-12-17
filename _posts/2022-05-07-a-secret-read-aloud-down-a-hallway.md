@@ -46,7 +46,9 @@ PORT     STATE SERVICE       VERSION
 8172/tcp open  ssl/http      Microsoft IIS httpd 10.0
 ```
 
-The website is a slick consulting front, the kind with stock photos of people pointing at whiteboards. One of those photos is the whole foothold. Zoom into a laptop screen in the image and there is a chat window, and in the chat window someone has typed a note to a coworker: send the password to Hope Sharp, and the password is `IsolationIsKey?`. Nobody encrypted it. Nobody redacted it. It is sitting in a marketing photo on the public internet, written down the way people write things down when they trust a picture more than they should.
+The website is a slick consulting front, the kind with stock photos of people pointing at whiteboards. One of those photos is the whole foothold. Zoom into a laptop screen in the image and there is a chat window, and in the chat window someone has typed a note to a coworker: send the password to Hope Sharp, and the password is `IsolationIsKey?`.
+
+Nobody encrypted it. Nobody redacted it. It is sitting in a marketing photo on the public internet, written down the way people write things down when they trust a picture more than they should.
 
 ## 0x02 · the password on the photo
 
@@ -57,7 +59,9 @@ $ crackmapexec smb 10.10.11.129 -u hope.sharp -p 'IsolationIsKey?'
 SMB  search.htb  [+] search.htb\hope.sharp:IsolationIsKey?
 ```
 
-That little green plus is the entire box opening its front door. `hope.sharp` is nobody special, a low-privilege domain user with no obvious power. But in Active Directory, being a valid user at all is enormous, because a valid user can read the directory. Think of it like a corporate phone book that is locked in a glass case in the lobby. You cannot read it from the street, but the moment you are an employee, any employee, the case is open and you can copy down every name, every department, every group on the org chart. Hope is not important. Hope is a library card.
+That little green plus is the entire box opening its front door. `hope.sharp` is nobody special, a low-privilege domain user with no obvious power. But in Active Directory, being a valid user at all is enormous, because a valid user can read the directory.
+
+Think of it like a corporate phone book that is locked in a glass case in the lobby. You cannot read it from the street, but the moment you are an employee, any employee, the case is open and you can copy down every name, every department, every group on the org chart. Hope is not important. Hope is a library card.
 
 So we read the library. `ldapdomaindump` pulls the entire directory into tidy files, and `ldapsearch` lets us pick through it by hand.
 
@@ -94,7 +98,9 @@ SMB  search.htb  [+] search.htb\Edgar.Jacobs:@3ONEmillionbaby
 
 `Edgar.Jacobs`, a real human user, was using the exact password assigned to the helpdesk service account. Same PIN on the phone and the bank card. Edgar can read files that web_svc could not, and on his desktop, shared out over SMB, sits a spreadsheet named for a phishing exercise.
 
-The spreadsheet is locked, but it is locked the way an office door is locked with a doorstop. An Office file is secretly a zip archive, so you unzip it, find the worksheet's XML, and delete the one tag that says "this sheet is protected." Think of it like a diary with a tiny brass clasp. The clasp says private, but the cover is unscrewed and you can simply lift the whole back panel off. Underneath the protection is a hidden column, and the hidden column is a list of fourteen employees with their passwords typed in plaintext, the trophy from a phishing test that became a trophy for us instead.
+The spreadsheet is locked, but it is locked the way an office door is locked with a doorstop. An Office file is secretly a zip archive, so you unzip it, find the worksheet's XML, and delete the one tag that says "this sheet is protected." Think of it like a diary with a tiny brass clasp.
+
+The clasp says private, but the cover is unscrewed and you can simply lift the whole back panel off. Underneath the protection is a hidden column, and the hidden column is a list of fourteen employees with their passwords typed in plaintext, the trophy from a phishing test that became a trophy for us instead.
 
 ```
 $ crackmapexec smb 10.10.11.129 -u xlsx_users.txt -p xlsx_passwords.txt --no-bruteforce
@@ -113,7 +119,9 @@ $ john -w=rockyou.txt staff.hash
 misspissy        (staff.pfx)
 ```
 
-Why does a backed-up certificate matter? Because Search runs PowerShell Web Access, a feature that puts a full PowerShell console behind a web page at `https://search.htb/staff`, and that page is gated by mutual TLS. Normal HTTPS only asks the server to prove who it is. Mutual TLS turns it around and demands that the client prove who it is too, by presenting a certificate the server trusts. Picture a members-only club where showing up is not enough. The door has a slot, and you must slide your own engraved membership card into it before the bouncer will even speak to you. The `.pfx` is that engraved card. Import it into the browser with the password `misspissy`, walk up to `/staff`, present the card, and then log in with Sierra's credentials to land inside a PowerShell prompt on the box.
+Why does a backed-up certificate matter? Because Search runs PowerShell Web Access, a feature that puts a full PowerShell console behind a web page at `https://search.htb/staff`, and that page is gated by mutual TLS. Normal HTTPS only asks the server to prove who it is. Mutual TLS turns it around and demands that the client prove who it is too, by presenting a certificate the server trusts.
+
+Picture a members-only club where showing up is not enough. The door has a slot, and you must slide your own engraved membership card into it before the bouncer will even speak to you. The `.pfx` is that engraved card. Import it into the browser with the password `misspissy`, walk up to `/staff`, present the card, and then log in with Sierra's credentials to land inside a PowerShell prompt on the box.
 
 ```
 $ ls Downloads/Backups/
@@ -148,7 +156,9 @@ Sierra.Frye  ∈  BIRMINGHAM-ITSEC  ∈  ITSEC
   BIR-ADFS-GMSA$  ──GenericAll──►  Tristan.Davies  ∈  Domain Admins
 ```
 
-A group Managed Service Account is Active Directory's answer to the password-rotation problem. Instead of a human picking a password and forgetting to change it, Windows generates a long random one and rotates it automatically, storing it in the directory itself. The catch is the access control on that stored password. Whoever holds ReadGMSAPassword is allowed to read the current value, in the clear, at any time. Think of it like a hotel safe that changes its own combination every few weeks so no guest can memorize it, except the safe is wired to read the current combination aloud to anyone on a short approved list. Sierra, through two layers of group membership, is on that list. So from her PowerShell console we simply ask the account for its own password, and it tells us.
+A group Managed Service Account is Active Directory's answer to the password-rotation problem. Instead of a human picking a password and forgetting to change it, Windows generates a long random one and rotates it automatically, storing it in the directory itself. The catch is the access control on that stored password. Whoever holds ReadGMSAPassword is allowed to read the current value, in the clear, at any time.
+
+Think of it like a hotel safe that changes its own combination every few weeks so no guest can memorize it, except the safe is wired to read the current combination aloud to anyone on a short approved list. Sierra, through two layers of group membership, is on that list. So from her PowerShell console we simply ask the account for its own password, and it tells us.
 
 ```
 PS> $gmsa = Get-ADServiceAccount -Identity 'BIR-ADFS-GMSA' -Properties 'msDS-ManagedPassword'
@@ -178,9 +188,13 @@ C:\> type C:\Users\Administrator\Desktop\root.txt
 
 ## 0x08 · the honest caveat
 
-Not one step in Search was an exploit in the sense people mean when they picture hacking. There was no overflow, no shellcode, no CVE to patch your way out of. Every single hop was a piece of trust that someone configured exactly as intended, and the box just walked the trust to its logical end. The password in the photo was a real password used the way it was meant to be used, only photographed. The Kerberoast abused a feature that works as designed. The reused password, the plaintext column in the phishing spreadsheet, the certificate left in a Downloads folder, the group nesting that quietly granted ReadGMSAPassword, none of it was a vulnerability you could scan for. It was a hundred small decisions that each looked reasonable in isolation and added up to a hallway of open drawers.
+Not one step in Search was an exploit in the sense people mean when they picture hacking. There was no overflow, no shellcode, no CVE to patch your way out of. Every single hop was a piece of trust that someone configured exactly as intended, and the box just walked the trust to its logical end. The password in the photo was a real password used the way it was meant to be used, only photographed.
 
-That is the thing about Active Directory, and the reason these boxes feel less like breaking and more like reading. The dangerous flaws are almost never in the code. They are in the relationships between accounts, the permissions that accreted over years, the service account someone created on a Tuesday and a group somebody nested inside another group to save a ticket. You cannot `apt upgrade` your way out of GenericAll. The whole second half of this box, from BloodHound to the gMSA to the password reset, was a chain that shipped green and fully patched and was still a straight line to Domain Admin. Paranoia about your own permission graph is the only patch, and almost nobody runs it.
+The Kerberoast abused a feature that works as designed. The reused password, the plaintext column in the phishing spreadsheet, the certificate left in a Downloads folder, the group nesting that quietly granted ReadGMSAPassword, none of it was a vulnerability you could scan for. It was a hundred small decisions that each looked reasonable in isolation and added up to a hallway of open drawers.
+
+That is the thing about Active Directory, and the reason these boxes feel less like breaking and more like reading. The dangerous flaws are almost never in the code. They are in the relationships between accounts, the permissions that accreted over years, the service account someone created on a Tuesday and a group somebody nested inside another group to save a ticket.
+
+You cannot `apt upgrade` your way out of GenericAll. The whole second half of this box, from BloodHound to the gMSA to the password reset, was a chain that shipped green and fully patched and was still a straight line to Domain Admin. Paranoia about your own permission graph is the only patch, and almost nobody runs it.
 
 ## 0x09 · outro
 

@@ -36,7 +36,9 @@ PORT     STATE SERVICE  VERSION
 5985/tcp open  http     Microsoft HTTPAPI httpd 2.0 (WinRM)
 ```
 
-IIS 10 puts us on a modern Windows Server. WinRM on 5985 is the remote-management door, useful later once we have a name and a password to knock with. The odd one out, the port that makes this box what it is, is 3690. That is `svnserve`, a Subversion server. Subversion is old-school centralized version control, the thing teams used to keep their code in before everyone moved to Git. Picture a library that keeps not just every book but every draft of every book, with a librarian who can pull up exactly what page three said before the author rewrote it. That is what an SVN server is, and on Worker, it is the door.
+IIS 10 puts us on a modern Windows Server. WinRM on 5985 is the remote-management door, useful later once we have a name and a password to knock with. The odd one out, the port that makes this box what it is, is 3690. That is `svnserve`, a Subversion server.
+
+Subversion is old-school centralized version control, the thing teams used to keep their code in before everyone moved to Git. Picture a library that keeps not just every book but every draft of every book, with a librarian who can pull up exactly what page three said before the author rewrote it. That is what an SVN server is, and on Worker, it is the door.
 
 ## 0x02 · the drafts the author deleted
 
@@ -85,7 +87,9 @@ $ wfuzz -c -w subdomains.txt -u http://10.10.10.203 \
 
 A whole row of company sites, plus the one that matters, `devops`. Add the names to your hosts file and browse to `devops.worker.htb`. It is an Azure DevOps install, the Microsoft platform where teams store code, review it, and run automated builds. It wants NTLM authentication, and the SVN password walks straight in. `nathen` / `wendel98` logs us into the build system.
 
-One snag worth naming because it eats an hour if you let it. NTLM authenticates the TCP connection itself, not each request, so if you proxy this through Burp the way you proxy everything else, the auth breaks because the proxy keeps closing the connection. Picture a doorman who checks your wristband once when you walk in and then ignores you all night. If you keep leaving and re-entering through a revolving door, he re-checks every time and eventually gets sick of it. Turn off "set connection close" and let NTLM keep its one connection alive.
+One snag worth naming because it eats an hour if you let it. NTLM authenticates the TCP connection itself, not each request, so if you proxy this through Burp the way you proxy everything else, the auth breaks because the proxy keeps closing the connection.
+
+Picture a doorman who checks your wristband once when you walk in and then ignores you all night. If you keep leaving and re-entering through a revolving door, he re-checks every time and eventually gets sick of it. Turn off "set connection close" and let NTLM keep its one connection alive.
 
 ## 0x04 · committing your way to a shell
 
@@ -136,7 +140,9 @@ That password file is the same mistake as the SVN history, just lying in the ope
 
 `robisl` is `user`, not admin, so look at what `robisl` can do that `nathen` could not. Log back into Azure DevOps as `robisl` and a second project appears, one where `robisl` holds Build Administrator rights. That permission is the whole endgame, because it lets us create a pipeline from scratch and aim it at a specific build agent, the "Setup" pool.
 
-Here is the trick, and it is beautiful in how mundane it is. A build pipeline runs on an agent, and an agent runs as some Windows account. Nobody thinks hard about which account, because the agent is just supposed to compile code. On Worker, the Setup agent runs as `nt authority\system`. Think of it like a print shop where you slide a document under the door and the shop prints it for you. You never see who runs the press. It turns out the press operator is the building's owner, with a master key on his belt, and he will run absolutely any document you slide under the door. So we slide one under.
+Here is the trick, and it is beautiful in how mundane it is. A build pipeline runs on an agent, and an agent runs as some Windows account. Nobody thinks hard about which account, because the agent is just supposed to compile code. On Worker, the Setup agent runs as `nt authority\system`.
+
+Think of it like a print shop where you slide a document under the door and the shop prints it for you. You never see who runs the press. It turns out the press operator is the building's owner, with a master key on his belt, and he will run absolutely any document you slide under the door. So we slide one under.
 
 ```yaml
 trigger:
@@ -181,9 +187,13 @@ Same destination, completely different door. The pipeline path is the box's inte
 
 ## 0x08 · the honest caveat
 
-The thing to take away from Worker is not "patch Subversion" or "patch Azure DevOps," because nothing here was unpatched. Every component did precisely what it was designed to do. The SVN server faithfully kept its history, which is the entire point of version control. The build pipeline faithfully deployed whatever landed in the repo, which is the entire point of CI/CD. The agent faithfully ran the build as the account it was configured with. The box is a chain of correct behaviors that add up to a catastrophe, and that is the more dangerous kind of vulnerability, because there is no CVE to close.
+The thing to take away from Worker is not "patch Subversion" or "patch Azure DevOps," because nothing here was unpatched. Every component did precisely what it was designed to do. The SVN server faithfully kept its history, which is the entire point of version control.
 
-Two habits did the actual damage. First, a secret was committed and then "deleted," and somebody believed the deletion. A password that has ever touched version control is a password that has been published. The only real fix is to rotate it, treat it as burned, and never assume a diff can keep a secret. Second, a build agent that anyone with commit rights could reach was running as SYSTEM. The least-privilege version of that agent runs as a throwaway account that can build code and touch nothing else, so that the worst a malicious commit can do is corrupt a build, not own the host. Whoever can push code to a pipeline can run code wherever that pipeline runs, as whoever that pipeline runs as. Worker just makes the lesson loud by setting all three of those to "anyone," "everywhere," and "SYSTEM."
+The build pipeline faithfully deployed whatever landed in the repo, which is the entire point of CI/CD. The agent faithfully ran the build as the account it was configured with. The box is a chain of correct behaviors that add up to a catastrophe, and that is the more dangerous kind of vulnerability, because there is no CVE to close.
+
+Two habits did the actual damage. First, a secret was committed and then "deleted," and somebody believed the deletion. A password that has ever touched version control is a password that has been published. The only real fix is to rotate it, treat it as burned, and never assume a diff can keep a secret. Second, a build agent that anyone with commit rights could reach was running as SYSTEM.
+
+The least-privilege version of that agent runs as a throwaway account that can build code and touch nothing else, so that the worst a malicious commit can do is corrupt a build, not own the host. Whoever can push code to a pipeline can run code wherever that pipeline runs, as whoever that pipeline runs as. Worker just makes the lesson loud by setting all three of those to "anyone," "everywhere," and "SYSTEM."
 
 ## 0x09 · outro
 

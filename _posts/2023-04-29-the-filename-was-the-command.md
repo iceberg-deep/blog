@@ -37,7 +37,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd 2.4.41 ((Ubuntu))
 ```
 
-Port 80 bounces you to `eforenzics.htb`, so drop that into your hosts file and look. It is a clean little site for a digital-forensics firm, the kind that promises to pull truth out of your evidence. The one page that matters is the service that offers image forensics. You upload a JPG, the server chews on it, and it hands you back a report full of metadata. Any time a site takes a file you control and runs a tool over it, the question is not whether the tool is safe. The question is whether anyone checked the thing you actually control, which here is the filename.
+Port 80 bounces you to `eforenzics.htb`, so drop that into your hosts file and look. It is a clean little site for a digital-forensics firm, the kind that promises to pull truth out of your evidence. The one page that matters is the service that offers image forensics.
+
+You upload a JPG, the server chews on it, and it hands you back a report full of metadata. Any time a site takes a file you control and runs a tool over it, the question is not whether the tool is safe. The question is whether anyone checked the thing you actually control, which here is the filename.
 
 A quick `feroxbuster` confirms the shape of the app and turns up the upload handler. Nothing exotic. The interesting surface is that single upload box.
 
@@ -156,11 +158,15 @@ There is also a narrower race to abuse if you ever needed it, the gap between cu
 
 ## 0x05 · the honest caveat
 
-Investigation is three trust failures stacked into a ladder, and none of them is a clever exploit. The ExifTool bug is the same disease as the oldest injection in the book. A program took a string a stranger controlled, the filename, and let part of it reach into the machinery and pull a lever instead of treating it as inert text. Patch ExifTool and that specific hole closes, but the lesson is not "update your metadata tool." It is that a filename, like a username or a search box or a log message, is an envelope that is only ever supposed to hold text. The moment its contents can give an order, you have rebuilt the bug in a new costume.
+Investigation is three trust failures stacked into a ladder, and none of them is a clever exploit. The ExifTool bug is the same disease as the oldest injection in the book. A program took a string a stranger controlled, the filename, and let part of it reach into the machinery and pull a lever instead of treating it as inert text.
+
+Patch ExifTool and that specific hole closes, but the lesson is not "update your metadata tool." It is that a filename, like a username or a search box or a log message, is an envelope that is only ever supposed to hold text. The moment its contents can give an order, you have rebuilt the bug in a new costume.
 
 The log leak is the one that should keep defenders up at night, because nothing there was unpatched. The logging worked perfectly. It recorded a failed login exactly as designed, and in doing so it carved an admin's password into evidence and shipped that evidence to a third party for analysis. Secrets do not only leak through holes. Sometimes they leak through features doing precisely their job, which is why you scrub logs before you hand them to anyone and why a password typed in the wrong field is still a password forever.
 
-And the root binary is the quiet horror. There was no vulnerability in the usual sense, no overflow, no corruption. Someone wrote a helper that fetches a file and runs it as root, gated it behind a password printed in the binary itself, and trusted that the file at the other end would be friendly. A program that downloads instructions and executes them without ever reading them is not a tool. It is a door with the lock built into the handle. You cannot fix that with an update. You fix it by never trusting a download to be what its sender promised.
+And the root binary is the quiet horror. There was no vulnerability in the usual sense, no overflow, no corruption. Someone wrote a helper that fetches a file and runs it as root, gated it behind a password printed in the binary itself, and trusted that the file at the other end would be friendly.
+
+A program that downloads instructions and executes them without ever reading them is not a tool. It is a door with the lock built into the handle. You cannot fix that with an update. You fix it by never trusting a download to be what its sender promised.
 
 ## 0x06 · outro
 

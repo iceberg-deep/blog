@@ -48,7 +48,9 @@ The image is the Heartbleed logo. The box is not asking you to guess.
 
 ## 0x02 · the bug that bled
 
-Heartbleed (CVE-2014-0160) is not a clever exploit. It's a server that fails to check its own homework. The TLS heartbeat says *"send me back this 4-byte string, and by the way it's 64 kilobytes long."* Vulnerable OpenSSL shrugs and sends back the 4 bytes plus 64KB of whatever happened to be sitting next to it in memory — session keys, POSTed passwords, fragments of other people's requests. You're not breaking in. You're reading the server's short-term memory over its shoulder. Picture asking a librarian to read back the one sentence you just handed her — and instead she reads that sentence *plus* two random pages off her desk: someone's letter, a card receipt, a sticky note with a password. You asked for four bytes; the server overshares sixty-four thousand.
+Heartbleed (CVE-2014-0160) is not a clever exploit. It's a server that fails to check its own homework. The TLS heartbeat says *"send me back this 4-byte string, and by the way it's 64 kilobytes long."* Vulnerable OpenSSL shrugs and sends back the 4 bytes plus 64KB of whatever happened to be sitting next to it in memory — session keys, POSTed passwords, fragments of other people's requests.
+
+You're not breaking in. You're reading the server's short-term memory over its shoulder. Picture asking a librarian to read back the one sentence you just handed her — and instead she reads that sentence *plus* two random pages off her desk: someone's letter, a card receipt, a sticky note with a password. You asked for four bytes; the server overshares sixty-four thousand.
 
 `searchsploit heartbleed`, grab a memory-disclosure script, and point it at 443:
 
@@ -163,7 +165,9 @@ DirtyCow races a copy-on-write fault to overwrite a file you only have read acce
 
 Heartbleed is twelve years old now and the lesson everyone took from it was the wrong one. People remember "patch OpenSSL." The actual lesson is the one this box quietly stacks on top: **a leaked secret and a locked secret are the same secret.** The passphrase bled out of memory was worthless on its own. It only became root because someone stored an encrypted private key on a world-listable web path and reused a phrase short enough to bleed. The bug bought the ammunition; the bad habits aimed it.
 
-And the privesc that I'd actually lose sleep over isn't DirtyCow. A kernel CVE is a date on a patch calendar — boring, fixable, the kind of thing a `do-release-upgrade` kills forever. The tmux socket is the scary one, because it ships green. Nothing was unpatched. Nobody ran an exploit. An engineer ran a root shell inside a shared session, walked away, and the file permissions did exactly what they were told. You cannot `apt upgrade` your way out of that. Hold both: the patch fixes the kernel, but only paranoia fixes the person.
+And the privesc that I'd actually lose sleep over isn't DirtyCow. A kernel CVE is a date on a patch calendar — boring, fixable, the kind of thing a `do-release-upgrade` kills forever. The tmux socket is the scary one, because it ships green. Nothing was unpatched.
+
+Nobody ran an exploit. An engineer ran a root shell inside a shared session, walked away, and the file permissions did exactly what they were told. You cannot `apt upgrade` your way out of that. Hold both: the patch fixes the kernel, but only paranoia fixes the person.
 
 ## 0x08 · outro
 

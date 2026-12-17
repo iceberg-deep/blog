@@ -63,7 +63,9 @@ There is your target. A name, a mailbox, and a standing invitation. Picture a sh
 
 ## 0x03 · the document that bites
 
-The RTF angle is CVE-2017-0199, and it is a beautiful piece of misplaced trust. An RTF can embed an OLE object, and one flavor of OLE object is a link that, the moment the document opens, reaches out over HTTP and fetches a file, then runs that file as an HTA, an HTML Application, which Windows treats as a fully trusted little script host. Think of it like a birthday card with a QR code printed inside. The card itself is harmless paper. But the instant you open it your phone scans the code, drives to a website, and runs whatever it finds, and you did all of that just by lifting the flap.
+The RTF angle is CVE-2017-0199, and it is a beautiful piece of misplaced trust. An RTF can embed an OLE object, and one flavor of OLE object is a link that, the moment the document opens, reaches out over HTTP and fetches a file, then runs that file as an HTA, an HTML Application, which Windows treats as a fully trusted little script host.
+
+Think of it like a birthday card with a QR code printed inside. The card itself is harmless paper. But the instant you open it your phone scans the code, drives to a website, and runs whatever it finds, and you did all of that just by lifting the flap.
 
 So you build two things. An HTA payload that calls home, and an RTF whose only purpose is to fetch that HTA on open. The payload generator does the first half.
 
@@ -104,7 +106,9 @@ You are inside, as nico, exactly the helpful person who said he would open anyth
 
 ## 0x05 · the credential nico left lying around
 
-nico's desktop is holding a file that should never sit on a desktop, `cred.xml`. It is a serialized PowerShell credential object, the kind you get from piping a `Get-Credential` into `Export-CliXml`. People treat these as encrypted and safe to store, and they are encrypted, but only with DPAPI keys tied to the very user account you are now standing inside. Picture a diary written in a cipher, except the decoder ring is taped to the inside of the same drawer. If you can open the drawer, the cipher is decoration. So you decode it as nico, who owns the keys by definition.
+nico's desktop is holding a file that should never sit on a desktop, `cred.xml`. It is a serialized PowerShell credential object, the kind you get from piping a `Get-Credential` into `Export-CliXml`. People treat these as encrypted and safe to store, and they are encrypted, but only with DPAPI keys tied to the very user account you are now standing inside.
+
+Picture a diary written in a cipher, except the decoder ring is taped to the inside of the same drawer. If you can open the drawer, the cipher is decoration. So you decode it as nico, who owns the keys by definition.
 
 ```
 PS C:\Users\nico\Desktop> $c = Import-CliXml -Path cred.xml
@@ -124,7 +128,9 @@ htb\tom C:\Users\tom>
 
 ## 0x06 · the map that draws the rest of the box
 
-tom's profile has an `AD Audit` folder, and inside it sit BloodHound, its ingestor output, and a copy of PowerView. Somebody on this box was already auditing the directory and left the homework out. BloodHound is the tool that turns Active Directory's tangle of permissions into a graph, then runs shortest-path queries from where you stand to where you want to be. Think of it like a subway map for a city where the trains are who-is-allowed-to-edit-whom. You feed it the collected data, mark tom as owned, and ask it to draw a line to Domain Admin.
+tom's profile has an `AD Audit` folder, and inside it sit BloodHound, its ingestor output, and a copy of PowerView. Somebody on this box was already auditing the directory and left the homework out. BloodHound is the tool that turns Active Directory's tangle of permissions into a graph, then runs shortest-path queries from where you stand to where you want to be.
+
+Think of it like a subway map for a city where the trains are who-is-allowed-to-edit-whom. You feed it the collected data, mark tom as owned, and ask it to draw a line to Domain Admin.
 
 ```
 PS> Import-Module .\SharpHound.ps1   # or just load the collected acls
@@ -196,7 +202,9 @@ htb\administrator C:\> type C:\Users\Administrator\Desktop\root.txt
 
 It is tempting to file the foothold under patch your Word and move on, and yes, CVE-2017-0199 is long fixed. But the foothold was never really the Word bug. The foothold was a published invitation. A readme that promised to open attachments turned a stranger's file into a trusted action, and no patch closes a door that a person keeps propping open on purpose. Phishing does not work because software is broken. It works because a human's job is to be helpful, and helpful is a lever.
 
-The privilege escalation is the part that should keep an admin up at night, because not one step of it was a vulnerability in the ordinary sense. Every arrow on that BloodHound graph was a deliberate grant. Someone gave tom power over claire, gave claire power over a group, gave that group power over the boss's files, each for a reason that made sense on a Tuesday, and the directory simply remembered all of it forever. Permissions accumulate like junk in a drawer. Individually each one is harmless and explainable. Stacked, they form a staircase from the lobby to the penthouse, and BloodHound's only magic is that it can see the whole staircase at once while the people who built it could only ever see one step. You cannot patch this. You can only audit it, and then have the nerve to take the permissions back.
+The privilege escalation is the part that should keep an admin up at night, because not one step of it was a vulnerability in the ordinary sense. Every arrow on that BloodHound graph was a deliberate grant. Someone gave tom power over claire, gave claire power over a group, gave that group power over the boss's files, each for a reason that made sense on a Tuesday, and the directory simply remembered all of it forever.
+
+Permissions accumulate like junk in a drawer. Individually each one is harmless and explainable. Stacked, they form a staircase from the lobby to the penthouse, and BloodHound's only magic is that it can see the whole staircase at once while the people who built it could only ever see one step. You cannot patch this. You can only audit it, and then have the nerve to take the permissions back.
 
 And note where the secrets kept hiding. An encrypted credential on a desktop, a password in a backup script. Both were stored by someone who believed encrypted or internal meant safe. A secret a process can read automatically is a secret an intruder can read too, the moment they become that process.
 

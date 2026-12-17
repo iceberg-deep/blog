@@ -46,7 +46,9 @@ Port 80 is a polished marketing site for the Stark Hotel. Port 64999 answers too
 
 Any time a page builds a database lookup out of something you typed, your job is to test whether the database can tell your data apart from its own instructions. It cannot. Tack a single quote onto `cod` and the page breaks in the specific way that means the quote reached the query engine and confused it. That is SQL injection, the same family of bug that has haunted login forms for two decades.
 
-Think of the query as a sentence the server reads aloud to the database. It means to say "fetch the room whose code is 1." You hand it `1 UNION SELECT ...` and now the sentence has a second clause the server never wrote, and the database, which only reads sentences and never questions who authored them, answers both halves honestly. The room query uses seven columns, so a `UNION SELECT` with seven slots lets you ask the database for anything it knows and have the answer printed back where a room description should be.
+Think of the query as a sentence the server reads aloud to the database. It means to say "fetch the room whose code is 1." You hand it `1 UNION SELECT ...` and now the sentence has a second clause the server never wrote, and the database, which only reads sentences and never questions who authored them, answers both halves honestly.
+
+The room query uses seven columns, so a `UNION SELECT` with seven slots lets you ask the database for anything it knows and have the answer printed back where a room description should be.
 
 There is a speed bump. The site runs a homemade web application firewall called IronWAF, and pointed at it raw, `sqlmap` gets slapped down. The fix is to stop looking like a machine gun. Slow the tool, rotate the user agent, and stay polite.
 
@@ -160,7 +162,9 @@ pepper@jarvis:~$ find / -perm -4000 -group pepper 2>/dev/null
 -rwsr-x--- 1 root pepper 174520 /bin/systemctl
 ```
 
-That line is the whole endgame. `systemctl` is the tool that controls services on a modern Linux box, and services run as root because managing the system is root's job. This copy is owned by root, carries the SUID bit, and is readable only by the `pepper` group. So when `pepper` runs it, it runs as root. The catch is that `systemctl` does not have a "give me a shell" button. It manages services. So you write a service whose only job is to run your command, and you let `systemctl` start it for you.
+That line is the whole endgame. `systemctl` is the tool that controls services on a modern Linux box, and services run as root because managing the system is root's job. This copy is owned by root, carries the SUID bit, and is readable only by the `pepper` group.
+
+So when `pepper` runs it, it runs as root. The catch is that `systemctl` does not have a "give me a shell" button. It manages services. So you write a service whose only job is to run your command, and you let `systemctl` start it for you.
 
 A systemd service is just a small text file describing a thing to run. Drop one in a writable spot and have its `ExecStart` call a reverse shell.
 
@@ -194,9 +198,13 @@ root@jarvis:/# cat /root/root.txt
 
 ## 0x06 · the honest caveat
 
-Every step on Jarvis is a fence with exactly one gap, and the gaps rhyme. The booking page tried to be a lookup and forgot that a value off the wire can carry a clause the server never wrote. The ping tool tried to be safe and built a blacklist, which is a promise to remember every dangerous thing forever, a promise no one keeps. The systemctl binary tried to delegate a chore and never checked who wrote the chore down. None of these is an exotic memory-corruption trick. All three are the same confession in different rooms, which is that a program took something from a stranger and treated part of it as an instruction.
+Every step on Jarvis is a fence with exactly one gap, and the gaps rhyme. The booking page tried to be a lookup and forgot that a value off the wire can carry a clause the server never wrote. The ping tool tried to be safe and built a blacklist, which is a promise to remember every dangerous thing forever, a promise no one keeps.
 
-The blacklist is the one I would frame on the wall. A blacklist is the security model that loses by default, because the defender has to think of every attack and the attacker only has to think of one the defender missed. Whitelisting flips the math. If that ping tool had accepted only the characters that appear in an actual IP address and rejected everything else, `$()` never gets a hearing, because dollar signs and parentheses are not part of an address. You do not enumerate the bad. You define the good and refuse the rest, because the set of good things is small and knowable and the set of bad things is infinite and clever.
+The systemctl binary tried to delegate a chore and never checked who wrote the chore down. None of these is an exotic memory-corruption trick. All three are the same confession in different rooms, which is that a program took something from a stranger and treated part of it as an instruction.
+
+The blacklist is the one I would frame on the wall. A blacklist is the security model that loses by default, because the defender has to think of every attack and the attacker only has to think of one the defender missed. Whitelisting flips the math.
+
+If that ping tool had accepted only the characters that appear in an actual IP address and rejected everything else, `$()` never gets a hearing, because dollar signs and parentheses are not part of an address. You do not enumerate the bad. You define the good and refuse the rest, because the set of good things is small and knowable and the set of bad things is infinite and clever.
 
 And the SUID systemctl is the kind of mistake that ships green, with nothing unpatched and no CVE to blame. Somebody made a system tool convenient for one user and handed out root by accident, because a tool that runs anything you describe is root with extra steps. Convenience and privilege should never share a key.
 

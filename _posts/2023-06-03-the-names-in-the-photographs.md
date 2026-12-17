@@ -39,7 +39,9 @@ PORT     STATE SERVICE       VERSION
 5985/tcp open  http          Microsoft HTTPAPI httpd 2.0 (WinRM)
 ```
 
-Two tells matter before you touch the web app. The Kerberos port answering on 88 means the real authentication for this network happens in tickets, not passwords on the wire. And the clock is off by roughly seven hours, which matters more than it sounds, because Kerberos is paranoid about time. A ticket is stamped with a moment, and if your watch and the server's watch disagree by more than five minutes, the server throws the ticket out as a replay. Picture a nightclub that only honors a stamp on your hand if it was inked in the last five minutes. Show up with yesterday's stamp and the bouncer waves you off. So the very first command on Absolute is not an exploit, it is `ntpdate` or `faketime`, syncing your clock to the box so the domain will even talk to you.
+Two tells matter before you touch the web app. The Kerberos port answering on 88 means the real authentication for this network happens in tickets, not passwords on the wire. And the clock is off by roughly seven hours, which matters more than it sounds, because Kerberos is paranoid about time. A ticket is stamped with a moment, and if your watch and the server's watch disagree by more than five minutes, the server throws the ticket out as a replay.
+
+Picture a nightclub that only honors a stamp on your hand if it was inked in the last five minutes. Show up with yesterday's stamp and the bouncer waves you off. So the very first command on Absolute is not an exploit, it is `ntpdate` or `faketime`, syncing your clock to the box so the domain will even talk to you.
 
 ## 0x02 · the names in the photographs
 
@@ -55,7 +57,9 @@ Author    : Jeffer Robinson
 Author    : Nicole Smith
 ```
 
-Six full names. A domain does not log people in by their full name, though, it logs them in by an account name, and you do not yet know the convention. So you generate every plausible shape with `username-anarchy` (jroberts, james.roberts, j.roberts, robertsj, and so on) and then ask the domain itself which ones are real. `kerbrute userenum` does this without a single password, because Kerberos leaks the truth for free. Ask the KDC for a ticket for a username, and it answers differently for an account that exists than for one that does not. Think of it like knocking on doors in a hallway and listening to the echo. A real apartment sounds hollow, an empty wall sounds solid, and you never had to pick a lock to map the floor.
+Six full names. A domain does not log people in by their full name, though, it logs them in by an account name, and you do not yet know the convention. So you generate every plausible shape with `username-anarchy` (jroberts, james.roberts, j.roberts, robertsj, and so on) and then ask the domain itself which ones are real. `kerbrute userenum` does this without a single password, because Kerberos leaks the truth for free.
+
+Ask the KDC for a ticket for a username, and it answers differently for an account that exists than for one that does not. Think of it like knocking on doors in a hallway and listening to the echo. A real apartment sounds hollow, an empty wall sounds solid, and you never had to pick a lock to map the floor.
 
 ```
 $ kerbrute userenum -d absolute.htb --dc 10.10.11.181 names.txt
@@ -83,7 +87,9 @@ $ hashcat -m 18200 dklay.asrep rockyou.txt
 ...:Darkmoonsky248girl
 ```
 
-So now you hold `d.klay : Darkmoonsky248girl`. And here is where Absolute slams the first door. Try to use those creds the normal way, with an NTLM-flavored tool, and the box spits back `STATUS_ACCOUNT_RESTRICTION`. The account is in the Protected Users group, a hardening feature that forbids NTLM entirely. Picture a company that has banned the fax machine. Your password is correct, but the only fax line into the building is dead, and the front desk only accepts couriered, time-stamped envelopes. That courier is Kerberos. So you stop faxing. `kinit d.klay` requests a real ticket-granting ticket, drops it into a `ccache` file, and from here every tool runs with `KRB5CCNAME` pointed at that ticket.
+So now you hold `d.klay : Darkmoonsky248girl`. And here is where Absolute slams the first door. Try to use those creds the normal way, with an NTLM-flavored tool, and the box spits back `STATUS_ACCOUNT_RESTRICTION`. The account is in the Protected Users group, a hardening feature that forbids NTLM entirely. Picture a company that has banned the fax machine.
+
+Your password is correct, but the only fax line into the building is dead, and the front desk only accepts couriered, time-stamped envelopes. That courier is Kerberos. So you stop faxing. `kinit d.klay` requests a real ticket-granting ticket, drops it into a `ccache` file, and from here every tool runs with `KRB5CCNAME` pointed at that ticket.
 
 ## 0x04 · the secret in the description field
 
@@ -98,7 +104,9 @@ An administrator typed a service account's password into a comment box, the way 
 
 ## 0x05 · the binary that phoned home
 
-`svc_smb` can read a share called `\\dc\Shared`, and inside sit two files that do not belong on a production DC, a Nim compiler script and a compiled `test.exe`. Static analysis of a Nim binary is a headache. So you do the lazy, correct thing instead. You run it in a sandbox and watch what it says out loud. Fire up `Wireshark`, launch the binary, and wait. After a delay the program reaches across the network and tries to bind to LDAP, and because it is using cleartext on 389, its credentials are sitting naked in the packet capture.
+`svc_smb` can read a share called `\\dc\Shared`, and inside sit two files that do not belong on a production DC, a Nim compiler script and a compiled `test.exe`. Static analysis of a Nim binary is a headache. So you do the lazy, correct thing instead.
+
+You run it in a sandbox and watch what it says out loud. Fire up `Wireshark`, launch the binary, and wait. After a delay the program reaches across the network and tries to bind to LDAP, and because it is using cleartext on 389, its credentials are sitting naked in the packet capture.
 
 ```
 bindRequest  name: mlovegod  authentication: simple
@@ -134,7 +142,9 @@ $ KRB5CCNAME=winrm_user.ccache evil-winrm -i dc.absolute.htb -r absolute.htb
 
 `winrm_user` is a guest in their own house. No useful privileges. The way up is the box's marquee flaw, a Kerberos relay, and it works only because Absolute is missing the October 2022 patch and ships with LDAP signing off by default.
 
-Relaying is forwarding. When some process on the box authenticates, it produces a Kerberos ticket aimed at a service. If you can sit in the middle and catch that authentication, you can forward it to LDAP and act with the authority of whoever (or whatever) just authenticated. The local trick is to coerce a high-privilege component into authenticating to a port you control. You compile `KrbRelay`, find the right COM CLSID for the OS build, and because you need an interactive token rather than a WinRM stub, you relaunch through `RunasCs` signed as iceberg.
+Relaying is forwarding. When some process on the box authenticates, it produces a Kerberos ticket aimed at a service. If you can sit in the middle and catch that authentication, you can forward it to LDAP and act with the authority of whoever (or whatever) just authenticated.
+
+The local trick is to coerce a high-privilege component into authenticating to a port you control. You compile `KrbRelay`, find the right COM CLSID for the OS build, and because you need an interactive token rather than a WinRM stub, you relaunch through `RunasCs` signed as iceberg.
 
 ```
 PS> .\RunasCs-iceberg.exe m.lovegod 'AbsoluteLDAP2022!' -d absolute.htb -l 9 \
@@ -165,9 +175,13 @@ $ evil-winrm -i dc.absolute.htb -u administrator -H 1f4a6093623653f6488d5aa24c75
 
 ## 0x09 · the honest caveat
 
-Absolute is rated Insane and the rating is honest, but not because any single step is exotic. It is Insane because it refuses to let you fall back on the lazy reflex. The whole industry quietly relies on NTLM, on tools that pass a hash, on the comfortable assumption that a correct password is a working password. This box turns NTLM off for the people who matter and leaves it on only for the machine accounts you are not supposed to reach, and suddenly half your muscle memory throws errors. The lesson the defenders wanted to teach is real: Protected Users and Kerberos-only auth genuinely raise the cost of an intrusion. An attacker who only knows how to spray hashes is dead in the water on the front lawn.
+Absolute is rated Insane and the rating is honest, but not because any single step is exotic. It is Insane because it refuses to let you fall back on the lazy reflex. The whole industry quietly relies on NTLM, on tools that pass a hash, on the comfortable assumption that a correct password is a working password.
 
-But notice what carried the box anyway, and it was never a memory-corruption trick. It was a name left in a photo, a password typed into a comment box, a service account's secret broadcast in cleartext by its own binary, and a relay that exists because one patch was missing and one signing flag was off. Every one of those is a human decision, not a software defect. You can force the whole domain to speak Kerberos and still lose it, because the hardening protects the protocol, not the habit of writing the secret down where the wrong person reads it. The strongest lock on Earth is worthless if the combination is taped to the inside of a door anyone can open.
+This box turns NTLM off for the people who matter and leaves it on only for the machine accounts you are not supposed to reach, and suddenly half your muscle memory throws errors. The lesson the defenders wanted to teach is real: Protected Users and Kerberos-only auth genuinely raise the cost of an intrusion. An attacker who only knows how to spray hashes is dead in the water on the front lawn.
+
+But notice what carried the box anyway, and it was never a memory-corruption trick. It was a name left in a photo, a password typed into a comment box, a service account's secret broadcast in cleartext by its own binary, and a relay that exists because one patch was missing and one signing flag was off.
+
+Every one of those is a human decision, not a software defect. You can force the whole domain to speak Kerberos and still lose it, because the hardening protects the protocol, not the habit of writing the secret down where the wrong person reads it. The strongest lock on Earth is worthless if the combination is taped to the inside of a door anyone can open.
 
 ## 0x0a · outro
 

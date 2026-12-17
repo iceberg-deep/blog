@@ -47,11 +47,15 @@ PORT     STATE SERVICE
 5986/tcp open  wsmans        WinRM over TLS
 ```
 
-Kerberos on 88, LDAP on 389, kpasswd on 464. That trio is the fingerprint of an Active Directory domain controller. The domain announces itself as `HTB.LOCAL`. FTP allows anonymous login but holds nothing, and the website is a single sizzling-steak GIF, a deliberate dead end. The real estate that matters is SMB on 445, because SMB lets you list shares without logging in. One of them, a "Department Shares" tree, is readable, and buried in it are two folders you can also write to. Picture a filing cabinet in a shared hallway where most drawers are locked but two are left hanging open with a pen sitting on top. Anyone can drop a note inside. On a domain, a writable folder is rarely just storage. It is a stage.
+Kerberos on 88, LDAP on 389, kpasswd on 464. That trio is the fingerprint of an Active Directory domain controller. The domain announces itself as `HTB.LOCAL`. FTP allows anonymous login but holds nothing, and the website is a single sizzling-steak GIF, a deliberate dead end. The real estate that matters is SMB on 445, because SMB lets you list shares without logging in.
+
+One of them, a "Department Shares" tree, is readable, and buried in it are two folders you can also write to. Picture a filing cabinet in a shared hallway where most drawers are locked but two are left hanging open with a pen sitting on top. Anyone can drop a note inside. On a domain, a writable folder is rarely just storage. It is a stage.
 
 ## 0x02 · the poisoned shortcut
 
-Here is the first real move, and it is beautiful in a quiet, mean way. Windows has an old file format called the Shell Command File, extension `.scf`, the same kind of thing that used to render the "Show Desktop" button. An `.scf` can name an icon to display, and that icon path is allowed to be a UNC path, meaning a network address like `\\some-server\some-file`. When Windows Explorer opens a folder, it eagerly tries to render every icon it can find. So if you drop an `.scf` that points its icon at your own machine, the moment any user browses that folder, their computer reaches out to you to fetch the icon, and reaching out over SMB means authenticating first.
+Here is the first real move, and it is beautiful in a quiet, mean way. Windows has an old file format called the Shell Command File, extension `.scf`, the same kind of thing that used to render the "Show Desktop" button. An `.scf` can name an icon to display, and that icon path is allowed to be a UNC path, meaning a network address like `\\some-server\some-file`.
+
+When Windows Explorer opens a folder, it eagerly tries to render every icon it can find. So if you drop an `.scf` that points its icon at your own machine, the moment any user browses that folder, their computer reaches out to you to fetch the icon, and reaching out over SMB means authenticating first.
 
 Think of it like leaving a self-addressed envelope on a counter that reads "please mail this back to me." The clerk, trying to be helpful, drops it in the post, and in doing so writes the office return address right on the front. You never asked who they were. The act of being helpful told you anyway. The "return address" Windows leaks is a NetNTLMv2 hash, a challenge-response proof of the user's password.
 
@@ -110,7 +114,9 @@ A small note that costs real time on this box: amanda lands in Constrained Langu
 
 ## 0x04 · the account that wanted to be cracked
 
-Inside the domain, you go looking for service accounts, and Active Directory makes that easy in the worst way. Any user can ask the domain for a service ticket to any service, and part of that ticket is encrypted with the service account's password hash. So you request the ticket and crack the hash offline. This is Kerberoasting, and it is the single most reliable AD trick there is. Picture a coat check that hands you a claim ticket sealed with a wax stamp made from the owner's signet ring. You cannot read the ring directly, but you walked off with a perfect wax impression, and now you can study it at home until you reproduce the ring.
+Inside the domain, you go looking for service accounts, and Active Directory makes that easy in the worst way. Any user can ask the domain for a service ticket to any service, and part of that ticket is encrypted with the service account's password hash. So you request the ticket and crack the hash offline.
+
+This is Kerberoasting, and it is the single most reliable AD trick there is. Picture a coat check that hands you a claim ticket sealed with a wax stamp made from the owner's signet ring. You cannot read the ring directly, but you walked off with a perfect wax impression, and now you can study it at home until you reproduce the ring.
 
 A user named `mrlky` owns a service principal, `http/sizzle`, which makes them roastable.
 
@@ -165,9 +171,13 @@ Domain owned, and not one buffer was harmed.
 
 ## 0x06 · the honest caveat
 
-Every link in this chain is a default that someone forgot to lock down, and that is exactly why Sizzle is worth your night. The SCF trick is not a bug in any single product. It is Windows being eager to render an icon, combined with a folder that should never have been writable by random users. The certificate step is not an exploit either. The CA did precisely its job, printing a badge for an authenticated user, and the only failure was nobody asking whether amanda should be allowed to enroll at all. Kerberoasting is a feature, by design, that turns every weak service-account password into a free offline crack. And DCSync is just replication, the most boring, load-bearing thing a domain does, exposed because one service account was handed a right meant only for controllers.
+Every link in this chain is a default that someone forgot to lock down, and that is exactly why Sizzle is worth your night. The SCF trick is not a bug in any single product. It is Windows being eager to render an icon, combined with a folder that should never have been writable by random users. The certificate step is not an exploit either.
 
-None of these gets fixed by a patch on a Tuesday. There is no CVE to close. You fix Sizzle by tightening permissions, by giving service accounts long random passwords no wordlist will ever hold, by auditing who can enroll for certificates, and by treating `GetChangesAll` as the loaded gun it is. The unifying thread, the same one running under every box worth doing, is that authentication is not authorization. The domain kept proving who people were and almost never checking what they were allowed to do. amanda proved she was amanda and got a certificate. mrlky proved he was mrlky and got to replicate the planet. Identity confirmed, consequences never questioned. That gap is where the whole chain lived.
+The CA did precisely its job, printing a badge for an authenticated user, and the only failure was nobody asking whether amanda should be allowed to enroll at all. Kerberoasting is a feature, by design, that turns every weak service-account password into a free offline crack. And DCSync is just replication, the most boring, load-bearing thing a domain does, exposed because one service account was handed a right meant only for controllers.
+
+None of these gets fixed by a patch on a Tuesday. There is no CVE to close. You fix Sizzle by tightening permissions, by giving service accounts long random passwords no wordlist will ever hold, by auditing who can enroll for certificates, and by treating `GetChangesAll` as the loaded gun it is.
+
+The unifying thread, the same one running under every box worth doing, is that authentication is not authorization. The domain kept proving who people were and almost never checking what they were allowed to do. amanda proved she was amanda and got a certificate. mrlky proved he was mrlky and got to replicate the planet. Identity confirmed, consequences never questioned. That gap is where the whole chain lived.
 
 ## 0x07 · outro
 

@@ -37,7 +37,9 @@ PORT      STATE SERVICE  VERSION
 22022/tcp open  ssh      SunSSH 1.3 (protocol 2.0)
 ```
 
-Two things should make you sit up. SSH is hiding on 22022, not 22, which is the box quietly betting you only scanned the famous ports. And port 79 is `finger`, a protocol so old it predates the idea that a server should keep secrets. Finger's entire job, back when the internet was a few hundred friendly machines, was to answer the question "is so-and-so around right now?" It will happily tell a total stranger who is logged in and when they last showed up. Think of it like a doorman who, when you ask whether Sammy lives in the building, not only says yes but tells you Sammy's full name, which floor, and that he got home at six. Useful, friendly, and a catastrophe the moment the person asking is not a friend.
+Two things should make you sit up. SSH is hiding on 22022, not 22, which is the box quietly betting you only scanned the famous ports. And port 79 is `finger`, a protocol so old it predates the idea that a server should keep secrets. Finger's entire job, back when the internet was a few hundred friendly machines, was to answer the question "is so-and-so around right now?" It will happily tell a total stranger who is logged in and when they last showed up.
+
+Think of it like a doorman who, when you ask whether Sammy lives in the building, not only says yes but tells you Sammy's full name, which floor, and that he got home at six. Useful, friendly, and a catastrophe the moment the person asking is not a friend.
 
 ## 0x02 · asking the doorman about everyone
 
@@ -135,7 +137,9 @@ Think of it like a king who has sworn to read aloud, word for word, whatever is 
 
 ## 0x06 · the long way, because wget has more doors than one
 
-Overwriting `/root/troll` is the tidy path, but `sudo wget` as root is a skeleton key, and it is worth seeing why one bad sudo line is so total. You could overwrite `/etc/shadow` with a hash you know and then just become root with a password you set. You could append a line to `/etc/sudoers` granting yourself everything. You could even read files you have no business reading without ever writing a shell, because `wget` will helpfully quote a file back at you in an error message if you feed it as a bad URL, or POST it to your own server with `--post-file`.
+Overwriting `/root/troll` is the tidy path, but `sudo wget` as root is a skeleton key, and it is worth seeing why one bad sudo line is so total. You could overwrite `/etc/shadow` with a hash you know and then just become root with a password you set.
+
+You could append a line to `/etc/sudoers` granting yourself everything. You could even read files you have no business reading without ever writing a shell, because `wget` will helpfully quote a file back at you in an error message if you feed it as a bad URL, or POST it to your own server with `--post-file`.
 
 ```
 # read a file by making wget complain about it
@@ -152,7 +156,9 @@ Every one of these is the same disease in a different organ. The moment a single
 
 It is easy to file Sunday under "ancient Solaris, who cares," and the specific software here is genuinely a museum piece. Nobody is shipping SunSSH 1.3 in 2026. But not one step on this box was a software bug. There was no CVE, no overflow, no clever payload. Every rung was a decision someone made and a fence someone never built.
 
-Finger answered strangers because it was configured to and never reconsidered. The SSH password was a weekday because picking a real one felt like a chore. The shadow file got copied into a world-readable folder because backups feel safe and nobody pictured a stranger reading them. And the crown jewel, the `sudo wget` line, was almost certainly written by an admin who thought "I just need to let Sammy grab a file sometimes." Every single one of these is alive and well in 2026, on Linux, on cloud boxes, in CI pipelines, in `sudoers` files written this morning. The costume is Solaris. The body underneath is a modern company.
+Finger answered strangers because it was configured to and never reconsidered. The SSH password was a weekday because picking a real one felt like a chore. The shadow file got copied into a world-readable folder because backups feel safe and nobody pictured a stranger reading them.
+
+And the crown jewel, the `sudo wget` line, was almost certainly written by an admin who thought "I just need to let Sammy grab a file sometimes." Every single one of these is alive and well in 2026, on Linux, on cloud boxes, in CI pipelines, in `sudoers` files written this morning. The costume is Solaris. The body underneath is a modern company.
 
 The one I would lose sleep over is the sudo line, because it ships green. Nothing was unpatched. No scanner flags `NOPASSWD: /usr/bin/wget` as a vulnerability, because it is not one, it is a policy. You cannot `apt upgrade` your way out of trusting the wrong tool with the wrong scope. Only a human reading that line and asking "what is the worst this can write?" ever closes that door.
 

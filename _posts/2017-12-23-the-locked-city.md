@@ -87,7 +87,9 @@ https://nineveh.htb/department/manage.php?notes=/ninevehNotes/../../../../var/tm
 uid=33(www-data) gid=33(www-data)
 ```
 
-Think of it like a guard who only checks that your form has the word "approved" printed somewhere on it, and never reads the rest of the page. You write "approved" at the top and your real instructions below it, and he stamps the whole thing. The LFI reads our planted `.php` file aloud, the PHP runs, and `cmd=` is now a command line into the box. Trade the webshell up for a real callback, `[ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ]`, and a `www-data` prompt drops into the listener.
+Think of it like a guard who only checks that your form has the word "approved" printed somewhere on it, and never reads the rest of the page. You write "approved" at the top and your real instructions below it, and he stamps the whole thing.
+
+The LFI reads our planted `.php` file aloud, the PHP runs, and `cmd=` is now a command line into the box. Trade the webshell up for a real callback, `[ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ]`, and a `www-data` prompt drops into the listener.
 
 ## 0x05 · the keys hidden in a picture
 
@@ -102,7 +104,9 @@ DECIMAL    HEXADECIMAL   DESCRIPTION
 $ binwalk -e nineveh.png   # carve the appended archive out
 ```
 
-Picture a postcard with a flat envelope taped to its back. From the front it is a picture of a city. Flip it over and there is a sealed pouch glued on, and inside the pouch is a tar archive holding an SSH private key and its public half. That is steganography in its laziest, most effective form. Nothing was hidden *inside* the pixels. The archive was simply stapled to the back of the file where a casual look never reaches. The public key signs the find with a name, `amrois@nineveh.htb`, so now we have a username and a private key.
+Picture a postcard with a flat envelope taped to its back. From the front it is a picture of a city. Flip it over and there is a sealed pouch glued on, and inside the pouch is a tar archive holding an SSH private key and its public half.
+
+That is steganography in its laziest, most effective form. Nothing was hidden *inside* the pixels. The archive was simply stapled to the back of the file where a casual look never reaches. The public key signs the find with a name, `amrois@nineveh.htb`, so now we have a username and a private key.
 
 ## 0x06 · the door that only opens to a knock
 
@@ -142,7 +146,9 @@ for file in $CMDLIST; do
 done
 ```
 
-That second line was meant to build up a string. Because the variable is unquoted, when `$file` happens to name a real, executable file sitting in `/tmp`, bash stops treating it as text and *runs it*. Picture a janitor with a clipboard who is supposed to be writing down the names of everything in the trash bin. Instead, every time he reads a name off a discarded sticky note, he does whatever the note says. Drop a note in the bin that reads "give me the master keys," and the next time he sweeps, he hands them over. He was never supposed to obey the trash. The script just forgot to tell him the difference between a label and an instruction.
+That second line was meant to build up a string. Because the variable is unquoted, when `$file` happens to name a real, executable file sitting in `/tmp`, bash stops treating it as text and *runs it*. Picture a janitor with a clipboard who is supposed to be writing down the names of everything in the trash bin.
+
+Instead, every time he reads a name off a discarded sticky note, he does whatever the note says. Drop a note in the bin that reads "give me the master keys," and the next time he sweeps, he hands them over. He was never supposed to obey the trash. The script just forgot to tell him the difference between a label and an instruction.
 
 So as `amrois` you write an executable file at exactly `/tmp/update`, the path that script scans, containing your callback. You do not run it. You do not need permission. You just leave it in the bin and wait for the root janitor to read it.
 
@@ -169,9 +175,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 It is tempting to read Nineveh as a museum. phpLiteAdmin 1.9 is ancient, that chkrootkit bug was patched a decade ago, and nobody knocks on three ports to hide SSH anymore. The specific costumes are dated. The plays underneath them are not.
 
-Every single step on this box is the same confession told in a different room: somebody let a name become a command. The database file was supposed to be inert storage, and naming it `.php` turned it into code. The LFI parameter was supposed to be a label for a note, and traversal turned it into a path to anything. The chkrootkit scan was supposed to *read* the names of files, and one missing pair of quotes turned a filename into an instruction. That is injection, top to bottom, the same disease as SQL injection and command injection and the log-parsing disaster the whole industry lost a December to. The line between "this is data I am storing or displaying" and "this is something I am going to run" is the entire job of security, and Nineveh shows you four different places where that line got smudged.
+Every single step on this box is the same confession told in a different room: somebody let a name become a command. The database file was supposed to be inert storage, and naming it `.php` turned it into code. The LFI parameter was supposed to be a label for a note, and traversal turned it into a path to anything. The chkrootkit scan was supposed to *read* the names of files, and one missing pair of quotes turned a filename into an instruction.
 
-The two steps I would actually lose sleep over are not the dusty CVEs. They are the password and the knock. `password123` got brute-forced because it was a human choosing a memorable word, and you cannot patch that with an update, only with a policy and a little paranoia. And port knocking is the one that flatters defenders most dangerously. It *feels* like security. The SSH port was invisible. But it is obscurity, not strength, and the moment we could read one config file the whole secret handshake fell out in plaintext. A door you cannot see is still a door. Hiding it is not the same as locking it.
+That is injection, top to bottom, the same disease as SQL injection and command injection and the log-parsing disaster the whole industry lost a December to. The line between "this is data I am storing or displaying" and "this is something I am going to run" is the entire job of security, and Nineveh shows you four different places where that line got smudged.
+
+The two steps I would actually lose sleep over are not the dusty CVEs. They are the password and the knock. `password123` got brute-forced because it was a human choosing a memorable word, and you cannot patch that with an update, only with a policy and a little paranoia. And port knocking is the one that flatters defenders most dangerously.
+
+It *feels* like security. The SSH port was invisible. But it is obscurity, not strength, and the moment we could read one config file the whole secret handshake fell out in plaintext. A door you cannot see is still a door. Hiding it is not the same as locking it.
 
 ## 0x09 · outro
 

@@ -50,7 +50,9 @@ $ snmpwalk -v 2c -c public 10.10.11.136 1.3.6.1.2.1.25.4.2.1.5
 HOST-RESOURCES-MIB::hrSWRunParameters.1234 = STRING: "-u daniel -p HotelBabylon23"
 ```
 
-There it is, sitting in a process argument. Some service runs `host_check -u daniel -p HotelBabylon23`, and SNMP dutifully reports the whole command line, password and all. The lesson is older than SNMP itself. A password passed on a command line is not a secret. It is a billboard, because every process on the box can read another process's arguments, and here the billboard got mailed to the whole street. Think of it like writing your PIN on the outside of the envelope so the mail carrier can double-check it for you. Helpful. Catastrophic.
+There it is, sitting in a process argument. Some service runs `host_check -u daniel -p HotelBabylon23`, and SNMP dutifully reports the whole command line, password and all. The lesson is older than SNMP itself. A password passed on a command line is not a secret.
+
+It is a billboard, because every process on the box can read another process's arguments, and here the billboard got mailed to the whole street. Think of it like writing your PIN on the outside of the envelope so the mail carrier can double-check it for you. Helpful. Catastrophic.
 
 `daniel` reuses that password on SSH, which is the small lazy hinge the whole front half of the box swings on.
 
@@ -114,7 +116,9 @@ $ cat /home/matt/user.txt
 
 ## 0x06 · the sandbox that fought back
 
-Here the box throws its one real curveball, and it is worth slowing down for. The natural next move is to hunt for a privilege-escalation path from matt and fire it through the webshell. Do that, and root tools fail with strange permission errors even when they should work. The cause is `mpm-itk`, the Apache module that lets each site run as its own user. This version installs a `seccomp` filter, a kernel-level whitelist of system calls a process is allowed to make, deliberately stripped to block the jump to root. Picture a sandbox with a sign at the gate that reads no growing taller past this line, enforced by the playground itself rather than by any guard. Any shell descended from Apache inherits that sign and cannot escalate, by design.
+Here the box throws its one real curveball, and it is worth slowing down for. The natural next move is to hunt for a privilege-escalation path from matt and fire it through the webshell. Do that, and root tools fail with strange permission errors even when they should work. The cause is `mpm-itk`, the Apache module that lets each site run as its own user.
+
+This version installs a `seccomp` filter, a kernel-level whitelist of system calls a process is allowed to make, deliberately stripped to block the jump to root. Picture a sandbox with a sign at the gate that reads no growing taller past this line, enforced by the playground itself rather than by any guard. Any shell descended from Apache inherits that sign and cannot escalate, by design.
 
 So we leave the sandbox. From the matt webshell we plant our own SSH key in matt's account and walk back in through the front door, which has no such filter.
 
@@ -146,7 +150,9 @@ matt@pandora:~$ strings /usr/bin/pandora_backup | grep tar
 tar -cvf /root/.backup/pandora-backup.tar.gz ...
 ```
 
-It calls `tar` by its bare name. Not `/usr/bin/tar`, just `tar`. When a program names a command without its full address, the system goes searching down a list of folders called `PATH`, top to bottom, and runs the first match it finds. Think of it like a manager who says fetch me the scissors and trusts whatever lands in his hand, never checking the brand. We control the list. So we put our own folder at the front, drop a thing named `tar` inside that is really a shell, and the root-owned tool fetches our scissors first.
+It calls `tar` by its bare name. Not `/usr/bin/tar`, just `tar`. When a program names a command without its full address, the system goes searching down a list of folders called `PATH`, top to bottom, and runs the first match it finds.
+
+Think of it like a manager who says fetch me the scissors and trusts whatever lands in his hand, never checking the brand. We control the list. So we put our own folder at the front, drop a thing named `tar` inside that is really a shell, and the root-owned tool fetches our scissors first.
 
 ```
 matt@pandora:~$ cd /tmp
@@ -165,9 +171,13 @@ The backup tool meant to call the real `tar`. It just never said which one, and 
 
 ## 0x08 · the honest caveat
 
-Pandora is rated easy, and the individual bugs are. But stack them and the box becomes a clean little parable about trust handed to the wrong layer. SNMP trusted that only friendly machines would ever ask, and a password on a command line trusted that no other process would ever read it. The console trusted that a session cookie in its own table was honest. The backup tool trusted that a word like `tar` could only mean the real one. Four different trusts, none of them written down anywhere as a rule, all of them assumed.
+Pandora is rated easy, and the individual bugs are. But stack them and the box becomes a clean little parable about trust handed to the wrong layer. SNMP trusted that only friendly machines would ever ask, and a password on a command line trusted that no other process would ever read it.
 
-The two failures worth losing sleep over are the quiet ones. The SUID path hijack is not a code bug at all, it is a habit. A developer wrote `tar` because `tar` works on their machine, and shipped a root-owned binary that inherits whatever folder an attacker puts in front. You cannot patch that with an update, only with the discipline of spelling out the full path every single time a privileged program calls another. And the mpm-itk sandbox is the inverse lesson, a real defense that did exactly its job and still got walked around, because it guarded one door and the attacker simply used another. A control that protects only the path you imagined is a control that protects nothing. The attacker gets to pick the path.
+The console trusted that a session cookie in its own table was honest. The backup tool trusted that a word like `tar` could only mean the real one. Four different trusts, none of them written down anywhere as a rule, all of them assumed.
+
+The two failures worth losing sleep over are the quiet ones. The SUID path hijack is not a code bug at all, it is a habit. A developer wrote `tar` because `tar` works on their machine, and shipped a root-owned binary that inherits whatever folder an attacker puts in front. You cannot patch that with an update, only with the discipline of spelling out the full path every single time a privileged program calls another.
+
+And the mpm-itk sandbox is the inverse lesson, a real defense that did exactly its job and still got walked around, because it guarded one door and the attacker simply used another. A control that protects only the path you imagined is a control that protects nothing. The attacker gets to pick the path.
 
 ## 0x09 · outro
 

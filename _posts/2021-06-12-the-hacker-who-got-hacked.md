@@ -39,13 +39,17 @@ PORT     STATE SERVICE VERSION
 5000/tcp open  http    Werkzeug httpd 0.16.1 (Python 3.8.5)
 ```
 
-Werkzeug is the development server that ships with Flask, so we are looking at someone's homemade Python app, not a hardened product. Browse to port 5000 and you meet the kid's pride and joy. Three tools wired to a web form. One field takes an IP and runs nmap against it. One searches exploits with searchsploit. And the interesting one, a payload generator, lets you pick an operating system, type an attacker IP for the callback, and upload a template file. Every box on this list is the app taking what you typed and feeding it to a real command-line tool behind the scenes. That is the seam we work the entire time.
+Werkzeug is the development server that ships with Flask, so we are looking at someone's homemade Python app, not a hardened product. Browse to port 5000 and you meet the kid's pride and joy. Three tools wired to a web form. One field takes an IP and runs nmap against it. One searches exploits with searchsploit.
+
+And the interesting one, a payload generator, lets you pick an operating system, type an attacker IP for the callback, and upload a template file. Every box on this list is the app taking what you typed and feeding it to a real command-line tool behind the scenes. That is the seam we work the entire time.
 
 ## 0x02 · the poisoned template
 
 The payload generator is meant to wrap msfvenom, the Metasploit tool that bakes a reverse shell into a file. Pick Android and you can upload a template APK, an existing app that msfvenom grafts the payload into so the result still looks legitimate. That template-handling code carries CVE-2020-7384, and it is a beauty.
 
-Here is the flaw in plain terms. To merge a payload into an Android app, msfvenom has to re-sign it, and signing reads the certificate baked into the template. The signing step pasted a field from that certificate straight into a shell command. Think of it like a print shop that re-staples your booklet and, to label the job, reads the title off your cover sheet out loud to a robot that does whatever it hears. Put a normal title on the cover and nothing happens. Put `staple this; also unlock the front door` on the cover and the robot staples the booklet and unlocks the door, because it was never told the title was just a title. The certificate's name field was supposed to be a label. It became a command.
+Here is the flaw in plain terms. To merge a payload into an Android app, msfvenom has to re-sign it, and signing reads the certificate baked into the template. The signing step pasted a field from that certificate straight into a shell command. Think of it like a print shop that re-staples your booklet and, to label the job, reads the title off your cover sheet out loud to a robot that does whatever it hears.
+
+Put a normal title on the cover and nothing happens. Put `staple this; also unlock the front door` on the cover and the robot staples the booklet and unlocks the door, because it was never told the title was just a title. The certificate's name field was supposed to be a label. It became a command.
 
 Building the rigged APK is a one-liner in Metasploit. The module forges a template whose certificate name carries our payload.
 
@@ -92,7 +96,9 @@ cat $log | cut -d' ' -f3- | sort -u | while read ip; do
 done
 ```
 
-Read that `sh -c` line slowly, because it is the entire vulnerability. The script grabs everything after the second space on each log line, calls it an IP, and pastes it raw into an nmap command inside a shell. It never checks that the "IP" is actually an IP. Picture a dispatcher reading addresses off a clipboard and radioing each one to a driver, except the dispatcher reads the words out loud and the radio runs whatever it hears. Write a real address and a car gets sent. Write `123 Main St; torch the warehouse` and the warehouse burns, because the clipboard was trusted to hold addresses and nobody enforced it.
+Read that `sh -c` line slowly, because it is the entire vulnerability. The script grabs everything after the second space on each log line, calls it an IP, and pastes it raw into an nmap command inside a shell. It never checks that the "IP" is actually an IP.
+
+Picture a dispatcher reading addresses off a clipboard and radioing each one to a driver, except the dispatcher reads the words out loud and the radio runs whatever it hears. Write a real address and a car gets sent. Write `123 Main St; torch the warehouse` and the warehouse burns, because the clipboard was trusted to hold addresses and nobody enforced it.
 
 So we control the `srcip` that lands in that log, because the app writes the source value rather than enforcing the true connection. Shape it like a command instead of an IP.
 
@@ -134,9 +140,13 @@ A program that runs as root and lets you spawn a shell from inside it is a progr
 
 ## 0x05 · the honest caveat
 
-It is easy to read ScriptKiddie as a joke at the expense of a kid who copied tools he did not understand, and the box does lean on that. But the actual lesson is not about him being a beginner. It is that he committed the same sin at all three layers, and so does almost every real application. Every step was a place where text that should have stayed text got to reach in and pull a lever. The certificate name in the APK was supposed to be a label and became a shell command. The source IP in the log was supposed to be an address and became a shell command. The two are the identical bug, command injection, wearing different costumes one floor apart. The third step is not even a bug, it is a sudo rule a tired admin would write to save themselves a password prompt, and it gives the whole box away.
+It is easy to read ScriptKiddie as a joke at the expense of a kid who copied tools he did not understand, and the box does lean on that. But the actual lesson is not about him being a beginner. It is that he committed the same sin at all three layers, and so does almost every real application. Every step was a place where text that should have stayed text got to reach in and pull a lever.
 
-That is the part worth carrying out of the lab. You can build the fanciest automation in the world, but the moment any piece of it passes a stranger's input into a shell without drawing a hard line around it, you have rebuilt this box. The kid's mistake was not that he leaned on tools. It was that he let his tools trust their input. The line between data and instructions is the entire job, and it does not care whether you are a script kiddie or the program he was trying to grow up into.
+The certificate name in the APK was supposed to be a label and became a shell command. The source IP in the log was supposed to be an address and became a shell command. The two are the identical bug, command injection, wearing different costumes one floor apart. The third step is not even a bug, it is a sudo rule a tired admin would write to save themselves a password prompt, and it gives the whole box away.
+
+That is the part worth carrying out of the lab. You can build the fanciest automation in the world, but the moment any piece of it passes a stranger's input into a shell without drawing a hard line around it, you have rebuilt this box.
+
+The kid's mistake was not that he leaned on tools. It was that he let his tools trust their input. The line between data and instructions is the entire job, and it does not care whether you are a script kiddie or the program he was trying to grow up into.
 
 ## 0x06 · outro
 

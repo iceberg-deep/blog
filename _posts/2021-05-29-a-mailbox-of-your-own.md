@@ -38,7 +38,9 @@ PORT     STATE SERVICE VERSION
 8065/tcp open  http    Mattermost
 ```
 
-SSH on 22 is the back door for later. nginx on 80 is the storefront. The odd one is 8065, an unusual high port running Mattermost, which is an open-source team chat tool, basically a self-hosted Slack. The web site on 80 points you toward a help desk at `helpdesk.delivery.htb` and a chat server at `delivery.htb:8065`, so the first chore is the boring one. Add both names to your hosts file, because the box serves different pages depending on the name you ask for, and an IP alone gets you the lobby instead of the actual rooms.
+SSH on 22 is the back door for later. nginx on 80 is the storefront. The odd one is 8065, an unusual high port running Mattermost, which is an open-source team chat tool, basically a self-hosted Slack.
+
+The web site on 80 points you toward a help desk at `helpdesk.delivery.htb` and a chat server at `delivery.htb:8065`, so the first chore is the boring one. Add both names to your hosts file, because the box serves different pages depending on the name you ask for, and an IP alone gets you the lobby instead of the actual rooms.
 
 ```
 # echo "10.10.10.222 delivery.htb helpdesk.delivery.htb" >> /etc/hosts
@@ -50,7 +52,9 @@ The help desk runs osTicket, a common open-source ticketing system. The Mattermo
 
 The Mattermost door has a velvet rope. It will only let you register with a `@delivery.htb` email, and you do not own that domain. That looks like a wall. It is actually a misunderstanding the box is about to exploit on your behalf.
 
-Open a ticket on the help desk. You do not need an account, you do not need to prove who you are, you just describe a problem and submit. osTicket files your complaint and, to let you keep talking to it without making an account, hands you a per-ticket email address shaped like `1234567@delivery.htb`, plus a number to check the ticket's status. Read that carefully. The help desk just gave a total stranger a live, working mailbox on the company's own domain, and any mail sent to that address shows up as a message inside your ticket.
+Open a ticket on the help desk. You do not need an account, you do not need to prove who you are, you just describe a problem and submit. osTicket files your complaint and, to let you keep talking to it without making an account, hands you a per-ticket email address shaped like `1234567@delivery.htb`, plus a number to check the ticket's status.
+
+Read that carefully. The help desk just gave a total stranger a live, working mailbox on the company's own domain, and any mail sent to that address shows up as a message inside your ticket.
 
 Picture a building lobby where the receptionist, instead of asking who you are, simply clips a visitor badge on you that says STAFF and waves you through. The badge is real. The system that issued it never checked whether you deserved it. That visitor email is exactly that badge.
 
@@ -146,11 +150,15 @@ The chat password idea, the database hash, and the system root login were all th
 
 ## 0x06 · the honest caveat
 
-It is easy to read Delivery as a string of silly mistakes and miss that none of the steps were bugs. osTicket handing out a mailbox is a feature. It is supposed to let people without accounts keep a conversation going. Mattermost trusting an email domain is a feature. It is the normal way a self-hosted server decides who is staff. Each piece, alone, is reasonable. The break happens where two reasonable systems meet and neither one is responsible for the other. The help desk never imagined its throwaway mailbox would be treated as proof of employment. The chat server never imagined the company domain could be rented for free at the front counter. Trust got passed between them like a hot coin, and nobody checked it.
+It is easy to read Delivery as a string of silly mistakes and miss that none of the steps were bugs. osTicket handing out a mailbox is a feature. It is supposed to let people without accounts keep a conversation going. Mattermost trusting an email domain is a feature. It is the normal way a self-hosted server decides who is staff.
+
+Each piece, alone, is reasonable. The break happens where two reasonable systems meet and neither one is responsible for the other. The help desk never imagined its throwaway mailbox would be treated as proof of employment. The chat server never imagined the company domain could be rented for free at the front counter. Trust got passed between them like a hot coin, and nobody checked it.
 
 That is the part worth carrying out of the lab. Most real breaches are not a genius cracking a wall. They are exactly this, a chain of small, sensible trust decisions that were never designed to be stacked. One service vouches for an identity it did not actually verify, and the next service believes the vouch.
 
-And then there is the password, which is the oldest lesson wearing the thinnest disguise. The staff did not get rooted because their password was weak. `PleaseSubscribe!21` is long and mixed and would survive most attacks. They got rooted because they all used the same word, and because one of them said so in writing. A strong password reused across the chat app, the database thinking, and the root account is not three locks. It is one lock with three doors painted on it. The fix was never a longer password. It was a different password for every door, and a habit of never, ever describing the pattern out loud.
+And then there is the password, which is the oldest lesson wearing the thinnest disguise. The staff did not get rooted because their password was weak. `PleaseSubscribe!21` is long and mixed and would survive most attacks. They got rooted because they all used the same word, and because one of them said so in writing.
+
+A strong password reused across the chat app, the database thinking, and the root account is not three locks. It is one lock with three doors painted on it. The fix was never a longer password. It was a different password for every door, and a habit of never, ever describing the pattern out loud.
 
 ## 0x07 · outro
 

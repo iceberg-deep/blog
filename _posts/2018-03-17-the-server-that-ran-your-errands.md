@@ -51,7 +51,9 @@ curl "http://10.10.10.55:60000/url.php?path=http://127.0.0.1:22"
 SSH-2.0-OpenSSH_7.2p2 Ubuntu-4ubuntu2.1
 ```
 
-Read what just happened. You asked the server to go fetch `127.0.0.1:22`, its own SSH port, and it did, and it read the banner back to you. The `path` parameter is a phone in the building's lobby that will dial any extension you name, including the internal ones with no line to the street. Picture a hotel front desk that, when a stranger calls and says "ring room 412 for me," cheerfully connects the call. From the desk's point of view the request came from inside the building, so every door is unlocked. That is SSRF in one sentence. The machine trusts itself, and you are now speaking with the machine's voice.
+Read what just happened. You asked the server to go fetch `127.0.0.1:22`, its own SSH port, and it did, and it read the banner back to you. The `path` parameter is a phone in the building's lobby that will dial any extension you name, including the internal ones with no line to the street.
+
+Picture a hotel front desk that, when a stranger calls and says "ring room 412 for me," cheerfully connects the call. From the desk's point of view the request came from inside the building, so every door is unlocked. That is SSRF in one sentence. The machine trusts itself, and you are now speaking with the machine's voice.
 
 So you make it dial every extension. A short loop walks all 65,535 internal ports and watches which ones answer.
 
@@ -188,9 +190,13 @@ No exploit, no callback, no cron. You simply read the disk under the floor of th
 
 ## 0x08 · the honest caveat
 
-Nothing on Kotarak is a memory-corruption trick or a zero-day. Every step is a system being helpful to the wrong audience. SSRF is the spine of it, and SSRF is not going anywhere, because the entire modern cloud is built on servers fetching URLs for each other. The lobby phone that dialed `127.0.0.1` is the same flaw that, on a cloud host, dials the internal metadata address and reads back the keys to the whole account. The fix is never "block one address." It is teaching the fetcher to distrust the destination no matter who asks, because the request will always look like it came from inside.
+Nothing on Kotarak is a memory-corruption trick or a zero-day. Every step is a system being helpful to the wrong audience. SSRF is the spine of it, and SSRF is not going anywhere, because the entire modern cloud is built on servers fetching URLs for each other.
 
-The wget step is the one that should keep you up, because it inverts the instinct everyone has about who is dangerous. We picture the server we connect to as the risky party. Here the server was the victim and the thing it reached out to was the attacker. An outbound request is still a trust decision. Your client believes the answer, follows the redirect, writes the file, runs the config. A program that fetches is a program that can be fed, and old fetchers are the easiest mouths in the building. And the `disk` group is the footnote that ruins administrators, a permission that sounds like a chore assignment and is actually a master key to the bare metal. The operating system's whole rulebook lives on a surface the group can read straight through.
+The lobby phone that dialed `127.0.0.1` is the same flaw that, on a cloud host, dials the internal metadata address and reads back the keys to the whole account. The fix is never "block one address." It is teaching the fetcher to distrust the destination no matter who asks, because the request will always look like it came from inside.
+
+The wget step is the one that should keep you up, because it inverts the instinct everyone has about who is dangerous. We picture the server we connect to as the risky party. Here the server was the victim and the thing it reached out to was the attacker. An outbound request is still a trust decision. Your client believes the answer, follows the redirect, writes the file, runs the config.
+
+A program that fetches is a program that can be fed, and old fetchers are the easiest mouths in the building. And the `disk` group is the footnote that ruins administrators, a permission that sounds like a chore assignment and is actually a master key to the bare metal. The operating system's whole rulebook lives on a surface the group can read straight through.
 
 ## 0x09 · outro
 

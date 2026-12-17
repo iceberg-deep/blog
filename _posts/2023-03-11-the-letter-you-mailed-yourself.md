@@ -145,9 +145,13 @@ A set-uid copy of `bash` is a program that wears root's face no matter who runs 
 
 The temptation with Forgot is to call the privesc the scary part, because it has a CVE number and the word TensorFlow in it. But the CVE is the least interesting thing here. The genuinely instructive failure is the same shape three times, and it has nothing to do with machine learning.
 
-Every step is a program trusting a stranger to describe reality. The reset form trusts you to say where the server lives, so it mails the key to your house. The cache trusts a URL to declare whether it is public or private, so it files a private page in the public drawer. And the security script trusts the incoming text enough to run it, which is the deepest version of the same mistake, because that text was hostile by definition. The job of that script was to assume the worst about every input. It assumed the input was code worth executing instead.
+Every step is a program trusting a stranger to describe reality. The reset form trusts you to say where the server lives, so it mails the key to your house. The cache trusts a URL to declare whether it is public or private, so it files a private page in the public drawer.
 
-That is the thread. A `Host` header, a URL path, a ticket comment. These are all just things a stranger typed, and a stranger who types gets to lie. The fix is never clever. The reset link should be built from a server-side configured domain the attacker cannot touch. The cache should key on something the attacker cannot forge, not a substring of the path. And a security model should score text, full stop, and never sit upstream of an `eval`. Each door on Forgot was held open by a program that asked the visitor a question it should have answered for itself.
+And the security script trusts the incoming text enough to run it, which is the deepest version of the same mistake, because that text was hostile by definition. The job of that script was to assume the worst about every input. It assumed the input was code worth executing instead.
+
+That is the thread. A `Host` header, a URL path, a ticket comment. These are all just things a stranger typed, and a stranger who types gets to lie. The fix is never clever. The reset link should be built from a server-side configured domain the attacker cannot touch.
+
+The cache should key on something the attacker cannot forge, not a substring of the path. And a security model should score text, full stop, and never sit upstream of an `eval`. Each door on Forgot was held open by a program that asked the visitor a question it should have answered for itself.
 
 ## 0x06 · outro
 

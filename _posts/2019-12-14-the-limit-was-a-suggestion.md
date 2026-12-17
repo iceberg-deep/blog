@@ -102,7 +102,9 @@ So you set the poller's binary path to a command, then trigger config generation
 #   poller=1 & debug=true & generate=true
 ```
 
-And here you hit the second wall, the real one. A ModSecurity web application firewall sits in front of Centreon reading every request body, and it has a list of words it refuses to pass. `nc`, `passwd`, `hostname`, the `#` character, the `+` character, and, most painfully, the literal space. Try to inject a normal command and the firewall throws a `403` in your face before the command ever reaches the shell. A WAF is a bouncer who reads your note before delivering it and tears it up if it sees a banned word.
+And here you hit the second wall, the real one. A ModSecurity web application firewall sits in front of Centreon reading every request body, and it has a list of words it refuses to pass. `nc`, `passwd`, `hostname`, the `#` character, the `+` character, and, most painfully, the literal space.
+
+Try to inject a normal command and the firewall throws a `403` in your face before the command ever reaches the shell. A WAF is a bouncer who reads your note before delivering it and tears it up if it sees a banned word.
 
 The way through is a piece of shell trivia that the firewall's authors forgot to ban. In `bash`, the variable `${IFS}` expands to the Internal Field Separator, which by default is whitespace. So `${IFS}` is a space that is not spelled with a space. Picture trying to smuggle a forbidden word past a censor who only scans for that exact word, so you spell it in semaphore. The meaning arrives intact and the scanner sees nothing it recognizes. Rebuild your command with every space replaced by `${IFS}` and the WAF waves it through.
 
@@ -161,7 +163,9 @@ shelby@Wall:~$ find / -perm -4000 -type f 2>/dev/null
 /bin/screen-4.5.0
 ```
 
-`screen` is a terminal multiplexer, the tool that lets you detach a session and pick it up later, and version 4.5.0 specifically carries CVE-2017-5618. The bug is in how that version handles its log file. When `screen` runs as root, which a SUID binary effectively does, you can point its logging at a file that does not exist yet and `screen` creates that file as root. Crucially, the file `/etc/ld.so.preload` is a system-wide list of libraries the loader forces into every program before it starts. If you can write that file as root, you can make every program on the box load a library you wrote.
+`screen` is a terminal multiplexer, the tool that lets you detach a session and pick it up later, and version 4.5.0 specifically carries CVE-2017-5618. The bug is in how that version handles its log file. When `screen` runs as root, which a SUID binary effectively does, you can point its logging at a file that does not exist yet and `screen` creates that file as root.
+
+Crucially, the file `/etc/ld.so.preload` is a system-wide list of libraries the loader forces into every program before it starts. If you can write that file as root, you can make every program on the box load a library you wrote.
 
 Think of it like a hotel where one master keycard, left in a copier anyone can use, will happily print you a fresh master keycard. The copier was only ever meant to copy paper. It cannot tell that the thing on the glass is the key to every room.
 
@@ -182,9 +186,13 @@ No memory corruption, no shellcode. Just a root-owned program that creates files
 
 ## 0x07 · the honest caveat
 
-The flashy part of Wall is the `${IFS}` trick, and it is genuinely fun, but the firewall was never the real failure. The real failure is the first one, the `<Limit GET>` that guarded a single verb and called itself a wall. That mistake is everywhere, not just in old Apache configs. Authentication checks bolted onto one method, authorization logic that runs in the GET handler but not the POST handler, an API gateway that filters reads and forgets writes. Every one of them is the same confession. Somebody secured a door and never counted the doors. A control that protects one path while leaving a parallel path open is not a weak control, it is a decoration.
+The flashy part of Wall is the `${IFS}` trick, and it is genuinely fun, but the firewall was never the real failure. The real failure is the first one, the `<Limit GET>` that guarded a single verb and called itself a wall. That mistake is everywhere, not just in old Apache configs.
 
-And the WAF deserves a fair word too, because it tells the harder truth. The firewall did its job exactly as written. It blocked spaces, blocked `nc`, blocked the words people put in payloads. It still lost, because a denylist is a list of the attacks someone already thought of, and `${IFS}` was not on the list. You cannot enumerate every way to spell a space. The lesson is not that filtering is useless, it is that filtering is a speed bump and never a wall. The thing that actually stops command injection is the same thing that stopped it on every box before this one. Do not hand attacker-controlled text to a shell. Centreon put a stranger's string into `shell_exec`, and every clever defense downstream of that decision was just choosing how long the breach would take.
+Authentication checks bolted onto one method, authorization logic that runs in the GET handler but not the POST handler, an API gateway that filters reads and forgets writes. Every one of them is the same confession. Somebody secured a door and never counted the doors. A control that protects one path while leaving a parallel path open is not a weak control, it is a decoration.
+
+And the WAF deserves a fair word too, because it tells the harder truth. The firewall did its job exactly as written. It blocked spaces, blocked `nc`, blocked the words people put in payloads. It still lost, because a denylist is a list of the attacks someone already thought of, and `${IFS}` was not on the list. You cannot enumerate every way to spell a space.
+
+The lesson is not that filtering is useless, it is that filtering is a speed bump and never a wall. The thing that actually stops command injection is the same thing that stopped it on every box before this one. Do not hand attacker-controlled text to a shell. Centreon put a stranger's string into `shell_exec`, and every clever defense downstream of that decision was just choosing how long the breach would take.
 
 ## 0x08 · outro
 

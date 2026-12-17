@@ -44,7 +44,9 @@ Run service detection against that one port and the box tells you exactly what i
 8080/tcp open  http   Apache Tomcat/Coyote JSP engine 1.1
 ```
 
-Apache Tomcat is a Java application server. Think of it like a stage with a backstage door. The stage is where it serves web pages to the public, and the backstage door, the manager, is where an administrator walks in to swap one show out for another. When only one port answers and that port is Tomcat, the whole box is about whether the backstage door is locked. So you go knock on it. The manager lives at `/manager/html`, and it answers with an authentication prompt, which means there is a lock. The only question left is whether anyone changed the key.
+Apache Tomcat is a Java application server. Think of it like a stage with a backstage door. The stage is where it serves web pages to the public, and the backstage door, the manager, is where an administrator walks in to swap one show out for another.
+
+When only one port answers and that port is Tomcat, the whole box is about whether the backstage door is locked. So you go knock on it. The manager lives at `/manager/html`, and it answers with an authentication prompt, which means there is a lock. The only question left is whether anyone changed the key.
 
 ## 0x02 · the key that came in the box
 
@@ -142,11 +144,17 @@ That file name is the box winking at you. There was never a second climb, becaus
 
 ## 0x06 · the honest caveat
 
-It is easy to laugh Jerry off as a toy, and as a puzzle it almost is. But the thing it is teaching is not a relic, it is one of the most common ways real networks fall, and it has nothing to do with skill. The Tomcat code is not vulnerable. The deploy feature is not a flaw. Every single piece of this machine is working precisely as the vendor intended. The only thing that went wrong is that a human stood up a server and never changed the password it shipped with.
+It is easy to laugh Jerry off as a toy, and as a puzzle it almost is. But the thing it is teaching is not a relic, it is one of the most common ways real networks fall, and it has nothing to do with skill.
 
-Default credentials are the quietest catastrophe in security because they look like nothing. There is no CVE to track, no patch to apply, no scary banner. There is just a field that already had an answer typed into it at the factory, and a long line of people who assumed someone else would clear it. Picture a brand-new apartment building where every unit ships with the same key, the locksmith leaves a note in the lobby listing that key, and the landlord means to re-key every door eventually. Until "eventually" arrives, the building is one open hallway. That is a default password on an internet-facing admin panel.
+The Tomcat code is not vulnerable. The deploy feature is not a flaw. Every single piece of this machine is working precisely as the vendor intended. The only thing that went wrong is that a human stood up a server and never changed the password it shipped with.
 
-And notice the multiplier. The thing you could reach was not a guestbook or a status page. It was the deploy button, the one control whose entire purpose is to run new code on the server. A weak password on a powerless page is an annoyance. A weak password on the one page that executes code, attached to a service running as SYSTEM, is a total takeover with a single guess. The lesson generalizes hard. Change every default credential before a box ever touches a network, and run your services as the smallest account that can do the job, never as SYSTEM, so that even a perfect break-in lands somewhere with walls left to climb.
+Default credentials are the quietest catastrophe in security because they look like nothing. There is no CVE to track, no patch to apply, no scary banner. There is just a field that already had an answer typed into it at the factory, and a long line of people who assumed someone else would clear it.
+
+Picture a brand-new apartment building where every unit ships with the same key, the locksmith leaves a note in the lobby listing that key, and the landlord means to re-key every door eventually. Until "eventually" arrives, the building is one open hallway. That is a default password on an internet-facing admin panel.
+
+And notice the multiplier. The thing you could reach was not a guestbook or a status page. It was the deploy button, the one control whose entire purpose is to run new code on the server. A weak password on a powerless page is an annoyance.
+
+A weak password on the one page that executes code, attached to a service running as SYSTEM, is a total takeover with a single guess. The lesson generalizes hard. Change every default credential before a box ever touches a network, and run your services as the smallest account that can do the job, never as SYSTEM, so that even a perfect break-in lands somewhere with walls left to climb.
 
 ## 0x07 · outro
 

@@ -106,7 +106,9 @@ ash@tabby:~$ id
 uid=1000(ash) ... groups=1000(ash),4(adm),24(cdrom),30(dip),46(plugdev),116(lxd)
 ```
 
-`lxd`. That group is a root shell with extra steps. lxd is a container manager, and crucially, **the daemon it talks to runs as root.** You never need a vulnerability — you just ask that root daemon, very politely, to do root things on your behalf. Picture being handed a permit to build a shed in the yard — harmless, except the worker who builds it for you is the mayor, and you're allowed to tell him to wall your shed right onto the side of the main house. You frame one door, he builds it as root, and it opens into every room.
+`lxd`. That group is a root shell with extra steps. lxd is a container manager, and crucially, **the daemon it talks to runs as root.** You never need a vulnerability — you just ask that root daemon, very politely, to do root things on your behalf.
+
+Picture being handed a permit to build a shed in the yard — harmless, except the worker who builds it for you is the mayor, and you're allowed to tell him to wall your shed right onto the side of the main house. You frame one door, he builds it as root, and it opens into every room.
 
 The plan: bring a tiny container image to the box, start it as a *privileged* container, and mount the host's entire root filesystem inside it. Inside the container you're root, and the host's `/` is just a folder you can write to.
 
@@ -150,7 +152,9 @@ uid=1000(ash) euid=0(root) groups=...
 
 The `lxd` privesc gets filed under "misconfiguration," and that label undersells how *designed* it is. Nothing here is broken. The lxd daemon running as root is how lxd works. Privileged containers mounting host paths is a feature people use on purpose every day. The only mistake on Tabby is a single line in `/etc/group` — `ash` in `lxd` — and that line was probably added by someone who thought "let the dev manage containers" was a small, friendly permission.
 
-It is not a small permission. "Can manage containers" and "is root" are the same sentence on any box where the container daemon runs as root and can mount the host. The same shape shows up everywhere once you start looking: `docker` group is root, `disk` group is root, a `sudo` entry for one "harmless" binary with a shell escape is root. Linux is full of groups that read like middle management and function like the CEO. The takeaway isn't "patch lxd" — there's nothing to patch. It's that **you have to audit group membership like it's a list of people with root**, because on a bad day, it is.
+It is not a small permission. "Can manage containers" and "is root" are the same sentence on any box where the container daemon runs as root and can mount the host. The same shape shows up everywhere once you start looking: `docker` group is root, `disk` group is root, a `sudo` entry for one "harmless" binary with a shell escape is root.
+
+Linux is full of groups that read like middle management and function like the CEO. The takeaway isn't "patch lxd" — there's nothing to patch. It's that **you have to audit group membership like it's a list of people with root**, because on a bad day, it is.
 
 ## 0x07 · outro
 

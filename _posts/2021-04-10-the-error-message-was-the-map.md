@@ -51,7 +51,9 @@ Validation failed: Unhandled Java exception:
   Unexpected token (START_OBJECT), expected START_ARRAY
 ```
 
-Read that class name slowly, because it is a confession. The PHP front end is a costume. Behind it sits Java, and the thing parsing your JSON is Jackson, the most common JSON library in the Java world. An error that leaks the name and version of the machinery underneath is a gift you should never give a stranger. Picture a locked office where, every time you knock wrong, a voice behind the door reads out the brand and model of the lock. You have not picked anything yet. The lock just introduced itself, and now you know exactly which manual to buy.
+Read that class name slowly, because it is a confession. The PHP front end is a costume. Behind it sits Java, and the thing parsing your JSON is Jackson, the most common JSON library in the Java world. An error that leaks the name and version of the machinery underneath is a gift you should never give a stranger.
+
+Picture a locked office where, every time you knock wrong, a voice behind the door reads out the brand and model of the lock. You have not picked anything yet. The lock just introduced itself, and now you know exactly which manual to buy.
 
 That manual is CVE-2019-12384. Jackson can be talked into polymorphic deserialization, which is the dangerous trick of letting the incoming data choose which Java class gets built. When the application has the right helper library on its classpath, you can name a class that, just by being constructed, reaches out and does something useful for you. The data is not supposed to pick the type. On Time, it gets to.
 
@@ -79,7 +81,9 @@ CREATE ALIAS SHELLEXEC AS $$ String run(String cmd) throws Exception {
 CALL SHELLEXEC('[ bash reverse shell over /dev/tcp back to 10.10.14.4 on 443 ]');
 ```
 
-I am bracketing the reverse shell rather than printing it, and that is the point and not laziness. A live callback string written out in full is a loaded gun left on a public page, and any half-decent scanner would flag this very file. So picture the payload, do not paste it: it is one line that opens a socket back to your listener and pipes a shell through it. Stand up the HTTP server, fire the validate request with the JSON above, and the chain runs end to end. The validator deserializes the driver, the driver opens H2, H2 fetches your SQL, the SQL builds a Java function, and the function spawns your shell.
+I am bracketing the reverse shell rather than printing it, and that is the point and not laziness. A live callback string written out in full is a loaded gun left on a public page, and any half-decent scanner would flag this very file. So picture the payload, do not paste it: it is one line that opens a socket back to your listener and pipes a shell through it.
+
+Stand up the HTTP server, fire the validate request with the JSON above, and the chain runs end to end. The validator deserializes the driver, the driver opens H2, H2 fetches your SQL, the SQL builds a Java function, and the function spawns your shell.
 
 ```
 $ nc -lvnp 443
@@ -130,9 +134,13 @@ The timer came around, the script ran as root, and your appended line ran with i
 
 ## 0x05 · the honest caveat
 
-Time looks like two unrelated tricks, a deserialization bug and a sloppy file permission, but they are the same mistake wearing two outfits. Both are a machine doing something powerful with input it should have treated as inert. The validator was supposed to read JSON, and it let the JSON pick which Java class to build and what URL to dial. The backup script was supposed to be root's private chore, and it let any user on the box rewrite the chore before root ran it. In both cases the dangerous part was not the action. It was who got to decide the action.
+Time looks like two unrelated tricks, a deserialization bug and a sloppy file permission, but they are the same mistake wearing two outfits. Both are a machine doing something powerful with input it should have treated as inert. The validator was supposed to read JSON, and it let the JSON pick which Java class to build and what URL to dial.
 
-The deserialization half is the loud one, and it is genuinely fixable. You pin Jackson, you disable polymorphic typing, you keep H2 off the classpath of anything that parses untrusted input, and the door stops talking. But the privesc is the half that would keep me up at night, because there is no CVE to patch. Nobody shipped a vulnerable version of anything. An engineer wrote a backup script, set the permissions too loose by one digit, and pointed a root-owned timer at it. That ships green. Every scanner says the host is clean. The hole is a habit, and a `--mode 0644` would have closed it years before the box existed.
+The backup script was supposed to be root's private chore, and it let any user on the box rewrite the chore before root ran it. In both cases the dangerous part was not the action. It was who got to decide the action.
+
+The deserialization half is the loud one, and it is genuinely fixable. You pin Jackson, you disable polymorphic typing, you keep H2 off the classpath of anything that parses untrusted input, and the door stops talking. But the privesc is the half that would keep me up at night, because there is no CVE to patch.
+
+Nobody shipped a vulnerable version of anything. An engineer wrote a backup script, set the permissions too loose by one digit, and pointed a root-owned timer at it. That ships green. Every scanner says the host is clean. The hole is a habit, and a `--mode 0644` would have closed it years before the box existed.
 
 And keep the talking door in mind whenever you build something. An error message that names your stack is a convenience for you and a treasure map for everyone else. The validator did not have to leak its engine to do its job. It chose to be helpful to the wrong audience, and helpfulness pointed straight at the manual for breaking it.
 

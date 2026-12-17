@@ -132,7 +132,9 @@ mindy@solidstate:~$ cd /
 -rbash: cd: restricted
 ```
 
-This is `rbash`, the restricted Bourne shell. It is bash with a leash. You cannot `cd`, you cannot run a command with a slash in its name, you cannot change your `PATH`, and most of the useful binaries are simply not on the short list you are allowed to reach. Think of it like one of those toddler play kitchens where the oven door is painted on the cabinet. It looks like a kitchen, it has knobs, and not one of them turns. The user note even warned you, in that same welcome email: access is restricted, ask a supervisor about adding commands.
+This is `rbash`, the restricted Bourne shell. It is bash with a leash. You cannot `cd`, you cannot run a command with a slash in its name, you cannot change your `PATH`, and most of the useful binaries are simply not on the short list you are allowed to reach.
+
+Think of it like one of those toddler play kitchens where the oven door is painted on the cabinet. It looks like a kitchen, it has knobs, and not one of them turns. The user note even warned you, in that same welcome email: access is restricted, ask a supervisor about adding commands.
 
 The trick is that the leash is attached to the shell, not to your account, and you get to pick the shell. When you ask SSH for an interactive session, it launches whatever login shell the server assigned, which is `rbash`. But SSH will also run a command you name for you, with a real terminal, before any restricted shell ever starts. Ask it to run plain `bash`.
 
@@ -200,9 +202,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 It is easy to file SolidState under "old box, default password, nothing to learn," and the specific James build here is genuinely a fossil. But none of the four moves were exotic, and that is the unsettling part. Each one was a normal feature being trusted a little past where the trust was earned.
 
-The factory password is the loudest mistake and the most common one in real life. A default credential is not a weak password, it is a *published* password, printed in a manual and indexed by every search engine on Earth. The reset-anyone power was working exactly as designed, because an admin tool assumes the admin is already who they say they are, and the only thing standing between a stranger and that assumption was a lock left on its example setting. The plaintext password in the welcome email is the kind of helpful, human shortcut that ships in every onboarding process ever written, and it survives precisely because it feels like good service.
+The factory password is the loudest mistake and the most common one in real life. A default credential is not a weak password, it is a *published* password, printed in a manual and indexed by every search engine on Earth.
 
-The two I would actually lose sleep over are the last two, because nothing about them is a bug. `rbash` is not broken when you walk around it. A restricted shell is a speed bump, never a wall, and treating it like a wall is the real flaw. And the cron job is the scariest of all, because every line of it works perfectly. A root-owned script that the world can write is not a vulnerability in code, it is a vulnerability in a permission, one stray `chmod 777` that turned a janitor into a master key. You cannot patch your way out of that. Read the leak, doubt the leash, and check who is allowed to edit the files your most powerful user runs.
+The reset-anyone power was working exactly as designed, because an admin tool assumes the admin is already who they say they are, and the only thing standing between a stranger and that assumption was a lock left on its example setting. The plaintext password in the welcome email is the kind of helpful, human shortcut that ships in every onboarding process ever written, and it survives precisely because it feels like good service.
+
+The two I would actually lose sleep over are the last two, because nothing about them is a bug. `rbash` is not broken when you walk around it. A restricted shell is a speed bump, never a wall, and treating it like a wall is the real flaw. And the cron job is the scariest of all, because every line of it works perfectly.
+
+A root-owned script that the world can write is not a vulnerability in code, it is a vulnerability in a permission, one stray `chmod 777` that turned a janitor into a master key. You cannot patch your way out of that. Read the leak, doubt the leash, and check who is allowed to edit the files your most powerful user runs.
 
 ## 0x07 · outro
 

@@ -37,13 +37,19 @@ PORT   STATE SERVICE VERSION
 |_http-server-header: Microsoft-IIS/6.0
 ```
 
-Read those two lines like a date stamp. IIS 6.0 shipped with Windows Server 2003. That product line went end of life years before this box was published, so a server still answering on it has not seen a patch in a very long time. And look at that method list. WebDAV is on, the feature that lets a web server act like a network drive you can write files to, and it advertises `PROPFIND`, `LOCK`, `PUT`, the whole verb set. WebDAV plus IIS 6.0 is not just an old version number. It is a specific, named, exploitable bug waving its hand.
+Read those two lines like a date stamp. IIS 6.0 shipped with Windows Server 2003. That product line went end of life years before this box was published, so a server still answering on it has not seen a patch in a very long time. And look at that method list.
+
+WebDAV is on, the feature that lets a web server act like a network drive you can write files to, and it advertises `PROPFIND`, `LOCK`, `PUT`, the whole verb set. WebDAV plus IIS 6.0 is not just an old version number. It is a specific, named, exploitable bug waving its hand.
 
 ## 0x02 · the header that ran off the end
 
-The bug is CVE-2017-7269, and it lives in a function called `ScStoragePathFromUrl`. WebDAV requests can carry an `If:` header that points at a resource path. IIS 6.0 copies that path into a fixed buffer without ever checking how long it is. Hand it a path that is short, fine. Hand it a path that is enormous, and the copy keeps writing past the end of the buffer and into memory that holds the program's own instructions about what to do next. Overwrite the right spot and you choose where the server jumps. You point it at code you supplied.
+The bug is CVE-2017-7269, and it lives in a function called `ScStoragePathFromUrl`. WebDAV requests can carry an `If:` header that points at a resource path. IIS 6.0 copies that path into a fixed buffer without ever checking how long it is. Hand it a path that is short, fine.
 
-Think of it like an old form with a box for your address that is exactly one line long. The clerk has been told to copy whatever you write into that box onto an index card, and they were never told the card has edges. You write an address two pages long. The clerk dutifully keeps writing off the bottom of the card, across the desk, and onto the instruction sheet that tells them what to do next, and now your words are the instructions. That overflow is the entire front door of Grandpa.
+Hand it a path that is enormous, and the copy keeps writing past the end of the buffer and into memory that holds the program's own instructions about what to do next. Overwrite the right spot and you choose where the server jumps. You point it at code you supplied.
+
+Think of it like an old form with a box for your address that is exactly one line long. The clerk has been told to copy whatever you write into that box onto an index card, and they were never told the card has edges.
+
+You write an address two pages long. The clerk dutifully keeps writing off the bottom of the card, across the desk, and onto the instruction sheet that tells them what to do next, and now your words are the instructions. That overflow is the entire front door of Grandpa.
 
 You do not have to hand-write the overflow. A public Python exploit for this CVE builds the malformed `PROPFIND` request for you, stuffs the shellcode into the `If:` header using an encoder that survives the path-copy, and fires it at port 80. You point it at the box and at your own listener.
 
@@ -85,7 +91,9 @@ SeImpersonatePrivilege          Enabled
 SeAssignPrimaryTokenPrivilege   Enabled
 ```
 
-`SeImpersonatePrivilege` is the whole game. It is a Windows feature, not a bug. Service accounts genuinely need to act on behalf of users who connect to them, so they are allowed to impersonate any token that gets handed to them. The flaw is not that the privilege exists. The flaw is what an attacker can do with it on a system this old. If you can convince a privileged process to hand you a token, you are allowed to wear it. And SYSTEM-level processes on Server 2003 can be tricked into handing one over.
+`SeImpersonatePrivilege` is the whole game. It is a Windows feature, not a bug. Service accounts genuinely need to act on behalf of users who connect to them, so they are allowed to impersonate any token that gets handed to them. The flaw is not that the privilege exists.
+
+The flaw is what an attacker can do with it on a system this old. If you can convince a privileged process to hand you a token, you are allowed to wear it. And SYSTEM-level processes on Server 2003 can be tricked into handing one over.
 
 Picture a hotel where the staff uniforms are kept on an open rack by the back door. The rule says any employee may put on any uniform they find, because sometimes the front desk has to cover for the kitchen. Reasonable enough, until someone notices that the manager's blazer, the one with the master key in the pocket, gets left on that rack between shifts. The rule never said you could not wear it. So you do, and now every locked door in the building opens for you.
 
@@ -125,7 +133,9 @@ It is easy to file Grandpa under ancient history. The specific pieces really are
 
 But neither half of Grandpa is actually a fossil. The front door is a buffer overflow, and buffer overflows did not retire with Server 2003. They are the same disease that powers a long parade of modern memory-corruption bugs. Somewhere a program copies attacker input into a space without measuring whether it fits, and the input keeps writing until it reaches something it can steer. The language and the mitigations change. The mistake of not checking the length does not.
 
-The privilege step is the one I would lose sleep over, because it is not a bug at all. `SeImpersonatePrivilege` ships green, working as designed, on machines far newer than this one. The entire family of potato exploits that haunt modern Windows service accounts is the same idea churrasco used here, a service identity that is allowed to impersonate, talked into impersonating something it should not. You cannot patch your way out of a feature. The defense is to stop running services as accounts that hold impersonation rights they never actually need, and to assume that any low service account on a Windows box is one careless token away from SYSTEM. The version number is the part that ages. The lever underneath it does not.
+The privilege step is the one I would lose sleep over, because it is not a bug at all. `SeImpersonatePrivilege` ships green, working as designed, on machines far newer than this one. The entire family of potato exploits that haunt modern Windows service accounts is the same idea churrasco used here, a service identity that is allowed to impersonate, talked into impersonating something it should not.
+
+You cannot patch your way out of a feature. The defense is to stop running services as accounts that hold impersonation rights they never actually need, and to assume that any low service account on a Windows box is one careless token away from SYSTEM. The version number is the part that ages. The lever underneath it does not.
 
 ## 0x06 · outro
 

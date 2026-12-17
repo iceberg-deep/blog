@@ -38,7 +38,9 @@ PORT    STATE SERVICE  VERSION
 443/tcp open  ssl/http Node.js Express framework
 ```
 
-`vsftpd 2.3.4` is the version with the famous smiley-face backdoor (CVE-2011-2523), and seeing it in a scan is like finding a wanted poster pinned to the front door. Ports 80 and 443 are a Node app, and the HTTPS side is the one that matters because it demands a client certificate before it says a word. Picture a members-only gallery with a doorman who does not check a password but a badge, a physical thing he has to see in your hand. Hold that thought. The whole middle of this box is about manufacturing that badge.
+`vsftpd 2.3.4` is the version with the famous smiley-face backdoor (CVE-2011-2523), and seeing it in a scan is like finding a wanted poster pinned to the front door. Ports 80 and 443 are a Node app, and the HTTPS side is the one that matters because it demands a client certificate before it says a word.
+
+Picture a members-only gallery with a doorman who does not check a password but a badge, a physical thing he has to see in your hand. Hold that thought. The whole middle of this box is about manufacturing that badge.
 
 ## 0x02 · the trapdoor that drops you in a cage
 
@@ -130,7 +132,9 @@ $ ls -ld /home/professor
 drwxr-xr-x 5 professor professor ... /home/professor
 ```
 
-professor owns the directory. On a Linux filesystem the right to delete a file comes from the directory that holds it, not the file itself. Picture a locked metal box bolted to a desk, except you own the desk. You cannot pry the lid off the box, but you can unbolt the whole thing, throw it in the dumpster, and bolt down an identical-looking box of your own. Same desk, same spot, brand new contents. So you delete the root-owned `memcached.ini` you cannot edit and drop a fresh one in its place with a `command =` line of your choosing.
+professor owns the directory. On a Linux filesystem the right to delete a file comes from the directory that holds it, not the file itself. Picture a locked metal box bolted to a desk, except you own the desk.
+
+You cannot pry the lid off the box, but you can unbolt the whole thing, throw it in the dumpster, and bolt down an identical-looking box of your own. Same desk, same spot, brand new contents. So you delete the root-owned `memcached.ini` you cannot edit and drop a fresh one in its place with a `command =` line of your choosing.
 
 ```
 $ rm /home/professor/memcached.ini
@@ -154,7 +158,9 @@ uid=0(root) gid=0(root) groups=0(root)
 
 It is easy to read LaCasaDePapel as a string of unrelated gimmicks, an old FTP bug, a cert trick, a base64 path, a weird config file. It is not. Every step is the same confession told four ways. Somebody trusted a thing they should have verified, and trust without verification is just a door that looks locked.
 
-The cert step is the one to tattoo on your arm. Nothing was buggy there. Client certificates are a genuinely strong way to gate a site, far better than a password, and the doorman did his job perfectly. The disaster was a process decision, that the CA's private key, the one secret that must never leave a vault, was sitting world-readable in a home directory where a caged PHP console could scoop it up. A signing key is not a password you can rotate over coffee. It is the authority itself. Lose it and the attacker is not breaking your trust system, they are becoming it, issuing valid IDs you have no way to refuse.
+The cert step is the one to tattoo on your arm. Nothing was buggy there. Client certificates are a genuinely strong way to gate a site, far better than a password, and the doorman did his job perfectly. The disaster was a process decision, that the CA's private key, the one secret that must never leave a vault, was sitting world-readable in a home directory where a caged PHP console could scoop it up.
+
+A signing key is not a password you can rotate over coffee. It is the authority itself. Lose it and the attacker is not breaking your trust system, they are becoming it, issuing valid IDs you have no way to refuse.
 
 And the root step ships green. No CVE, no exploit, no unpatched anything. supervisord did exactly what it was told, sudo dropped to nobody exactly as written, the only flaw was a root-owned config file parked in a directory its owner could not be trusted to control. You cannot `apt upgrade` your way out of that. The patch fixes a binary. Only paranoia fixes a permission. Whoever can delete the file can rewrite the file, and the filesystem has been saying so out loud since 1970.
 

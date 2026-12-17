@@ -127,7 +127,9 @@ One line. Root. The second flag is yours, and the box is done.
 
 It is tempting to file Shocker under "patch your Bash and move on," the same way everyone filed Heartbleed under "patch your OpenSSL." That is the small lesson, and it is real. Shellshock was patched within days in 2014, and a box still running it in 2018 is a museum piece by choice.
 
-But the bigger lesson is the one the box stacks quietly underneath, and it has nothing to do with any CVE. Twice on this box, a thing that should have stayed in its lane did not. The web server passed your raw header into a shell's environment because that is how CGI has always worked and nobody questioned it. The sudo rule handed shelly an entire programming language when whatever real task it was meant for surely needed far less. Neither of those is a memory bug or a clever exploit. Both are the same human shortcut, the decision to grant a broad power because it was convenient and trust that nobody would notice the edges.
+But the bigger lesson is the one the box stacks quietly underneath, and it has nothing to do with any CVE. Twice on this box, a thing that should have stayed in its lane did not. The web server passed your raw header into a shell's environment because that is how CGI has always worked and nobody questioned it.
+
+The sudo rule handed shelly an entire programming language when whatever real task it was meant for surely needed far less. Neither of those is a memory bug or a clever exploit. Both are the same human shortcut, the decision to grant a broad power because it was convenient and trust that nobody would notice the edges.
 
 That is the part you cannot patch on a Tuesday. You can `apt upgrade` the Bash bug out of existence forever. You cannot upgrade away the instinct to write `NOPASSWD: /usr/bin/perl` when you were really thinking about one tiny script. The bug was the door. The habit was the welcome mat.
 

@@ -162,7 +162,9 @@ For the curious, the `secret` file decrypts to the plaintext `VNCP@$$!`, but you
 
 ## 0x07 · the honest caveat
 
-Poison feels like four separate tricks, but it is really one mistake told four ways, and the mistake is trusting a label. The form trusted that `file` named one of its own scripts. The log poisoning worked because Apache trusted that a `User-Agent` was a harmless description of a browser instead of a possible instruction. Both are the same confession the whole industry keeps making: a program took a value a stranger controlled and treated part of it as a command instead of as inert text. A filename, a browser string, these are envelopes meant to hold text and nothing more. The moment the contents of the envelope reach into the machinery and pull a lever, you have rebuilt the bug.
+Poison feels like four separate tricks, but it is really one mistake told four ways, and the mistake is trusting a label. The form trusted that `file` named one of its own scripts. The log poisoning worked because Apache trusted that a `User-Agent` was a harmless description of a browser instead of a possible instruction.
+
+Both are the same confession the whole industry keeps making: a program took a value a stranger controlled and treated part of it as a command instead of as inert text. A filename, a browser string, these are envelopes meant to hold text and nothing more. The moment the contents of the envelope reach into the machinery and pull a lever, you have rebuilt the bug.
 
 The base64 is the part worth tattooing somewhere. Thirteen rounds of encoding felt like effort, and effort feels like protection, but encoding hides a secret from absolutely no one. It is reversible by design, in the open, by anyone, with no key. If you can read the blob you can read the secret, full stop. The only thing thirteen passes bought was thirteen seconds of a defender's confidence and a one-line loop on the attacker's side.
 

@@ -38,7 +38,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    Apache httpd 2.4.52 (Ubuntu)
 ```
 
-The site is `haxtables.htb`, a toolbox for converting strings between encodings, hex and base64 and the rest. Fuzz for virtual hosts and two more faces appear behind the same IP. `wfuzz` against the Host header, filtering by response size to cut the noise, turns up `api.haxtables.htb` and `image.haxtables.htb`. Picture an office building with one street address and three doors. The main door is for customers, the API door is staff-only, and the image door is locked entirely. The lock on that third door is the thing the rest of the box exists to pick.
+The site is `haxtables.htb`, a toolbox for converting strings between encodings, hex and base64 and the rest. Fuzz for virtual hosts and two more faces appear behind the same IP. `wfuzz` against the Host header, filtering by response size to cut the noise, turns up `api.haxtables.htb` and `image.haxtables.htb`.
+
+Picture an office building with one street address and three doors. The main door is for customers, the API door is staff-only, and the image door is locked entirely. The lock on that third door is the thing the rest of the box exists to pick.
 
 ## 0x02 · the clerk who reads his own files
 
@@ -55,7 +57,9 @@ It really does reach back to your server and pull the file. So it speaks the lan
 {"action":"str2hex","file_url":"file:///etc/passwd"}
 ```
 
-Back comes the hex of `/etc/passwd`. This is server-side request forgery in its purest, most literal form. Think of it like handing a hotel concierge an address and asking him to go pick up a package. You expected him to walk to the street. Instead the address you wrote was *his own back office*, and he is too polite to notice the difference. He fetches what you named because fetching is his job, and `file:///` is a perfectly valid place to fetch from as far as the underlying library is concerned. Wrap a tiny proxy around this so every local file is one HTTP request away, and you now have read access to the box's filesystem through a string-conversion toy.
+Back comes the hex of `/etc/passwd`. This is server-side request forgery in its purest, most literal form. Think of it like handing a hotel concierge an address and asking him to go pick up a package. You expected him to walk to the street. Instead the address you wrote was *his own back office*, and he is too polite to notice the difference.
+
+He fetches what you named because fetching is his job, and `file:///` is a perfectly valid place to fetch from as far as the underlying library is concerned. Wrap a tiny proxy around this so every local file is one HTTP request away, and you now have read access to the box's filesystem through a string-conversion toy.
 
 ## 0x03 · the blueprints in the back room
 
@@ -82,7 +86,9 @@ The `make_api_call()` function glues your input into a URL and then fetches it, 
 $url = 'http://api.haxtables.htb' . $uri_path . '/index.php';
 ```
 
-It tries to validate `$uri_path` with PHP's `parse_url()` first, which feels safe and is not. `parse_url()` is famously loose. Feed it a string with no clean scheme and it parses the pieces wrong, deciding the host is something other than what a browser would conclude. That gap between "what the validator thinks this URL means" and "what the fetch library thinks it means" is the whole exploit. Think of it like two clerks reading the same sloppy handwriting on an envelope. One reads the address as the post office, approves it, and stamps it. The other actually delivers it, reads the same scrawl, and walks it somewhere else entirely. You write one envelope that two readers disagree about on purpose.
+It tries to validate `$uri_path` with PHP's `parse_url()` first, which feels safe and is not. `parse_url()` is famously loose. Feed it a string with no clean scheme and it parses the pieces wrong, deciding the host is something other than what a browser would conclude. That gap between "what the validator thinks this URL means" and "what the fetch library thinks it means" is the whole exploit.
+
+Think of it like two clerks reading the same sloppy handwriting on an envelope. One reads the address as the post office, approves it, and stamps it. The other actually delivers it, reads the same scrawl, and walks it somewhere else entirely. You write one envelope that two readers disagree about on purpose.
 
 Abuse that disagreement and you steer the server's outbound request to the locked `image` host, the one you could never reach from outside. The server can reach it. You are now making requests *as the server*, from inside its own network, at the door marked staff-only.
 
@@ -154,7 +160,9 @@ ExecStart=/tmp/iceberg-root.sh
 svc@encoding:~$ sudo /usr/bin/systemctl restart iceberg
 ```
 
-systemd reads the unit, sees `ExecStart`, and dutifully runs your script as root, because running services is exactly what systemd is for. The script plants an SSH key for root, or flips a SUID bit, whatever you like. Think of it like a building manager who restarts the machinery whenever a maintenance worker asks. The worker is only allowed to flip the switch, never to rewire anything. But the wiring diagram is taped to a wall the worker can reach with a pencil. He redraws what the machine does, flips his one permitted switch, and the machine obeys the new diagram. The switch was the only thing he was trusted with. It turned out to be enough.
+systemd reads the unit, sees `ExecStart`, and dutifully runs your script as root, because running services is exactly what systemd is for. The script plants an SSH key for root, or flips a SUID bit, whatever you like. Think of it like a building manager who restarts the machinery whenever a maintenance worker asks.
+
+The worker is only allowed to flip the switch, never to rewire anything. But the wiring diagram is taped to a wall the worker can reach with a pencil. He redraws what the machine does, flips his one permitted switch, and the machine obeys the new diagram. The switch was the only thing he was trusted with. It turned out to be enough.
 
 ```
 svc@encoding:~$ ssh -i iceberg_root_ed25519 root@127.0.0.1
@@ -166,7 +174,9 @@ root@encoding:~# cat /root/root.txt
 
 Not one step on Encoding is a memory corruption magic trick or a named CVE. Every single move is a feature working exactly as built, pointed somewhere it was never meant to point. The fetch tool fetched. The validator validated, badly. The include included. Git ran its hook. systemd ran its service. None of these is a bug in the narrow sense. They are bugs in the gap between what a thing *can* do and what its author *imagined* it doing.
 
-The thread tying all six sections together is trust that forgot to name a boundary. The file-fetcher trusted that a URL points outward. `parse_url()` and the HTTP client trusted that they agreed on what an envelope said. The repo trusted that anyone who could commit was allowed to plant a hook. systemd trusted that anyone who could restart a service was allowed to define one. Each trust was reasonable in isolation. Stacked, they form a clean staircase from a string-conversion toy to root, and the attacker never did anything more violent than ask politely.
+The thread tying all six sections together is trust that forgot to name a boundary. The file-fetcher trusted that a URL points outward. `parse_url()` and the HTTP client trusted that they agreed on what an envelope said.
+
+The repo trusted that anyone who could commit was allowed to plant a hook. systemd trusted that anyone who could restart a service was allowed to define one. Each trust was reasonable in isolation. Stacked, they form a clean staircase from a string-conversion toy to root, and the attacker never did anything more violent than ask politely.
 
 The two steps that should keep an engineer up at night are the SSRF and the sudo wildcard, because both ship green. There is nothing to patch. The fetcher needs an allowlist of schemes and hosts, a hard rule that says outward means outward. The sudo line needs to lose its asterisk, because a wildcard in a privileged command is a blank check signed in advance. You cannot `apt upgrade` your way out of either. Only someone drawing the boundary by hand fixes them.
 

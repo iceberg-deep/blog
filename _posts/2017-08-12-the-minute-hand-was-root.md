@@ -63,7 +63,9 @@ Under the hood, a login form usually builds a database question out of what you 
 SELECT id FROM users WHERE username = '$user' AND password = '$pass'
 ```
 
-The danger is that your input gets pasted directly inside those quotes, with no separation between what you wrote and what the query means. Think of it like a fill-in-the-blank form where the blank is not fenced off. You are supposed to write a name in the blank, but if you write a name and then a brand-new instruction, the machine reads the instruction too because nobody drew a line at the edge of the box. Type a username of `' or 1=1-- -` and the quote closes the name early, `or 1=1` makes the condition always true, and `-- -` comments out the password check entirely. The query stops asking whether you are allowed in and starts asking whether one equals one, which it always does.
+The danger is that your input gets pasted directly inside those quotes, with no separation between what you wrote and what the query means. Think of it like a fill-in-the-blank form where the blank is not fenced off. You are supposed to write a name in the blank, but if you write a name and then a brand-new instruction, the machine reads the instruction too because nobody drew a line at the edge of the box.
+
+Type a username of `' or 1=1-- -` and the quote closes the name early, `or 1=1` makes the condition always true, and `-- -` comments out the password check entirely. The query stops asking whether you are allowed in and starts asking whether one equals one, which it always does.
 
 ```
 username:  ' or 1=1-- -
@@ -82,7 +84,9 @@ POST /  HTTP/1.1
 command=ping+-c+1&host=10.10.14.4
 ```
 
-The server is taking `command`, gluing a space and your `host` onto the end, and handing the whole string to a shell to execute. That is the entire vulnerability. The shell does not know where the intended command stops and your input begins. It just runs the line. Picture a kitchen ticket that reads "ping table four." The cook does what the ticket says. Now imagine the ticket reads "ping table four; also set the stove on fire." The cook is not malicious and not stupid. The cook just executes every instruction on the ticket, top to bottom, because that is the job, and nobody told the cook that part of the ticket came from a stranger.
+The server is taking `command`, gluing a space and your `host` onto the end, and handing the whole string to a shell to execute. That is the entire vulnerability. The shell does not know where the intended command stops and your input begins. It just runs the line. Picture a kitchen ticket that reads "ping table four." The cook does what the ticket says.
+
+Now imagine the ticket reads "ping table four; also set the stove on fire." The cook is not malicious and not stupid. The cook just executes every instruction on the ticket, top to bottom, because that is the job, and nobody told the cook that part of the ticket came from a stranger.
 
 A semicolon ends the intended command and starts yours. Confirm code execution first with something boring and harmless.
 
@@ -124,7 +128,9 @@ $ ls -l /var/www/laravel/artisan
 -rwxr-xr-x 1 www-data www-data 1646 Apr  9  2017 artisan
 ```
 
-The file is owned by `www-data`, and you are `www-data`. The clock on the wall reads a file once a minute, as root, and you hold the pen for that file. The whole privesc is just that mismatch. Think of it like a night watchman who, on the hour, walks to a clipboard and does exactly whatever the top line says, no questions asked. The clipboard hangs in your office. You write the first line. He has the master keys. You do not need to overpower the watchman. You just need to be holding the pen when he makes his round.
+The file is owned by `www-data`, and you are `www-data`. The clock on the wall reads a file once a minute, as root, and you hold the pen for that file. The whole privesc is just that mismatch.
+
+Think of it like a night watchman who, on the hour, walks to a clipboard and does exactly whatever the top line says, no questions asked. The clipboard hangs in your office. You write the first line. He has the master keys. You do not need to overpower the watchman. You just need to be holding the pen when he makes his round.
 
 So you prepend a payload to the top of the script, above Laravel's own bootstrap code so the script still looks alive, and let the minute hand do the rest. Again, described, not pasted.
 
@@ -151,13 +157,19 @@ No exploit binary, no kernel race. A scheduled job pointed at a file the wrong a
 
 It is worth naming the door the box dangles and then locks, because it teaches the same lesson from the other side. This is a Laravel app, and Laravel had a nasty deserialization flaw (CVE-2018-15133) where a known `APP_KEY` lets you forge a signed, encrypted payload the framework will happily unpack and turn into code. The key is even sitting right there in the environment, `base64:+fUFGL45d1YZYlSTc0Sm71wPzJejQN/K6s9bHHihdYE=`. It looks like a shortcut to root by a flashier path.
 
-It is a dead end here, and the reason is pure plumbing. The exploit needs an endpoint that accepts a POST request, and this app defines exactly one route, a GET on `/` that returns the welcome page. Aim the exploit at it and the server answers `405 Method Not Allowed`, the web equivalent of a locked door with no keyhole. The bug is real and the key is valid, but there is nowhere to push the payload through. Vulnerable is not the same as reachable, and the cron job was always the cleaner way in anyway.
+It is a dead end here, and the reason is pure plumbing. The exploit needs an endpoint that accepts a POST request, and this app defines exactly one route, a GET on `/` that returns the welcome page.
+
+Aim the exploit at it and the server answers `405 Method Not Allowed`, the web equivalent of a locked door with no keyhole. The bug is real and the key is valid, but there is nowhere to push the payload through. Vulnerable is not the same as reachable, and the cron job was always the cleaner way in anyway.
 
 ## 0x06 · the honest caveat
 
 None of Cronos is exotic, and that is the point worth holding onto. Three separate doors, and every one of them was a place where a system trusted input it should have fenced off, or trusted an account it should have doubted.
 
-The zone transfer is a configuration left on its factory setting, a name server that answers a copy-the-whole-book request from anyone on earth. Lock it to your real secondaries and the hidden admin panel goes back to being a secret. The SQL injection and the command injection are the same disease in two organs, a query and a shell command, each built by gluing a stranger's text directly into a sentence the machine then obeys. The fix for both is the same fence, the parameter that says this part is data and only data, it does not get to give orders. And the cron job is the quiet one, the one I would lose sleep over, because nothing was unpatched and no exploit ran. A scheduled task ran a file as root, and that file was writable by a web account. The permission did exactly what it was told. You cannot patch your way out of a root job pointed at a tenant's file. You can only notice that the pen and the master key ended up in the same hand.
+The zone transfer is a configuration left on its factory setting, a name server that answers a copy-the-whole-book request from anyone on earth. Lock it to your real secondaries and the hidden admin panel goes back to being a secret.
+
+The SQL injection and the command injection are the same disease in two organs, a query and a shell command, each built by gluing a stranger's text directly into a sentence the machine then obeys. The fix for both is the same fence, the parameter that says this part is data and only data, it does not get to give orders.
+
+And the cron job is the quiet one, the one I would lose sleep over, because nothing was unpatched and no exploit ran. A scheduled task ran a file as root, and that file was writable by a web account. The permission did exactly what it was told. You cannot patch your way out of a root job pointed at a tenant's file. You can only notice that the pen and the master key ended up in the same hand.
 
 Cronos is medium not because any single trick is hard, but because you have to walk the whole hallway, and every door is a different flavor of the same confession. Somewhere, something took input from a stranger and treated it as truth.
 

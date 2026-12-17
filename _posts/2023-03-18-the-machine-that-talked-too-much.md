@@ -160,9 +160,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ## 0x06 · the honest caveat
 
-Mentor never gets broken into. It gets *read out loud*. Every step is a secret that was written down somewhere it should not have been, and the box just walks you from one to the next. A password in a process argument, where any monitoring service can see it. A second SNMP community string nobody pruned. A database login that was `postgres:postgres` on both ends. Unsalted MD5 in the users table. A plaintext password in a config file, reused for a login account that had `sudo /bin/sh`. None of those is a clever bug. Each one is a place where a secret leaked into something that talks.
+Mentor never gets broken into. It gets *read out loud*. Every step is a secret that was written down somewhere it should not have been, and the box just walks you from one to the next. A password in a process argument, where any monitoring service can see it. A second SNMP community string nobody pruned.
 
-The command injection is the only "real" vulnerability in the classic sense, and even it is the oldest mistake there is, a program that glued your input into a command and could not tell the two apart. But it would not have mattered without the SNMP leak that fed it a token. That is the shape of most real compromises. There is rarely one magnificent exploit. There is a password on a command line, a default left in place, a credential reused once too often, and a quiet service that answers honestly to anyone who learns its second name. The fix is not a patch. The fix is to assume every secret you write down will eventually be read by someone you did not invite, and to stop writing them down where the machine can recite them.
+A database login that was `postgres:postgres` on both ends. Unsalted MD5 in the users table. A plaintext password in a config file, reused for a login account that had `sudo /bin/sh`. None of those is a clever bug. Each one is a place where a secret leaked into something that talks.
+
+The command injection is the only "real" vulnerability in the classic sense, and even it is the oldest mistake there is, a program that glued your input into a command and could not tell the two apart. But it would not have mattered without the SNMP leak that fed it a token. That is the shape of most real compromises. There is rarely one magnificent exploit.
+
+There is a password on a command line, a default left in place, a credential reused once too often, and a quiet service that answers honestly to anyone who learns its second name. The fix is not a patch. The fix is to assume every secret you write down will eventually be read by someone you did not invite, and to stop writing them down where the machine can recite them.
 
 ## 0x07 · outro
 

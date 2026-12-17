@@ -60,7 +60,9 @@ OK
 
 Picture a photocopier that, instead of only copying onto paper, will print whatever is loaded in its tray onto any door in the building you name. You load your name badge into the tray, point it at the staff entrance, and hit print. Now your badge is painted on the door, and the scanner there reads it as genuine.
 
-The newlines around the key are the trick inside the trick. The file Redis writes is not a clean text file. It is a binary database dump with your key buried in the middle of it. But SSH reads `authorized_keys` line by line, and any line it cannot parse as a key it simply skips. Think of it like a bouncer reading a smudged guest list. Most lines are unreadable scribble and he ignores them, but one line is a clean, valid name, so he waves that guest in. The newlines guarantee your key sits alone on its own clean line, away from the binary garbage. Save the matching private key locally and walk in.
+The newlines around the key are the trick inside the trick. The file Redis writes is not a clean text file. It is a binary database dump with your key buried in the middle of it. But SSH reads `authorized_keys` line by line, and any line it cannot parse as a key it simply skips.
+
+Think of it like a bouncer reading a smudged guest list. Most lines are unreadable scribble and he ignores them, but one line is a clean, valid name, so he waves that guest in. The newlines guarantee your key sits alone on its own clean line, away from the binary garbage. Save the matching private key locally and walk in.
 
 ```
 $ ssh -i iceberg redis@10.10.10.160
@@ -136,9 +138,13 @@ uid=0(root) gid=0(root) groups=0(root)
 
 ## 0x05 · the honest caveat
 
-It is easy to read Postman as three unrelated bugs stapled together. Look again and it is one mistake told three ways, the mistake of trusting an address instead of checking a fact. Redis trusted that anyone who could reach port 6379 belonged there, so it printed a file wherever it was told. SSH trusted that any well-formed line in `authorized_keys` was put there by the owner. Webmin trusted that any package name from an authenticated user was a real package name and not a command in disguise. None of those services was broken in the sense of crashing or corrupting memory. Each one did precisely what it was built to do, for a stranger it should never have served.
+It is easy to read Postman as three unrelated bugs stapled together. Look again and it is one mistake told three ways, the mistake of trusting an address instead of checking a fact. Redis trusted that anyone who could reach port 6379 belonged there, so it printed a file wherever it was told.
 
-And the quiet hinge that turns three separate trusts into one clean chain is the password. `computer2008` locked an SSH key, unlocked a user, and unlocked an admin panel that runs as root. One word, reused across a passphrase and two logins, is what welds the steps together. The Redis bug got you a foothold and the Webmin bug got you root, but credential reuse is what carried you across the gap between them. You can patch Redis with a config line and patch Webmin with an upgrade. You cannot patch the human who picks one word and uses it for everything, and on this box that human is the real vulnerability. The CVEs get fixed on a Tuesday. The habit ships green.
+SSH trusted that any well-formed line in `authorized_keys` was put there by the owner. Webmin trusted that any package name from an authenticated user was a real package name and not a command in disguise. None of those services was broken in the sense of crashing or corrupting memory. Each one did precisely what it was built to do, for a stranger it should never have served.
+
+And the quiet hinge that turns three separate trusts into one clean chain is the password. `computer2008` locked an SSH key, unlocked a user, and unlocked an admin panel that runs as root. One word, reused across a passphrase and two logins, is what welds the steps together. The Redis bug got you a foothold and the Webmin bug got you root, but credential reuse is what carried you across the gap between them.
+
+You can patch Redis with a config line and patch Webmin with an upgrade. You cannot patch the human who picks one word and uses it for everything, and on this box that human is the real vulnerability. The CVEs get fixed on a Tuesday. The habit ships green.
 
 ## 0x06 · outro
 

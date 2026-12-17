@@ -134,7 +134,9 @@ Five Firefox processes, running as Chase. A browser is open. And a browser that 
 
 ## 0x06 · the browser that kept the receipt
 
-Here is the quiet vulnerability, and there is no CVE attached to it. When you submit a login form, the browser packs your username and password into the request body and sends it. Sending it does not erase it. The bytes linger in the process memory until something overwrites them, and most of the time nothing does for a long while. Think of it like a cashier who rings up your card, hands back the receipt, and then leaves a carbon copy of the full number face-up in the open drawer. The transaction finished. The number is still sitting there for anyone who opens the till.
+Here is the quiet vulnerability, and there is no CVE attached to it. When you submit a login form, the browser packs your username and password into the request body and sends it. Sending it does not erase it. The bytes linger in the process memory until something overwrites them, and most of the time nothing does for a long while.
+
+Think of it like a cashier who rings up your card, hands back the receipt, and then leaves a carbon copy of the full number face-up in the open drawer. The transaction finished. The number is still sitting there for anyone who opens the till.
 
 So I open the till. The clean way is Sysinternals `procdump`, which freezes a process and writes its entire memory to a file. Upload it through the WinRM session, dump the Firefox PID, and pull the file back.
 
@@ -166,9 +168,13 @@ No privilege-escalation exploit. The admin's password walked out of a process it
 
 ## 0x07 · the honest caveat
 
-Heist never gets broken into. Every step is a secret behaving exactly as designed, just stored or handled by someone who misread what "stored" meant. The Cisco type 7 password is the cleanest example. It looks encrypted, it has hex and everything, but it was only ever obfuscation, and Cisco has said so for decades. People keep treating reversible scrambling as if it were a lock, and the gap between those two ideas is where this box lives. If a secret can be turned back into plaintext with a published key and no password of your own, it is not protected. It is in a costume.
+Heist never gets broken into. Every step is a secret behaving exactly as designed, just stored or handled by someone who misread what "stored" meant. The Cisco type 7 password is the cleanest example. It looks encrypted, it has hex and everything, but it was only ever obfuscation, and Cisco has said so for decades.
 
-The browser dump is the part that should keep an engineer up at night, because nothing was misconfigured and nothing was unpatched. A process holding a recently submitted password in its memory is just how memory works. You cannot patch that away. The defense is upstream and human: do not store credentials in formats that were never encryption, do not reuse the router password as your domain password, and do not leave a privileged browser logged in on a shared box. The credential reuse is the hinge the whole heist swings on. One word, `Q4)sJu\Y8qz*A3?d`, was a router login, then Chase's login, and that single act of laziness is what connected the help-desk ticket to a shell. The leak loaded the gun. Reuse aimed it.
+People keep treating reversible scrambling as if it were a lock, and the gap between those two ideas is where this box lives. If a secret can be turned back into plaintext with a published key and no password of your own, it is not protected. It is in a costume.
+
+The browser dump is the part that should keep an engineer up at night, because nothing was misconfigured and nothing was unpatched. A process holding a recently submitted password in its memory is just how memory works. You cannot patch that away. The defense is upstream and human: do not store credentials in formats that were never encryption, do not reuse the router password as your domain password, and do not leave a privileged browser logged in on a shared box.
+
+The credential reuse is the hinge the whole heist swings on. One word, `Q4)sJu\Y8qz*A3?d`, was a router login, then Chase's login, and that single act of laziness is what connected the help-desk ticket to a shell. The leak loaded the gun. Reuse aimed it.
 
 ## 0x08 · outro
 

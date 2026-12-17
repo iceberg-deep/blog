@@ -140,7 +140,9 @@ C:\Users\Administrator\Desktop> type hm.txt
 The flag is elsewhere.  Look deeper.
 ```
 
-The flag is not gone. It is hidden inside that very file, in a place a normal directory listing refuses to show you. NTFS, the Windows filesystem, lets a single file carry more than one stream of data. The visible contents are the main stream. But a file can have extra named streams stapled to its side, called alternate data streams, and they do not appear in an ordinary `dir`. Think of it like a manila folder where everyone reads the page in front, while a second page is taped flat against the back cover. Same folder, same name, but you only find the back page if you know to flip it over.
+The flag is not gone. It is hidden inside that very file, in a place a normal directory listing refuses to show you. NTFS, the Windows filesystem, lets a single file carry more than one stream of data. The visible contents are the main stream.
+
+But a file can have extra named streams stapled to its side, called alternate data streams, and they do not appear in an ordinary `dir`. Think of it like a manila folder where everyone reads the page in front, while a second page is taped flat against the back cover. Same folder, same name, but you only find the back page if you know to flip it over.
 
 Flip it over with `dir /R`, which is the one switch that reveals the streams.
 
@@ -166,9 +168,13 @@ C:\Users\kohsuke\Desktop> type user.txt
 
 ## 0x06 · the honest caveat
 
-Nothing on Jeeves is a zero-day, and that is exactly why it lingers. Every step is a default left unguarded. The headline mistake is the Jenkins instance with no authentication, which is not a flaw in Jenkins at all. It is a powerful tool handed to the open internet with its safety off. A build server is a remote-code-execution engine by design, and the only thing standing between that engine and a stranger is the login page somebody decided to skip. To this day, exposed and unauthenticated CI servers are one of the most reliable footholds on a real network, not because the software is broken but because the deployment was rushed.
+Nothing on Jeeves is a zero-day, and that is exactly why it lingers. Every step is a default left unguarded. The headline mistake is the Jenkins instance with no authentication, which is not a flaw in Jenkins at all. It is a powerful tool handed to the open internet with its safety off.
 
-The KeePass step is the quieter lesson, and it cuts in two directions. A password manager is genuinely good security, right up until its master password is a word from a wordlist. Encryption around a weak secret only buys you the time it takes to run hashcat. And the hash that came out of that vault is the part worth losing sleep over, because pass-the-hash means a stored credential is a live credential. You do not protect against it by choosing a longer password. You protect against it by never letting that hash sit somewhere a low-privilege user can read it.
+A build server is a remote-code-execution engine by design, and the only thing standing between that engine and a stranger is the login page somebody decided to skip. To this day, exposed and unauthenticated CI servers are one of the most reliable footholds on a real network, not because the software is broken but because the deployment was rushed.
+
+The KeePass step is the quieter lesson, and it cuts in two directions. A password manager is genuinely good security, right up until its master password is a word from a wordlist. Encryption around a weak secret only buys you the time it takes to run hashcat.
+
+And the hash that came out of that vault is the part worth losing sleep over, because pass-the-hash means a stored credential is a live credential. You do not protect against it by choosing a longer password. You protect against it by never letting that hash sit somewhere a low-privilege user can read it.
 
 The alternate data stream at the end is almost a wink, but it carries a real point. Hiding something is not the same as securing it. The flag was readable by anyone who reached SYSTEM. The seam in the filesystem did not protect it. It only delayed the person who did not know the seam was there, and obscurity has never once stopped someone who knew where to look.
 

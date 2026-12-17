@@ -42,7 +42,9 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    nginx 1.18.0 (Ubuntu)
 ```
 
-Port 80 bounces you to `smarthire.htb`, a Flask site that calls itself SmartHIRE and sells the dream of an AI that reads resumes so a human never has to. You register, you land on a dashboard, and the app hands you a small ritual. You upload a CSV of hiring data, it trains a model for your company, and then `/predict` runs that model against whatever you ask. The front-end JavaScript talks in a very specific dialect while it does this. It names things `registered_model`, `version`, `creation_timestamp`. That is not generic web noise. That is the vocabulary of MLflow, and it means the site is a thin coat of paint over a machine-learning platform doing the real work behind it.
+Port 80 bounces you to `smarthire.htb`, a Flask site that calls itself SmartHIRE and sells the dream of an AI that reads resumes so a human never has to. You register, you land on a dashboard, and the app hands you a small ritual. You upload a CSV of hiring data, it trains a model for your company, and then `/predict` runs that model against whatever you ask.
+
+The front-end JavaScript talks in a very specific dialect while it does this. It names things `registered_model`, `version`, `creation_timestamp`. That is not generic web noise. That is the vocabulary of MLflow, and it means the site is a thin coat of paint over a machine-learning platform doing the real work behind it.
 
 A site that leaks the name of its backend is a site telling you where to look next. So you fuzz for virtual hosts, the trick where one IP quietly serves several sites and only hands you the right one if you ask for it by name.
 
@@ -82,7 +84,9 @@ MLmodel  =>  flavor: python_function
 
 That last part is the whole box. A pickle is not a data file you read. It is a set of instructions for rebuilding a Python object, and rebuilding it means running the steps the file describes. When MLflow loads this model, it unpickles `python_model.pkl`, and unpickling is not reading. It is doing.
 
-Picture a recipe card that, instead of listing ingredients, lists actions for the kitchen to perform. A normal card says two eggs, one cup flour. This card says whatever is written in the action boxes, and the cook does not read the boxes aloud, the cook carries them out. Hand the kitchen a card that says crack two eggs and it cooks. Hand it a card whose action box says unlock the back door and it unlocks the back door. The pickle is a recipe of actions, and load-time is the cook reading it with a knife already in hand.
+Picture a recipe card that, instead of listing ingredients, lists actions for the kitchen to perform. A normal card says two eggs, one cup flour. This card says whatever is written in the action boxes, and the cook does not read the boxes aloud, the cook carries them out.
+
+Hand the kitchen a card that says crack two eggs and it cooks. Hand it a card whose action box says unlock the back door and it unlocks the back door. The pickle is a recipe of actions, and load-time is the cook reading it with a knife already in hand.
 
 So you do not need to break the model. You need to replace it. And MLflow, running with `--serve-artifacts`, exposes an artifact proxy API that lets you write straight into the store. You forge a pickle whose rebuild instruction is a single command execution, and you `PUT` it over the real one.
 
@@ -121,7 +125,9 @@ POST /predict   ->   request returns in ~16s instead of the usual ~10s
 
 It is knocking on a soundproof door. You cannot hear anyone inside say yes, but if you knock and then count six full seconds before the latch turns, someone in there heard you and did exactly what you asked. The pause is the proof, and the extra six seconds are the pause.
 
-Now the real problem. You can run commands but you cannot read their output, and the box will not send it to you. So you make it write the answer somewhere you are already allowed to look. The box already runs one service that holds files and hands them back on request. The MLflow artifact store, the very thing you just wrote your pickle into. So you have your command pipe its output into the artifact store through the box's own localhost, and then you read it back with the same artifact API you used to plant the pickle.
+Now the real problem. You can run commands but you cannot read their output, and the box will not send it to you. So you make it write the answer somewhere you are already allowed to look. The box already runs one service that holds files and hands them back on request.
+
+The MLflow artifact store, the very thing you just wrote your pickle into. So you have your command pipe its output into the artifact store through the box's own localhost, and then you read it back with the same artifact API you used to plant the pickle.
 
 ```
 # via the RCE, push command output into the artifact store over localhost:
@@ -202,9 +208,13 @@ Worth knowing so you do not chase a ghost. MLflow itself runs inside a Docker co
 
 SmartHire is four small acts of misplaced trust dressed up as an AI product, and not one of them is memory corruption.
 
-The default login and the pickle are the same disease at two depths. Both are somebody trusting a thing to be inert that was never inert. A shipped-default credential is a lock whose combination is printed in the manual, and leaving it in place is not a weak choice, it is no choice at all. And a model artifact is not data. The whole point of pickle is that it rebuilds objects by running instructions, so any API that can overwrite a pickle can write code that the next load will run. An ML platform that trains your model server-side still deserializes that model on load. If a stranger can reach the store, the store is a shell.
+The default login and the pickle are the same disease at two depths. Both are somebody trusting a thing to be inert that was never inert. A shipped-default credential is a lock whose combination is printed in the manual, and leaving it in place is not a weak choice, it is no choice at all. And a model artifact is not data.
 
-The egress filter is the part worth sitting with, because it is a real defense and it still lost. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker it wins. But data does not only leave through a shell. It leaves through any door the box already holds open, and this box held its own artifact store open by design, then let you both write to it and read from it. Silence on the phone line means nothing when the intruder can scribble in a room you have already agreed to let them into. Egress filtering buys time. It is not a wall.
+The whole point of pickle is that it rebuilds objects by running instructions, so any API that can overwrite a pickle can write code that the next load will run. An ML platform that trains your model server-side still deserializes that model on load. If a stranger can reach the store, the store is a shell.
+
+The egress filter is the part worth sitting with, because it is a real defense and it still lost. Dropping outbound traffic genuinely kills the lazy reverse shell, and against a lazy attacker it wins. But data does not only leave through a shell.
+
+It leaves through any door the box already holds open, and this box held its own artifact store open by design, then let you both write to it and read from it. Silence on the phone line means nothing when the intruder can scribble in a room you have already agreed to let them into. Egress filtering buys time. It is not a wall.
 
 And the last one, the `.pth` line that runs as root, is the quiet organizational failure that owns more real networks than any exploit. A convenience script left runnable as root, plus a plugin folder left writable by a group, plus a file format with a forty-year-old habit of running lines that start with import. None of those is a CVE. Each one alone is a shrug. Stacked, they are a crown. All it took was three separate people each deciding their own piece was fine.
 

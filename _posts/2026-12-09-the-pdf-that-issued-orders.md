@@ -71,7 +71,9 @@ The upload directory is the bridge. Put the gzip pickle there first, then upload
           └─────────────────────── path to bedside-bind.pickle.gz ─────────┘
 ```
 
-The website accepts the archive and the PDF. A watcher inside a `datawrangler` container processes PDFs from `uploads` with the vulnerable parser every 30 seconds. Waiting for a shell was tempting, but silence would not tell us whether the PDF failed to parse or the callback failed to travel. We made the first payload write a uniquely named text file into `/datastore/processed`. The trainer had counted 23 files there before the upload and 24 afterward. The watcher normally writes extracted PDF text to `/datastore/staging`, so the extra file in `processed` was the payload's work. That was proof of execution without relying on a network callback.
+The website accepts the archive and the PDF. A watcher inside a `datawrangler` container processes PDFs from `uploads` with the vulnerable parser every 30 seconds. Waiting for a shell was tempting, but silence would not tell us whether the PDF failed to parse or the callback failed to travel.
+
+We made the first payload write a uniquely named text file into `/datastore/processed`. The trainer had counted 23 files there before the upload and 24 afterward. The watcher normally writes extracted PDF text to `/datastore/staging`, so the extra file in `processed` was the payload's work. That was proof of execution without relying on a network callback.
 
 ```text
 before PDF payload:  /datastore/processed  ->  23 files

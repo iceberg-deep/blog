@@ -173,9 +173,13 @@ And the clock skew from section one? It is the reason you reach for `evil-winrm`
 
 Not one step on Timelapse was a software vulnerability. There is no CVE to cite, no patch that would have closed this. Every door was held open from the inside by a secret that should have been destroyed and was not.
 
-That is the uncomfortable part, because you cannot `apt upgrade` your way out of it. A backup zip on a readable share is a feature working as intended until you notice it carries a login certificate. A password in PowerShell history is the up-arrow doing its job until you remember that admin typed a credential into a command line. LAPS is a genuine security improvement, arguably the most correct thing on the whole box, right up until the read permission lands on a service account that had no business holding it. Each of these is a tool doing precisely what it was told. The mistake was upstream of the tool, in a human who left a secret somewhere it would outlive its usefulness.
+That is the uncomfortable part, because you cannot `apt upgrade` your way out of it. A backup zip on a readable share is a feature working as intended until you notice it carries a login certificate. A password in PowerShell history is the up-arrow doing its job until you remember that admin typed a credential into a command line.
 
-The pattern underneath all three is the lifespan of a secret. A password, a key, a certificate, these are not meant to be permanent fixtures. They are supposed to be created, used, and retired. Timelapse is a museum of secrets that skipped the last step. The zip should have been deleted after the restore. The history file should never have held a plaintext password. The reader group should have been audited the day after it was created. None of that is exotic. All of it is the kind of small, dull hygiene that nobody notices until the day a stranger reads it back to you.
+LAPS is a genuine security improvement, arguably the most correct thing on the whole box, right up until the read permission lands on a service account that had no business holding it. Each of these is a tool doing precisely what it was told. The mistake was upstream of the tool, in a human who left a secret somewhere it would outlive its usefulness.
+
+The pattern underneath all three is the lifespan of a secret. A password, a key, a certificate, these are not meant to be permanent fixtures. They are supposed to be created, used, and retired. Timelapse is a museum of secrets that skipped the last step. The zip should have been deleted after the restore.
+
+The history file should never have held a plaintext password. The reader group should have been audited the day after it was created. None of that is exotic. All of it is the kind of small, dull hygiene that nobody notices until the day a stranger reads it back to you.
 
 ## 0x07 · outro
 

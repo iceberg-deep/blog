@@ -37,13 +37,17 @@ PORT     STATE SERVICE  VERSION
 5080/tcp open  http     nginx, fronting GitLab
 ```
 
-SSH on 22 is just the lobby. The interesting thing lives on 5080, an nginx that turns out to be the front desk for a GitLab instance. GitLab is the software teams use to host their code, run their pipelines, and review each other's work, a whole software factory in one box. You can register an account freely, so you do, and then you go looking for the one number that matters. Browse to the Help page once you are logged in and GitLab proudly tells on itself: version 11.4.7. That number is a date stamp, and the date is late 2018. Picture a bank that posts the year of its vault on the front door. You have not broken anything yet, but you already know which keys to bring.
+SSH on 22 is just the lobby. The interesting thing lives on 5080, an nginx that turns out to be the front desk for a GitLab instance. GitLab is the software teams use to host their code, run their pipelines, and review each other's work, a whole software factory in one box. You can register an account freely, so you do, and then you go looking for the one number that matters.
+
+Browse to the Help page once you are logged in and GitLab proudly tells on itself: version 11.4.7. That number is a date stamp, and the date is late 2018. Picture a bank that posts the year of its vault on the front door. You have not broken anything yet, but you already know which keys to bring.
 
 ## 0x02 · the letter addressed to redis
 
 GitLab 11.4.7 carries two bugs that are weak alone and lethal together. The first is CVE-2018-19571, a Server-Side Request Forgery in the repository import feature. The second is CVE-2018-19585, a CRLF injection in the same path. Chained, they let you make the GitLab server open a connection to wherever you say and stuff arbitrary lines into it.
 
-Here is the shape of it in plain terms. GitLab has a feature where you ask it to import a project from a URL, and the server obediently goes and fetches that URL on your behalf. SSRF is when you abuse that errand. Instead of pointing the server at a real repository, you point it back at itself, at a service that only listens on localhost and assumes anyone talking to it is a trusted insider. Think of it like sliding a note under the manager's door that reads "this is from the front desk, do what it says." The manager never checks the handwriting. The service that takes the note here is Redis, GitLab's internal job queue, sitting on localhost:6379 and trusting every word.
+Here is the shape of it in plain terms. GitLab has a feature where you ask it to import a project from a URL, and the server obediently goes and fetches that URL on your behalf. SSRF is when you abuse that errand. Instead of pointing the server at a real repository, you point it back at itself, at a service that only listens on localhost and assumes anyone talking to it is a trusted insider.
+
+Think of it like sliding a note under the manager's door that reads "this is from the front desk, do what it says." The manager never checks the handwriting. The service that takes the note here is Redis, GitLab's internal job queue, sitting on localhost:6379 and trusting every word.
 
 The SSRF lets you reach Redis. The CRLF injection is what lets you actually speak its language. A carriage return and a line feed are the invisible characters that end one line and start the next, and by smuggling them into the import URL you stop sending one harmless request and start sending a stack of separate Redis commands. The localhost filter that should have blocked this gets walked straight around with an IPv6 spelling of the loopback address, `[0:0:0:0:0:ffff:127.0.0.1]:6379`, which is the same house wearing a different street sign.
 
@@ -146,7 +150,9 @@ It is tempting to read Ready as a story about an old GitLab and stop there, beca
 
 The reused password is the quiet hinge the whole house swings on. An SMTP password is supposed to be a boring, low-stakes secret. It became root because it got typed a second time in a place it had no business being, and then a backup of the config file was left where a low-privilege account could read it. Two ordinary conveniences, a copied config and a recycled password, stacked into a clean privilege escalation. You cannot `apt upgrade` your way out of that. There is no patch for typing the same password twice.
 
-And the container escape is the part I would actually lose sleep over, because nothing about it was broken. The `privileged` flag is a documented, supported option. Somebody almost certainly turned it on to make a stubborn build step work, told themselves they would tighten it later, and never did. A privileged container is not a weaker wall. It is a wall with a door already cut into it, shipped that way on purpose. The container felt like isolation, so people stopped treating what ran inside it as if it could touch the host. On Ready it could touch everything. The boundary you trust the most is the one worth checking the hardest, because trust is exactly what an attacker spends.
+And the container escape is the part I would actually lose sleep over, because nothing about it was broken. The `privileged` flag is a documented, supported option. Somebody almost certainly turned it on to make a stubborn build step work, told themselves they would tighten it later, and never did. A privileged container is not a weaker wall.
+
+It is a wall with a door already cut into it, shipped that way on purpose. The container felt like isolation, so people stopped treating what ran inside it as if it could touch the host. On Ready it could touch everything. The boundary you trust the most is the one worth checking the hardest, because trust is exactly what an attacker spends.
 
 ## 0x06 · outro
 

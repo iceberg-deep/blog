@@ -147,7 +147,9 @@ No exploit fired. The sudo rule did precisely what it was configured to do, and 
 
 It is tempting to file Nibbles under "trivial" and move on, but the privesc here is worth more than its rating, because it is not a vulnerability you patch. There is no CVE for the last step. There is no version to upgrade. A box ran `sudo` for a maintenance script, which is reasonable, and somewhere along the way that script ended up writable by everyone, which is not. Those two reasonable-sounding decisions were made by different hands at different times, and the gap between them is the whole exploit.
 
-That gap is everywhere once you learn its shape. A `sudo` entry trusts the *contents* of a file, but file permissions decide *who gets to write those contents*, and the two are governed separately and audited separately and, far too often, by nobody at all. The same logic shows up in a cron job running a script you can edit, a systemd unit pointed at a directory you own, a root service reading a config you control. The thing with privilege almost never has the bug. The bug is that the thing without privilege got to choose what the privileged thing would do.
+That gap is everywhere once you learn its shape. A `sudo` entry trusts the *contents* of a file, but file permissions decide *who gets to write those contents*, and the two are governed separately and audited separately and, far too often, by nobody at all.
+
+The same logic shows up in a cron job running a script you can edit, a systemd unit pointed at a directory you own, a root service reading a config you control. The thing with privilege almost never has the bug. The bug is that the thing without privilege got to choose what the privileged thing would do.
 
 So the lesson Nibbles leaves on the fridge is not "patch Nibbleblog," though you should. It is this. Every time you grant `sudo` to a path, you have just promised that the path, and everything that path is allowed to read or run, is exactly as trusted as root. Go read the permissions on that path. On a bad day, the answer is `rwxrwxrwx`, and root is whoever got there first.
 

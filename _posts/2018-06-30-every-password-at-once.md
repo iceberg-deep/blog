@@ -96,7 +96,9 @@ php > var_dump("0e462096931906507119562988736854" == 0);   // true
 php > var_dump("0e462096931906507119562988736854" == "0e999");  // true — both are 0
 ```
 
-If the login code does a loose `==` between the stored hash and the hash of what you typed, then **any input whose md5 also starts with `0e<digits>` will match.** Picture a bouncer who "checks" IDs by reading only the first character. Your hash starts with a `0`, the admin's starts with a `0`, so as far as this bouncer is concerned you're the same person. PHP isn't comparing the passwords — it's comparing two numbers it made up, and it decided both were zero. These are "magic hashes," and they're pre-computed. The classic md5 magic string is `240610708`. Type that as the password and PHP declares your `0e8...` hash equal to admin's `0e4...` hash, because to PHP they're both just zero:
+If the login code does a loose `==` between the stored hash and the hash of what you typed, then **any input whose md5 also starts with `0e<digits>` will match.** Picture a bouncer who "checks" IDs by reading only the first character. Your hash starts with a `0`, the admin's starts with a `0`, so as far as this bouncer is concerned you're the same person.
+
+PHP isn't comparing the passwords — it's comparing two numbers it made up, and it decided both were zero. These are "magic hashes," and they're pre-computed. The classic md5 magic string is `240610708`. Type that as the password and PHP declares your `0e8...` hash equal to admin's `0e4...` hash, because to PHP they're both just zero:
 
 ```
 username: admin
@@ -180,7 +182,9 @@ No privilege was escalated. The `disk` group *was* the privilege. root.txt was r
 
 Falafel is four exploits, and the same sentence underneath all four: **somebody trusted a thing to mean what it looked like it meant.** PHP trusted that `==` compared values when it really compared vibes. The upload filter trusted that the filename it validated was the filename that got saved. moshe trusted one password to three jobs. The `video` and `disk` groups trusted that "can read a device" was a smaller permission than "can read root's files," when on Linux those are the same sentence.
 
-The fix for the magic-hash bug is one extra character — `===` instead of `==`, identity instead of equality — and it has been one character the entire time. That's what makes type juggling such a good teacher. It isn't an exotic memory-corruption chain you need a debugger to feel. It's a default that does the convenient thing instead of the correct thing, on millions of live sites, and the only defense is a developer who knows the language well enough to distrust it. Frameworks have mostly killed it. "Mostly" is doing a lot of work in that sentence.
+The fix for the magic-hash bug is one extra character — `===` instead of `==`, identity instead of equality — and it has been one character the entire time. That's what makes type juggling such a good teacher. It isn't an exotic memory-corruption chain you need a debugger to feel.
+
+It's a default that does the convenient thing instead of the correct thing, on millions of live sites, and the only defense is a developer who knows the language well enough to distrust it. Frameworks have mostly killed it. "Mostly" is doing a lot of work in that sentence.
 
 ## 0x0a · outro
 

@@ -190,9 +190,13 @@ Two ways up, one through a password the company forgot it stored, one through a 
 
 ## 0x07 · the honest caveat
 
-Querier never gets exploited in the memory-corruption sense. There is no overflow, no clever shellcode, no zero-day. Every single step is a secret that outlived its purpose and a system that was too trusting to notice. The macro remembered a login because nobody asked whether a file meant for sharing should carry a private password. The database handed over its hash because `xp_dirtree` will fetch a folder from anywhere and authenticate to get there, and the service account was happy to introduce itself to a stranger. The admin password survived in `Groups.xml` because the feature that wrote it was retired but the file it left behind was not.
+Querier never gets exploited in the memory-corruption sense. There is no overflow, no clever shellcode, no zero-day. Every single step is a secret that outlived its purpose and a system that was too trusting to notice. The macro remembered a login because nobody asked whether a file meant for sharing should carry a private password.
 
-The group policy step is the one that should keep an administrator up at night, because it was a sanctioned Microsoft feature, used as documented, and it still scattered passwords across every machine that the whole domain could read. The fix shipped in 2014 as MS14-025, which stopped new files from being created, but it pointedly did not go back and delete the ones already on disk. Patched and still bleeding, because a patch closes the faucet and rarely mops the floor. The lesson generalizes past this box and past Windows entirely. A credential you wrote down somewhere convenient does not stop existing when you stop needing it. It just waits, in a share or a macro or a history folder, for someone patient enough to go looking. The only secret that cannot leak is the one you actually deleted.
+The database handed over its hash because `xp_dirtree` will fetch a folder from anywhere and authenticate to get there, and the service account was happy to introduce itself to a stranger. The admin password survived in `Groups.xml` because the feature that wrote it was retired but the file it left behind was not.
+
+The group policy step is the one that should keep an administrator up at night, because it was a sanctioned Microsoft feature, used as documented, and it still scattered passwords across every machine that the whole domain could read. The fix shipped in 2014 as MS14-025, which stopped new files from being created, but it pointedly did not go back and delete the ones already on disk.
+
+Patched and still bleeding, because a patch closes the faucet and rarely mops the floor. The lesson generalizes past this box and past Windows entirely. A credential you wrote down somewhere convenient does not stop existing when you stop needing it. It just waits, in a share or a macro or a history folder, for someone patient enough to go looking. The only secret that cannot leak is the one you actually deleted.
 
 ## 0x08 · outro
 

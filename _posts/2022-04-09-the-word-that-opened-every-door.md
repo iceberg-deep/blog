@@ -159,7 +159,9 @@ The database believed your recipe card and handed over its crown.
 
 It is easy to read Shibboleth as four separate bugs and miss that it is really one bug told four times. The IPMI hash leak is a protocol flaw, the Zabbix run is a feature, the `su` is reuse, and the MariaDB load is a misconfiguration. Different categories, same disease. A single secret was treated as a universal proof of identity, and identity is exactly the thing a secret cannot prove once it has leaked.
 
-The leak is the part worth sitting with. That BMC handed out a hash to an unauthenticated stranger, which means the password was compromised the moment the chip was reachable, long before anyone typed it. Everything after was just spending it. Picture a house where the spare key is hidden under a mat that announces, to anyone who walks by, a scrambled photo of the key's shape. You can change every lock in the house, but if they all take the same key, and the mat keeps describing it, you have not fixed anything. You have just given the burglar more doors to try the one key on.
+The leak is the part worth sitting with. That BMC handed out a hash to an unauthenticated stranger, which means the password was compromised the moment the chip was reachable, long before anyone typed it. Everything after was just spending it.
+
+Picture a house where the spare key is hidden under a mat that announces, to anyone who walks by, a scrambled photo of the key's shape. You can change every lock in the house, but if they all take the same key, and the mat keeps describing it, you have not fixed anything. You have just given the burglar more doors to try the one key on.
 
 So the lesson is older than any of these CVEs. Reachability decides everything, and a secret reused is a secret multiplied. The fix is not a patch on Tuesday. It is the discipline to say each word in exactly one place, to keep the superintendent's phone line off the public street, and to assume that any value a service will hand you before you authenticate is already in the attacker's pocket.
 

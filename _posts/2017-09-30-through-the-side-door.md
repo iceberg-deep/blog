@@ -43,7 +43,9 @@ PORT   STATE SERVICE    VERSION
 |_  X-Powered-By: ASP.NET
 ```
 
-IIS 6.0 is the tell. That web server shipped with Windows Server 2003, an operating system that went fully end of life in 2015 and was a museum piece by the time this box was live. Read the methods line like a confession. `PUT`, `MOVE`, `COPY`, `MKCOL`, `LOCK`. Those are not normal web verbs. A plain website lets you `GET` a page and maybe `POST` a form. These are the verbs of a filesystem exposed over the web, which is exactly what WebDAV is. Think of it like finding a public library where, instead of just reading the books, anyone walking in is allowed to shelve new ones. The question is no longer whether you can write to this server. It is what the server will let you write.
+IIS 6.0 is the tell. That web server shipped with Windows Server 2003, an operating system that went fully end of life in 2015 and was a museum piece by the time this box was live. Read the methods line like a confession. `PUT`, `MOVE`, `COPY`, `MKCOL`, `LOCK`. Those are not normal web verbs. A plain website lets you `GET` a page and maybe `POST` a form.
+
+These are the verbs of a filesystem exposed over the web, which is exactly what WebDAV is. Think of it like finding a public library where, instead of just reading the books, anyone walking in is allowed to shelve new ones. The question is no longer whether you can write to this server. It is what the server will let you write.
 
 ## 0x02 · asking the doorman what he'll carry
 
@@ -63,7 +65,9 @@ EXEC    txt     SUCCEED
 EXEC    html    SUCCEED
 ```
 
-Read the two halves together and the puzzle appears. The server will accept a `.txt` file and it will accept a `.php` file, but PHP does not run on an IIS box, so that is a dead letter. The two extensions that actually execute server-side code on Windows, `.asp` and `.aspx`, are exactly the two the server refuses at upload. Picture a nightclub that lets anyone in wearing street clothes but turns away anyone in a tuxedo, while the only people allowed on stage are wearing tuxedos. The dress code and the stage list contradict each other, and that gap is the whole box. You need to get a tuxedo onto the stage by walking it in as a t-shirt.
+Read the two halves together and the puzzle appears. The server will accept a `.txt` file and it will accept a `.php` file, but PHP does not run on an IIS box, so that is a dead letter. The two extensions that actually execute server-side code on Windows, `.asp` and `.aspx`, are exactly the two the server refuses at upload.
+
+Picture a nightclub that lets anyone in wearing street clothes but turns away anyone in a tuxedo, while the only people allowed on stage are wearing tuxedos. The dress code and the stage list contradict each other, and that gap is the whole box. You need to get a tuxedo onto the stage by walking it in as a t-shirt.
 
 ## 0x03 · the rename that runs the file
 
@@ -104,7 +108,9 @@ SeImpersonatePrivilege        Enabled
 SeAssignPrimaryTokenPrivilege Enabled
 ```
 
-That first line is the whole game. `SeImpersonatePrivilege` is permission to take on the identity of another account when that account hands you a connection. It exists for a sane reason. A web service often needs to act on behalf of whoever logged in, so Windows lets the service "wear" that user's token for the length of the request. The flaw, on this old kernel, is that the highest-value identity on the box, SYSTEM, can be lured into handing the janitor a connection, and once SYSTEM hands over a token the janitor is allowed to keep wearing it.
+That first line is the whole game. `SeImpersonatePrivilege` is permission to take on the identity of another account when that account hands you a connection. It exists for a sane reason. A web service often needs to act on behalf of whoever logged in, so Windows lets the service "wear" that user's token for the length of the request.
+
+The flaw, on this old kernel, is that the highest-value identity on the box, SYSTEM, can be lured into handing the janitor a connection, and once SYSTEM hands over a token the janitor is allowed to keep wearing it.
 
 Think of it like a hotel valet who is allowed to drive your car the ten feet from the curb to the garage. That is the legitimate job. The bug is that once a guest tosses him the keys, nothing stops him from driving the car home and keeping it. The classic tool that performs this is `churrasco`, which does exactly that dance. It tricks a SYSTEM-level service into making a connection, catches the token SYSTEM offers, and then runs your command while wearing it.
 
@@ -137,9 +143,13 @@ C:\> type "C:\Documents and Settings\Administrator\Desktop\root.txt"
 
 It is easy to file Granny under "ancient Windows, patched into the ground, irrelevant." The specific pieces are dead. Nobody is shipping IIS 6 in 2026, and `SeImpersonatePrivilege` no longer hands you the kingdom on a modern kernel the way it did on 2003. But the two mistakes on display are not period costumes. They are evergreen.
 
-The first is the upload filter that checks the wrong thing. The server decided what a file was allowed to do based on the name written on it at the moment it arrived, and a name is not a fact, it is a label you can peel off and re-stick. Every modern version of this bug looks identical. An app that blocks `.php` but allows `.php5`, a content filter fooled by a double extension, an image uploader that trusts the part of the filename after the last dot. The fix was never a longer blocklist. It was to stop trusting the costume and start checking what the file actually is and where it is allowed to run.
+The first is the upload filter that checks the wrong thing. The server decided what a file was allowed to do based on the name written on it at the moment it arrived, and a name is not a fact, it is a label you can peel off and re-stick. Every modern version of this bug looks identical.
 
-The second is the privilege that outranks its job. `network service` was supposed to be a nobody, and on paper it was, right up until you read its actual permission list and found one line that quietly undid the whole hierarchy. That pattern never retired. It just changed tools. The same impersonation privilege, on far newer Windows, is the entire family of Potato exploits that still turns a captured service account into SYSTEM today. The lesson Granny teaches in slow motion is the one that still bites in 2026. A low-privilege account is only as low as its least-examined privilege, and the gap between "looks harmless" and "is harmless" is exactly the gap an attacker lives in.
+An app that blocks `.php` but allows `.php5`, a content filter fooled by a double extension, an image uploader that trusts the part of the filename after the last dot. The fix was never a longer blocklist. It was to stop trusting the costume and start checking what the file actually is and where it is allowed to run.
+
+The second is the privilege that outranks its job. `network service` was supposed to be a nobody, and on paper it was, right up until you read its actual permission list and found one line that quietly undid the whole hierarchy. That pattern never retired. It just changed tools.
+
+The same impersonation privilege, on far newer Windows, is the entire family of Potato exploits that still turns a captured service account into SYSTEM today. The lesson Granny teaches in slow motion is the one that still bites in 2026. A low-privilege account is only as low as its least-examined privilege, and the gap between "looks harmless" and "is harmless" is exactly the gap an attacker lives in.
 
 ## 0x06 · outro
 

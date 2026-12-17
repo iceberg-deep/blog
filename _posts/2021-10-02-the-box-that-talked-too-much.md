@@ -115,7 +115,9 @@ Every instinct says trade the webshell up for a reverse shell and get an interac
 Ncat: Permission denied.
 ```
 
-The binary exists. The command is correct. The connection still never leaves the building. This is SELinux in enforcing mode, and it is the heart of the box. Normal Linux permissions ask "who are you, and do you own this file." SELinux adds a second question that does not care who you are at all. It asks "what is this process allowed to do, by type." The web server runs in a type called `httpd_t`, and the policy for `httpd_t` says, flatly, a web server has no business opening a brand-new outbound socket to a random port. So it does not get to.
+The binary exists. The command is correct. The connection still never leaves the building. This is SELinux in enforcing mode, and it is the heart of the box. Normal Linux permissions ask "who are you, and do you own this file." SELinux adds a second question that does not care who you are at all.
+
+It asks "what is this process allowed to do, by type." The web server runs in a type called `httpd_t`, and the policy for `httpd_t` says, flatly, a web server has no business opening a brand-new outbound socket to a random port. So it does not get to.
 
 Think of it like a hotel keycard that opens your room and the gym, and nothing else, no matter whose name is on it. You can be the manager standing right there with the master key in your pocket, but this card simply was not cut to open the wine cellar, so the door stays shut. The webshell can read files and run local commands all day. It cannot phone home, because phoning home is not on the card.
 
@@ -183,9 +185,13 @@ The same service that read you the floor plan in section two just ran your code 
 
 ## 0x06 · the honest caveat
 
-Nothing on Pit is a memory-corruption magic trick or a zero-day. Every single step is a service doing exactly what it was configured to do, for someone who was never supposed to be asking. SNMP answering to `public` is not a bug. It is a default that made sense in 1990 when the network was a locked room, and makes no sense now that the network is the entire planet. The upload form running PHP is a missing check that a single line of allow-list could have caught. The reused database password is one person's tired afternoon. The root privesc is a convenience script wired to a network-reachable trigger with a write slot left open by an ACL someone probably set "just for testing."
+Nothing on Pit is a memory-corruption magic trick or a zero-day. Every single step is a service doing exactly what it was configured to do, for someone who was never supposed to be asking. SNMP answering to `public` is not a bug. It is a default that made sense in 1990 when the network was a locked room, and makes no sense now that the network is the entire planet.
 
-The piece worth keeping is the SELinux act, because it is the one thing on the box that worked. Enforcing mode caught the reverse shell mid-leap and threw it back, and it did so without knowing or caring that the web server had been compromised. That is the whole point of the thing. Ordinary permissions trust a process to behave because of who launched it. SELinux assumes the process is already lying and pens it into the smallest yard that still lets it do its actual job. It did not save the box, because the box had three other unlocked doors, but it changed how the box had to be solved, and a defender who runs enforcing mode buys exactly that, an attacker who has to work harder and gets caught more. You cannot patch a reused password or an over-eager SNMP config with SELinux. But the day a real intrusion happens, the wall that ate the reverse shell is the wall you will be glad you built.
+The upload form running PHP is a missing check that a single line of allow-list could have caught. The reused database password is one person's tired afternoon. The root privesc is a convenience script wired to a network-reachable trigger with a write slot left open by an ACL someone probably set "just for testing."
+
+The piece worth keeping is the SELinux act, because it is the one thing on the box that worked. Enforcing mode caught the reverse shell mid-leap and threw it back, and it did so without knowing or caring that the web server had been compromised. That is the whole point of the thing. Ordinary permissions trust a process to behave because of who launched it. SELinux assumes the process is already lying and pens it into the smallest yard that still lets it do its actual job.
+
+It did not save the box, because the box had three other unlocked doors, but it changed how the box had to be solved, and a defender who runs enforcing mode buys exactly that, an attacker who has to work harder and gets caught more. You cannot patch a reused password or an over-eager SNMP config with SELinux. But the day a real intrusion happens, the wall that ate the reverse shell is the wall you will be glad you built.
 
 ## 0x07 · outro
 

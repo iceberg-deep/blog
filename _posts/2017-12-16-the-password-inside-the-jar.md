@@ -116,7 +116,9 @@ User notch may run the following commands on Blocky:
     (ALL : ALL) ALL
 ```
 
-There is no climb here. `(ALL : ALL) ALL` is the system telling you that `notch` may run any command, as any user, including root, with nothing standing in the way but the password you already hold. This is not a vulnerability in any program. It is a configuration that hands an ordinary account the master key and writes it down in the rulebook. Think of it like a building where the night janitor's badge opens the vault, the server room, and the CEO's office, not by mistake but by policy. The only thing between you and root is a prompt for a password you decompiled an hour ago.
+There is no climb here. `(ALL : ALL) ALL` is the system telling you that `notch` may run any command, as any user, including root, with nothing standing in the way but the password you already hold. This is not a vulnerability in any program.
+
+It is a configuration that hands an ordinary account the master key and writes it down in the rulebook. Think of it like a building where the night janitor's badge opens the vault, the server room, and the CEO's office, not by mistake but by policy. The only thing between you and root is a prompt for a password you decompiled an hour ago.
 
 ```
 notch@Blocky:~$ sudo su -
@@ -130,9 +132,13 @@ One word, used a third time, and the box is yours from the bottom of the stack t
 
 ## 0x06 · the honest caveat
 
-It is easy to call Blocky trivial, an old toy box with a hardcoded password and a careless sudo line, fixed forever the moment someone reads a hardening guide. The specific mistakes here are small. The bug class is not. A secret compiled into a program is the single most common way credentials leak in the real world, and it leaks the same way every time. Developers treat the binary as a vault because they cannot read it at a glance, but a decompiler, a `strings` command, or a hex editor turns that vault back into a sentence. Mobile apps ship API keys this way. Firmware ships service passwords this way. Desktop installers ship signing tokens this way. The frosted glass only fools the person who never holds it to the light.
+It is easy to call Blocky trivial, an old toy box with a hardcoded password and a careless sudo line, fixed forever the moment someone reads a hardening guide. The specific mistakes here are small. The bug class is not. A secret compiled into a program is the single most common way credentials leak in the real world, and it leaks the same way every time.
 
-And the reuse is the hinge the whole box turns on. The hardcoded password by itself opens a database, which is bad but bounded. It became a full root compromise only because the same word was a person's login and that person could do anything. Pull either thread and the chain falls apart. Stop reusing the password and the leak stays a leak. Trim the sudo rule and the stolen login stays a login. Defenders get two separate chances to break this, and Blocky is a box about a host that took neither. The lesson is not that the password was weak. The password was long and random and fine. The lesson is that a strong secret used in three places is three doors with one key.
+Developers treat the binary as a vault because they cannot read it at a glance, but a decompiler, a `strings` command, or a hex editor turns that vault back into a sentence. Mobile apps ship API keys this way. Firmware ships service passwords this way. Desktop installers ship signing tokens this way. The frosted glass only fools the person who never holds it to the light.
+
+And the reuse is the hinge the whole box turns on. The hardcoded password by itself opens a database, which is bad but bounded. It became a full root compromise only because the same word was a person's login and that person could do anything. Pull either thread and the chain falls apart. Stop reusing the password and the leak stays a leak.
+
+Trim the sudo rule and the stolen login stays a login. Defenders get two separate chances to break this, and Blocky is a box about a host that took neither. The lesson is not that the password was weak. The password was long and random and fine. The lesson is that a strong secret used in three places is three doors with one key.
 
 ## 0x07 · outro
 

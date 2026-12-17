@@ -44,7 +44,9 @@ The site is a corporate front for a mining company, themed top to bottom on the 
 
 Ask for an article that does not exist, say `/articles/4`, and the application does not show you a clean 404. It throws an unhandled exception, and the exception page is the Werkzeug interactive debugger, left switched on in production.
 
-Here is why that is the entire game. Werkzeug is the engine under a Python web framework, and in development it ships a feature where any error opens a little console in your browser so the developer can poke at the live program and figure out what went wrong. That console runs real Python on the server, with the server's privileges. It is meant for a laptop, behind a locked door, on a machine only the developer can reach. Leaving it on in production is like a bank leaving the manager's override keyboard bolted to the public side of the counter, still logged in, with a sign that says do not touch. Anyone can touch.
+Here is why that is the entire game. Werkzeug is the engine under a Python web framework, and in development it ships a feature where any error opens a little console in your browser so the developer can poke at the live program and figure out what went wrong. That console runs real Python on the server, with the server's privileges.
+
+It is meant for a laptop, behind a locked door, on a machine only the developer can reach. Leaving it on in production is like a bank leaving the manager's override keyboard bolted to the public side of the counter, still logged in, with a sign that says do not touch. Anyone can touch.
 
 So you do not exploit anything. You just type.
 
@@ -140,7 +142,9 @@ It asks for a password, and a long enough answer smashes the stack. With no cana
 
 NX means you cannot drop your own code on the stack and jump to it, the way the ancient overflows worked. The standard answer is ret2libc, reusing code already loaded in the C library, things like the function that spawns a shell. But ASLR scatters that library to a random address every single run, so you do not know where any of it is. This is the real puzzle of the box, and it is worth slowing down for.
 
-Think of it like a phone book that gets reprinted every morning with all the page numbers shuffled. You know the number you want is in there. You just cannot turn to it, because today's page numbers are random. But here is the trick. The program's own code does not move, because PIE is off. And the program already looked up one library function for its own use and wrote that day's page number down on a slip in a known spot, the GOT, the table where a program records where it found each library function. So you do not need to guess the shuffle. You steal one real page number off the slip, and from that one true address you can calculate every other address in that day's printing, because the functions never move relative to each other inside the library.
+Think of it like a phone book that gets reprinted every morning with all the page numbers shuffled. You know the number you want is in there. You just cannot turn to it, because today's page numbers are random. But here is the trick. The program's own code does not move, because PIE is off.
+
+And the program already looked up one library function for its own use and wrote that day's page number down on a slip in a known spot, the GOT, the table where a program records where it found each library function. So you do not need to guess the shuffle. You steal one real page number off the slip, and from that one true address you can calculate every other address in that day's printing, because the functions never move relative to each other inside the library.
 
 That is a two-shot exploit. The first overflow leaks; the second one kills.
 
@@ -182,7 +186,9 @@ It is easy to file each step under its own small mistake. A debug flag left on, 
 
 The debugger was on because it was on in development and nobody flipped it off for production, trusting that the error page would never appear to a stranger. The backup was group-readable because that was convenient and nobody pictured an attacker already standing inside the `adm` group. The password was a joke the company itself made public on its own advisory page, then used anyway. None of those needed a zero-day. They needed someone to type a wrong article number, run one `find`, and read the marketing copy literally.
 
-The overflow is the one with real teeth, and it is also the most honest. ASLR is genuine, modern protection, and it works. It did not fail here. It got defeated by a program that leaked its own address, which is the quiet lesson of every memory-corruption fight in 2026. Randomization buys you nothing if the same program hands an attacker one true pointer, because one true pointer unwinds the whole shuffle. The defense was never the random addresses. The defense was never letting a single real one escape. Patch the binary, sure, but the binary was only the messenger. The message is that a secret address is a secret only until the program says it out loud once.
+The overflow is the one with real teeth, and it is also the most honest. ASLR is genuine, modern protection, and it works. It did not fail here. It got defeated by a program that leaked its own address, which is the quiet lesson of every memory-corruption fight in 2026.
+
+Randomization buys you nothing if the same program hands an attacker one true pointer, because one true pointer unwinds the whole shuffle. The defense was never the random addresses. The defense was never letting a single real one escape. Patch the binary, sure, but the binary was only the messenger. The message is that a secret address is a secret only until the program says it out loud once.
 
 ## 0x06 · outro
 

@@ -29,7 +29,9 @@ So pour yourself something dark, because this is a story about the least glamoro
 
 ## the engagement
 
-Names changed, but the shape is real. Call the client Meridian, a medium sized payments company, the kind with real money sitting behind a tired old fence. The contract was the fun kind. They didn't want the easy test, they wanted the whole movie. Breaking in physically was allowed. Talking my way in was allowed. The goal ... reach the internal money console and prove I got there, by a deadline, with a signed permission letter folded in my back pocket the entire time. That letter is the only thing standing between penetration tester and burglar.
+Names changed, but the shape is real. Call the client Meridian, a medium sized payments company, the kind with real money sitting behind a tired old fence. The contract was the fun kind. They didn't want the easy test, they wanted the whole movie. Breaking in physically was allowed.
+
+Talking my way in was allowed. The goal ... reach the internal money console and prove I got there, by a deadline, with a signed permission letter folded in my back pocket the entire time. That letter is the only thing standing between penetration tester and burglar.
 
 **Recon.** Weeks before I set foot anywhere, it was all public information. Job posts that quietly name the software a company runs. A maintenance guy tagged in a lobby photo, badge dangling, lanyard a very specific shade of orange. Delivery times. LinkedIn telling me who just got hired and was still too new to question a stranger. None of it touched Meridian's network. All of it built the costume. It's like studying for a test by reading everything around the textbook instead of the textbook.
 
@@ -45,7 +47,9 @@ And here was the catch hiding inside the win. The device I controlled was my lap
 
 The key was in one room. The lock it opened was in another. That little gap, six inches of glass and four floors of concrete, is where most of these jobs quietly fall apart.
 
-**The lateral pass.** I had my own phone. Not the client's, and not on their WiFi ... on my own cell signal, my problem and nobody else's. On it was a little web app I host on my own account. I snapped a photo of the QR code, and the moment it left my phone it was already scrambled. What landed on my own server was a locked box the server itself could not open. Four floors down, the laptop in the car was already checking that same little mailbox using the same password.
+**The lateral pass.** I had my own phone. Not the client's, and not on their WiFi ... on my own cell signal, my problem and nobody else's. On it was a little web app I host on my own account.
+
+I snapped a photo of the QR code, and the moment it left my phone it was already scrambled. What landed on my own server was a locked box the server itself could not open. Four floors down, the laptop in the car was already checking that same little mailbox using the same password.
 
 It grabbed the box, unlocked it in the browser, and the QR code popped back onto a screen I owned. We linked the device. The client's secret never sat out in the open anywhere except two browsers I controlled, and it never crossed a network that wasn't mine. It was basically AirDropping a photo to myself, except the photo was written in a language only my two devices could read.
 
@@ -64,9 +68,13 @@ You type on one device and it shows up on the other. You share a photo from your
 It earned its spot in that car, but it lives in the boring days too. Where it comes in clutch →
 
 ✓ The field phone handoff. Exactly the story above. Something you grab on the one device allowed in the room, carried over to the device that can actually use it, on a channel you fully control.
+
 ✓ A cross device clipboard that isn't anybody else's business. The everyday one. Move a long password or a link from laptop to phone without emailing it to yourself and handing it to a mail company forever.
+
 ✓ Files and photos with the name hidden. Up to 25 MB, scrambled in your browser, and even the file's name is kept secret from the server.
+
 ✓ Burn after reading. Set a message to delete itself the second the other device opens it. Like a Snap. One look, then gone.
+
 ✓ Your own notes, off the client's turf. On a job, a place to stash a string that is provably not in your work chat, not in your personal email, and not sitting in some company's cloud.
 
 The rule that keeps all of this clean is the same rule that kept the job legal. These are your devices and your allowed material, moving between two browsers you own. The tool is a delivery driver, not a crowbar. What you hand it is on you.
@@ -76,10 +84,15 @@ The rule that keeps all of this clean is the same rule that kept the job legal. 
 This is the part that let me actually sleep afterward. All of it uses the browser's own built in crypto, so there is nothing fancy bolted on the side to break.
 
 ✓ The server is a dumb mailbox. It checks who you are so you only see your own stuff, and then it just holds sealed boxes. It never has your password and can't read a thing. That isn't a promise buried in a privacy policy. It's literally the only data it ever gets handed. Picture a mail carrier who delivers a sealed envelope. They carry it. They can't open it.
+
 ✓ The password is the secret handshake. Your password never leaves your device. The app stretches it into a key using a slow, deliberately expensive process, hundreds of thousands of rounds, so guessing it is painfully slow. Both devices use the same password, so they understand each other. Type the wrong one and you just get a lock icon and gibberish, which is exactly what should happen.
+
 ✓ The lock itself is AES 256, the same kind of scrambling banks and governments lean on. Every message gets its own fresh random starter value, and the lock also checks for tampering. Flip a single letter in transit and it refuses to open instead of quietly lying to you.
+
 ✓ Three doors, and the inner one is always locked. Door one is a secret link that blocks everyone until a device unlocks once. Door two is a real company login at the edge, for teams. Door three is the end to end password, always on, so even a fully logged in server still only holds sealed boxes.
+
 ✓ Even link previews stay sealed. When you send a link, the little preview gets bundled inside the scrambled message, so the server forgets it right away. The thing that fetches previews is also fenced off, so it can't be tricked into poking around the inside of a network.
+
 ✓ Nothing lingers. Every item has an expiration. Delete after reading, an hour, a day, a week at most, then it's purged. That closet QR code existed for exactly one unlock, and then it was gone.
 
 Put it all together. In that parking garage, the worst thing anyone watching the network between my phone and my server could have written down was that a sealed box of some size existed at some time. Not the QR code. Not the secret. Not even the file name. The envelope, never the letter.

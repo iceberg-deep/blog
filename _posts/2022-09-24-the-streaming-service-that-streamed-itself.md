@@ -169,9 +169,13 @@ $ evil-winrm -i 10.10.11.158 -u Administrator -p '<laps-password>'
 
 ## 0x07 · the honest caveat
 
-Every step on StreamIO is a system answering a question it should have refused. The search box answered with everyone's password because the code never separated the question from the data. The debug flag answered with code execution because someone wired a developer convenience straight into `eval` and forgot to rip it out before launch. The backup answered with a second copy of the secrets because a copy of a secret is still a secret, and this one had no lock. The browser answered with a saved login because it stored the key beside the box.
+Every step on StreamIO is a system answering a question it should have refused. The search box answered with everyone's password because the code never separated the question from the data. The debug flag answered with code execution because someone wired a developer convenience straight into `eval` and forgot to rip it out before launch.
 
-And LAPS, the one piece here that is genuinely well designed, still answered with the administrator password, because the only thing standing between an attacker and that vault was a group membership, and a stray ACL let `JDgodd` rewrite the guest list. That is the part worth losing sleep over. The first four mistakes are bugs and bad habits, the kind a code review and a cleanup catch. The last one shipped working as intended. Nothing was unpatched. The permissions just pointed the wrong way, and in Active Directory a permission that points the wrong way is a road, and attackers drive roads. You cannot patch your way out of a misgranted right. You have to go find it before they do.
+The backup answered with a second copy of the secrets because a copy of a secret is still a secret, and this one had no lock. The browser answered with a saved login because it stored the key beside the box.
+
+And LAPS, the one piece here that is genuinely well designed, still answered with the administrator password, because the only thing standing between an attacker and that vault was a group membership, and a stray ACL let `JDgodd` rewrite the guest list. That is the part worth losing sleep over. The first four mistakes are bugs and bad habits, the kind a code review and a cleanup catch.
+
+The last one shipped working as intended. Nothing was unpatched. The permissions just pointed the wrong way, and in Active Directory a permission that points the wrong way is a road, and attackers drive roads. You cannot patch your way out of a misgranted right. You have to go find it before they do.
 
 ## 0x08 · outro
 

@@ -42,7 +42,9 @@ Picture a shop with one entrance, and bolted to that entrance is a brass plaque 
 
 ## 0x02 · the search box that runs commands
 
-HFS 2.3 carries CVE-2014-6287, and the bug is almost charming in how dumb it is. The server uses its own little macro language for templates, things wrapped in `{. .}` that the server expands when it builds a page. The search feature was supposed to keep user input far away from that macro engine. It does not. If you prefix your input with a null byte, written `%00` in a URL, a flaw in the server's regex parsing lets your text fall straight through into the macro engine, and one of the macros it happily understands is `exec`.
+HFS 2.3 carries CVE-2014-6287, and the bug is almost charming in how dumb it is. The server uses its own little macro language for templates, things wrapped in `{. .}` that the server expands when it builds a page. The search feature was supposed to keep user input far away from that macro engine.
+
+It does not. If you prefix your input with a null byte, written `%00` in a URL, a flaw in the server's regex parsing lets your text fall straight through into the macro engine, and one of the macros it happily understands is `exec`.
 
 Think of it like a fast-food sign with snap-on plastic letters. The menu is supposed to be fixed and the customer is supposed to stay behind the counter. But there is a gap in the frame, and if you slide a letter in through the gap, the sign reads whatever you spelled, and the kitchen cooks it. The `%00` is you finding the gap. The `exec` macro is the kitchen reading your letters as an order.
 
@@ -75,7 +77,9 @@ Now you want SYSTEM, and the honest path on Optimum is a kernel exploit. But bef
 
 The shell you caught is almost certainly a 32-bit process, because the payload ran through a 32-bit PowerShell. On 64-bit Windows there are two parallel worlds, and a 32-bit program that asks for `C:\Windows\System32` gets silently redirected to the 32-bit version instead. A kernel exploit is intimate with the actual 64-bit kernel. Hand it the 32-bit toolset and it misfires every time, and the failure looks like the exploit being broken rather than the shell being the wrong shape.
 
-Think of it like a building with two staircases that look identical, one for staff and one for guests, and a sign-poster who automatically waves anyone in your uniform onto the guest stairs no matter where you said you were going. You keep ending up on the wrong floor and you cannot figure out why your key does not fit. The fix is to deliberately walk up the staff stairs. On Windows that staff staircase is a magic path called `sysnative`, which a 32-bit process can use to reach the genuine 64-bit `System32` and launch a true 64-bit PowerShell.
+Think of it like a building with two staircases that look identical, one for staff and one for guests, and a sign-poster who automatically waves anyone in your uniform onto the guest stairs no matter where you said you were going.
+
+You keep ending up on the wrong floor and you cannot figure out why your key does not fit. The fix is to deliberately walk up the staff stairs. On Windows that staff staircase is a magic path called `sysnative`, which a 32-bit process can use to reach the genuine 64-bit `System32` and launch a true 64-bit PowerShell.
 
 ```
 PS C:\> [Environment]::Is64BitProcess
@@ -133,7 +137,9 @@ Optimum is rated Easy and it deserves the rating, but the reason it is easy is t
 
 The file server hole and the kernel hole both had patches available before this machine ever booted. CVE-2014-6287 had a fix. MS16-032 had a fix. Someone stood up this host, never ran the file server's update, never let Windows take its monthly medicine, and walked away. The foothold and the root are not two skills. They are one habit of skipping Tuesdays, observed twice on the same machine.
 
-That is the uncomfortable bit, because skipping Tuesdays does not feel like a security decision when you are doing it. It feels like being busy. It feels like "the box is fine, it has been fine for months." A missing patch is invisible right up until the afternoon someone reads your version banner and looks up the matching exploit, and from that afternoon on, your only port is also your only problem. You cannot enumerate your way out of a patch you never installed. The scanner that found MS16-032 for me is the same scanner a defender could have run on themselves, any quiet morning, for free.
+That is the uncomfortable bit, because skipping Tuesdays does not feel like a security decision when you are doing it. It feels like being busy. It feels like "the box is fine, it has been fine for months." A missing patch is invisible right up until the afternoon someone reads your version banner and looks up the matching exploit, and from that afternoon on, your only port is also your only problem.
+
+You cannot enumerate your way out of a patch you never installed. The scanner that found MS16-032 for me is the same scanner a defender could have run on themselves, any quiet morning, for free.
 
 ## 0x07 · outro
 

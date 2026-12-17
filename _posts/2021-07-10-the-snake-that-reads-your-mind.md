@@ -167,9 +167,13 @@ root@ophiuchi:~# cat /root/root.txt
 
 ## 0x06 · the honest caveat
 
-The headline word on this box is deserialization, and it is easy to file that under "Java problem, library problem, patched problem." SnakeYAML did eventually flip its defaults toward safety. But the bug class underneath is not a Java quirk at all. It is the same confession Ophiuchi keeps making at every level. A program took something a stranger supplied and treated part of it as an instruction instead of as inert data. The YAML was meant to be described, not built. The WASM was meant to report a status, not be authored by the attacker. Both fell because the code never drew a hard line between "this is information" and "this is a command."
+The headline word on this box is deserialization, and it is easy to file that under "Java problem, library problem, patched problem." SnakeYAML did eventually flip its defaults toward safety. But the bug class underneath is not a Java quirk at all. It is the same confession Ophiuchi keeps making at every level.
 
-The WebAssembly step is the one I would actually lose sleep over, because there is no CVE to point at and no patch to apply. The Go program is not vulnerable in the sense of having a flaw in a dependency. It simply runs as root, reads two files by relative name, and lets the result of an attacker-authored function decide whether to execute an attacker-authored script. Every link in that sentence is a design decision someone made on purpose. You cannot `apt upgrade` your way out of a program that trusts the directory it was launched from. And the password in the config is the quiet hinge between the web app and the system, the same tired mistake that turns a contained breach into a full one. The exotic-sounding bookends, YAML magic and WebAssembly, are the parts that get patched. The relative path and the reused password are the parts that ship green and bite anyway.
+A program took something a stranger supplied and treated part of it as an instruction instead of as inert data. The YAML was meant to be described, not built. The WASM was meant to report a status, not be authored by the attacker. Both fell because the code never drew a hard line between "this is information" and "this is a command."
+
+The WebAssembly step is the one I would actually lose sleep over, because there is no CVE to point at and no patch to apply. The Go program is not vulnerable in the sense of having a flaw in a dependency. It simply runs as root, reads two files by relative name, and lets the result of an attacker-authored function decide whether to execute an attacker-authored script. Every link in that sentence is a design decision someone made on purpose.
+
+You cannot `apt upgrade` your way out of a program that trusts the directory it was launched from. And the password in the config is the quiet hinge between the web app and the system, the same tired mistake that turns a contained breach into a full one. The exotic-sounding bookends, YAML magic and WebAssembly, are the parts that get patched. The relative path and the reused password are the parts that ship green and bite anyway.
 
 ## 0x07 · outro
 

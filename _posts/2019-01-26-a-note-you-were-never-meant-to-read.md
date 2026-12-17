@@ -53,7 +53,9 @@ SELECT id, title, note FROM posts WHERE username = '<your name>'
 
 See the problem. Your username is supposed to be a label, but it gets pasted into a sentence the database will obey. So you do not register as a person. You register as a piece of the query. Sign up with the username `' or 1='1` and let it sit. This is second-order injection, which means the payload does nothing at registration. It waits. It only fires later, when the app trusts the stored name and rebuilds the query around it.
 
-Think of it like writing a fake name on a hotel guest book, except the name you write is "or give this guest every room key." Nobody reads it when you sign in. But the next morning the front desk runs down the book to figure out which room is yours, reads your "name" as an instruction, and hands you the master ring. When you log in as `' or 1='1`, the query becomes `WHERE username = '' or 1='1'`, and `1='1'` is always true, so the database stops filtering by owner and returns every note ever written. The app proudly displays all of them. Other people's private notes, scrolling past, because you named yourself a clause.
+Think of it like writing a fake name on a hotel guest book, except the name you write is "or give this guest every room key." Nobody reads it when you sign in. But the next morning the front desk runs down the book to figure out which room is yours, reads your "name" as an instruction, and hands you the master ring.
+
+When you log in as `' or 1='1`, the query becomes `WHERE username = '' or 1='1'`, and `1='1'` is always true, so the database stops filtering by owner and returns every note ever written. The app proudly displays all of them. Other people's private notes, scrolling past, because you named yourself a clause.
 
 One of those notes belongs to a user named tyler, and it reads like a sticky note nobody should ever write.
 
@@ -160,11 +162,15 @@ No memory corruption. No privilege-escalation bug in the strict sense. Just a pa
 
 ## 0x06 · the honest caveat
 
-Every door on SecNotes was unlocked from the inside, and each one looked like a feature on the way out. The notes app was not hacked so much as taken at its word. It promised that your username was just a name and your notes were just yours, and it built a database query that quietly broke both promises by treating the name as a sentence. That is injection, the oldest confession in the book, and it does not care that the app was small and modern and HTTPS-pretty. The instant data is allowed to reach into the query and choose what rows come back, it stopped being data.
+Every door on SecNotes was unlocked from the inside, and each one looked like a feature on the way out. The notes app was not hacked so much as taken at its word. It promised that your username was just a name and your notes were just yours, and it built a database query that quietly broke both promises by treating the name as a sentence.
+
+That is injection, the oldest confession in the book, and it does not care that the app was small and modern and HTTPS-pretty. The instant data is allowed to reach into the query and choose what rows come back, it stopped being data.
 
 The webshell step is the same disease wearing different clothes. A file share is supposed to hold files. A web server is supposed to serve them. Wire those two facts together so that the folder you can write to is the folder that gets executed, and "you may store a document here" silently becomes "you may run any program you like." Nobody decided that. It fell out of two reasonable settings sitting next to each other.
 
-But the privesc is the one I would lose sleep over, because nothing was vulnerable. WSL is not a bug. A command history is not a bug. The administrator simply typed a password where a tool could see it, in a comfortable basement shell they assumed nobody would read, and the system did exactly what it was built to do, which was remember. You cannot patch that. A password passed as an argument lands in history, in process lists, in logs, in shell-completion caches, in a dozen places nobody thinks about while they are getting work done. The fix is never a software update. It is the discipline to never type the secret where the machine is taking notes.
+But the privesc is the one I would lose sleep over, because nothing was vulnerable. WSL is not a bug. A command history is not a bug. The administrator simply typed a password where a tool could see it, in a comfortable basement shell they assumed nobody would read, and the system did exactly what it was built to do, which was remember.
+
+You cannot patch that. A password passed as an argument lands in history, in process lists, in logs, in shell-completion caches, in a dozen places nobody thinks about while they are getting work done. The fix is never a software update. It is the discipline to never type the secret where the machine is taking notes.
 
 ## 0x07 · outro
 

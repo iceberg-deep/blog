@@ -61,7 +61,9 @@ Inside the share, buried a few folders deep, is a Windows Server Backup. The fol
    9b9cfbc4-369e-11e9-a17c-806e6f6e6963.vhd
 ```
 
-Those `.vhd` files are virtual hard disks, an entire computer's drive saved as one file. A backup of a running Windows box is not a folder of documents. It is the C: drive, bit for bit, and a Windows drive carries the registry, and the registry carries the password hashes for every local account. Picture a moving company that, instead of packing your boxes, just lifts the entire house onto a flatbed and drives off with it, plumbing and mail and the safe in the closet still inside. The backup did that to a workstation, and then someone parked the flatbed in a public lot.
+Those `.vhd` files are virtual hard disks, an entire computer's drive saved as one file. A backup of a running Windows box is not a folder of documents. It is the C: drive, bit for bit, and a Windows drive carries the registry, and the registry carries the password hashes for every local account.
+
+Picture a moving company that, instead of packing your boxes, just lifts the entire house onto a flatbed and drives off with it, plumbing and mail and the safe in the closet still inside. The backup did that to a workstation, and then someone parked the flatbed in a public lot.
 
 The naive move is to copy the whole multi-gigabyte image down over SMB, which is slow and rude. The tidy move is to mount the share locally and then mount the VHD straight off it, read-only, so you are reaching into the disk without dragging it home. `guestmount` from libguestfs treats the `.vhd` as the disk it is and lays its filesystem out as a normal folder.
 
@@ -96,7 +98,9 @@ L4mpje:1000:aad3b435b51404eeaad3b435b51404ee:26112010952d963c8dc4217daec986d9:::
 (Unknown User):bureaulampje
 ```
 
-Two gifts in one breath. The user `L4mpje` has a crackable NT hash, and SECURITY even leaks an autologon `DefaultPassword` in cleartext, `bureaulampje`. The Administrator hash here is the empty-password default and a dead end, which is the box telling you the easy way up is not through this account. Drop the L4mpje hash into a wordlist run or just paste it into CrackStation and the same word falls out. The autologon value and the cracked hash agree, which is a nice confirmation that the dead machine and the live one share a secret.
+Two gifts in one breath. The user `L4mpje` has a crackable NT hash, and SECURITY even leaks an autologon `DefaultPassword` in cleartext, `bureaulampje`. The Administrator hash here is the empty-password default and a dead end, which is the box telling you the easy way up is not through this account.
+
+Drop the L4mpje hash into a wordlist run or just paste it into CrackStation and the same word falls out. The autologon value and the cracked hash agree, which is a nice confirmation that the dead machine and the live one share a secret.
 
 ```
 $ ssh L4mpje@10.10.10.134
@@ -120,7 +124,9 @@ Open it and there is a connection node, plainly named for the Administrator acco
       Hostname="..." />
 ```
 
-Here is the part that matters. Older mRemoteNG stored these passwords with AES, but the key used to encrypt them was not your key. It was a fixed string, `mR3m`, baked directly into the program's own source code, the same for every install on earth. Picture a hotel that gives every guest a personal lockbox, then tells you the master combination is printed on the back of every door in the building. The lockbox is real. The lock is theater, because the key is public. Anyone who reads the manual, or the source, opens every box.
+Here is the part that matters. Older mRemoteNG stored these passwords with AES, but the key used to encrypt them was not your key. It was a fixed string, `mR3m`, baked directly into the program's own source code, the same for every install on earth.
+
+Picture a hotel that gives every guest a personal lockbox, then tells you the master combination is printed on the back of every door in the building. The lockbox is real. The lock is theater, because the key is public. Anyone who reads the manual, or the source, opens every box.
 
 So you do not crack anything. You decrypt with the key the project published itself. A small Python helper that knows the default key derivation handles it in one shot.
 
@@ -139,9 +145,13 @@ administrator@BASTION C:\Users\Administrator> type Desktop\root.txt
 
 ## 0x05 · the honest caveat
 
-It is tempting to read Bastion as two niche mistakes, a misconfigured share and an old version of one specific tool, and shelve it. That misses what actually happened, because the same nerve runs through both halves. A secret is only as protected as the weakest place it is allowed to rest. The login hashes were defended perfectly on the live server and then copied, naked, into a backup that anyone could read. Defending the front door means nothing if you mail a photograph of the inside of the house to the whole street.
+It is tempting to read Bastion as two niche mistakes, a misconfigured share and an old version of one specific tool, and shelve it. That misses what actually happened, because the same nerve runs through both halves. A secret is only as protected as the weakest place it is allowed to rest.
 
-The mRemoteNG step is the one I would lose sleep over, because nothing about it was a bug. The tool did exactly what it was built to do. It stored a password reversibly, because it has to hand that password back to you later, and reversible storage with a shared key means the key is the only thing standing between the world and your password. A fixed key in source code is no key at all. This is the quiet difference between hashing and encrypting that trips up so many honest tools. A password you must replay (your RDP login, your saved Wi-Fi, your browser's autofill) cannot be hashed, only encrypted, and encryption is just a promise that the key stays secret. The moment that key is printable in a public repository, every vault built on it is glass. You cannot patch your way out of having trusted a shared secret. You can only stop trusting it.
+The login hashes were defended perfectly on the live server and then copied, naked, into a backup that anyone could read. Defending the front door means nothing if you mail a photograph of the inside of the house to the whole street.
+
+The mRemoteNG step is the one I would lose sleep over, because nothing about it was a bug. The tool did exactly what it was built to do. It stored a password reversibly, because it has to hand that password back to you later, and reversible storage with a shared key means the key is the only thing standing between the world and your password. A fixed key in source code is no key at all.
+
+This is the quiet difference between hashing and encrypting that trips up so many honest tools. A password you must replay (your RDP login, your saved Wi-Fi, your browser's autofill) cannot be hashed, only encrypted, and encryption is just a promise that the key stays secret. The moment that key is printable in a public repository, every vault built on it is glass. You cannot patch your way out of having trusted a shared secret. You can only stop trusting it.
 
 ## 0x06 · outro
 

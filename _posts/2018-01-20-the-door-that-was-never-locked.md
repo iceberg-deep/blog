@@ -52,7 +52,9 @@ Before the exploit there is a thirty-second confirmation. nmap ships a script th
 
 CVE-2017-0143 is one of the cluster the world learned to call EternalBlue. To see why it matters, you have to understand what SMBv1 is supposed to do. SMB is the protocol that lets one Windows machine reach into another's shared folders as if they were local. It is the plumbing behind every mapped network drive your office ever gave you. The first version of that protocol is ancient, and it has a bookkeeping flaw in how it copies certain requests into memory.
 
-Think of it like a coat-check clerk who writes down how many coats you handed over, except he writes the number on a separate slip from the coats themselves. EternalBlue hands the clerk one count on the slip and a different pile of coats in his arms. He trusts the slip. He keeps reaching for coats that were never there, walks right off the end of his own counter, and starts grabbing things off the shelf behind it. In SMBv1 that shelf is kernel memory. The packet claims one size, carries another, and the mismatch lets an attacker write data past the buffer the kernel set aside, straight into territory the kernel uses to run itself.
+Think of it like a coat-check clerk who writes down how many coats you handed over, except he writes the number on a separate slip from the coats themselves. EternalBlue hands the clerk one count on the slip and a different pile of coats in his arms. He trusts the slip.
+
+He keeps reaching for coats that were never there, walks right off the end of his own counter, and starts grabbing things off the shelf behind it. In SMBv1 that shelf is kernel memory. The packet claims one size, carries another, and the mismatch lets an attacker write data past the buffer the kernel set aside, straight into territory the kernel uses to run itself.
 
 The precise version: a type-confusion between two SMB structures causes the server to allocate a buffer based on one field and copy based on another. The copy runs long, corrupts adjacent kernel pool memory, and a carefully shaped grooming of that pool turns the overflow into a controlled write, and the controlled write into code execution. No credentials. No user interaction. The service answers the door itself.
 
@@ -128,9 +130,13 @@ One belongs to a normal user named haris and one belongs to the administrator, a
 
 ## 0x06 · the honest caveat
 
-It is tempting to file Blue under trivia, the easy box everyone does on day one, the one where root first blood was measured in single-digit minutes. That framing misses the part worth keeping. EternalBlue was not a researcher's neat little proof of concept that leaked early. It was a weapon, built and hoarded by an intelligence agency, stolen, dumped in public, and then bolted into WannaCry and NotPetya, which together froze hospitals, shut down ports, and erased an estimated ten billion dollars of value across the planet in 2017. Microsoft shipped the patch in March of that year, weeks before the worms hit. The carnage happened anyway, on machines that had every chance to update and simply did not.
+It is tempting to file Blue under trivia, the easy box everyone does on day one, the one where root first blood was measured in single-digit minutes. That framing misses the part worth keeping. EternalBlue was not a researcher's neat little proof of concept that leaked early.
 
-That is the lesson this box quietly carries under its blue paint. The vulnerability was never the interesting part. A type-confusion in a legacy protocol is a date on a patch calendar, the kind of thing one update closes forever. The interesting part is the gap between the fix existing and the fix being applied, because that gap is where every real incident lives. Blue is not a story about a clever attacker. It is a story about a patch that was available and a host that never took it, repeated across a planet's worth of unattended machines. You cannot exploit this box if the host ran Windows Update once in the spring of 2017. The exploit is loud and brilliant. The failure underneath it is just a thing nobody got around to doing.
+It was a weapon, built and hoarded by an intelligence agency, stolen, dumped in public, and then bolted into WannaCry and NotPetya, which together froze hospitals, shut down ports, and erased an estimated ten billion dollars of value across the planet in 2017. Microsoft shipped the patch in March of that year, weeks before the worms hit. The carnage happened anyway, on machines that had every chance to update and simply did not.
+
+That is the lesson this box quietly carries under its blue paint. The vulnerability was never the interesting part. A type-confusion in a legacy protocol is a date on a patch calendar, the kind of thing one update closes forever. The interesting part is the gap between the fix existing and the fix being applied, because that gap is where every real incident lives.
+
+Blue is not a story about a clever attacker. It is a story about a patch that was available and a host that never took it, repeated across a planet's worth of unattended machines. You cannot exploit this box if the host ran Windows Update once in the spring of 2017. The exploit is loud and brilliant. The failure underneath it is just a thing nobody got around to doing.
 
 ## 0x07 · outro
 

@@ -36,13 +36,19 @@ PORT   STATE SERVICE VERSION
 80/tcp open  http    nostromo 1.9.6
 ```
 
-SSH is current and boring, so set it aside. The web server is the tell. Most boxes answer port 80 with Apache or nginx, the two names everyone knows. This one answers `nostromo 1.9.6`, and the moment a scan hands you a server you have to go look up, your pulse should pick up. Obscure software gets a fraction of the eyes that the famous stuff gets. Fewer eyes means fewer patches and more old bugs sitting in the open. Think of it like a brand of door lock nobody sells anymore. No locksmith bothered learning its weaknesses, which sounds safe, right up until the one person who did learn them walks up to your door. Nostromo, sometimes called nhttpd, is exactly that lock, and version 1.9.6 has a famous flaw.
+SSH is current and boring, so set it aside. The web server is the tell. Most boxes answer port 80 with Apache or nginx, the two names everyone knows. This one answers `nostromo 1.9.6`, and the moment a scan hands you a server you have to go look up, your pulse should pick up. Obscure software gets a fraction of the eyes that the famous stuff gets.
+
+Fewer eyes means fewer patches and more old bugs sitting in the open. Think of it like a brand of door lock nobody sells anymore. No locksmith bothered learning its weaknesses, which sounds safe, right up until the one person who did learn them walks up to your door. Nostromo, sometimes called nhttpd, is exactly that lock, and version 1.9.6 has a famous flaw.
 
 ## 0x02 · the path that walked backward
 
-The bug is CVE-2019-16278, and it is a path traversal that graduates into remote code execution. Here is the plain version of what went wrong. A web server's first job is to keep you inside the web root, the one folder it is allowed to serve. You ask for `/index.html`, it hands you the file in that folder, and it is supposed to refuse anything with `../` in it, because `../` means "go up a level," and going up enough levels walks you clean out of the web root and into the rest of the machine.
+The bug is CVE-2019-16278, and it is a path traversal that graduates into remote code execution. Here is the plain version of what went wrong. A web server's first job is to keep you inside the web root, the one folder it is allowed to serve.
 
-Nostromo did filter `../`. But it forgot a costume. If you write the dots with a carriage return smuggled in the middle, `.%0d./`, the filter does not recognize it as a traversal and lets it through, while the operating system underneath happily reads it as the same old "go up a level." Picture a bouncer with a list of banned names who turns away anyone called Mike. So you walk up and say your name is "M-mike" with a stutter. The bouncer does not find that on his list and waves you in. The kitchen, who actually does the work, hears "Mike" just fine. The check and the thing being checked disagreed about what the path meant, and that gap is the whole exploit.
+You ask for `/index.html`, it hands you the file in that folder, and it is supposed to refuse anything with `../` in it, because `../` means "go up a level," and going up enough levels walks you clean out of the web root and into the rest of the machine.
+
+Nostromo did filter `../`. But it forgot a costume. If you write the dots with a carriage return smuggled in the middle, `.%0d./`, the filter does not recognize it as a traversal and lets it through, while the operating system underneath happily reads it as the same old "go up a level." Picture a bouncer with a list of banned names who turns away anyone called Mike.
+
+So you walk up and say your name is "M-mike" with a stutter. The bouncer does not find that on his list and waves you in. The kitchen, who actually does the work, hears "Mike" just fine. The check and the thing being checked disagreed about what the path meant, and that gap is the whole exploit.
 
 Walk backward far enough and you reach `/bin/sh`, and Nostromo will run it for you with a POST body as the command. There is a Metasploit module for this, but it is genuinely one HTTP request, so do it by hand with `curl` and watch the seams.
 
@@ -121,9 +127,13 @@ david has a habit worth inspecting. In his home directory sits a `bin` folder wi
 
 Read that carefully, because it is the whole privesc. `journalctl` reads the system log, and here it is invoked through `sudo` with no password prompt, which means david is allowed to run the log viewer as root. The script then pipes it through `cat`, which looks harmless, and is. But the danger was never in the pipe. It is in what `journalctl` does on its own.
 
-Here is the thing about programs that show you a lot of text. When the output is longer than your terminal window can hold, many of them quietly hand it off to a pager, the little program that lets you scroll, the one where you press space to page down and `q` to quit. On Linux that pager is almost always `less`. And `less` is not just a viewer. It has a feature, meant as a convenience, where you can type `!` followed by a command and it will run that command for you without leaving the pager.
+Here is the thing about programs that show you a lot of text. When the output is longer than your terminal window can hold, many of them quietly hand it off to a pager, the little program that lets you scroll, the one where you press space to page down and `q` to quit.
 
-Now stack the two facts. `journalctl` is running as root, because sudo said so. And `journalctl` will spawn `less` whenever its output does not fit on screen. So `less` inherits root. Think of it like a museum where the night guard lets you peek into the vault through a little window. Harmless, you are just looking. Except the window is big enough to climb through, and the guard is asleep, and once you are inside the vault you can open any door in the building. The pager was supposed to help you read. It will just as happily run anything you ask.
+On Linux that pager is almost always `less`. And `less` is not just a viewer. It has a feature, meant as a convenience, where you can type `!` followed by a command and it will run that command for you without leaving the pager.
+
+Now stack the two facts. `journalctl` is running as root, because sudo said so. And `journalctl` will spawn `less` whenever its output does not fit on screen. So `less` inherits root. Think of it like a museum where the night guard lets you peek into the vault through a little window.
+
+Harmless, you are just looking. Except the window is big enough to climb through, and the guard is asleep, and once you are inside the vault you can open any door in the building. The pager was supposed to help you read. It will just as happily run anything you ask.
 
 The trick is forcing that pager to appear. The script asks for five lines with `-n5`, so all you do is shrink your terminal until it is shorter than five lines tall. Now the output does not fit, `journalctl` reaches for `less`, and `less` is wearing root's crown. Run the command, and when the pager opens, type the escape.
 
@@ -146,9 +156,13 @@ root@traverxec:~# cat /root/root.txt
 
 The Nostromo bug is patched and the CVE has a number, so it is easy to file the front door under "old, fixed, move on." But look at what actually carried you from a low shell to root, because not one step of it was a software vulnerability you could patch.
 
-The password file sat where the web user could read it. The homedirs feature, working exactly as designed, published a folder that turned out to hold a backup of private keys. The key was encrypted with a passphrase short enough to live in a wordlist everyone has. And root fell to a pager doing precisely the thing pagers do, because a sudo rule trusted a program without thinking about every other program that program might launch. That is the part worth losing sleep over. You cannot `apt upgrade` your way out of a backup nobody deleted, or a sudo grant that quietly includes a shell escape.
+The password file sat where the web user could read it. The homedirs feature, working exactly as designed, published a folder that turned out to hold a backup of private keys. The key was encrypted with a passphrase short enough to live in a wordlist everyone has.
 
-This is what GTFOBins, the catalog that lists the journalctl trick, is really about. Half the binaries on a normal Linux box can be talked into running a command if you let them run as root. `less`, `vim`, `find`, `awk`, dozens more. The instant you write a sudo rule that lets a user run one of them without a password, you have very likely handed them root, whether you meant to or not. The narrow lesson is patch Nostromo. The wide one is that "let david check the logs as root" and "give david a root shell" turned out to be the same sentence, and nobody read it twice.
+And root fell to a pager doing precisely the thing pagers do, because a sudo rule trusted a program without thinking about every other program that program might launch. That is the part worth losing sleep over. You cannot `apt upgrade` your way out of a backup nobody deleted, or a sudo grant that quietly includes a shell escape.
+
+This is what GTFOBins, the catalog that lists the journalctl trick, is really about. Half the binaries on a normal Linux box can be talked into running a command if you let them run as root. `less`, `vim`, `find`, `awk`, dozens more.
+
+The instant you write a sudo rule that lets a user run one of them without a password, you have very likely handed them root, whether you meant to or not. The narrow lesson is patch Nostromo. The wide one is that "let david check the logs as root" and "give david a root shell" turned out to be the same sentence, and nobody read it twice.
 
 ## 0x07 · outro
 

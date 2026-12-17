@@ -125,7 +125,9 @@ The `support` account also belongs to `Shared Support Accounts`, and a group nam
     -d support.htb -ns 10.10.11.174
 ```
 
-BloodHound draws the domain as a graph of who can do what to whom, and it surfaces a single edge that ends the box. `Shared Support Accounts` has `GenericAll` over the domain controller's own computer object. `GenericAll` is total control. Picture the help desk holding not a key to one office but the deed to the building itself, written so they can repaint any room they like. They were probably given it to reset things and manage machines, but the domain does not distinguish between "fix the printer" and "rewrite who I trust." Control of the DC object is control of the DC.
+BloodHound draws the domain as a graph of who can do what to whom, and it surfaces a single edge that ends the box. `Shared Support Accounts` has `GenericAll` over the domain controller's own computer object. `GenericAll` is total control.
+
+Picture the help desk holding not a key to one office but the deed to the building itself, written so they can repaint any room they like. They were probably given it to reset things and manage machines, but the domain does not distinguish between "fix the printer" and "rewrite who I trust." Control of the DC object is control of the DC.
 
 The cleanest way to cash that in is Resource-Based Constrained Delegation, which sounds like a mouthful and is really one simple trick. Delegation is a feature that lets one computer act on a user's behalf, the way a valet is allowed to drive your car for you. RBCD just moves the guest list of who is allowed to do that valet job, and it stores that list as an attribute on the target computer. We can write attributes on the DC. So we add ourselves to its valet list.
 
@@ -180,9 +182,13 @@ C:\> type C:\Users\Administrator\Desktop\root.txt
 
 There is no CVE on Support. Not one. Every door on this box was a feature working exactly as designed, used by someone it was not meant for. That is the part worth carrying out of the lab, because it is the part that does not get patched on a Tuesday.
 
-The two leaked passwords are the easy lesson and still the most common one in real networks. A secret stored anywhere a person can reach is a secret that will eventually be read by the wrong person, and lightly scrambling it, the way `UserInfo.exe` did, only changes how long the afternoon takes. The comment field is worse precisely because it looks innocent. A notes box feels like nowhere, so people write everywhere into it, and `info`, `description`, and comment attributes across a directory are some of the first places a real attacker reads. The directory remembers everything you type into it and shows it to anyone who can authenticate.
+The two leaked passwords are the easy lesson and still the most common one in real networks. A secret stored anywhere a person can reach is a secret that will eventually be read by the wrong person, and lightly scrambling it, the way `UserInfo.exe` did, only changes how long the afternoon takes.
 
-But the privesc is the one I would lose sleep over, because nothing was broken there either. A help desk group was handed total control over the domain controller, almost certainly by an admin who wanted them to manage machines and did not think through the difference between managing a machine and owning the directory. The machine account quota that let us forge a computer ships at ten by default, an open invitation most domains never close. RBCD is not an exploit. It is a delegation feature riding on top of permissions that were too broad, and you cannot upgrade your way out of permissions that were too broad. You can only draw them tighter. The most dangerous account in a network is rarely the loudest. It is the helpful one that quietly outranks the thing it supports.
+The comment field is worse precisely because it looks innocent. A notes box feels like nowhere, so people write everywhere into it, and `info`, `description`, and comment attributes across a directory are some of the first places a real attacker reads. The directory remembers everything you type into it and shows it to anyone who can authenticate.
+
+But the privesc is the one I would lose sleep over, because nothing was broken there either. A help desk group was handed total control over the domain controller, almost certainly by an admin who wanted them to manage machines and did not think through the difference between managing a machine and owning the directory. The machine account quota that let us forge a computer ships at ten by default, an open invitation most domains never close.
+
+RBCD is not an exploit. It is a delegation feature riding on top of permissions that were too broad, and you cannot upgrade your way out of permissions that were too broad. You can only draw them tighter. The most dangerous account in a network is rarely the loudest. It is the helpful one that quietly outranks the thing it supports.
 
 ## 0x07 · outro
 

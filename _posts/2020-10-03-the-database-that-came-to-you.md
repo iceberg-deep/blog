@@ -91,7 +91,9 @@ Inside `utility-scripts/` there is an Adminer page. Adminer is a single-file dat
 
 That version number is the door. Adminer 4.6.2 has a file-disclosure flaw, fixed only in 4.6.3, and it lives in a place nobody thinks to look, in the direction of the connection. Normally you are the client and the database is the server. You connect to it, you ask for rows, it answers. Adminer lets you choose which database server to connect to. So you point it at a MySQL server running on your own machine.
 
-Picture a health inspector who shows up at a restaurant. Normally the restaurant hands over its records and the inspector reads them. But this inspector can be talked into the reverse. You set up a fake kitchen, you invite the restaurant's manager over as a guest, and the instant they walk in, you ask them to read aloud from the paperwork they brought in their own pocket. They do it, because in your kitchen they are the visitor, and visitors answer questions. The trick is `LOAD DATA LOCAL INFILE`. That MySQL feature reads a file from the *client's* disk and uploads it to the server. When the box connects to your MySQL as a client, you get to ask the client for its files.
+Picture a health inspector who shows up at a restaurant. Normally the restaurant hands over its records and the inspector reads them. But this inspector can be talked into the reverse. You set up a fake kitchen, you invite the restaurant's manager over as a guest, and the instant they walk in, you ask them to read aloud from the paperwork they brought in their own pocket.
+
+They do it, because in your kitchen they are the visitor, and visitors answer questions. The trick is `LOAD DATA LOCAL INFILE`. That MySQL feature reads a file from the *client's* disk and uploads it to the server. When the box connects to your MySQL as a client, you get to ask the client for its files.
 
 Stand up a MySQL server you control on 10.10.14.4, make a database and a table to catch the loot, and let the box log in.
 
@@ -146,7 +148,9 @@ dst = '/var/backups/html'
 make_archive(dst, 'gztar', src)
 ```
 
-The weak point is the very first line. When Python runs `from shutil import make_archive`, it goes looking for a file named `shutil.py`, and it searches a list of directories in order. That search order is controlled by an environment variable called `PYTHONPATH`. Think of it like a chef who is told to fetch flour and checks the pantries in a fixed order, grabbing from the first one that has a bag labeled "flour." If you can add your own pantry to the front of his list and put a bag of sugar in it labeled "flour," he never reaches the real one. You get to define what `shutil` means before the real `shutil` is ever found.
+The weak point is the very first line. When Python runs `from shutil import make_archive`, it goes looking for a file named `shutil.py`, and it searches a list of directories in order. That search order is controlled by an environment variable called `PYTHONPATH`.
+
+Think of it like a chef who is told to fetch flour and checks the pantries in a fixed order, grabbing from the first one that has a bag labeled "flour." If you can add your own pantry to the front of his list and put a bag of sugar in it labeled "flour," he never reaches the real one. You get to define what `shutil` means before the real `shutil` is ever found.
 
 So write a `shutil.py` in a directory you own, give it a `make_archive` that does your bidding, and the `SETENV` tag lets you prepend that directory to `PYTHONPATH` for a root-run script.
 
@@ -173,9 +177,13 @@ The backup never ran. Python imported your `shutil` first, your `make_archive` d
 
 ## 0x05 · the honest caveat
 
-It is easy to file both halves of this box under "old bug, patched, move on." Adminer 4.6.3 closed the file read in 2018, and nobody serious is shipping 4.6.2 in 2026. But the shape of the Adminer flaw is not a fossil at all. It is the assumption that a connection only flows one way, that the side asking the questions is always the side in control. Any feature that lets a server become a client, that lets the inspector be invited to dinner, inherits the same risk. The same logic shows up in webhooks that fetch a URL you supply, in PDF renderers that load remote resources, in any "connect to your own instance" convenience. The danger is never the database. It is the reversal of who is trusting whom.
+It is easy to file both halves of this box under "old bug, patched, move on." Adminer 4.6.3 closed the file read in 2018, and nobody serious is shipping 4.6.2 in 2026. But the shape of the Adminer flaw is not a fossil at all. It is the assumption that a connection only flows one way, that the side asking the questions is always the side in control.
 
-And the privesc is the part that should keep an admin awake, because nothing here was unpatched. There is no CVE on `admin_tasks.sh`. Somebody wanted waldo to be able to run a maintenance menu as root, and to make a few jobs work they added `SETENV` to skip the tedious environment scrubbing. That one convenience handed away the whole machine, because Python trusts an environment variable to decide what its own standard library means. You cannot patch your way out of a `SETENV` you typed on purpose. The fix is paranoia about the blast radius of every variable you let cross the privilege line.
+Any feature that lets a server become a client, that lets the inspector be invited to dinner, inherits the same risk. The same logic shows up in webhooks that fetch a URL you supply, in PDF renderers that load remote resources, in any "connect to your own instance" convenience. The danger is never the database. It is the reversal of who is trusting whom.
+
+And the privesc is the part that should keep an admin awake, because nothing here was unpatched. There is no CVE on `admin_tasks.sh`. Somebody wanted waldo to be able to run a maintenance menu as root, and to make a few jobs work they added `SETENV` to skip the tedious environment scrubbing.
+
+That one convenience handed away the whole machine, because Python trusts an environment variable to decide what its own standard library means. You cannot patch your way out of a `SETENV` you typed on purpose. The fix is paranoia about the blast radius of every variable you let cross the privilege line.
 
 ## 0x06 · outro
 

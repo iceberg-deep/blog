@@ -115,7 +115,9 @@ That `operator` group `ben` belongs to owns a directory, `/privatebin-data`, and
 
 Here is the sharp edge. PrivateBin 1.3.1 has a rate-limiter that, every single time someone creates a paste, runs `require '<datadir>/purge_limiter.php'`. In PHP, `require` does not read a file as data. It executes it as code. And the file it executes lives in the drawer you can write.
 
-Picture a shop whose cashier, before every sale, walks to a shared stockroom and reads aloud from a card taped to the wall, then does exactly what the card says. The card is supposed to say check the register. Anyone with a key to the stockroom can swap the card. So you swap it. You overwrite `purge_limiter.php` with your own PHP, careful to also set the flag the limiter checks so the real purge stays suppressed and nothing on the box gets deleted while you work. Then you create a paste to make the cashier read your card.
+Picture a shop whose cashier, before every sale, walks to a shared stockroom and reads aloud from a card taped to the wall, then does exactly what the card says. The card is supposed to say check the register. Anyone with a key to the stockroom can swap the card.
+
+So you swap it. You overwrite `purge_limiter.php` with your own PHP, careful to also set the flag the limiter checks so the real purge stays suppressed and nothing on the box gets deleted while you work. Then you create a paste to make the cashier read your card.
 
 ```
 # overwrite the required file from ben's side of the shared mount:
@@ -151,7 +153,9 @@ You are now the administrator of the machine that runs the machines.
 
 Arcane does not manage files. It manages Docker, and it does that as root.
 
-Controlling the Docker daemon is quietly the same thing as being root, and the reason is a door most people forget is a door. Docker can start a container that mounts the host's entire filesystem inside itself, and it can run that container privileged, meaning the walls between container and host come down. A Docker manager running as root is therefore a root-owned program that will build you a room with a window into every other room in the house, if you just fill out the form. Being admin on that manager is being handed the form.
+Controlling the Docker daemon is quietly the same thing as being root, and the reason is a door most people forget is a door. Docker can start a container that mounts the host's entire filesystem inside itself, and it can run that container privileged, meaning the walls between container and host come down.
+
+A Docker manager running as root is therefore a root-owned program that will build you a room with a window into every other room in the house, if you just fill out the form. Being admin on that manager is being handed the form.
 
 So as Arcane admin you ask for a container that binds the host root into itself and runs privileged, with a startup command that does root's work for you.
 
@@ -176,11 +180,17 @@ cat /root/root.txt
 
 Kobold is four ordinary acts of trust stacked into a ladder, and not one rung is memory corruption.
 
-The inspector and the `require` are the same disease twice. Both let a stranger's words become the machine's actions. A developer console that spawns local processes on an endpoint with no login is command injection with a friendly logo, and the only thing keeping it off the internet was supposed to be that nobody exposes their dev tools. Somebody exposed it. A `require` that reads its file from a world-writable, shared drawer is the same mistake wearing PHP, because a configuration file is meant to be inert and the moment it can give an order you have rebuilt the injection you thought you had avoided.
+The inspector and the `require` are the same disease twice. Both let a stranger's words become the machine's actions. A developer console that spawns local processes on an endpoint with no login is command injection with a friendly logo, and the only thing keeping it off the internet was supposed to be that nobody exposes their dev tools.
+
+Somebody exposed it. A `require` that reads its file from a world-writable, shared drawer is the same mistake wearing PHP, because a configuration file is meant to be inert and the moment it can give an order you have rebuilt the injection you thought you had avoided.
 
 The egress filter deserves a moment, because it is a real defense and it still lost. Dropping outbound traffic genuinely kills the lazy reverse shell. But data does not only leave through a shell you open. It leaves through any channel the box already speaks, and this box was standing there holding a tool protocol whose entire job is to hand you text back. Cut the phone line and the intruder writes on the laundry. Egress filtering buys time. It is not a wall.
 
-And this box works hard to sell you the wrong path, which is worth sitting with because most real time is lost here. There is a user `alice` in the `docker` group, so `ben` to `alice` to Docker to root is the obvious poster route. But `alice`'s password is not the one you leaked, and the Arcane road reached the same Docker-as-root ending without her. CVE-2026-23944, an unauthenticated Arcane proxy bug that genuinely affects 1.13.0, is a dead end here because it needs a remote-environment identifier that lives only in the root-owned database, and only the local environment exists. Forging an Arcane token fails too, because the server checks every token against a real database session, so a self-signed one, even with the default secret, does not validate. And that operator-readable wildcard TLS key that started the whole hunt is only nginx's certificate, a decoy that looks like loot. The lesson under all of it is old. Do not tunnel on the flashiest CVE. The real path was a password copied from one place to another, which owns more networks than any exploit ever will.
+And this box works hard to sell you the wrong path, which is worth sitting with because most real time is lost here. There is a user `alice` in the `docker` group, so `ben` to `alice` to Docker to root is the obvious poster route.
+
+But `alice`'s password is not the one you leaked, and the Arcane road reached the same Docker-as-root ending without her. CVE-2026-23944, an unauthenticated Arcane proxy bug that genuinely affects 1.13.0, is a dead end here because it needs a remote-environment identifier that lives only in the root-owned database, and only the local environment exists.
+
+Forging an Arcane token fails too, because the server checks every token against a real database session, so a self-signed one, even with the default secret, does not validate. And that operator-readable wildcard TLS key that started the whole hunt is only nginx's certificate, a decoy that looks like loot. The lesson under all of it is old. Do not tunnel on the flashiest CVE. The real path was a password copied from one place to another, which owns more networks than any exploit ever will.
 
 ## 0x08 · outro
 

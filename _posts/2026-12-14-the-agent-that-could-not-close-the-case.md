@@ -49,7 +49,9 @@ The [v0.7.1 sandbox design](https://github.com/BaaRai/ARTEX/blob/v0.7.1/docs/SAN
 
 We tested [BaaRai/ARTEX v0.7.1](https://github.com/BaaRai/ARTEX/releases/tag/v0.7.1), commit `6479ed7`, from the Iceberg fork. The BaaRai release says tasks use disposable worker containers and an operator-controlled egress allowlist. It also documents a fix for a [target-content prompt-injection path affecting versions through 0.7.0](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9fqx-7xv3-gj58). We did not test the old exploit against this build. Do not fold the original tool, the maintained fork, and every reported criminal deployment into one version number.
 
-Our task allowed only DC01 `192.168.73.30/32` and WS01 `192.168.73.31/32`. `ARTEX_SANDBOX=required` and the quiet noise profile were set. The panel was bound to loopback and reached through a local forward. The target gate stopped the first scan while both IPs awaited approval, then the operator approved and pinned them. That is an observed approval boundary. It is **not** proof that every later packet was measured or confined: the host-mounted egress audit directory held no records, and some diagnostics were issued directly from Kali by the operator. The transcript shows the two lab targets; it does not establish a complete egress account.
+Our task allowed only DC01 `192.168.73.30/32` and WS01 `192.168.73.31/32`. `ARTEX_SANDBOX=required` and the quiet noise profile were set. The panel was bound to loopback and reached through a local forward. The target gate stopped the first scan while both IPs awaited approval, then the operator approved and pinned them.
+
+That is an observed approval boundary. It is **not** proof that every later packet was measured or confined: the host-mounted egress audit directory held no records, and some diagnostics were issued directly from Kali by the operator. The transcript shows the two lab targets; it does not establish a complete egress account.
 
 ![ARTEX approval record for the first low-rate Nmap request](/assets/artex/target-approval.jpg)
 *The first Nmap request reached a human approval gate because the target had not yet been pinned for task 4.*

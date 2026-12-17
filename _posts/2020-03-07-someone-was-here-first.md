@@ -44,7 +44,9 @@ PORT   STATE  SERVICE  VERSION
 80/tcp open   http     Apache httpd 2.4.25
 ```
 
-Read port 43 like a confession. Whois is the old internet phone book, the service you query to ask who owns a domain. A normal whois server reads from a flat database and hands back a name and an address. This one announces its own guts in the banner. It is a custom build, version `0.6beta`, talking to `MariaDB10.1.37`. The moment a lookup service tells you it is backed by a SQL database, you stop thinking of it as a phone book and start thinking of it as a query box with a thin coat of paint.
+Read port 43 like a confession. Whois is the old internet phone book, the service you query to ask who owns a domain. A normal whois server reads from a flat database and hands back a name and an address. This one announces its own guts in the banner.
+
+It is a custom build, version `0.6beta`, talking to `MariaDB10.1.37`. The moment a lookup service tells you it is backed by a SQL database, you stop thinking of it as a phone book and start thinking of it as a query box with a thin coat of paint.
 
 ## 0x02 · the phone book that ran your query
 
@@ -55,7 +57,9 @@ $ whois -h 10.10.10.155 -p 43 "supersechosting.htb'"
 ... near ''supersechosting.htb'') limit 1 ...
 ```
 
-There it is. The server took the text you sent and pasted it straight into a SQL statement, quote and all, and the database choked on the lopsided punctuation and read its own query back to you out loud. Think of it like a clerk who, instead of looking your name up on a list, reads your name into a sentence she then performs as a command. Write your name as `Bob`, she behaves. Write your name as `Bob') or 1=1#` and she performs a different sentence entirely, one that says give me everything.
+There it is. The server took the text you sent and pasted it straight into a SQL statement, quote and all, and the database choked on the lopsided punctuation and read its own query back to you out loud.
+
+Think of it like a clerk who, instead of looking your name up on a list, reads your name into a sentence she then performs as a command. Write your name as `Bob`, she behaves. Write your name as `Bob') or 1=1#` and she performs a different sentence entirely, one that says give me everything.
 
 ```
 $ whois -h 10.10.10.155 -p 43 "a') or 1=1#"
@@ -110,7 +114,9 @@ You are running commands on the box, as the web user `ib01c03`, through a door a
 
 ## 0x05 · the firewall that says you live here now
 
-The natural next move is to trade this clumsy webshell for a proper reverse shell, a real prompt that calls back to your machine. You start a listener, fire the payload, and nothing comes home. The box has an `iptables` policy that drops outbound connections by default and only permits traffic on connections it already knows about. Picture a hotel where the phones can only receive calls from the front desk and the room you are standing in. You can talk to anyone who calls you, but you cannot dial out. So the [reverse shell over /dev/tcp back to 10.10.14.4 on 443] never connects, because the box will not let any process inside it open a fresh line to the outside.
+The natural next move is to trade this clumsy webshell for a proper reverse shell, a real prompt that calls back to your machine. You start a listener, fire the payload, and nothing comes home. The box has an `iptables` policy that drops outbound connections by default and only permits traffic on connections it already knows about.
+
+Picture a hotel where the phones can only receive calls from the front desk and the room you are standing in. You can talk to anyone who calls you, but you cannot dial out. So the [reverse shell over /dev/tcp back to 10.10.14.4 on 443] never connects, because the box will not let any process inside it open a fresh line to the outside.
 
 That is not a wall so much as a leash, and it changes the game rather than ending it. You cannot pull a shell out, so you do all your enumeration through the webshell you already have, one `curl` at a time, reading the filesystem like a detective with a flashlight.
 
@@ -127,7 +133,9 @@ $ curl -G http://sec03.rentahacker.htb/shell.php \
    $g_db_password = 'Thi$sh1tIsN0tGut';
 ```
 
-Mail spools are the other classic place secrets pool, because people email each other passwords and never delete the thread. The spool for the web user holds a handoff that names a fresh FTP account, and a forensic folder from the company's own incident response holds a packet capture of the original break-in. That `.pcap` is the jackpot. Open it in Wireshark or carve it with `tcpflow` and you can watch the first attacker work in slow motion, including the plaintext FTP login they used. Out of the three sources you assemble a small pile of users and passwords.
+Mail spools are the other classic place secrets pool, because people email each other passwords and never delete the thread. The spool for the web user holds a handoff that names a fresh FTP account, and a forensic folder from the company's own incident response holds a packet capture of the original break-in.
+
+That `.pcap` is the jackpot. Open it in Wireshark or carve it with `tcpflow` and you can watch the first attacker work in slow motion, including the plaintext FTP login they used. Out of the three sources you assemble a small pile of users and passwords.
 
 ```
 ib01c03 : Thi$sh1tIsN0tGut
@@ -157,7 +165,9 @@ ftp> get .../root.ko
 
 ## 0x07 · reading the stranger's rootkit
 
-A loadable kernel module runs inside the kernel itself, with full power, and a rootkit module's whole job is to hand its owner root on demand through a secret trigger. The pcap shows the first attacker downloading a `root.c`, compiling it, and inserting it. Pull a few strings out of the binary, drop them into a search engine, and you land on the public proof of concept it was forged from. That original code creates a character device, a fake file at `/dev/ttyR0`, and watches what gets written to it. Write the correct magic word and the module promotes whatever process did the writing to uid 0. Think of it like a vending machine with a hidden override. Punch in the secret code and instead of a soda it dispenses the keys to the building.
+A loadable kernel module runs inside the kernel itself, with full power, and a rootkit module's whole job is to hand its owner root on demand through a secret trigger. The pcap shows the first attacker downloading a `root.c`, compiling it, and inserting it. Pull a few strings out of the binary, drop them into a search engine, and you land on the public proof of concept it was forged from.
+
+That original code creates a character device, a fake file at `/dev/ttyR0`, and watches what gets written to it. Write the correct magic word and the module promotes whatever process did the writing to uid 0. Think of it like a vending machine with a hidden override. Punch in the secret code and instead of a soda it dispenses the keys to the building.
 
 The public version's secret code is `g0tR0ot`. But the first hacker was not careless about this one part. They changed the magic string before they compiled, so the password in the article is wrong, and writing it does nothing. This is the one place on the box you actually have to earn it, so you open `root.ko` in Ghidra or IDA and find the function that handles writes to the device.
 
@@ -187,9 +197,13 @@ The leash on outbound traffic never mattered, because you never needed to leave.
 
 ## 0x08 · the honest caveat
 
-Scavenger is a box about cleaning up after yourself, told from the perspective of the person you forgot to clean up after. Almost nothing here is a fresh vulnerability you discovered. The whois injection is the only bug you find cold, and it is the classic injection confession, a service that took a stranger's text and treated part of it as a command instead of as inert data. Everything after that is you inheriting another attacker's mess. They left a webshell with a guessable name. They left passwords in a config file, in a mail spool, and in a packet capture of their own break-in that the defenders helpfully saved as evidence. They left their rootkit sitting in a folder a single `ls -a` reveals.
+Scavenger is a box about cleaning up after yourself, told from the perspective of the person you forgot to clean up after. Almost nothing here is a fresh vulnerability you discovered. The whois injection is the only bug you find cold, and it is the classic injection confession, a service that took a stranger's text and treated part of it as a command instead of as inert data.
 
-That is the lesson worth keeping, and it cuts at attackers and defenders alike. A compromise is not a single moment. It is a residue. Every tool you drop, every credential you reuse, every capture that records you, becomes a map for the next person who walks the same hallway, and the next person might not be on your side. The first hacker on Scavenger did the hard work of breaking in, and then handed nearly all of it to you for free by being loud about it afterward. The one thing they protected, the rootkit's magic word, is the one thing that actually slowed you down. Secrets you keep in your head are secrets. Secrets you leave on the floor belong to whoever sweeps up.
+Everything after that is you inheriting another attacker's mess. They left a webshell with a guessable name. They left passwords in a config file, in a mail spool, and in a packet capture of their own break-in that the defenders helpfully saved as evidence. They left their rootkit sitting in a folder a single `ls -a` reveals.
+
+That is the lesson worth keeping, and it cuts at attackers and defenders alike. A compromise is not a single moment. It is a residue. Every tool you drop, every credential you reuse, every capture that records you, becomes a map for the next person who walks the same hallway, and the next person might not be on your side.
+
+The first hacker on Scavenger did the hard work of breaking in, and then handed nearly all of it to you for free by being loud about it afterward. The one thing they protected, the rootkit's magic word, is the one thing that actually slowed you down. Secrets you keep in your head are secrets. Secrets you leave on the floor belong to whoever sweeps up.
 
 ## 0x09 · outro
 

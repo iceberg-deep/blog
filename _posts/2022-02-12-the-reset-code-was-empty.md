@@ -107,7 +107,9 @@ Now `http://localhost:8000` on your machine is their hidden app. The response he
 
 ## 0x05 · the page that reads its own diary
 
-Laravel's debug screen is powered by a component called Ignition, and the version here carries CVE-2021-3129. The bug is gorgeous and grim. Ignition has a feature meant to auto-fix common errors, and to do it, it reads a file, runs it through PHP's `file_get_contents` and `file_put_contents`, and along the way it will deserialize whatever it reads. Deserialization is the act of turning saved text back into a live object. The danger is that some objects do work the instant they are rebuilt, so handing the function attacker-shaped text is the same as handing it instructions.
+Laravel's debug screen is powered by a component called Ignition, and the version here carries CVE-2021-3129. The bug is gorgeous and grim. Ignition has a feature meant to auto-fix common errors, and to do it, it reads a file, runs it through PHP's `file_get_contents` and `file_put_contents`, and along the way it will deserialize whatever it reads.
+
+Deserialization is the act of turning saved text back into a live object. The danger is that some objects do work the instant they are rebuilt, so handing the function attacker-shaped text is the same as handing it instructions.
 
 The catch is that you need to control the file it reads. So you make it read the log. Laravel writes errors to a log file, which means anything that triggers an error gets written there in your words. Picture a diary that records every visitor, and an assistant whose job is to read the diary aloud and act on whatever is written. You do not need to break into the diary. You walk in, say something quotable, and wait for the assistant to read your line back and obey it.
 
@@ -137,9 +139,13 @@ $ cat /root/root.txt
 
 ## 0x06 · the honest caveat
 
-Every gate on Horizontall was a feature with the safety filed off. A password reset is supposed to be a kindness for the locked-out admin. It became an open door because it compared the secret token the wrong way and an empty object slipped through, the same family of mistake as a login that returns true when it should return false. A plugin installer is supposed to fetch packages. It became a shell because it pasted user text into a command, the identical injection bug that has been working since the first program let a stranger's words reach the machinery. Hold the line between data and instructions and both of those holes close.
+Every gate on Horizontall was a feature with the safety filed off. A password reset is supposed to be a kindness for the locked-out admin. It became an open door because it compared the secret token the wrong way and an empty object slipped through, the same family of mistake as a login that returns true when it should return false.
 
-The one I would lose sleep over is the debug page. There is no exotic vulnerability in shipping `APP_DEBUG=true`. It is a single line in a config file, a switch someone flipped to see nicer errors while building and forgot to flip back before going live. That switch is the difference between a stack trace that helps a developer at 2am and a stack trace that hands a stranger your file paths, your framework version, and eventually a deserialization gadget that runs as root. You cannot patch your way out of a checkbox left on. Production is not a place you debug. It is a place you have already finished debugging, and the box is a quiet argument for knowing the difference.
+A plugin installer is supposed to fetch packages. It became a shell because it pasted user text into a command, the identical injection bug that has been working since the first program let a stranger's words reach the machinery. Hold the line between data and instructions and both of those holes close.
+
+The one I would lose sleep over is the debug page. There is no exotic vulnerability in shipping `APP_DEBUG=true`. It is a single line in a config file, a switch someone flipped to see nicer errors while building and forgot to flip back before going live.
+
+That switch is the difference between a stack trace that helps a developer at 2am and a stack trace that hands a stranger your file paths, your framework version, and eventually a deserialization gadget that runs as root. You cannot patch your way out of a checkbox left on. Production is not a place you debug. It is a place you have already finished debugging, and the box is a quiet argument for knowing the difference.
 
 ## 0x07 · outro
 

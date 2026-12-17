@@ -154,9 +154,13 @@ Same string, two locks. The blog password was the bank password. That is the qui
 
 It is tempting to read Aragog as two unrelated tricks, an old XML bug up front and a config slip at the back, and to file both under "patched, irrelevant, fixed years ago." But look at what actually beat the box, because neither half is really about a missing patch.
 
-The XXE is an oversharing bug, the same family as the file-reading flaws that still surface in document parsers, office formats, and SVG uploads every single year. A parser was told to honor external entities, so it treated "name a file" as a valid answer to "type a subnet." The fix is not a CVE number. It is the unglamorous discipline of turning external entities off by default and refusing to let a data format reach off the page and pull a file off the disk. Every XXE is the same confession. A document was supposed to carry information, and somebody let it carry instructions instead.
+The XXE is an oversharing bug, the same family as the file-reading flaws that still surface in document parsers, office formats, and SVG uploads every single year. A parser was told to honor external entities, so it treated "name a file" as a valid answer to "type a subnet." The fix is not a CVE number.
 
-The privesc is scarier, because nothing there was unpatched at all. It shipped green. A root cron rebuilding a directory and stamping it `777` is documented behavior doing precisely what it was told, and there is no update that fixes a thoughtless `chmod`. The real wound is the chain of small trusts. Root trusted a world-writable web root. A privileged user trusted a page anyone could rewrite. And one password trusted itself to guard two different doors. You can `apt upgrade` the OpenSSH and the Apache all day. You cannot patch a `777` you chose, an admin who logs in on a timer, or a password used twice. Those get fixed by paranoia, or they do not get fixed.
+It is the unglamorous discipline of turning external entities off by default and refusing to let a data format reach off the page and pull a file off the disk. Every XXE is the same confession. A document was supposed to carry information, and somebody let it carry instructions instead.
+
+The privesc is scarier, because nothing there was unpatched at all. It shipped green. A root cron rebuilding a directory and stamping it `777` is documented behavior doing precisely what it was told, and there is no update that fixes a thoughtless `chmod`. The real wound is the chain of small trusts. Root trusted a world-writable web root.
+
+A privileged user trusted a page anyone could rewrite. And one password trusted itself to guard two different doors. You can `apt upgrade` the OpenSSH and the Apache all day. You cannot patch a `777` you chose, an admin who logs in on a timer, or a password used twice. Those get fixed by paranoia, or they do not get fixed.
 
 ## 0x08 · outro
 

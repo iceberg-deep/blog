@@ -143,7 +143,9 @@ done
 /sbin/ifup guly0
 ```
 
-Read that character class slowly, because the entire box ends on it. The author wanted to allow letters, digits, underscores, slashes, and hyphens. And then, right in the middle, `\ `, an escaped space. They allowed spaces into a value that gets sourced as a shell variable. An `ifcfg` file is not inert data. When `ifup` brings the interface up, the system reads that file *as a shell script*, every `NAME=value` line becoming a variable assignment evaluated by the shell. A space in a shell assignment ends the assignment and starts a new command.
+Read that character class slowly, because the entire box ends on it. The author wanted to allow letters, digits, underscores, slashes, and hyphens. And then, right in the middle, `\ `, an escaped space. They allowed spaces into a value that gets sourced as a shell variable.
+
+An `ifcfg` file is not inert data. When `ifup` brings the interface up, the system reads that file *as a shell script*, every `NAME=value` line becoming a variable assignment evaluated by the shell. A space in a shell assignment ends the assignment and starts a new command.
 
 So you run the script and, when it asks for one of the values, you answer with a value, a space, and a command.
 
@@ -166,9 +168,13 @@ Think of it like a form that promises to reject anything but plain words, and th
 
 ## 0x05 · the honest caveat
 
-It is easy to file Networked under "easy box, old PHP, nothing to see." The specific bugs are small. The pattern behind all three is not small at all, and it is the most expensive pattern in the industry, because it is the same one every single time. Somewhere, a program took something a stranger supplied and let part of it cross the line from data into instruction. The image was supposed to be pixels. It became a script. The filename was supposed to be a label. It became a command. The config value was supposed to be a setting. It became a root shell. Three envelopes, and every time the machine reached past the paper and pulled the lever printed on the inside.
+It is easy to file Networked under "easy box, old PHP, nothing to see." The specific bugs are small. The pattern behind all three is not small at all, and it is the most expensive pattern in the industry, because it is the same one every single time. Somewhere, a program took something a stranger supplied and let part of it cross the line from data into instruction.
 
-The space is the one to lose sleep over, because it is the one that looks most like diligence. There was a filter. Someone sat down and wrote a regular expression specifically to keep bad input out, which is more than most of these stories can say. And the filter shipped a space in its own allowlist, which in a file that gets evaluated as shell is the one character that matters most. You cannot fix that with a patch, because nothing is unpatched. You fix it by understanding what the data turns into downstream, and an `ifcfg` file turns into shell. An allowlist is only as safe as your honesty about where the value is going to be read, and by what. The bug was never the missing rule. The bug was the rule that felt like enough.
+The image was supposed to be pixels. It became a script. The filename was supposed to be a label. It became a command. The config value was supposed to be a setting. It became a root shell. Three envelopes, and every time the machine reached past the paper and pulled the lever printed on the inside.
+
+The space is the one to lose sleep over, because it is the one that looks most like diligence. There was a filter. Someone sat down and wrote a regular expression specifically to keep bad input out, which is more than most of these stories can say. And the filter shipped a space in its own allowlist, which in a file that gets evaluated as shell is the one character that matters most.
+
+You cannot fix that with a patch, because nothing is unpatched. You fix it by understanding what the data turns into downstream, and an `ifcfg` file turns into shell. An allowlist is only as safe as your honesty about where the value is going to be read, and by what. The bug was never the missing rule. The bug was the rule that felt like enough.
 
 ## 0x06 · outro
 

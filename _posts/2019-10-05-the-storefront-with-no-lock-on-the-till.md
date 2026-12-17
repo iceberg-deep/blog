@@ -58,7 +58,9 @@ $ gobuster dir -u http://10.10.10.140 -w directory-list-2.3-medium.txt -x php
 
 Old Magento, anything at or below 1.9.0.0, carries a famous chain the security world named Shoplift (CVE-2015-1397 and friends). It is a SQL injection sitting in, of all places, a sales-report grid. There is a parameter called `popularity[field_expr]`, and it was meant to let the admin panel sort products by how popular they are. The page takes that value and pastes it straight into a database query without scrubbing it first.
 
-Here is the move in plain terms. Picture a shop where the form you fill out to request a sales report has a blank line for the date range, and whatever you scribble on that line gets read aloud, word for word, to the person who controls the staff list. Write a normal date and you get a report. Write "the date range, and also add a new manager named ypwq with password 123 and give them the master key" and the clerk reads the whole sentence out loud, and the staff list grows by one. The report page was never supposed to touch the staff list at all. SQL injection is that, exactly that, every time. A box that was built to hold inert text instead reaches into the machinery and pulls a lever.
+Here is the move in plain terms. Picture a shop where the form you fill out to request a sales report has a blank line for the date range, and whatever you scribble on that line gets read aloud, word for word, to the person who controls the staff list. Write a normal date and you get a report.
+
+Write "the date range, and also add a new manager named ypwq with password 123 and give them the master key" and the clerk reads the whole sentence out loud, and the staff list grows by one. The report page was never supposed to touch the staff list at all. SQL injection is that, exactly that, every time. A box that was built to hold inert text instead reaches into the machinery and pulls a lever.
 
 The public proof-of-concept does precisely this. It fires the injection at the report endpoint and stitches a new administrator account into the `admin_user` table.
 
@@ -74,7 +76,9 @@ And it works. You walk to `/admin`, type `ypwq` and `123`, and you are standing 
 
 Being admin in Magento is not a shell. It is a web panel. To turn "I can click around the admin pages" into "I can run a command on the Linux box underneath," you reach for the second bug in the same family of old-Magento sins, the authenticated remote code execution at Exploit-DB 37811.
 
-This one is PHP object injection, which is a fancier cousin of the same disease. PHP can take an object, the bundle of data plus behavior your code passes around, and freeze it into a string of text to store or send. That is serialization. Thawing it back out is deserialization. The bug is that this Magento code thaws out a frozen object that came from the attacker, and when PHP rebuilds certain objects it automatically runs little startup routines attached to them. So if you can hand the server a carefully shaped frozen object, you can choose what runs when it thaws.
+This one is PHP object injection, which is a fancier cousin of the same disease. PHP can take an object, the bundle of data plus behavior your code passes around, and freeze it into a string of text to store or send. That is serialization. Thawing it back out is deserialization.
+
+The bug is that this Magento code thaws out a frozen object that came from the attacker, and when PHP rebuilds certain objects it automatically runs little startup routines attached to them. So if you can hand the server a carefully shaped frozen object, you can choose what runs when it thaws.
 
 Think of it like a vacuum-sealed gift you mail to the shop. The clerk's job is just to put the gift on a shelf, but the shop has a rule that says every package that arrives gets unwrapped and assembled the moment it lands. You build a package that, the instant it is unwrapped, springs up and runs an errand for you. The clerk never decided to run your errand. The unwrapping did it automatically.
 
@@ -132,9 +136,13 @@ Think of it like handing a contractor the master key so they can repaint the lob
 
 ## 0x05 · the honest caveat
 
-It is easy to file SwagShop under "ancient Magento, patched years ago, nothing to learn." The specific CVEs are genuinely fixed, and nobody should be running Magento 1.9 in 2026. But the shape of every step here is alive and well. Shoplift is SQL injection, which means a stranger's text got read as a command instead of as data, the single most common serious web bug there has ever been. The object injection is the same confession one layer up, a program trusting attacker-controlled input enough to rebuild it into live code. Neither bug needed a genius. Each one needed a place where the wall between "stuff people type" and "stuff the machine does" had quietly crumbled.
+It is easy to file SwagShop under "ancient Magento, patched years ago, nothing to learn." The specific CVEs are genuinely fixed, and nobody should be running Magento 1.9 in 2026. But the shape of every step here is alive and well. Shoplift is SQL injection, which means a stranger's text got read as a command instead of as data, the single most common serious web bug there has ever been.
 
-The privesc is the part that should keep an admin awake, because there was no exploit at all. The sudo rule shipped green. Nobody fired a payload at it. A person, trying to make their own life easier, told the system "let the web account edit my shop files as root," and never once pictured that `vi` could be talked into spawning a shell. You cannot patch your way out of that. There is no update that fixes a convenience someone chose on purpose. The fix is the discipline to ask, every single time you grant a power, what else this power quietly includes. A text editor includes a shell. A sudo wildcard includes every file an attacker can create. The drawer you leave unlocked for yourself is unlocked for whoever walks in behind you.
+The object injection is the same confession one layer up, a program trusting attacker-controlled input enough to rebuild it into live code. Neither bug needed a genius. Each one needed a place where the wall between "stuff people type" and "stuff the machine does" had quietly crumbled.
+
+The privesc is the part that should keep an admin awake, because there was no exploit at all. The sudo rule shipped green. Nobody fired a payload at it. A person, trying to make their own life easier, told the system "let the web account edit my shop files as root," and never once pictured that `vi` could be talked into spawning a shell.
+
+You cannot patch your way out of that. There is no update that fixes a convenience someone chose on purpose. The fix is the discipline to ask, every single time you grant a power, what else this power quietly includes. A text editor includes a shell. A sudo wildcard includes every file an attacker can create. The drawer you leave unlocked for yourself is unlocked for whoever walks in behind you.
 
 ## 0x06 · outro
 

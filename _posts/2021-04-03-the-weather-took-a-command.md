@@ -53,7 +53,11 @@ Read that line like a treasure map. There is a second web server running, bound 
 
 Enumerate the app and an endpoint surfaces, `/weather/forecast`, which takes a `city` parameter. Feed it a real UK city and it answers nicely. Feed it `?city=list` and it enumerates the ones it knows. Feed it a single quote and it panics with a Lua syntax error, and that error is a confession.
 
-Here is what the script does under the hood. It takes the city you sent and pastes it directly into a chunk of Lua source code that builds an error message, then it calls `load()` on that whole string and runs it. `load()` is Lua's way of saying "treat this text as a program and execute it." Picture a weather clerk who, when you give him a city he does not recognize, writes "unknown city: " plus your exact words onto a slip and hands the slip to a machine that runs anything written on it. If you write "Atlantis," the machine prints a harmless complaint. If you write the right punctuation, you close his sentence early and start writing your own program after it, and the machine runs that too. The clerk never checked whether your "city" was a place or a payload.
+Here is what the script does under the hood. It takes the city you sent and pastes it directly into a chunk of Lua source code that builds an error message, then it calls `load()` on that whole string and runs it.
+
+`load()` is Lua's way of saying "treat this text as a program and execute it." Picture a weather clerk who, when you give him a city he does not recognize, writes "unknown city: " plus your exact words onto a slip and hands the slip to a machine that runs anything written on it.
+
+If you write "Atlantis," the machine prints a harmless complaint. If you write the right punctuation, you close his sentence early and start writing your own program after it, and the machine runs that too. The clerk never checked whether your "city" was a place or a payload.
 
 So you escape the string and append your own call. The classic single-quote-and-comment shape does it.
 
@@ -98,7 +102,9 @@ $ hashcat -m 500 hash.txt rockyou.txt
 $1$vVoNCsOl$lMtBS6GL2upDbR4Owhzyc0:iamthebest
 ```
 
-Now you have `webapi_user:iamthebest`. The question is what it unlocks. Remember the process list mentioned a private app on localhost. Poke around and there is a second internal http server on `127.0.0.1:3001`, this one running as the user `r.michaels`, and it serves that user's `public_html` directory. NetBSD's httpd has a tilde feature, the old `~username` convention that maps a URL to a home directory's public folder. Picture an apartment building where every tenant has a little parcel shelf in the lobby, and the shelf is labeled with their name. Anyone walking through can read what is on the shelf. What `r.michaels` left on theirs is the worst possible thing.
+Now you have `webapi_user:iamthebest`. The question is what it unlocks. Remember the process list mentioned a private app on localhost. Poke around and there is a second internal http server on `127.0.0.1:3001`, this one running as the user `r.michaels`, and it serves that user's `public_html` directory.
+
+NetBSD's httpd has a tilde feature, the old `~username` convention that maps a URL to a home directory's public folder. Picture an apartment building where every tenant has a little parcel shelf in the lobby, and the shelf is labeled with their name. Anyone walking through can read what is on the shelf. What `r.michaels` left on theirs is the worst possible thing.
 
 ```
 $ curl -s http://127.0.0.1:3001/~r.michaels/id_rsa -u webapi_user:iamthebest
@@ -156,9 +162,13 @@ uid=0(root) gid=0(wheel) groups=0(wheel)
 
 ## 0x06 · the honest caveat
 
-It is easy to file Luanne under "NetBSD curiosity, fun for the tilde trick" and move on. That misses the spine of it. The root cause at the top of this chain is the oldest mistake in computing, the one Lame teaches and Luanne teaches and a thousand boxes in between teach: a program took text a stranger sent and treated part of it as an instruction instead of as inert data. The weather API did not have to call `load()` on anything containing the user's city. The moment it did, "what city would you like" became "what program would you like me to run," and no firewall or NetBSD obscurity was going to save it. Injection does not care what operating system it lives on.
+It is easy to file Luanne under "NetBSD curiosity, fun for the tilde trick" and move on. That misses the spine of it. The root cause at the top of this chain is the oldest mistake in computing, the one Lame teaches and Luanne teaches and a thousand boxes in between teach: a program took text a stranger sent and treated part of it as an instruction instead of as inert data.
 
-But the part that should actually keep an engineer up is not the flashy `os.execute`. It is everything downstream. A factory password nobody rotated. A private SSH key parked in a folder the world can read. A password that should have died the day it was set, preserved forever inside a backup that the system itself would happily decrypt for anyone who reached the home directory. None of those are bugs. Every one ships green, passes every scanner, and quietly waits. The lesson is that a secret has a lifespan, and a backup is where secrets go to outlive the day they were supposed to be retired. Encrypting the backup felt like diligence. Leaving the decryption key on the same machine turned the lock into decoration.
+The weather API did not have to call `load()` on anything containing the user's city. The moment it did, "what city would you like" became "what program would you like me to run," and no firewall or NetBSD obscurity was going to save it. Injection does not care what operating system it lives on.
+
+But the part that should actually keep an engineer up is not the flashy `os.execute`. It is everything downstream. A factory password nobody rotated. A private SSH key parked in a folder the world can read. A password that should have died the day it was set, preserved forever inside a backup that the system itself would happily decrypt for anyone who reached the home directory.
+
+None of those are bugs. Every one ships green, passes every scanner, and quietly waits. The lesson is that a secret has a lifespan, and a backup is where secrets go to outlive the day they were supposed to be retired. Encrypting the backup felt like diligence. Leaving the decryption key on the same machine turned the lock into decoration.
 
 ## 0x07 · outro
 

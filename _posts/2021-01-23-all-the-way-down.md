@@ -43,7 +43,9 @@ To even see what you are doing, you build the same patched engine locally as `d8
 
 A raw out-of-bounds write is clumsy. You cannot do much by smearing bytes around blindly. So you climb a short ladder of primitives, and each rung is a tiny lie you teach the engine to believe.
 
-The first lie is the bridge between numbers and memory. In the engine, an array of floating-point numbers and an array of objects are stored almost identically, but one holds values and the other holds pointers. If you can make the engine treat one as the other, you get two superpowers. `addrof` tells you the memory address of any object by reading its pointer back as if it were a plain number. `fakeobj` does the reverse and conjures an object at any address you choose by writing a number where a pointer should be. Modern V8 squeezes pointers down to 32 bits to save space, a trick called pointer compression, and you have to respect that math, but the idea holds.
+The first lie is the bridge between numbers and memory. In the engine, an array of floating-point numbers and an array of objects are stored almost identically, but one holds values and the other holds pointers. If you can make the engine treat one as the other, you get two superpowers.
+
+`addrof` tells you the memory address of any object by reading its pointer back as if it were a plain number. `fakeobj` does the reverse and conjures an object at any address you choose by writing a number where a pointer should be. Modern V8 squeezes pointers down to 32 bits to save space, a trick called pointer compression, and you have to respect that math, but the idea holds.
 
 From those two you build the real tools, an arbitrary read and an arbitrary write, the ability to read or change any byte in the process. Once you can read and write anywhere, the game is basically over, you are just doing chores. You find a region of memory the engine keeps marked as both writable and executable, you write your shellcode into it, and you point execution at it.
 
@@ -66,9 +68,13 @@ The exploit above only matters if a browser runs it. That is what the website's 
 
 Being `chromeuser` is not much. Enumerate and you find a SUID binary, a little custom program called `rshell` that runs with another user's privileges. It manages chunks of memory for you, and like LittleTommy's bank it has a heap bug, a way to use memory after it has been freed or to free it twice.
 
-Here is the analogy that makes heap exploitation click. The heap is a coat check. You hand over a coat, you get a ticket, you come back with the ticket and get your coat. The allocator is the attendant who keeps it all straight. A heap bug is a flaw in the attendant. Maybe you can get two tickets for one coat, or a ticket for a coat that has already been handed back to someone else. Either way you end up holding a claim on memory that the program thinks belongs to its own brain.
+Here is the analogy that makes heap exploitation click. The heap is a coat check. You hand over a coat, you get a ticket, you come back with the ticket and get your coat. The allocator is the attendant who keeps it all straight.
 
-From there the moves are a grim little dance with names that sound made up. You forge a fake chunk so the attendant hands you a coat that overlaps the program's own data. You poison the tcache, the allocator's fast lookaside list, so the next coat it hands out lands exactly where you want. You free a chunk into the unsorted bin to leak a real libc address, which tells you where the system library lives in memory, defeating the randomization that hides it. Then you overwrite a function pointer the program is about to call, the classic target being the allocator's own free hook, so the next time it cleans something up it runs your command instead. The shell comes back as `r4j`, and `user.txt` is finally yours.
+A heap bug is a flaw in the attendant. Maybe you can get two tickets for one coat, or a ticket for a coat that has already been handed back to someone else. Either way you end up holding a claim on memory that the program thinks belongs to its own brain.
+
+From there the moves are a grim little dance with names that sound made up. You forge a fake chunk so the attendant hands you a coat that overlaps the program's own data. You poison the tcache, the allocator's fast lookaside list, so the next coat it hands out lands exactly where you want.
+
+You free a chunk into the unsorted bin to leak a real libc address, which tells you where the system library lives in memory, defeating the randomization that hides it. Then you overwrite a function pointer the program is about to call, the classic target being the allocator's own free hook, so the next time it cleans something up it runs your command instead. The shell comes back as `r4j`, and `user.txt` is finally yours.
 
 ```
 fake chunk      ->  attendant hands you a coat over the program's data
@@ -81,7 +87,9 @@ overwrite hook  ->  the cleanup routine runs your code instead
 
 Two floors down, one to go, and the last one is the operating system itself. There is a vulnerable kernel module loaded, and it has the same family of bug, a heap problem, but now the coat check is the building's security office. Winning there does not get you a better room. It lets you rewrite who counts as the owner of the building.
 
-The target is a pair of kernel functions every privilege-escalation exploit eventually visits, `prepare_kernel_cred` and `commit_creds`. Call them in the right order and you are quite literally forging yourself a new identity badge that reads root, then handing it to your own process. To get there you defeat the kernel's address randomization, KASLR, by leaking a kernel pointer, then you build a chain of borrowed instruction snippets, a kernel ROP chain, that calls those two functions and returns cleanly so the machine does not panic. When the dust settles your shell's user id is zero.
+The target is a pair of kernel functions every privilege-escalation exploit eventually visits, `prepare_kernel_cred` and `commit_creds`. Call them in the right order and you are quite literally forging yourself a new identity badge that reads root, then handing it to your own process.
+
+To get there you defeat the kernel's address randomization, KASLR, by leaking a kernel pointer, then you build a chain of borrowed instruction snippets, a kernel ROP chain, that calls those two functions and returns cleanly so the machine does not panic. When the dust settles your shell's user id is zero.
 
 ```
 leak a kernel pointer        ->  beat KASLR, learn the real addresses
@@ -95,7 +103,9 @@ id  =>  uid=0(root)
 
 It would be dishonest to pretend this writeup is a recipe you can follow line by line. RopeTwo is three real exploit-development projects, browser, userland heap, and kernel heap, and each one is a skill people spend years getting comfortable with. What I have given you is the map, the shape of the climb and the reason each floor connects to the next. The territory is thousands of lines of fragile C and JavaScript that break if a single offset is wrong, which is exactly why the box reaches for the word Insane.
 
-But the bones underneath are not mystical, and that is the point worth keeping. Every floor is the same confession in a different accent. Somebody trusted memory to stay what it was. The browser trusted an array to know its own length. The SUID binary trusted that a freed chunk was gone. The kernel trusted a structure it had already let go. Stack three of those trusts and you fall from a web page all the way to ring zero. The depth is not magic. It is the same small lie, told three times, to three different listeners who all believed it.
+But the bones underneath are not mystical, and that is the point worth keeping. Every floor is the same confession in a different accent. Somebody trusted memory to stay what it was. The browser trusted an array to know its own length. The SUID binary trusted that a freed chunk was gone.
+
+The kernel trusted a structure it had already let go. Stack three of those trusts and you fall from a web page all the way to ring zero. The depth is not magic. It is the same small lie, told three times, to three different listeners who all believed it.
 
 ## 0x08 · outro
 

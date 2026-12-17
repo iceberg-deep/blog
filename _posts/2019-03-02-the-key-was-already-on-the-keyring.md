@@ -37,7 +37,9 @@ PORT   STATE SERVICE
 80/tcp open  http
 ```
 
-No SMB. No 445, no RPC, none of the usual Windows furniture. Instead you get FTP and telnet, two protocols that send everything in plaintext and that most shops turned off a decade ago. Port 80 serves a single static page for "LON-MC6," a wall of security-camera thumbnails with no real app behind it. The web page is set dressing. The two old protocols are the box, and the fact that they are running at all is the first confession. This is a machine configured by someone who reached for the tools they already knew, not the ones that were safe.
+No SMB. No 445, no RPC, none of the usual Windows furniture. Instead you get FTP and telnet, two protocols that send everything in plaintext and that most shops turned off a decade ago. Port 80 serves a single static page for "LON-MC6," a wall of security-camera thumbnails with no real app behind it.
+
+The web page is set dressing. The two old protocols are the box, and the fact that they are running at all is the first confession. This is a machine configured by someone who reached for the tools they already knew, not the ones that were safe.
 
 ## 0x02 · the unlocked filing cabinet
 
@@ -150,7 +152,9 @@ C:\> runas /user:ACCESS\Administrator /savecred "[ a command run as admin: drop 
 
 Point that at a payload of your choosing, catch the result, and you are running as `ACCESS\Administrator`. Clean, but it leaves you slightly unsatisfied, because you got a shell without ever seeing the actual password. So take the more honest road and pry the real plaintext out of where Windows hid it.
 
-That hiding place is DPAPI, the Data Protection API. When `cmdkey` "saves" a credential, Windows does not store it in the clear. It encrypts the credential blob with a master key, and it encrypts that master key with a key derived from the user's own login password. Think of it like a safe-deposit box. The credential is the document inside the box, the master key is the box key, and your login password is what the bank checks before handing you that box key. You already know the `security` login password, `4Cc3ssC0ntr0ller`, so you can walk the whole chain.
+That hiding place is DPAPI, the Data Protection API. When `cmdkey` "saves" a credential, Windows does not store it in the clear. It encrypts the credential blob with a master key, and it encrypts that master key with a key derived from the user's own login password.
+
+Think of it like a safe-deposit box. The credential is the document inside the box, the master key is the box key, and your login password is what the bank checks before handing you that box key. You already know the `security` login password, `4Cc3ssC0ntr0ller`, so you can walk the whole chain.
 
 Two files matter. The encrypted master key lives under the user's profile, named by the user's SID, and the encrypted credential blob sits beside it.
 
@@ -183,9 +187,13 @@ C:\Users\Administrator> type Desktop\root.txt
 
 It is easy to read Access as a museum piece. Anonymous FTP, plaintext telnet, an Access database backup, who runs any of that in 2026? But the bug class on display is not a fossil, and that is the part worth keeping. Nothing here was an unpatched flaw. Every single step was a feature working exactly as designed, used by someone who was trying to make their life easier.
 
-`/savecred` is the heart of it. It exists because typing a password every time is annoying, and the fix for that annoyance is to let the operating system hold the password for you. DPAPI is genuinely good cryptography. It did not leak the credential to a network attacker, it did not store it in the clear, it tied the secret to the user's own password exactly as the design intended. And that was the whole problem, because once an attacker owns the user, owning the user's password owns everything that password was protecting. The encryption did its job perfectly and still handed over the keys, because the lock and the person who opens it had become the same thing.
+`/savecred` is the heart of it. It exists because typing a password every time is annoying, and the fix for that annoyance is to let the operating system hold the password for you. DPAPI is genuinely good cryptography. It did not leak the credential to a network attacker, it did not store it in the clear, it tied the secret to the user's own password exactly as the design intended.
 
-The deeper lesson stacks underneath. A secret is only as safe as the worst place it is ever written down. The administrator password on Access was strong, long, full of substitutions, the kind a brute-forcer would chew on for years. It did not matter, because the box never had to be cracked. The password walked out through a saved credential, and the road to that credential was paved with a database backup nobody encrypted, a zip whose password sat in that backup, and an email announcing a password change in plaintext. Strong locks on a chain of open doors protect nothing. The attacker just uses the doors.
+And that was the whole problem, because once an attacker owns the user, owning the user's password owns everything that password was protecting. The encryption did its job perfectly and still handed over the keys, because the lock and the person who opens it had become the same thing.
+
+The deeper lesson stacks underneath. A secret is only as safe as the worst place it is ever written down. The administrator password on Access was strong, long, full of substitutions, the kind a brute-forcer would chew on for years. It did not matter, because the box never had to be cracked.
+
+The password walked out through a saved credential, and the road to that credential was paved with a database backup nobody encrypted, a zip whose password sat in that backup, and an email announcing a password change in plaintext. Strong locks on a chain of open doors protect nothing. The attacker just uses the doors.
 
 ## 0x09 · outro
 
